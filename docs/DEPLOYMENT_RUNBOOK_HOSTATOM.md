@@ -113,6 +113,14 @@ The route that works without a shell:
 php cli/smoke_check.php https://modinspect.thuliamdev.com   # exit 0 = every check passed
 ```
 
+**How a release goes up (LS-91).** The upload sends only the files that differ from the host, first into `_staging/` beside `app/` (no
+public address), and only when all of them are there moves them into place one rename after another: new files first, then called code before
+the code that calls it. A failure while staging leaves the running site as it was. A failure during the move (seconds) can leave a mixed
+release: run the deploy again, or roll back with `ref`. `.release-manifest.json` in the same folder records the hash of every released file;
+without it (the first release this way) files of equal size are downloaded and compared, which takes about as long as the old full upload.
+A file edited by hand on the host without a change of size is not noticed while the manifest lists it: delete the manifest in the file
+manager to force the comparison.
+
 **Standard step after every deploy (LS-91 T6).** The host answers the GitHub runner with a "One moment, please..." bot page, so the workflow's
 `smoke` job fails without saying anything about the site. The deciding check is run from the Studio machine, with links followed:
 

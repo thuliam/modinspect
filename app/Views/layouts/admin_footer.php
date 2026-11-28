@@ -20,7 +20,7 @@
         'infoFiltered' => t('dt.info_filtered'), 'emptyTable' => t('dt.empty_table'), 'zeroRecords' => t('dt.zero_records'),
         'paginate' => ['first' => t('dt.first'), 'last' => t('dt.last'), 'next' => t('dt.next'), 'previous' => t('dt.previous')]],
 ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
-<script src="<?= $base ?>/assets/admin/js/admin.js"></script>
+<script src="<?= $base ?>/assets/admin/js/admin.js?v=<?= (int) @filemtime(ROOT_PATH . "/public/assets/admin/js/admin.js") ?>"></script>
 <script src="<?= $base ?>/assets/admin/vendor/select2/select2.min.js"></script>
 <script src="<?= $base ?>/assets/admin/vendor/select2/th.js"></script>
 <script src="<?= $base ?>/assets/mi-select.js?v=<?= (int) @filemtime(ROOT_PATH . "/public/assets/mi-select.js") ?>"></script>

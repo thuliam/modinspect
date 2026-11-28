@@ -1294,3 +1294,9 @@ PR 16 and 17 merged to main (17 allows the reviewed select2 LICENSE.md by exact 
 - The upload retries a dropped or timed-out FTP connection on a new connection (5 attempts per file); a refusal from the host stays final. Job limit 50 minutes.
 - `cli/smoke_check.php` fails when an optional page (sign-in, account, seller, listings, community, privacy, terms, seller check) answers with a server error. The live site on `7e04184` passed 46 of 46 with it.
 - `ftps_upload_retry_test` runs the workflow's own script against a stand-in FTP library; it needs python3, so it runs on CI and is skipped on the Studio machine.
+
+## LS-91 release without a mixed site, 2026-11-28 (owner: "แก้ต่อ"; not merged, not released)
+- The upload sends only differing files, stages them outside the web root, then renames them into place (new files first, called code before callers). A failure while staging changes nothing on the running site.
+- `admin.js` and `admin.css` are linked with their modification time; a test refuses an unversioned link to the project's own scripts and style sheets in any layout.
+- `ftps_upload_retry_test` runs the workflow's script against a stand-in host (a local folder): order, staging failure, dropped connections, a host that refuses to rename over a file, plan writes nothing, refused login.
+- Not proven: the real host. Whether it allows renaming over a file is unknown (the script then writes that file in place). The first release this way compares files by downloading them, so it takes about as long as before.

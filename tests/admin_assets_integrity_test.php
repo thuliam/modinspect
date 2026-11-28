@@ -63,6 +63,14 @@ foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/
 }
 assert_assets($missingIcons === [], 'Icons missing from bundled Font Awesome: ' . json_encode($missingIcons));
 
+// 2c. LS-91: the host lets a browser keep a script or style sheet for an hour, so every one the project writes itself is linked with its
+// modification time; without it a release leaves browsers running the old script against the new page.
+foreach (glob($root . '/app/Views/layouts/*.php') ?: [] as $layout) {
+    preg_match_all('~(?:src|href)="<\?= \$base \?>/(assets/[^"?]+\.(?:js|css))"~', (string)file_get_contents($layout), $plain);
+    $own = array_values(array_filter($plain[1], static fn(string $p): bool => !str_contains($p, '/vendor/')));
+    assert_assets($own === [], basename($layout) . ': link these with ?v=<modification time>: ' . implode(', ', $own));
+}
+
 // 3. admin.js must merge filters into DataTables' own request parameters instead of replacing them.
 $adminJs = (string)file_get_contents($root . '/public/assets/admin/js/admin.js');
 assert_assets(str_contains($adminJs, "data('source-url')"), 'admin.js must read the table source from data-source-url');
