@@ -57,6 +57,8 @@ return [
     'auth_mfa' => ['enabled' => filter_var($_ENV['AUTH_MFA_ENABLED'] ?? 'false', FILTER_VALIDATE_BOOLEAN), 'key' => (string)($_ENV['AUTH_MFA_KEY'] ?? '')],
     // LS-90 T3: the seller price helper multiplies a median by fixed factors that no data supports. Off unless the owner turns it on.
     'seller_advisor' => ['enabled' => filter_var($_ENV['SELLER_ADVISOR_ENABLED'] ?? 'false', FILTER_VALIDATE_BOOLEAN)],
+    // RAM priced per model and stick count, with a labelled reference price under three listings. Turn on together with cli/ram_split.php --apply.
+    'ram_series_pricing' => ['enabled' => filter_var($_ENV['RAM_SERIES_PRICING_ENABLED'] ?? 'false', FILTER_VALIDATE_BOOLEAN)],
     // LS-90 T5: public /privacy and /terms show the documents published in the admin. Off until the owner and counsel approved the text.
     'legal_pages' => ['enabled' => filter_var($_ENV['LEGAL_PAGES_ENABLED'] ?? 'false', FILTER_VALIDATE_BOOLEAN)],
     // LS-14 Module 9: approved seller listings are shown to everyone only when the owner turns this on (HG-16, marketplace decision)

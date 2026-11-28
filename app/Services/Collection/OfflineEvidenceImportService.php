@@ -8,6 +8,7 @@ use App\Data\ProductResolution;
 use App\Data\SearchCandidate;
 use App\Data\SearchRequest;
 use App\Models\CollectionPipeline;
+use App\Services\Catalog\RamListing;
 use App\Services\Extraction\RuleBasedListingExtractor;
 use App\Services\ProductResolver\ProductResolver;
 use App\Services\Providers\OfflineFileProvider;
@@ -22,6 +23,8 @@ final class OfflineEvidenceImportService
     private const MAX_TITLE_LENGTH = 240;
     private const MAX_TEXT_LENGTH = 2000;
     private const SUPPORTED_CURRENCIES = ['THB', ''];
+    /** optional RAM facts a record may carry (docs/CODEX_DRAM_PROMPT_TH.md) */
+    private const RAM_FIELDS = ['ram_brand', 'ram_series', 'ram_type', 'ram_form', 'ram_bus_mhz', 'ram_module_count', 'ram_module_gb', 'ram_total_gb', 'ram_kit_text', 'ram_cl', 'ram_rgb', 'ram_ecc', 'ram_mixed', 'ram_part_number', 'price_basis'];
 
     private PDO $db;
     private CollectionPipeline $pipeline;
@@ -156,7 +159,7 @@ final class OfflineEvidenceImportService
             $sourceId = (int)$item['source_id'];
             $jobId = $this->startImportJob($sourceId, $runId, $candidate);
             $extraction = $this->extractor->extract($candidate);
-            $resolution = $this->specClassResolution($candidate) ?? $resolver->resolve($candidate->title);
+            $resolution = $this->resolutionFor($candidate, $resolver);
             $validation = $this->validator->validate($extraction, $resolution);
             $created = $this->pipeline->persistCandidate($sourceId, $jobId, $candidate, $extraction, $resolution, $validation);
             $summary[$validation->lane]++;
@@ -176,6 +179,33 @@ final class OfflineEvidenceImportService
         (new CollectionRunRepository())->persist($this->collectionRunSummary($summary), $runSourceId, 'offline_file_import', 'offline_file_import', 'normal', $startedAt, date('Y-m-d H:i:s'));
         $this->audit('offline_import_completed', 'collection_run', null, null, $summary, $actorId);
         return $summary;
+    }
+
+    /**
+     * The product of one candidate. A RAM record may carry its facts as fields (ram_*), which win over its words. A row that names a spec
+     * class keeps it, unless its own words say which model or stick count of that same spec it is.
+     */
+    private function resolutionFor(SearchCandidate $candidate, ProductResolver $resolver): ProductResolution
+    {
+        $ram = (array)($candidate->rawMetadata['ram_facts'] ?? []);
+        $class = $this->specClassResolution($candidate);
+        if ($class === null) {
+            $all = $resolver->resolve($candidate->title, $ram);
+            $title = (string)($candidate->rawMetadata['listing_title'] ?? '');
+            if ($title === '' || !RamListing::isRamListing($title)) {
+                return $all;
+            }
+            // the title names the item; the listing text may add the stick count, or confuse it with other items: take the surer match
+            $own = $resolver->resolve($title, $ram);
+            return $own->productId !== null && ($all->productId === null || $own->confidence >= $all->confidence) ? $own : $all;
+        }
+        if ($class->productId !== null && str_starts_with((string)($candidate->rawMetadata['catalog_slug'] ?? ''), 'ram-')) {
+            $finer = $resolver->resolve((string)($candidate->rawMetadata['listing_title'] ?? $candidate->title), $ram);
+            if (in_array($finer->method, ['ram_model', 'ram_kit'], true)) {
+                return $finer;
+            }
+        }
+        return $class;
     }
 
     /**
@@ -379,6 +409,8 @@ final class OfflineEvidenceImportService
                 'provenance_grade' => $dataset === 'owner_text' ? 'OWNER_TEXT_NO_URL' : null,
                 'catalog_slug' => $dataset === 'owner_text' ? (trim((string)($record['catalog_slug'] ?? '')) ?: null) : null,
                 'row' => (int)$record['_row'],
+                'listing_title' => $title,
+                'ram_facts' => $this->ramFields($record),
                 'source_reference' => $reference ?: null,
                 'source' => $this->firstValue($record, ['source']) ?: null,
                 'source_search_url' => $this->firstValue($record, ['source_search_url']) ?: null,
@@ -398,6 +430,17 @@ final class OfflineEvidenceImportService
                 'box_receipt' => array_filter(['has_box' => $this->flag01($record['has_box'] ?? null), 'has_receipt' => $this->flag01($record['has_receipt'] ?? null)], static fn($v) => $v !== null),
             ]
         );
+    }
+
+    /** @return array<string,string> the collector's non-empty RAM fields */
+    private function ramFields(array $record): array
+    {
+        $out = [];
+        foreach (self::RAM_FIELDS as $field) {
+            $value = trim(str_replace(["\r", "\n"], ' ', (string)($record[$field] ?? '')));
+            if ($value !== '') $out[$field] = mb_substr($value, 0, 80, 'UTF-8');
+        }
+        return $out;
     }
 
     private function flag01(mixed $v): ?int
@@ -429,6 +472,7 @@ final class OfflineEvidenceImportService
             $this->firstValue($record, ['evidence_hash']) !== '' ? 'EVIDENCE_HASH=' . $this->firstValue($record, ['evidence_hash']) : null,
             $this->firstValue($record, ['evidence_snapshot_json']) !== '' ? 'EVIDENCE_SNAPSHOT_JSON=' . $this->firstValue($record, ['evidence_snapshot_json']) : null,
             isset($record['ingestion_note']) && trim((string)$record['ingestion_note']) !== '' ? 'INGESTION_NOTE=' . trim((string)$record['ingestion_note']) : null,
+            ...array_map(static fn(string $k, string $v): string => strtoupper($k) . '=' . $v, array_keys($this->ramFields($record)), array_values($this->ramFields($record))),
             isset($record['notes']) ? 'NOTES=' . trim((string)$record['notes']) : null,
         ])));
     }

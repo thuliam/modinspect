@@ -5,7 +5,7 @@ $n = count($evidence['included']);
 $skipped = array_sum($evidence['excluded']);
 $reasonLabels = [
     'NOT_ACCEPTED' => 'ยังไม่ผ่านการตรวจ', 'OUTSIDE_COHORT' => 'ราคาอยู่นอกช่วงเปรียบเทียบ', 'DEFECTIVE' => 'สินค้าชำรุด/อะไหล่', 'DEPOSIT' => 'ราคามัดจำ',
-    'WRONG_PRICE_TYPE' => 'ไม่ใช่ราคาเสนอขาย', 'INVALID_PRICE' => 'ราคาไม่ถูกต้อง', 'OTHER_DETERMINISTIC_RULE' => 'ตามกฎการคัดกรอง', 'NEW_PRICE_REFERENCE_SOURCE' => 'ราคาอ้างอิงของใหม่ (ไม่นับรวมราคามือสอง)',
+    'WRONG_PRICE_TYPE' => 'ไม่ใช่ราคาเสนอขาย', 'INVALID_PRICE' => 'ราคาไม่ถูกต้อง', 'OTHER_DETERMINISTIC_RULE' => 'ตามกฎการคัดกรอง', 'NEW_PRICE_REFERENCE_SOURCE' => 'ราคาอ้างอิงของใหม่ (ไม่นับรวมราคามือสอง)', 'RAM_KIT_NOT_STATED' => 'ประกาศไม่บอกจำนวนแท่ง', 'RAM_REFERENCE_ONLY' => 'ใช้คิดราคาอ้างอิงเท่านั้น',
 ];
 $gradeLabels = ['owner_text' => 'ทีมงานรวบรวม (ไม่มีลิงก์)', 'other' => 'แหล่งข้อมูลอื่น'];
 $thDate = static fn (string $d): string => date('d/m/', strtotime($d)) . ((int) date('Y', strtotime($d)) + 543);

@@ -11,6 +11,7 @@ final class PriceSnapshotService
 {
     public const FORMULA_VERSION = 'price-engine-v1';
     public const COHORT_VERSION = 'cohort-v2';   // LS-90: brand-new claims left out of used prices
+    public const COHORT_VERSION_RAM_SPLIT = 'cohort-v3';   // cohort-v2 plus: RAM counted per model and stick count
     public const QUARTILE_METHOD_VERSION = 'linear-percentile-v1';
     public const CONFIDENCE_METHOD_VERSION = SnapshotConfidenceService::METHOD_VERSION;
 
@@ -20,6 +21,12 @@ final class PriceSnapshotService
     {
         global $config;
         $this->db = Database::connection($config['db']);
+    }
+
+    /** the version of the cohort rules in force now */
+    public static function cohortVersion(): string
+    {
+        return RamReference::enabled() ? self::COHORT_VERSION_RAM_SPLIT : self::COHORT_VERSION;
     }
 
     public function recalculateAll(string $priceType = 'asking'): array
@@ -251,7 +258,7 @@ final class PriceSnapshotService
             'confidence_score' => (float)$confidence['overall_score'],
             'confidence_label' => (string)$confidence['label'],
             'formula_version' => self::FORMULA_VERSION,
-            'cohort_version' => self::COHORT_VERSION,
+            'cohort_version' => self::cohortVersion(),
             'quartile_method_version' => self::QUARTILE_METHOD_VERSION,
             'confidence_method_version' => self::CONFIDENCE_METHOD_VERSION,
             'confidence' => $confidence,
@@ -329,7 +336,7 @@ final class PriceSnapshotService
         ], $rows);
     }
 
-    private function percentile(array $values, float $percentile): float
+    public static function percentile(array $values, float $percentile): float
     {
         $count = count($values);
         if ($count === 1) {

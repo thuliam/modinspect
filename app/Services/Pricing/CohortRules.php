@@ -15,16 +15,22 @@ final class CohortRules
     /** the columns the rule and the calculation need; the caller appends WHERE and ORDER BY over alias o */
     public static function selectSql(): string
     {
+        // the RAM facts of the product are read only when RAM is priced per model and stick count (RamReference)
+        $ram = RamReference::enabled();
         return "SELECT o.id observation_id,o.product_id,COALESCE(o.price_value,o.asking_price) calculation_price,o.asking_price,o.price_value,o.observed_at,o.product_variant_id,o.verified_status,o.price_type,o.listing_type,o.is_deposit,o.is_defective,o.is_duplicate,o.quality_flags,o.final_weight,r.source_id,r.raw_title,r.raw_price_text,r.source_url_encrypted,r.external_reference_hash,s.source_key,s.name source_name,s.domain source_domain,e.excerpt
-             ,o.evidence_level,s.evidence_quality source_evidence_quality
+             ,o.evidence_level,s.evidence_quality source_evidence_quality" . ($ram ? ',ramp.kit_modules ram_kit,ramc.slug ram_category,ramb.name ram_brand' : '') . "
              FROM price_observations o
              LEFT JOIN raw_price_observations r ON r.id=o.raw_observation_id
              LEFT JOIN data_sources s ON s.id=r.source_id
-             LEFT JOIN market_evidence e ON e.raw_observation_id=r.id";
+             LEFT JOIN market_evidence e ON e.raw_observation_id=r.id"
+             . ($ram ? ' LEFT JOIN products ramp ON ramp.id=o.product_id LEFT JOIN product_categories ramc ON ramc.id=ramp.category_id LEFT JOIN brands ramb ON ramb.id=ramp.brand_id' : '');
     }
 
-    /** null when the row counts, otherwise the stored reason code (the order of the checks is part of the recorded manifest) */
-    public static function exclusionReason(array $row, string $priceType): ?string
+    /**
+     * null when the row counts, otherwise the stored reason code (the order of the checks is part of the recorded manifest).
+     * $forReference asks whether the row counts in a RAM reference price, which also takes the listings of the all-makers classes.
+     */
+    public static function exclusionReason(array $row, string $priceType, bool $forReference = false): ?string
     {
         if (($row['verified_status'] ?? '') !== 'approved') {
             return 'NOT_ACCEPTED';
@@ -70,6 +76,15 @@ final class CohortRules
         // Only the listing's own text is read: evidence excerpts also carry the collector's notes about a whole import batch.
         if ($priceType !== 'new' && BrandNewClaim::detect((string)($row['raw_title'] ?? '')) !== null) {
             return 'BRAND_NEW_CLAIM';
+        }
+        // RAM per model: a listing that does not say how many sticks counts nowhere; an all-makers class has no price of its own
+        if (RamReference::enabled() && strtolower((string)($row['ram_category'] ?? '')) === 'ram') {
+            if (($row['ram_kit'] ?? null) === null) {
+                return 'RAM_KIT_NOT_STATED';
+            }
+            if (!$forReference && strcasecmp((string)($row['ram_brand'] ?? ''), 'Generic') === 0) {
+                return 'RAM_REFERENCE_ONLY';
+            }
         }
         return null;
     }

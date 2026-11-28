@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace App\Services\ProductResolver;
 
 use App\Data\ProductResolution;
+use App\Services\Catalog\RamListing;
+use App\Services\Catalog\RamMatcher;
 use App\Services\Validation\ModelMarker;
 
 final class ProductResolver
@@ -15,8 +17,13 @@ final class ProductResolver
     {
     }
 
-    public function resolve(string $title): ProductResolution
+    /** @param array<string,mixed> $ramGiven the collector's ram_* fields, when the record carries them */
+    public function resolve(string $title, array $ramGiven = []): ProductResolution
     {
+        // memory is matched by its stated specs only: a bus speed such as 3200 is not a model number
+        if (RamListing::isRamListing($title)) {
+            return $this->resolveRam($title, $ramGiven);
+        }
         $normalizedTitle = $this->normalize($title);
         $titleMarkers = ModelMarker::all($title);
         $best = [null, null, 0.0, 'none', 0];
@@ -74,6 +81,19 @@ final class ProductResolver
         }
 
         return new ProductResolution($best[0], $best[1], round($best[2], 4), $best[3]);
+    }
+
+    private function resolveRam(string $title, array $given): ProductResolution
+    {
+        $facts = RamListing::facts($title, $given);
+        if (!RamMatcher::complete($facts)) {
+            return new ProductResolution(null, null, 0.0, 'ram_spec_incomplete');
+        }
+        $ram = array_values(array_filter($this->catalog, static fn(array $p): bool => empty($p['category']) ? preg_match('/ddr[345]/i', (string)$p['full_name']) === 1 : strtolower((string)$p['category']) === 'ram'));
+        $hit = RamMatcher::match($facts, $ram);
+        return $hit === null
+            ? new ProductResolution(null, null, 0.0, 'ram_spec_no_product')
+            : new ProductResolution($hit['id'], $hit['full_name'], RamMatcher::CONFIDENCE[$hit['level']], 'ram_' . $hit['level']);
     }
 
     /** Suffix words and family words must match between a title and a product name for a marker-only (number) match. */
