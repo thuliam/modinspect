@@ -99,6 +99,8 @@ final class AdminDataTableService
             'provenance' => strtoupper((string)($input['provenance'] ?? '')),
             'run_id' => preg_replace('/[^A-Za-z0-9_.:-]/', '', (string)($input['run_id'] ?? '')) ?? '',
             'impact' => in_array($input['impact'] ?? '', ['price', 'first_price'], true) ? (string)$input['impact'] : '',
+            'signal' => in_array($input['signal'] ?? '', ['clean', 'old', 'duplicate'], true) ? (string)$input['signal'] : '',
+            'import_run' => substr(preg_replace('/[^A-Za-z0-9_.:-]/', '', (string)($input['import_run'] ?? '')) ?? '', 0, 80),
             'sort' => $this->reviewSort($req),
             'product_id' => ($input['product_id'] ?? '') !== '' ? (int)$input['product_id'] : null,
             'source_id' => ($input['source_id'] ?? '') !== '' ? (int)$input['source_id'] : null,

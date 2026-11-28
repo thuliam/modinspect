@@ -35,7 +35,26 @@ final class ReviewDecisionService
         if (!in_array($decision, self::DECISIONS, true)) {
             return $this->fail('UNSUPPORTED_DECISION');
         }
-        return $this->transaction(function () use ($id, $decision, $notes, $actorId): array {
+        return $this->decidePending($id, $decision, $notes, $actorId, 'review_' . $decision, null, []);
+    }
+
+    /**
+     * LS-91 T8: an approval made by a written rule on the owner's order for one run. It is stored as the rule's, never as a person's review:
+     * its own reason code and audit action, and no acting user. The same pending and provenance checks apply as for a person.
+     * @return array{ok:bool,error:?string,errors:list<string>,product_ids:list<int>}
+     */
+    public function approveByRule(int $id, string $ruleVersion, string $runId): array
+    {
+        if (preg_match('/^[A-Za-z0-9._-]{1,40}$/', $runId) !== 1) {
+            return $this->fail('INVALID_RUN_ID');
+        }
+        return $this->decidePending($id, 'approved', "[rule {$ruleVersion} run={$runId}] Approved by rule on the owner's order; not reviewed by a person.", null,
+            'review_rule_approved', ['rule_approved'], ['decided_by' => 'rule', 'rule_version' => $ruleVersion, 'rule_run' => $runId]);
+    }
+
+    private function decidePending(int $id, string $decision, string $notes, ?int $actorId, string $action, ?array $reasons, array $extra): array
+    {
+        return $this->transaction(function () use ($id, $decision, $notes, $actorId, $action, $reasons, $extra): array {
             $current = $this->lockedRow($id);
             if ($current === null) {
                 return $this->fail('OBSERVATION_NOT_FOUND');
@@ -60,7 +79,7 @@ final class ReviewDecisionService
             if ($update->rowCount() !== 1) {
                 return $this->fail('OBSERVATION_NOT_PENDING');
             }
-            $this->record($current, $decision, $actorId, $notes, 'review_' . $decision, ['verified_status' => $decision, 'final_values' => $applied['values'] ?? [], 'quality_flags' => $applied['quality_flags'] ?? []]);
+            $this->record($current, $decision, $actorId, $notes, $action, ['verified_status' => $decision, 'final_values' => $applied['values'] ?? [], 'quality_flags' => $applied['quality_flags'] ?? []] + $extra, $reasons);
             return ['ok' => true, 'error' => null, 'errors' => [], 'product_ids' => array_values(array_unique([$before, (int)$current['product_id']]))];
         });
     }
@@ -78,7 +97,32 @@ final class ReviewDecisionService
         if ($reason === '') {
             return $this->fail('REASON_REQUIRED');
         }
-        return $this->transaction(function () use ($id, $to, $reason, $actorId): array {
+        return $this->withdrawApproved($id, $to, $reason, $actorId, 'review_withdrawn', null, []);
+    }
+
+    /**
+     * LS-91 T8: sends a row that a rule run approved back to the queue. Refused when the newest decision of the row is not that run's
+     * approval, so a person's later decision is never undone this way.
+     * @return array{ok:bool,error:?string,errors:list<string>,product_ids:list<int>}
+     */
+    public function withdrawByRule(int $id, string $runId, string $reason): array
+    {
+        $reason = trim($reason);
+        if ($reason === '') {
+            return $this->fail('REASON_REQUIRED');
+        }
+        $last = $this->db->prepare('SELECT reason_codes,notes FROM observation_review_decisions WHERE price_observation_id=? ORDER BY id DESC LIMIT 1');
+        $last->execute([$id]);
+        $decision = $last->fetch() ?: [];
+        if (!str_contains((string)($decision['reason_codes'] ?? ''), 'rule_approved') || !str_contains((string)($decision['notes'] ?? ''), "run={$runId}]")) {
+            return $this->fail('NOT_APPROVED_BY_THIS_RUN');
+        }
+        return $this->withdrawApproved($id, 'pending', "[rule run={$runId}] {$reason}", null, 'review_rule_withdrawn', ['rule_withdrawn'], ['decided_by' => 'rule', 'rule_run' => $runId]);
+    }
+
+    private function withdrawApproved(int $id, string $to, string $reason, ?int $actorId, string $action, ?array $reasons, array $extra): array
+    {
+        return $this->transaction(function () use ($id, $to, $reason, $actorId, $action, $reasons, $extra): array {
             $current = $this->lockedRow($id);
             if ($current === null) {
                 return $this->fail('OBSERVATION_NOT_FOUND');
@@ -91,7 +135,7 @@ final class ReviewDecisionService
             if ($update->rowCount() !== 1) {
                 return $this->fail('OBSERVATION_NOT_APPROVED');
             }
-            $this->record($current, $to, $actorId, $reason, 'review_withdrawn', ['verified_status' => $to, 'withdrawn_from' => 'approved']);
+            $this->record($current, $to, $actorId, $reason, $action, ['verified_status' => $to, 'withdrawn_from' => 'approved'] + $extra, $reasons);
             return ['ok' => true, 'error' => null, 'errors' => [], 'product_ids' => [(int)$current['product_id']]];
         });
     }
@@ -109,7 +153,7 @@ final class ReviewDecisionService
         return $provenance->isListingLevel($row) || $provenance->isOwnerTextNoUrl($row);
     }
 
-    private function record(array $before, string $status, ?int $actorId, string $notes, string $action, array $after): void
+    private function record(array $before, string $status, ?int $actorId, string $notes, string $action, array $after, ?array $reasons = null): void
     {
         $id = (int)$before['id'];
         // a row sent back to the queue is "review required"; every other non-approval is stored as rejected (the column has no "excluded")
@@ -124,7 +168,7 @@ final class ReviewDecisionService
             'raw_id' => $before['raw_observation_id'],
             'lane' => $lane,
             'decision' => $verdict,
-            'reasons' => json_encode(['human_' . $status]),
+            'reasons' => json_encode($reasons ?? ['human_' . $status]),
             'human_value' => json_encode($after, JSON_UNESCAPED_UNICODE),
             'reviewer_id' => $actorId,
             'notes' => $notes,
