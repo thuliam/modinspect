@@ -167,6 +167,7 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
                 <div><dt><?= htmlspecialchars(t('v.product_resolution_diagnostic')) ?></dt><dd><?= htmlspecialchars($resolutionConfidenceLabel) ?><?= is_array($resolutionDiagnostic) && !empty($resolutionDiagnostic['method']) ? ' / ' . htmlspecialchars((string)$resolutionDiagnostic['method']) : '' ?></dd></div>
                 <div><dt><?= htmlspecialchars(t('v.validation_lane')) ?></dt><dd><span class="lane-badge lane-<?= htmlspecialchars($lane) ?>"><?= htmlspecialchars(strtoupper($lane)) ?></span></dd></div>
             </dl>
+            <?php if (!empty($ram_facts)): require ROOT_PATH . '/app/Views/components/ram-facts.php'; endif; ?>
             <?php if (!empty($o['warning_items'])): ?>
                 <div class="review-warning-list">
                     <?php foreach ($o['warning_items'] as $warning): ?>

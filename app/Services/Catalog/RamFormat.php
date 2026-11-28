@@ -48,15 +48,22 @@ final class RamFormat
     public static function name(string $brand, string $series, array $f): string
     {
         $spec = $f['memory_type'] . '-' . $f['memory_speed_mhz'] . ' ' . $f['capacity_gb'] . 'GB' . (($f['form_factor'] ?? '') === 'SO-DIMM' ? ' SO-DIMM' : '');
-        $kit = ($f['kit_modules'] ?? null) !== null && (int) $f['kit_modules'] > 1 ? ' (' . (int) $f['kit_modules'] . 'x' . intdiv((int) $f['capacity_gb'], (int) $f['kit_modules']) . 'GB)' : '';
+        $kit = self::kitLabel($f);
         if (strtolower($brand) === 'generic' || trim($series) === '') { return trim((strtolower($brand) === 'generic' ? 'RAM' : $brand) . ' ' . $spec . $kit); }
         return trim($brand . ' ' . trim($series) . ' ' . $spec . $kit);
+    }
+
+    /** " (1x8GB)", " (2x8GB)"; empty when the number of sticks is not stated, so one stick and "not stated" never share a name */
+    private static function kitLabel(array $f): string
+    {
+        $n = (int) ($f['kit_modules'] ?? 0);
+        return $n > 0 ? ' (' . $n . 'x' . intdiv((int) $f['capacity_gb'], $n) . 'GB)' : '';
     }
 
     public static function modelName(string $series, array $f): string
     {
         $spec = $f['memory_type'] . '-' . $f['memory_speed_mhz'] . ' ' . $f['capacity_gb'] . 'GB' . (($f['form_factor'] ?? '') === 'SO-DIMM' ? ' SO-DIMM' : '');
-        $kit = ($f['kit_modules'] ?? null) !== null && (int) $f['kit_modules'] > 1 ? ' (' . (int) $f['kit_modules'] . 'x' . intdiv((int) $f['capacity_gb'], (int) $f['kit_modules']) . 'GB)' : '';
+        $kit = self::kitLabel($f);
         return trim((trim($series) === '' ? 'RAM' : trim($series)) . ' ' . $spec . $kit);
     }
 

@@ -71,7 +71,8 @@ $mi_pending = array_values(array_filter($mi_gitems, static fn(array $p): bool =>
                     <span class="mi-mini-body">
                         <small><?= htmlspecialchars(trim(($item['category_name'] ?? '') . ' · ' . ($item['brand_name'] ?? ''), ' ·')) ?></small>
                         <strong><?= htmlspecialchars($item['full_name']) ?></strong>
-                        <em>ยังไม่มีราคาตลาด</em>
+                        <?php $miRef = $ramReferences[(int) ($item['id'] ?? 0)] ?? null; // RAM per model: a labelled reference, never counted as this model's price ?>
+                        <?php if ($miRef): ?><em data-ram-reference>อ้างอิง ฿<?= number_format($miRef['median']) ?> · รวมทุกรุ่นของชุดนี้ <?= (int) $miRef['rows'] ?> ประกาศ</em><?php else: ?><em>ยังไม่มีราคาตลาด</em><?php endif; ?>
                     </span>
                 </a>
             <?php endforeach; ?>

@@ -76,7 +76,7 @@ $confidenceClass = strtolower((string) ($product['confidence_label'] ?? 'insuffi
                 <span class="eyebrow"><?= htmlspecialchars($product['category_name']) ?></span>
                 <h1><?= htmlspecialchars($product['full_name']) ?></h1>
                 <?php if (!empty($product['spec_summary'])): ?><p class="mi-product-spec"><?= htmlspecialchars($product['spec_summary']) ?></p><?php endif; ?>
-                <?php if (strtolower((string) ($product['brand_name'] ?? '')) === 'generic'): ?><p class="mi-trend-note">ราคานี้เป็นราคากลางของสเปกนี้ ไม่แยกยี่ห้อและรุ่นย่อย</p><?php endif; ?>
+                <?php if (empty($ramReference) && strtolower((string) ($product['brand_name'] ?? '')) === 'generic'): ?><p class="mi-trend-note">ราคานี้เป็นราคากลางของสเปกนี้ ไม่แยกยี่ห้อและรุ่นย่อย</p><?php endif; ?>
                 <?php if ($hasMarketSnapshot): ?>
                     <?php $rangeProduct = $product; $rangeSize = 'lg'; require ROOT_PATH . '/app/Views/components/range-answer.php'; ?>
                     <?php $eg = $evidence_grades ?? ['total' => 0, 'owner_text' => 0]; ?>
@@ -91,7 +91,9 @@ $confidenceClass = strtolower((string) ($product['confidence_label'] ?? 'insuffi
                         <span><i class="fas fa-database" aria-hidden="true"></i> <?= (int) $product['valid_sample_size'] ?> ตัวอย่าง</span>
                     </div>
                 <?php else: ?>
+                    <?php if (!empty($ramReference)): require ROOT_PATH . '/app/Views/components/ram-reference.php'; else: ?>
                     <p class="mi-sum-empty"><i class="fas fa-info-circle" aria-hidden="true"></i> ข้อมูลที่ผ่านการตรวจสอบยังไม่พอ จึงไม่แสดงช่วงราคา ระบบไม่สร้างราคาตลาดปลอม</p>
+                    <?php endif; ?>
                 <?php endif; ?>
                 <?php // LS-51: the actions as one primary button and a dock (icon tile, label under it, springy hover) instead of a crowded row of buttons; the watch form sits outside the dock (the button points at it with form="") so the dock items stay direct siblings
                 $wl = \App\Services\Catalog\WatchList::parse(is_string($_COOKIE[\App\Services\Catalog\WatchList::COOKIE] ?? null) ? $_COOKIE[\App\Services\Catalog\WatchList::COOKIE] : null); $watching = \App\Services\Catalog\WatchList::has($wl, (string) $product['slug']); $wFlash = $_SESSION['watch_flash'] ?? null; unset($_SESSION['watch_flash']);

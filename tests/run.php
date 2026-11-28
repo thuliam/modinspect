@@ -29,6 +29,8 @@ $commands = [
     ['label' => 'tests/offline_import_test.php', 'args' => ['tests/offline_import_test.php']],
     ['label' => 'tests/owner_text_import_test.php', 'args' => ['tests/owner_text_import_test.php']],
     ['label' => 'tests/spec_class_import_test.php', 'args' => ['tests/spec_class_import_test.php']],
+    ['label' => 'tests/ram_listing_test.php', 'args' => ['tests/ram_listing_test.php']],
+    ['label' => 'tests/ram_split_test.php', 'args' => ['tests/ram_split_test.php']],
     ['label' => 'tests/trend_location_test.php', 'args' => ['tests/trend_location_test.php']],
     ['label' => 'tests/price_trust_test.php', 'args' => ['tests/price_trust_test.php']],
     ['label' => 'tests/public_snapshot_validity_test.php', 'args' => ['tests/public_snapshot_validity_test.php']],

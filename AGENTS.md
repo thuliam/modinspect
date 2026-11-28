@@ -51,6 +51,12 @@ Phase 0 foundation is complete. Phase 1 CPU/GPU catalog POC count and alias gate
 - Use additive SQL migrations under `database/migrations`; do not rename existing tables/columns casually.
 - Every completed milestone must update `docs/PROJECT_STATUS.md` before it can be reported PASS.
 
+## Working Folder Rule (owner standing order)
+
+- Develop directly in the main project folder on branch `studio`. The owner checks work on that copy.
+- Do NOT create other branches or git worktrees unless the owner asks. This also covers plans and prompts written for later sessions.
+- If another process is writing in the folder, say so and ask. Never switch to a branch or worktree to avoid it.
+
 ## UI Rule (owner standing order)
 
 - Do NOT hand-write CSS/JS when a library, plugin or owner-supplied template can do the job. The owner stated this as a rule because hand-written UI from agents came out poor.

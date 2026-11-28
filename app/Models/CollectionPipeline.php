@@ -22,7 +22,12 @@ final class CollectionPipeline
 
     public function catalog(): array
     {
-        $products = $this->db->query("SELECT p.id, p.full_name, c.slug category FROM products p JOIN product_categories c ON c.id=p.category_id WHERE p.is_active=1")->fetchAll();
+        // the memory columns and the maker let a RAM listing be matched by its specs; an older database without them still works by name
+        try {
+            $products = $this->db->query("SELECT p.id, p.full_name, c.slug category, b.name brand, p.model_name, p.memory_type, p.memory_speed_mhz, p.capacity_gb, p.kit_modules, p.form_factor FROM products p JOIN product_categories c ON c.id=p.category_id LEFT JOIN brands b ON b.id=p.brand_id WHERE p.is_active=1")->fetchAll();
+        } catch (\PDOException) {
+            $products = $this->db->query("SELECT p.id, p.full_name, c.slug category FROM products p JOIN product_categories c ON c.id=p.category_id WHERE p.is_active=1")->fetchAll();
+        }
         $aliases = $this->db->query("SELECT product_id, alias_text FROM product_aliases")->fetchAll();
         $byProduct = [];
 
@@ -32,7 +37,7 @@ final class CollectionPipeline
                 'full_name' => (string)$product['full_name'],
                 'aliases' => [],
                 'category' => (string)$product['category'],   // LS-82: lets the resolver refuse a product of another category than the title names
-            ];
+            ] + (strtolower((string)$product['category']) === 'ram' ? array_intersect_key($product, array_flip(['brand', 'model_name', 'memory_type', 'memory_speed_mhz', 'capacity_gb', 'kit_modules', 'form_factor'])) : []);
         }
 
         foreach ($aliases as $alias) {

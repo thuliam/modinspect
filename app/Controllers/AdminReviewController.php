@@ -89,6 +89,7 @@ final class AdminReviewController extends AdminBaseController {
             'observation'=>$observation,
             'products'=>$d->reviewProductOptions(),
             'back_path'=>$backPath,
+            'ram_facts'=>(new \App\Services\Review\RamReviewFacts(\App\Core\Database::connection($GLOBALS['config']['db'])))->forObservation((int)$observation['id']),
         ]);
     }
     public function reviewAnalytics(): void { if(!$this->requirePermission('review.analytics.view')) return; $filters=['category'=>$_GET['category']??null,'source_id'=>$_GET['source_id']??null,'provider'=>$_GET['provider']??null,'from'=>$_GET['from']??null,'to'=>$_GET['to']??null,'lane'=>$_GET['lane']??null,'outcome'=>$_GET['outcome']??null]; $this->render('review-analytics','Review Analytics',['report'=>(new ReviewCalibrationService())->report($filters)]); }
