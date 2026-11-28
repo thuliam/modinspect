@@ -5,7 +5,7 @@ namespace App\Services\Ops;
 
 use App\Services\Member\LegalGate;
 use PDO;
-use Throwable;
+use PDOException;
 
 /**
  * LS-91 T10: is this installation ready to take members and show seller listings? Read-only. Each check says pass, fail (do not open
@@ -57,7 +57,7 @@ final class MarketReadiness
             'seller terms are published and sellers must accept them', 'no separate seller terms are published; sellers accept only the privacy notice and the general terms', 'warn');
 
         $moderators = self::count($db, "SELECT COUNT(DISTINCT u.id) FROM users u LEFT JOIN user_capabilities c ON c.user_id = u.id AND c.capability = 'content_moderator' AND c.revoked_at IS NULL
-            WHERE u.is_active = 1 AND (u.role IN ('admin','reviewer') OR c.id IS NOT NULL)");
+            WHERE u.is_active = 1 AND (u.role IN ('admin','reviewer') OR c.user_id IS NOT NULL)");
         $named = self::count($db, "SELECT COUNT(*) FROM user_capabilities c JOIN users u ON u.id = c.user_id AND u.is_active = 1 WHERE c.capability = 'content_moderator' AND c.revoked_at IS NULL");
         $add('MODERATOR_ACCESS', $moderators > 0, "$moderators active account(s) can moderate listings", 'no active account can moderate listings');
         $add('MODERATOR_NAMED', $named > 0, "$named account(s) hold the content moderator capability", 'confirm who watches /admin/moderation and how often (grant "content moderator" at /admin/users to make it explicit)', 'warn');
@@ -77,13 +77,14 @@ final class MarketReadiness
         return ['ready' => $fail === 0, 'fail' => $fail, 'warn' => $warn, 'checks' => $checks];
     }
 
-    /** 0 when the table is not there yet */
+    /** 0 when the table is not there yet; any other database error is a fault of this check and is not hidden */
     private static function count(PDO $db, string $sql): int
     {
         try {
             return (int)$db->query($sql)->fetchColumn();
-        } catch (Throwable) {
-            return 0;
+        } catch (PDOException $e) {
+            if ($e->getCode() === '42S02') { return 0; }
+            throw $e;
         }
     }
 }

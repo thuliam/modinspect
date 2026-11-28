@@ -4,7 +4,7 @@
 
 | Item | State |
 |---|---|
-| Live site | https://modinspect.thuliamdev.com, released by the manual FTPS workflow from `main`. Last release recorded here: PR 30 (LS-91 part 1), 2026-11-28 |
+| Live site | https://modinspect.thuliamdev.com runs `7e04184` (LS-91 part 1), redeployed 2026-11-28 after the part 2 upload failed. **`main` is ahead of the live site** (PR 31, LS-91 part 2) |
 | Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 044 applied and recorded |
 | Prices | 51 public used-asking prices, all from one platform. 426 listings wait for review. 19 listings were approved by rule `rule-v1` (not by a person) on 2026-11-28 |
 | Optional modules | Seller listings and marketplace pages, seller check, community reports, forum, push, two-step sign-in, legal pages, seller price helper: off. Member sign-in has no OAuth keys (opening steps: `docs/MARKET_OPENING_GUIDE_TH.md`) |
@@ -1271,3 +1271,13 @@ PR 16 and 17 merged to main (17 allows the reviewed select2 LICENSE.md by exact 
 - `cli/market_preflight.php` (read-only readiness report), `docs/MARKET_OPENING_GUIDE_TH.md`, `market_journey_test` (stand-in sign-in provider; no real provider was contacted).
 - Browser check on the local test database: sign-in page, refusal before acceptance, accept, send, approve, search, save, report, moderation queue.
 - No migration, no switch changed on the host, no legal text published on the shared database, no OAuth app created.
+
+## LS-91 part 2 release attempt and rollback, 2026-11-28
+- PR 31 merged after CI passed on PHP 8.1, 8.3 and 8.4. Plan: 559 files, 2 new.
+- Deploy run 46149888087: **the FTP upload timed out part way** (about 20:34). The host held a mix of both releases and `/account/login` answered 500 (new controller, old member service). Member sign-in is closed, so no member was affected; the other checked pages answered as expected.
+- `cli/smoke_check.php --links` reported PASS 38 of 38 during the fault: it only prints the sign-in page's status as information. The 500 was seen in that information line.
+- Rollback: `7e04184` redeployed (run 46150619554). The sign-in page answered 200 again at 20:42; the upload finished at 21:00 (557 files). The workflow smoke job failed on the host's bot page; the check from the Studio machine then passed 38 of 38, sign-in shows "not open", the RTX 3080 price shows 10,500.
+- Left on the host: `app/Services/Member/LegalGate.php` and `app/Services/Ops/MarketReadiness.php` (the workflow deletes nothing; the running code does not use them).
+- The sprint rule says to stop after such a rollback, so part 2 was **not** deployed again.
+- Found after the merge and fixed on the branch of this record: the readiness check queried a column that does not exist and hid the error, so it reported that nobody could moderate. Run read-only from the Studio machine after the fix: database tables pass, 2 accounts can moderate; address, sign-in keys, legal pages, legal documents and (on that checkout) folders fail as expected.
+- To do before the next release: make the smoke check fail on a 500 from any page it visits, and make the upload reconnect and retry.
