@@ -91,10 +91,10 @@ final class AdminDataTableService
         return $this->response($req, $total, $filtered, array_map(fn(array $row): array => array_merge($pick ? [$this->pickCell($row)] : [], $this->observationRow($row, $base)), $rows));
     }
 
-    /** only a pending row can be decided, so only a pending row gets the mark the checkbox is drawn for */
+    /** only a pending row can be decided, so only a pending row gets a checkbox */
     private function pickCell(array $row): string
     {
-        return ($row['verified_status'] ?? '') === 'pending' ? '<span class="sr-only" data-observation-id="' . (int)$row['id'] . '">#' . (int)$row['id'] . '</span>' : '';
+        return ($row['verified_status'] ?? '') === 'pending' ? '<input type="checkbox" class="js-pick-row" data-observation-id="' . (int)$row['id'] . '" aria-label="#' . (int)$row['id'] . '">' : '';
     }
 
     public function reviewQueue(array $input, string $base, bool $pick = false): array

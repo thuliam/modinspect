@@ -59,11 +59,6 @@
             var $table = $(this);
             if ($.fn.DataTable.isDataTable(this)) return;
             var instance = $table.DataTable({
-                // LS-90: DataTables Select, only on a table that has a bulk form; LS-91: ticked through the checkbox column
-                select: $table.data('bulk-form') ? { style: 'multi', selector: 'td.select-checkbox' } : false,
-                createdRow: function (row) {
-                    if ($(row).find('[data-observation-id]').length) $(row).children('td').first().addClass('select-checkbox');
-                },
                 pageLength: parseInt($table.data('page-length') || 25, 10),
                 lengthMenu: [10, 25, 50, 100],
                 language: dtLanguage,
@@ -86,19 +81,18 @@
             serverTables.push({ table: $table, instance: instance });
             // LS-91: the checkbox in the header ticks every row of this page that can be decided; a redraw starts unticked
             $table.on('change', '.js-select-page', function () {
-                var rows = instance.rows(function (i, data, node) { return $(node).children('td.select-checkbox').length > 0; }, { page: 'current' });
-                if (this.checked) { rows.select(); } else { rows.deselect(); }
+                $table.find('.js-pick-row').prop('checked', this.checked);
             });
             instance.on('draw', function () { $table.find('.js-select-page').prop('checked', false); });
         });
 
-        // LS-90: send the ids of the selected rows with the bulk form (the server shows them again before anything is saved)
+        // LS-90: send the ids of the ticked rows with the bulk form (the server shows them again before anything is saved)
         $('.js-bulk-review').on('submit', function (event) {
             var form = $(this);
             var ids = [];
             serverTables.forEach(function (item) {
                 if (!item.table.is(form.data('table'))) return;
-                item.instance.rows({ selected: true }).nodes().to$().find('[data-observation-id]').each(function () {
+                item.table.find('.js-pick-row:checked').each(function () {
                     ids.push($(this).data('observation-id'));
                 });
             });

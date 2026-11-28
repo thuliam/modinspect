@@ -38,7 +38,7 @@ Windows Task Scheduler ชื่อ `ModInspect daily DB backup` ทุกวั
 ## รายงานประจำวันบนเครื่อง Studio (LS-91)
 
 Task Scheduler ชื่อ `ModInspect daily report` ทุกวัน 12:30 (ถ้าเครื่องปิดอยู่ จะรันเมื่อเปิดและล็อกอิน) รัน `php cli/daily_jobs.php --no-backup --log=storage/logs/daily_report.log`
-จาก worktree `.claude/worktrees/ops-daily` (โค้ดของ `main` ณ วันที่สร้าง ใช้ `.env` ของโฟลเดอร์หลัก) **ไม่เขียนราคา ไม่สำรองฐาน ไม่ลบไฟล์** เขียนเฉพาะประวัติงานใน `job_runs` และบรรทัดบันทึก
-อัปเดตโค้ดของงานนี้หลัง release: `git -C .claude/worktrees/ops-daily checkout --detach origin/main` · ปิดงาน: `Unregister-ScheduledTask -TaskName "ModInspect daily report"`
+จากโฟลเดอร์หลัก `C:\laragon\www\modinspect` (โค้ดตามที่อยู่ในโฟลเดอร์ขณะรัน) **ไม่เขียนราคา ไม่สำรองฐาน ไม่ลบไฟล์** เขียนเฉพาะประวัติงานใน `job_runs` และบรรทัดบันทึก
+ปิดงาน: `Unregister-ScheduledTask -TaskName "ModInspect daily report"`
 
 เมื่อเปิดตลาดประกาศ (LS-90): ตั้ง `php /path/to/modinspect/cli/notify_process.php --apply` ทุกชั่วโมง เขียนการแจ้งเตือนลง `storage/logs/notifications.log` เท่านั้น
