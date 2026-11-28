@@ -63,6 +63,17 @@ try {
     ok_s(!$svc->save($bob, $s1['uuid'], $pid, '1', [])['ok'] && $svc->act($bob, $s1['uuid'], 'delete')['error'] === 'NOT_FOUND', 'Another member cannot edit or delete it');
     ok_s($svc->owned($s1['uuid'], $bob) === null && count($svc->forMember($bob)) === 0 && count($svc->forMember($alice)) === 1, 'Lists are per member');
 
+    // LS-91 T9: no listing is sent without a published and accepted privacy notice and terms
+    require_once __DIR__ . '/support/LegalFixture.php';
+    $db->exec("UPDATE legal_documents SET status = 'retired' WHERE status = 'published'");
+    ok_s($svc->act($alice, $s1['uuid'], 'submit')['error'] === 'LEGAL_NOT_PUBLISHED' && $svc->find($s1['uuid'])['status'] === 'draft', 'No documents: nothing can be sent');
+    LegalFixture::publish($db);
+    ok_s($svc->act($alice, $s1['uuid'], 'submit')['error'] === 'LEGAL_NOT_ACCEPTED' && $svc->find($s1['uuid'])['status'] === 'draft', 'Documents not accepted: nothing can be sent');
+    LegalFixture::accept($db, $alice);
+    LegalFixture::publish($db, ['seller_terms']);
+    ok_s($svc->act($alice, $s1['uuid'], 'submit')['error'] === 'LEGAL_NOT_ACCEPTED', 'Published seller terms must be accepted too');
+    LegalFixture::accept($db, $alice);
+
     // submit, moderate, edit goes back to draft
     ok_s($svc->act($alice, $s1['uuid'], 'submit')['ok'] && $svc->find($s1['uuid'])['status'] === 'submitted', 'The member submits it');
     ok_s($svc->act($alice, $s1['uuid'], 'submit')['error'] === 'BAD_STATE', 'It cannot be submitted twice');

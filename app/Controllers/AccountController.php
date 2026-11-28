@@ -26,12 +26,14 @@ final class AccountController extends Controller
         'STATE_MISMATCH' => 'คำขอไม่ถูกต้อง กรุณาลองใหม่',
         'PROVIDER_REJECTED' => 'ยืนยันตัวตนกับผู้ให้บริการไม่สำเร็จ กรุณาลองใหม่',
         'MEMBER_DISABLED' => 'บัญชีนี้ถูกปิดการใช้งาน',
+        'LEGAL_NOT_PUBLISHED' => 'ยังไม่เปิดรับสมาชิก',
     ];
 
     public function login(): void
     {
         if ($this->auth()->current()) { $this->redirect('/account'); }
-        $this->view('account/login', ['title' => 'เข้าสู่ระบบสมาชิก', 'providers' => $this->providers(), 'error' => $this->takeFlash()]);
+        // LS-91 T9: without a published privacy notice and terms no provider is offered
+        $this->view('account/login', ['title' => 'เข้าสู่ระบบสมาชิก', 'providers' => $this->auth()->legalGate()->open() ? $this->providers() : [], 'error' => $this->takeFlash()]);
     }
 
     public function start(): void
@@ -68,7 +70,8 @@ final class AccountController extends Controller
         $this->view('account/profile', ['title' => 'บัญชีของฉัน', 'member' => $m, 'builds' => $this->auth()->builds($id),
             'prefs' => (new MemberPreferences($db, new MemberAudit($db)))->get($id),
             'requests' => (new PrivacyRequests($db, new MemberAudit($db)))->forMember($id),
-            'pendingLegal' => (new LegalDocuments($db, new MemberAudit($db)))->pendingFor($id),
+            // LS-91 T11: nobody is asked to accept a text they cannot read (seller terms have no public page of their own)
+            'pendingLegal' => array_map(static fn(array $d): array => $d + ['body_text' => (string)((new LegalDocuments($db, new MemberAudit($db)))->find((int)$d['id'])['body_text'] ?? '')], (new LegalDocuments($db, new MemberAudit($db)))->pendingFor($id)),
             'acceptances' => (new LegalDocuments($db, new MemberAudit($db)))->acceptances($id),
             'notice' => $this->takeNotice()]);
     }

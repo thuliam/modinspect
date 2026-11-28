@@ -117,6 +117,9 @@ try {
     $prices = $evidence();
     $life = new ListingLifecycle($db, 60);
     ok_mk($life->changeSale($listing(), 'sold')['error'] === 'BAD_STATE', 'a draft cannot be sold');
+    require_once __DIR__ . '/support/LegalFixture.php';
+    LegalFixture::publish($db);
+    LegalFixture::accept($db, $alice);
     $svc->act($alice, $uuid, 'submit');
     $svc->moderate($admin, (int)$listing()['id'], 'approved');
     $l = $listing();

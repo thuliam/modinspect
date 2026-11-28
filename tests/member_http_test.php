@@ -42,7 +42,12 @@ function mh_req(string $url, string $jar, ?array $post = null): array
 }
 $token = static fn(string $html): string => preg_match('/name="_token" value="([^"]+)"/', $html, $m) ? html_entity_decode($m[1]) : '';
 
+require __DIR__ . '/support/LegalFixture.php';
+global $config;
+$db = App\Core\Database::connection($config['db']);
+ok_mh($config['db']['database'] === 'modinspect_test', 'Must run on the isolated test database');
 $servers = [];
+$documents = [];
 try {
     // 1) no keys: nothing offered
     [$proc, $port, $env] = mh_server($root, []); $servers[] = [$proc, $env];
@@ -55,8 +60,21 @@ try {
     ok_mh($acc['code'] === 302 && str_ends_with($acc['location'], '/account/login'), '/account needs a member');
     proc_terminate($proc); proc_close($proc);
 
+    $keys = ['MEMBER_GOOGLE_CLIENT_ID' => 'test-client', 'MEMBER_GOOGLE_CLIENT_SECRET' => 'test-secret', 'LEGAL_PAGES_ENABLED' => 'true'];
+
+    // LS-91 T9: keys alone do not open sign-in; the privacy notice and terms must be published
+    $db->exec("UPDATE legal_documents SET status = 'retired' WHERE status = 'published'");
+    [$proc, $port, $env] = mh_server($root, $keys); $servers[] = [$proc, $env];
+    $b = "http://127.0.0.1:$port"; $jar = tempnam(sys_get_temp_dir(), 'mhj');
+    $login = mh_req("$b/account/login", $jar);
+    ok_mh($login['code'] === 200 && str_contains($login['body'], 'ยังไม่เปิดรับสมาชิก') && !str_contains($login['body'], 'name="provider"'), 'Without published documents no provider is offered');
+    $refused = mh_req("$b/account/login", $jar, ['_token' => $token($login['body']), 'provider' => 'google', 'consent' => '1']);
+    ok_mh(!str_starts_with($refused['location'], 'https://accounts.google.com/'), 'A posted sign-in is refused without published documents');
+    proc_terminate($proc); proc_close($proc);
+    $documents = LegalFixture::publish($db);
+
     // 2) Google keys present (fake values; no request leaves this machine because we never follow the redirect)
-    [$proc, $port, $env] = mh_server($root, ['MEMBER_GOOGLE_CLIENT_ID' => 'test-client', 'MEMBER_GOOGLE_CLIENT_SECRET' => 'test-secret']); $servers[] = [$proc, $env];
+    [$proc, $port, $env] = mh_server($root, $keys); $servers[] = [$proc, $env];
     $b = "http://127.0.0.1:$port"; $jar = tempnam(sys_get_temp_dir(), 'mhj');
     ok_mh(str_contains(mh_req("$b/", $jar)['body'], '/account/login'), 'With a provider configured the header offers sign-in');
     $login = mh_req("$b/account/login", $jar);
@@ -77,5 +95,6 @@ try {
     ok_mh(mh_req("$b/account/logout", $jar, ['_token' => 'forged'])['code'] === 302, 'Logout without a token does nothing harmful');
 } finally {
     foreach ($servers as [$p, $e]) { if (is_resource($p)) { @proc_terminate($p); @proc_close($p); } @unlink($e); }
+    foreach ($documents as $id) { $db->prepare('DELETE FROM legal_documents WHERE id = ?')->execute([$id]); }
 }
 echo "member_http_test: PASS\n";

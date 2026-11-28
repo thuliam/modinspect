@@ -104,6 +104,9 @@ final class SellerListings
         if (!$l) { return ['ok' => false, 'error' => 'NOT_FOUND']; }
         if ($action === 'submit') {
             if (!in_array($l['status'], ['draft', 'rejected'], true)) { return ['ok' => false, 'error' => 'BAD_STATE']; }
+            // LS-91 T9: a listing is sent only by a member who accepted the current privacy notice and terms
+            $legal = (new \App\Services\Member\LegalGate($this->db))->sellerProblem($memberId);
+            if ($legal !== null) { return ['ok' => false, 'error' => $legal]; }
             $this->db->prepare("UPDATE seller_listings SET status = 'submitted' WHERE id = :id")->execute(['id' => (int)$l['id']]);
             $this->lifecycle()->record((int)$l['id'], 'member', $memberId, 'status', (string)$l['status'], 'submitted');
         } elseif ($action === 'withdraw') {
