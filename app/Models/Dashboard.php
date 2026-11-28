@@ -73,6 +73,7 @@ final class Dashboard {
     public function reviewObservationDetail(int $id): ?array { return $this->queue()->reviewObservationDetail($id); }
     public function reviewQueueSummary(): array { return $this->queue()->reviewQueueSummary(); }
     public function reviewBatchOptions(): array { return $this->queue()->reviewBatchOptions(); }
+    public function importRunOptions(): array { return $this->queue()->importRunOptions(); }
     public function reviewSummary(): array { return (new ReviewCorrectionService())->summary(); }
     public function reviewProductOptions(): array { return (new ReviewCorrectionService())->productOptions(); }
     public function reviewSourceOptions(): array { return $this->rows("SELECT id,name,source_key FROM data_sources ORDER BY name,source_key"); }

@@ -23,6 +23,7 @@ final class AdminReviewController extends AdminBaseController {
             'products'=>$d->reviewProductOptions(),
             'sources'=>$d->reviewSourceOptions(),
             'batch_options'=>$d->reviewBatchOptions(),
+            'import_runs'=>$d->importRunOptions(),
             'filters'=>$filters,
             'can_decide'=>$this->can('review.decide'),
         ]);
@@ -187,8 +188,12 @@ final class AdminReviewController extends AdminBaseController {
         $sourceId=filter_input(INPUT_GET,'source_id',FILTER_VALIDATE_INT) ?: null;
         $page=filter_input(INPUT_GET,'page',FILTER_VALIDATE_INT) ?: 1;
         $impact=in_array($_GET['impact'] ?? '',['price','first_price'],true) ? (string)$_GET['impact'] : '';
+        $signal=in_array($_GET['signal'] ?? '',['clean','old','duplicate'],true) ? (string)$_GET['signal'] : '';
+        $importRun=preg_replace('/[^A-Za-z0-9_.:-]/','',(string)($_GET['import_run'] ?? '')) ?? '';
         return [
             'impact'=>$impact,
+            'signal'=>$signal,
+            'import_run'=>substr($importRun,0,80),
             'dataset'=>$dataset,
             'status'=>$status,
             'lane'=>$lane,

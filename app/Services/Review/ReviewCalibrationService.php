@@ -55,6 +55,7 @@ final class ReviewCalibrationService
                 SELECT id FROM observation_review_decisions d
                 WHERE d.price_observation_id=o.id
                   AND d.decision IN ('approved','edited','rejected','quarantined')
+                  AND COALESCE(d.reason_codes,'') NOT LIKE '%rule\\_approved%'
                 ORDER BY d.id DESC LIMIT 1
             )
             LEFT JOIN (

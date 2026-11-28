@@ -406,21 +406,32 @@ final class PriceSnapshotService
             return $snapshotId;
         }
 
-        $history = $this->db->prepare(
-            "INSERT INTO price_histories (product_id,q1,median,q3,sample_size,confidence_score,snapshot_date)
-             VALUES (:product_id,:q1,:median,:q3,:sample_size,:confidence_score,CURDATE())
-             ON DUPLICATE KEY UPDATE q1=VALUES(q1), median=VALUES(median), q3=VALUES(q3), sample_size=VALUES(sample_size), confidence_score=VALUES(confidence_score)"
-        );
-        $history->execute([
+        $this->writeHistory($snapshot);
+
+        return $snapshotId;
+    }
+
+    /**
+     * LS-91 T7: one history row per model and day. The table's unique key includes product_variant_id, which is NULL for a model, and
+     * NULLs never collide, so "ON DUPLICATE KEY" added a new row on every recalculation. Today's rows are updated instead; rows already
+     * duplicated on earlier days are left as they are.
+     */
+    private function writeHistory(array $snapshot): void
+    {
+        $values = [
             'product_id' => $snapshot['product_id'],
             'q1' => $snapshot['q1'],
             'median' => $snapshot['median'],
             'q3' => $snapshot['q3'],
             'sample_size' => $snapshot['valid_sample_size'],
             'confidence_score' => $snapshot['confidence_score'],
-        ]);
-
-        return $snapshotId;
+        ];
+        $today = $this->db->prepare('SELECT COUNT(*) FROM price_histories WHERE product_id=? AND product_variant_id IS NULL AND snapshot_date=CURDATE() FOR UPDATE');
+        $today->execute([$snapshot['product_id']]);
+        $sql = (int)$today->fetchColumn() > 0
+            ? 'UPDATE price_histories SET q1=:q1, median=:median, q3=:q3, sample_size=:sample_size, confidence_score=:confidence_score WHERE product_id=:product_id AND product_variant_id IS NULL AND snapshot_date=CURDATE()'
+            : 'INSERT INTO price_histories (product_id,q1,median,q3,sample_size,confidence_score,snapshot_date) VALUES (:product_id,:q1,:median,:q3,:sample_size,:confidence_score,CURDATE())';
+        $this->db->prepare($sql)->execute($values);
     }
 
     private function persistMembership(int $snapshotId, array $cohort): void

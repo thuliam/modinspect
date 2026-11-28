@@ -15,6 +15,21 @@ final class ReviewQueueQuery {
     /** LS-90 T2: pending rows that would count towards a price if approved */
     private function impact(): array { return ($this->impact ??= new PriceImpact($this->db))->pending(); }
     private function rows(string $sql,array $params=[]): array { $s=$this->db->prepare($sql);$s->execute($params);return $s->fetchAll(); }
+    private ?RowWarnings $warnings=null;
+    /** LS-91 T3: old post, doubtful price and probable duplicate warnings of pending rows */
+    private function rowWarnings(): RowWarnings { return $this->warnings ??= new RowWarnings($this->db); }
+    /** LS-91 T3: the import runs that still have pending rows, newest first */
+    public function importRunOptions(): array {
+        $counts=[];
+        foreach($this->rows("SELECT o.id,e.excerpt FROM price_observations o JOIN market_evidence e ON e.raw_observation_id=o.raw_observation_id WHERE o.verified_status='pending' AND e.excerpt LIKE '%IMPORT_RUN_ID=%'") as $row){
+            $run=$this->evidenceMetadataValue((string)$row['excerpt'],'IMPORT_RUN_ID');
+            if($run!=='') $counts[$run][(int)$row['id']]=true;
+        }
+        krsort($counts);
+        $out=[];
+        foreach($counts as $run=>$ids) $out[]=['run_id'=>(string)$run,'count'=>count($ids)];
+        return $out;
+    }
     public function observations(?string $status=null, string $q=''): array {
         $sql="SELECT o.id,o.product_id,o.raw_observation_id,o.price_type,o.asking_price,o.price_value,COALESCE(o.price_value,o.asking_price) display_price,o.currency,o.condition_level,o.listing_type,o.classification_confidence,o.verified_status,o.observed_at,o.created_at,p.full_name,p.image_path product_image_path,c.slug category_slug,r.raw_title,s.source_key,s.name source_name,".$this->datasetSqlExpression()." dataset_label FROM price_observations o JOIN products p ON p.id=o.product_id JOIN product_categories c ON c.id=p.category_id LEFT JOIN raw_price_observations r ON r.id=o.raw_observation_id LEFT JOIN data_sources s ON s.id=r.source_id WHERE 1=1";
         $params=[];
@@ -137,6 +152,19 @@ final class ReviewQueueQuery {
             $ids=$this->impact()[$impact==='price' ? 'eligible' : 'first_price'];
             $where[]=$ids===[] ? '1=0' : 'o.id IN ('.implode(',',array_map('intval',$ids)).')';
         }
+        $signal=(string)($filters['signal'] ?? '');
+        if($signal==='old' || $signal==='duplicate'){
+            $ids=$this->rowWarnings()->idsWith($signal==='old' ? RowWarnings::OLD_POST : RowWarnings::PROBABLE_DUPLICATE);
+            $where[]=$ids===[] ? '1=0' : 'o.id IN ('.implode(',',array_map('intval',$ids)).')';
+        } elseif($signal==='clean'){
+            $ids=array_keys($this->rowWarnings()->pending());
+            $where[]="o.verified_status='pending'".($ids===[] ? '' : ' AND o.id NOT IN ('.implode(',',array_map('intval',$ids)).')');
+        }
+        $importRun=(string)($filters['import_run'] ?? '');
+        if($importRun!==''){
+            $where[]='EXISTS (SELECT 1 FROM market_evidence ie WHERE ie.raw_observation_id=o.raw_observation_id AND ie.excerpt LIKE :import_run)';
+            $params[':import_run']='%IMPORT_RUN_ID='.addcslashes($importRun,'%_\\').'%';
+        }
         if(!empty($filters['product_id'])){
             $where[]='o.product_id=:product_id';
             $params[':product_id']=(int)$filters['product_id'];
@@ -207,6 +235,7 @@ final class ReviewQueueQuery {
         $items=[];
         if(\App\Services\Pricing\BrandNewClaim::detect((string)($row['raw_title'] ?? ''))!==null) $codes[]='BRAND_NEW_CLAIM';
         if(preg_match('/ขายแล้ว|\bsold\b|จองแล้ว|reserved|ติดจอง/iu',(string)($row['raw_title'] ?? ''))===1) $codes[]='SOLD_OR_RESERVED';
+        if(($row['verified_status'] ?? '')==='pending') array_push($codes,...($this->rowWarnings()->pending()[(int)($row['id'] ?? 0)] ?? []));
         foreach($codes as $code){
             $code=(string)$code;
             if($code==='') continue;
@@ -235,7 +264,7 @@ final class ReviewQueueQuery {
             }
             return 'A validation confidence sub-check did not meet the Green threshold; verify the resolved product and listing evidence before approval.';
         }
-        if($code==='BRAND_NEW_CLAIM' || $code==='SOLD_OR_RESERVED') return \App\Core\Lang::t('review.warn.'.$code);
+        if(in_array($code,['rule_approved','rule_withdrawn','BRAND_NEW_CLAIM','SOLD_OR_RESERVED',RowWarnings::OLD_POST,RowWarnings::DOUBTFUL_PRICE,RowWarnings::PROBABLE_DUPLICATE],true)) return \App\Core\Lang::t('review.warn.'.$code);
         $labels=[
             'BOARD_PARTNER_CONTEXT'=>'Board partner wording is present; confirm the title still matches the resolved GPU model.',
             'VARIANT_AMBIGUOUS'=>'Variant or suffix may be ambiguous; confirm the exact Product Master match.',

@@ -18,7 +18,7 @@ final class DailyJobs
 {
     public const JOBS = ['backup', 'prices', 'trend', 'health'];
 
-    /** @param callable():array{ok:bool,bytes:int,error:?string} $backup makes the backup file and prunes old ones */
+    /** @param null|callable():array{ok:bool,bytes:int,error:?string} $backup makes the backup file and prunes old ones; null leaves the backup to another task (report only) */
     public function __construct(private PDO $db, private $backup)
     {
     }
@@ -28,14 +28,17 @@ final class DailyJobs
     {
         $runner = new JobRunner($this->db);
         $out = [];
-        $out['backup'] = $runner->run('backup', function (): array {
-            $result = ($this->backup)();
-            if (!($result['ok'] ?? false)) {
-                throw new JobFailed('BACKUP_FAILED', ['reason' => (string)($result['error'] ?? 'unknown')]);
-            }
-            return ['bytes' => (int)$result['bytes']];
-        });
-        $write = $apply && $out['backup']['status'] === 'ok';
+        if ($this->backup !== null) {
+            $out['backup'] = $runner->run('backup', function (): array {
+                $result = ($this->backup)();
+                if (!($result['ok'] ?? false)) {
+                    throw new JobFailed('BACKUP_FAILED', ['reason' => (string)($result['error'] ?? 'unknown')]);
+                }
+                return ['bytes' => (int)$result['bytes']];
+            });
+        }
+        // LS-91 T6: without a backup of this run nothing is ever written
+        $write = $apply && ($out['backup']['status'] ?? '') === 'ok';
         $refused = $apply && !$write;
 
         $out['prices'] = $runner->run('prices', function () use ($write, $refused, $actorId): array {

@@ -33,6 +33,18 @@ foreach($batchOptions as $batchOption){ if((string)($filters['run_id'] ?? '') ==
             <option value="first_price" <?= $selected('impact','first_price') ?>><?= htmlspecialchars(t('review.impact.first_price')) ?></option>
         </select>
     </label>
+    <label><?= htmlspecialchars(t('review.signal')) ?>
+        <select name="signal">
+            <option value="" <?= $selected('signal','') ?>><?= htmlspecialchars(t('review.signal.all')) ?></option>
+            <?php foreach(['clean','old','duplicate'] as $value): ?><option value="<?= $value ?>" <?= $selected('signal',$value) ?>><?= htmlspecialchars(t('review.signal.'.$value)) ?></option><?php endforeach; ?>
+        </select>
+    </label>
+    <label><?= htmlspecialchars(t('review.import_run')) ?>
+        <select name="import_run">
+            <option value=""><?= htmlspecialchars(t('review.import_run.all')) ?></option>
+            <?php foreach(($import_runs ?? []) as $run): ?><option value="<?= htmlspecialchars($run['run_id']) ?>" <?= $selected('import_run',$run['run_id']) ?>><?= htmlspecialchars($run['run_id'].' ('.(int)$run['count'].')') ?></option><?php endforeach; ?>
+        </select>
+    </label>
     <label><?= htmlspecialchars(t('v.dataset')) ?>
         <select name="dataset">
             <option value="REAL" <?= $selected('dataset','REAL') ?>><?= htmlspecialchars(t('v.real')) ?></option>

@@ -179,6 +179,36 @@ final class OfflineEvidenceImportService
     }
 
     /**
+     * LS-91 T1: what the importer would think of every row of a file, without writing anything: its validation errors, whether it is
+     * already stored, and the combined title the resolver would read.
+     * @return list<array{row:int,record:array,errors:list<string>,duplicate:bool,candidate:?SearchCandidate}>
+     */
+    public function preview(string $file, string $dataset = 'real'): array
+    {
+        $path = $this->safePath($file);
+        if ($path === null || !is_file($path) || filesize($path) > self::MAX_FILE_BYTES) {
+            throw new \RuntimeException('FILE_NOT_READABLE');
+        }
+        [, $records] = $this->parseFile($path);
+        $out = [];
+        foreach ($records as $original) {
+            $row = (int)$original['_row'];
+            $record = CaptureMethod::apply($original);
+            unset($original['_row']);
+            $errors = $this->validateRecord($record, $dataset);
+            $candidate = null;
+            $duplicate = false;
+            if ($errors === []) {
+                $sourceName = $this->sourceName($record, $dataset);
+                $candidate = $this->candidateFromRecord($record, $dataset, 'preview', $sourceName);
+                $duplicate = $this->isDuplicateAny($this->sourceKey($record, $dataset), $this->candidateHashes($candidate, $record, $sourceName));
+            }
+            $out[] = ['row' => $row, 'record' => $original, 'errors' => $errors, 'duplicate' => $duplicate, 'candidate' => $candidate];
+        }
+        return $out;
+    }
+
+    /**
      * RAM, storage and PSU posts name a spec (DDR4-3200 16GB, NVMe 1TB, 750W Gold), not one model, so the owner-intake file may carry
      * `catalog_slug` of a spec-class product. Only owner_text rows, only an existing active product, and the method is recorded.
      */
