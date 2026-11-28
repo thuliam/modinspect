@@ -100,7 +100,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import os, ssl, sys, time
+          import hashlib, io, json, os, ssl, sys, time
           from ftplib import FTP_TLS, error_perm, error_proto, error_reply, error_temp
 
           host = "thuliamdev.com"
@@ -117,16 +117,22 @@ jobs:
               for n in names:
                   full = os.path.join(root, n)
                   files.append((full, os.path.relpath(full, "site").replace(os.sep, "/")))
-          files.sort(key=lambda f: (f[1].startswith("public/"), f[1]))
+          files.sort(key=lambda f: f[1])
           bad = [r for _f, r in files if r.startswith(".env") or "/.env" in r or "products-mfr" in r or ".." in r.split("/")]
           if bad:
               sys.exit("Package contains forbidden paths: %s" % bad[:5])
 
-          # A dropped or timed-out connection is retried on a new one (a half-written file is sent again whole). A refusal from the
-          # host (wrong password, no permission) is final. An upload that stops for good leaves a mixed release: roll back.
+          # How a release goes up without leaving the site half old and half new:
+          #   1. find the files that differ from what the host has (the manifest of the last release, else the file itself);
+          #   2. send only those to a staging folder outside the web root: the running site is not touched, and a failure here changes nothing;
+          #   3. move them into place one rename after another, new files first and called code before the code that calls it.
+          # A dropped or timed-out connection is retried on a new one. A refusal from the host (wrong password, no permission) is final.
+          STAGE = "_staging"
+          MANIFEST = ".release-manifest.json"
           ATTEMPTS = 5
           pause = float(os.environ.get("FTPS_RETRY_SECONDS", "5"))
           session = None
+          made = set()
 
           def connect():
               s = FTP_TLS(context=ssl.create_default_context())   # certificate and hostname are verified
@@ -160,42 +166,113 @@ jobs:
                           raise
                       time.sleep(pause * attempt)
 
+          def ensure(s, folder):
+              parts = folder.split("/")
+              for i in range(1, len(parts) + 1):
+                  p = "/".join(parts[:i])
+                  if p and p not in made:
+                      try: s.mkd(p)
+                      except error_perm: pass   # already exists
+                      made.add(p)
+
+          def size_of(path):
+              def ask(s):
+                  s.voidcmd("TYPE I")   # SIZE is refused in text mode
+                  try: return s.size("/" + path)
+                  except error_perm: return None
+              return with_session(path, ask)
+
+          def read(path):
+              def get(s):
+                  buffer = io.BytesIO()
+                  try: s.retrbinary("RETR /" + path, buffer.write)
+                  except error_perm: return None
+                  return buffer.getvalue()
+              return with_session(path, get)
+
+          def write(path, data):
+              def put(s):
+                  ensure(s, os.path.dirname(path))
+                  s.storbinary("STOR /" + path, io.BytesIO(data))
+              with_session(path, put)
+
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+
+          # called code first: (rank, path prefix); the first prefix that matches wins
+          ORDER = [(0, "app/Core/"), (0, "app/Data/"), (0, "app/Lang/"), (0, "config/"), (1, "app/Services/"), (2, "app/Models/"),
+                   (3, "public/assets/"), (5, "app/Controllers/"), (6, "app/Views/"), (7, "public/")]
+
+          def rank(rel):
+              for number, prefix in ORDER:
+                  if rel.startswith(prefix):
+                      return number
+              return 4
+
           try:
-              # Files the host does not have yet go first: new code must exist before a changed file starts to refer to it.
-              # Within each group: code first, public last.
-              def on_host(rel):
-                  def ask(s):
-                      try:
-                          s.size("/" + rel)
-                          return True
-                      except error_perm:
-                          return False
-                  return with_session(rel, ask)
-              present = {rel: on_host(rel) for _full, rel in files}
-              files.sort(key=lambda f: (present[f[1]], f[1].startswith("public/"), f[1]))
-              new_count = sum(1 for v in present.values() if not v)
-              print("%d files are new on the host and are sent first" % new_count)
-              made = set()
-              def ensure(s, d):
-                  parts = d.split("/")
-                  for i in range(1, len(parts) + 1):
-                      p = "/".join(parts[:i])
-                      if p and p not in made:
-                          try: s.mkd(p)
-                          except error_perm: pass   # already exists
-                          made.add(p)
-              total = 0
+              content = {}
               for full, rel in files:
-                  total += os.path.getsize(full)
-                  if not deploy:
-                      continue
-                  def send(s, full=full, rel=rel):
-                      ensure(s, os.path.dirname(rel))
-                      with open(full, "rb") as fh:
-                          s.storbinary("STOR /" + rel, fh)
-                  with_session(rel, send)
-              verb = "uploaded" if deploy else "would upload"
-              line = "%s %d files, %d bytes (no remote deletes, .env and storage untouched)" % (verb, len(files), total)
+                  with open(full, "rb") as fh:
+                      content[rel] = fh.read()
+              wanted = {rel: digest(data) for rel, data in content.items()}
+
+              known = {}
+              raw = read(MANIFEST)
+              if raw is not None:
+                  try:
+                      known = dict(json.loads(raw.decode("utf-8"))["files"])
+                  except (ValueError, KeyError, TypeError):
+                      print("the release manifest on the host cannot be read; comparing the files themselves")
+
+              new, changed, unchecked, same = [], [], [], []
+              for _full, rel in files:
+                  remote = size_of(rel)
+                  if remote is None:
+                      new.append(rel)
+                  elif remote != len(content[rel]):
+                      changed.append(rel)
+                  elif rel in known:
+                      (same if known[rel] == wanted[rel] else changed).append(rel)
+                  elif deploy:
+                      there = read(rel)
+                      (same if there is not None and digest(there) == wanted[rel] else changed).append(rel)
+                  else:
+                      unchecked.append(rel)   # a plan does not download files
+              print("%d files are new on the host, %d differ, %d are unchanged, %d have the same size and are compared at deploy" % (len(new), len(changed), len(same), len(unchecked)))
+
+              if deploy:
+                  todo = new + changed
+                  for rel in todo:
+                      write(STAGE + "/" + rel, content[rel])
+                      if size_of(STAGE + "/" + rel) != len(content[rel]):
+                          sys.exit("The staged copy of %s is incomplete. The running site was not touched." % rel)
+                  print("%d files staged; the running site has not been touched yet" % len(todo), flush=True)
+
+                  def record(paths):
+                      write(MANIFEST, json.dumps({"files": {rel: wanted[rel] for rel in paths}}, sort_keys=True).encode("utf-8"))
+
+                  record(same)   # until the switch is complete, the files being replaced count as unknown
+                  direct = 0
+                  started = time.time()
+                  is_new = set(new)
+                  for rel in sorted(todo, key=lambda r: (r not in is_new, rank(r), r)):
+                      staged = STAGE + "/" + rel
+                      def move(s, staged=staged, rel=rel):
+                          ensure(s, os.path.dirname(rel))
+                          s.rename("/" + staged, "/" + rel)
+                      try:
+                          with_session(rel, move)
+                      except error_perm:
+                          if size_of(staged) is not None:
+                              write(rel, content[rel])   # the host will not rename over an existing file: send it in place
+                              direct += 1
+                          elif read(rel) != content[rel]:
+                              raise   # not moved and not there: a real fault (when the content is there, the rename happened before a drop)
+                  print("switched %d files in %.1f seconds (%d sent in place)" % (len(todo), time.time() - started, direct))
+                  record(list(wanted))
+                  line = "uploaded %d of %d files, %d unchanged (no remote deletes, .env and storage untouched)" % (len(todo), len(files), len(same))
+              else:
+                  line = "would upload %d to %d of %d files (no remote deletes, .env and storage untouched)" % (len(new) + len(changed), len(new) + len(changed) + len(unchecked), len(files))
               print(line)
               summary = os.environ.get("GITHUB_STEP_SUMMARY")
               if summary:

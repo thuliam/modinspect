@@ -4,7 +4,7 @@
 
 | Item | State |
 |---|---|
-| Live site | https://modinspect.thuliamdev.com runs `7e04184` (LS-91 part 1), redeployed 2026-11-28 after the part 2 upload failed. **`main` is ahead of the live site** (PR 31, LS-91 part 2) |
+| Live site | https://modinspect.thuliamdev.com runs `b71bbf3` (PR 33: LS-91 parts 1 and 2 and the admin list changes), released 2026-11-28 |
 | Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 044 applied and recorded |
 | Prices | 51 public used-asking prices, all from one platform. 426 listings wait for review. 19 listings were approved by rule `rule-v1` (not by a person) on 2026-11-28 |
 | Optional modules | Seller listings and marketplace pages, seller check, community reports, forum, push, two-step sign-in, legal pages, seller price helper: off. Member sign-in has no OAuth keys (opening steps: `docs/MARKET_OPENING_GUIDE_TH.md`) |
@@ -1294,3 +1294,19 @@ PR 16 and 17 merged to main (17 allows the reviewed select2 LICENSE.md by exact 
 - The upload retries a dropped or timed-out FTP connection on a new connection (5 attempts per file); a refusal from the host stays final. Job limit 50 minutes.
 - `cli/smoke_check.php` fails when an optional page (sign-in, account, seller, listings, community, privacy, terms, seller check) answers with a server error. The live site on `7e04184` passed 46 of 46 with it.
 - `ftps_upload_retry_test` runs the workflow's own script against a stand-in FTP library; it needs python3, so it runs on CI and is skipped on the Studio machine.
+
+## LS-91 release of part 2 and the admin lists, 2026-11-28 (owner: "แก้ตัวอัปแล้วขึ้น")
+- PR 33 merged (it carries PR 32) after CI passed on PHP 8.1, 8.3 and 8.4, the upload retry test included.
+- Deploy run 46154508455: 559 files uploaded, none new to the host, no retry was needed.
+- **The site was not whole during the upload:** `/account/login` answered 500 from about 21:28 to 21:33 (new controller uploaded before the service it calls; member sign-in is closed), and the checked pages answered 500 for a few seconds at about 21:38.
+- The workflow smoke job failed on the host's bot page (11 of 50). The check from the Studio machine passed 46 of 46.
+- Verified live: the new admin script and style are served, sign-in shows "not open" with no provider button, admin pages redirect to sign-in, prices unchanged since the rule approval (51 public, 426 pending).
+- Not verified: signed-in admin pages on the live host.
+- Known: `admin.js` is linked without a version and the host lets browsers keep it for one hour, so a browser that loaded the old one needs a hard reload.
+- To do: version the admin script link; upload so that a release switches over without a mixed state.
+
+## LS-91 release without a mixed site, 2026-11-28 (owner: "แก้ต่อ"; not merged, not released)
+- The upload sends only differing files, stages them outside the web root, then renames them into place (new files first, called code before callers). A failure while staging changes nothing on the running site.
+- `admin.js` and `admin.css` are linked with their modification time; a test refuses an unversioned link to the project's own scripts and style sheets in any layout.
+- `ftps_upload_retry_test` runs the workflow's script against a stand-in host (a local folder): order, staging failure, dropped connections, a host that refuses to rename over a file, plan writes nothing, refused login.
+- Not proven: the real host. Whether it allows renaming over a file is unknown (the script then writes that file in place). The first release this way compares files by downloading them, so it takes about as long as before.

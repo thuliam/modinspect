@@ -41,7 +41,7 @@ $a = smoke_get($base . '/admin');
 $check('/admin sends a visitor to the login', $a['code'] === 302 && str_contains($a['location'], '/login'), 'got ' . $a['code'] . ' ' . $a['location']);
 $hl = smoke_get($base . '/health');
 $check('/health says ok', $hl['code'] === 200 && str_contains($hl['body'], 'ok'), 'got ' . $hl['code']);
-foreach (['/.env', '/.git/config', '/app/Core/Database.php', '/config/app.php', '/storage/logs/', '/composer.json', '/database/schema.sql', '/modinspect.sql'] as $p) {
+foreach (['/.env', '/.git/config', '/app/Core/Database.php', '/config/app.php', '/storage/logs/', '/composer.json', '/database/schema.sql', '/modinspect.sql', '/_staging/app/bootstrap.php', '/.release-manifest.json'] as $p) {
     $r = smoke_get($base . $p);
     $check("$p is not served", in_array($r['code'], [301, 302, 403, 404], true) && !str_contains((string)$r['body'], 'DB_PASSWORD') && !str_contains((string)$r['body'], '<?php'), 'got ' . $r['code']);
 }

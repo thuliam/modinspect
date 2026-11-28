@@ -37,6 +37,7 @@ try {
     [$badCode, $bad] = $run("http://127.0.0.1:$port/nowhere");
     ok_sm($badCode === 1 && str_contains($bad, 'FAIL  GET /price is 200') && str_contains($bad, 'SMOKE FAIL'), 'A site where nothing lives fails with exit 1: ' . $bad);
     // LS-91: a server error on an optional page fails the check even though every key page is fine
+    if (!is_dir($root . '/storage/cache')) { mkdir($root . '/storage/cache', 0750, true); }
     $broken = $root . '/storage/cache/smoke-500-router-' . bin2hex(random_bytes(4)) . '.php';
     file_put_contents($broken, "<?php\nif (parse_url(\$_SERVER['REQUEST_URI'], PHP_URL_PATH) === '/account/login') { http_response_code(500); echo 'broken'; return true; }\nreturn false;\n");
     $socket2 = stream_socket_server('tcp://127.0.0.1:0', $errno, $errstr);
