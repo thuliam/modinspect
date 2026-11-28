@@ -7,7 +7,8 @@
             <div class="form-group col-md-3"><label><?= htmlspecialchars(t('v.category')) ?><select class="form-control" name="category"><option value=""><?= htmlspecialchars(t('v.all')) ?></option><?php foreach($categories as $category): ?><option value="<?= htmlspecialchars((string)$category['slug']) ?>"><?= htmlspecialchars((string)$category['name']) ?></option><?php endforeach; ?></select></label></div>
             <div class="form-group col-md-3"><label><?= htmlspecialchars(t('v.confidence')) ?><select class="form-control" name="confidence"><option value=""><?= htmlspecialchars(t('v.all')) ?></option><?php foreach(['high','medium','medium_low','low','insufficient'] as $confidence): ?><option value="<?= $confidence ?>"><?= htmlspecialchars($confidence) ?></option><?php endforeach; ?></select></label></div>
             <div class="form-group col-md-3"><label><?= htmlspecialchars(t('v.provenance')) ?><select class="form-control" name="provenance_status"><option value=""><?= htmlspecialchars(t('v.all')) ?></option><option value="recorded"><?= htmlspecialchars(t('v.recorded')) ?></option><option value="legacy_unavailable"><?= htmlspecialchars(t('v.legacy_unavailable')) ?></option></select></label></div>
-            <div class="form-group col-md-3"><button class="btn btn-primary btn-block" type="submit"><?= htmlspecialchars(t('v.apply_filters')) ?></button></div>
+            <div class="form-group col-md-2"><label><?= htmlspecialchars(t('idx.public')) ?><select class="form-control" name="public"><option value=""><?= htmlspecialchars(t('v.all')) ?></option><option value="1"><?= htmlspecialchars(t('idx.public.yes')) ?></option></select></label></div>
+            <div class="form-group col-md-1"><button class="btn btn-primary btn-block" type="submit"><?= htmlspecialchars(t('v.apply_filters')) ?></button></div>
         </div>
     </div>
 </form>

@@ -1271,3 +1271,11 @@ PR 16 and 17 merged to main (17 allows the reviewed select2 LICENSE.md by exact 
 - `cli/market_preflight.php` (read-only readiness report), `docs/MARKET_OPENING_GUIDE_TH.md`, `market_journey_test` (stand-in sign-in provider; no real provider was contacted).
 - Browser check on the local test database: sign-in page, refusal before acceptance, accept, send, approve, search, save, report, moderation queue.
 - No migration, no switch changed on the host, no legal text published on the shared database, no OAuth app created.
+
+## LS-91 UI follow-up 2026-11-28 (owner asked during the sprint)
+- Data health: the metric cards and the numbers in the category table open the list they count (new filters: observation category, public prices only).
+- Observations and review queue: a checkbox per pending row with "select the whole page", then the existing confirmation page; it returns to the page it came from.
+- The review queue is an ordinary table instead of large cards.
+- Fixed: the old-post, doubtful-price, probable-duplicate and rule-approval labels of LS-91 were computed but not drawn in the queue list.
+- A ticked row uses the theme's surface colour; the library's solid blue made the text unreadable.
+- Checked on a local copy of the database in a browser and by `admin_drilldown_test`. No migration.

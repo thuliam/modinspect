@@ -76,20 +76,28 @@ final class AdminDataTableService
         return $this->response($req, $total, $filtered, array_map(fn(array $row): array => $this->aliasRow($row, $base), $rows));
     }
 
-    public function observations(array $input, string $base): array
+    /** $pick adds the leading checkbox column of a bulk decision (LS-91 UI): the page's table header carries it only for a reviewer */
+    public function observations(array $input, string $base, bool $pick = false): array
     {
         $req = $this->request($input);
         [$where, $params] = $this->observationWhere($input, $req['search']);
         $from = $this->observationFrom();
         $columns = ['o.id', 'p.full_name', 'dataset_label', 'o.id', 'o.price_type', 'display_price', 's.name', 'o.verified_status', 'o.observed_at', 'o.id'];
+        if ($pick) { array_unshift($columns, 'o.id'); }
         $sql = "SELECT o.id,o.raw_observation_id,o.price_type,o.asking_price,o.price_value,COALESCE(o.price_value,o.asking_price) display_price,o.verified_status,o.observed_at,p.full_name,r.raw_title,r.raw_price_text,r.source_url_encrypted,r.external_reference_hash,s.name source_name,s.source_key,e.excerpt,e.content_hash," . $this->datasetSql() . " dataset_label $from WHERE " . implode(' AND ', $where) . ' ORDER BY ' . $this->orderSql($req, $columns, 'o.id DESC') . ' LIMIT :limit OFFSET :offset';
         $rows = $this->pagedRows($sql, $params, $req);
         $total = $this->count("SELECT COUNT(*) $from WHERE " . implode(' AND ', $this->observationWhere($input, '')[0]), $this->observationWhere($input, '')[1]);
         $filtered = $this->count("SELECT COUNT(*) $from WHERE " . implode(' AND ', $where), $params);
-        return $this->response($req, $total, $filtered, array_map(fn(array $row): array => $this->observationRow($row, $base), $rows));
+        return $this->response($req, $total, $filtered, array_map(fn(array $row): array => array_merge($pick ? [$this->pickCell($row)] : [], $this->observationRow($row, $base)), $rows));
     }
 
-    public function reviewQueue(array $input, string $base): array
+    /** only a pending row can be decided, so only a pending row gets the mark the checkbox is drawn for */
+    private function pickCell(array $row): string
+    {
+        return ($row['verified_status'] ?? '') === 'pending' ? '<span class="sr-only" data-observation-id="' . (int)$row['id'] . '">#' . (int)$row['id'] . '</span>' : '';
+    }
+
+    public function reviewQueue(array $input, string $base, bool $pick = false): array
     {
         $req = $this->request($input);
         $filters = [
@@ -101,7 +109,7 @@ final class AdminDataTableService
             'impact' => in_array($input['impact'] ?? '', ['price', 'first_price'], true) ? (string)$input['impact'] : '',
             'signal' => in_array($input['signal'] ?? '', ['clean', 'old', 'duplicate'], true) ? (string)$input['signal'] : '',
             'import_run' => substr(preg_replace('/[^A-Za-z0-9_.:-]/', '', (string)($input['import_run'] ?? '')) ?? '', 0, 80),
-            'sort' => $this->reviewSort($req),
+            'sort' => $this->reviewSort($req, $pick ? 1 : 0),
             'product_id' => ($input['product_id'] ?? '') !== '' ? (int)$input['product_id'] : null,
             'source_id' => ($input['source_id'] ?? '') !== '' ? (int)$input['source_id'] : null,
             'q' => $req['search'],
@@ -115,7 +123,7 @@ final class AdminDataTableService
         $baseQueue = $dashboard->reviewQueue($baseFilters);
         $data = [];
         foreach ($queue['items'] as $item) {
-            $data[] = [$this->reviewCard($item, $base, $this->reviewReturnPath($filters))];
+            $data[] = array_merge($pick ? [$this->pickCell($item)] : [], $this->reviewRow($item, $base, $this->reviewReturnPath($filters)));
         }
         return $this->response($req, (int)$baseQueue['total'], (int)$queue['total'], $data);
     }
@@ -138,7 +146,10 @@ final class AdminDataTableService
             $params[':provenance_status'] = (string)$input['provenance_status'];
         }
         $this->addSearch($where, $params, ['p.full_name', 'b.name', 'c.name'], $req['search']);
-        $from = "FROM products p JOIN brands b ON b.id=p.brand_id JOIN product_categories c ON c.id=p.category_id LEFT JOIN price_indices pi ON pi.id=(SELECT id FROM price_indices WHERE product_id=p.id ORDER BY last_calculated_at DESC LIMIT 1)";
+        // LS-91 UI: "public prices only" joins the snapshot the public sees, so the list matches the counts on the data health page
+        $publicOnly = ($input['public'] ?? '') === '1';
+        if ($publicOnly) { $where[] = 'p.is_active=1 AND pi.id IS NOT NULL'; }
+        $from = "FROM products p JOIN brands b ON b.id=p.brand_id JOIN product_categories c ON c.id=p.category_id LEFT JOIN price_indices pi ON pi.id=" . ($publicOnly ? \App\Services\Pricing\PublicSnapshot::idSql('p.id') : '(SELECT id FROM price_indices WHERE product_id=p.id ORDER BY last_calculated_at DESC LIMIT 1)');
         $columns = ['p.full_name', 'pi.price_type', 'pi.median', 'pi.valid_sample_size', 'pi.confidence_label', 'pi.fresh_sample_ratio', 'pi.provenance_status', 'pi.last_calculated_at'];
         $sql = "SELECT p.id product_id,p.slug,p.full_name,b.name brand,c.name category,pi.id snapshot_id,pi.price_type,pi.q1,pi.median,pi.q3,pi.valid_sample_size,pi.fresh_sample_ratio,pi.confidence_score,pi.confidence_label,pi.provenance_status,pi.last_calculated_at," . \App\Services\Pricing\PublicSnapshot::idSql('p.id') . " public_id $from WHERE " . implode(' AND ', $where) . ' ORDER BY ' . $this->orderSql($req, $columns, 'p.id DESC') . ' LIMIT :limit OFFSET :offset';
         $rows = $this->pagedRows($sql, $params, $req);
@@ -284,6 +295,10 @@ final class AdminDataTableService
             $where[] = 'o.price_type=:price_type';
             $params[':price_type'] = (string)$input['price_type'];
         }
+        if (($input['category'] ?? '') !== '') {
+            $where[] = 'p.category_id IN (SELECT id FROM product_categories WHERE slug=:category)';
+            $params[':category'] = (string)$input['category'];
+        }
         if (($input['product_id'] ?? '') !== '') {
             $where[] = 'o.product_id=:product_id';
             $params[':product_id'] = (int)$input['product_id'];
@@ -380,19 +395,21 @@ final class AdminDataTableService
         ];
     }
 
-    private function reviewCard(array $row, string $base, string $returnPath): string
+    /** LS-91 UI: one queue row as ordinary table cells: item, product with its warnings, price, lane and provenance, date, open */
+    private function reviewRow(array $row, string $base, string $returnPath): array
     {
         $lane = strtolower((string)($row['lane'] ?? 'unknown'));
         $quality = (string)($row['provenance_quality']['quality'] ?? 'GENERIC_SOURCE');
         $priceType = (string)($row['price_type'] ?? 'asking') === 'sold' ? $this->x('v.sold_final_price') : $this->x('v.listing_asking_price');
         $detail = $base . '/admin/review/' . (int)$row['id'] . '?return_to=' . rawurlencode($returnPath);
-        return '<article class="review-queue-item mi-dt-review-card" data-observation-id="' . (int)$row['id'] . '">'
-            . '<div class="review-id-block"><span class="review-id">#' . (int)$row['id'] . '</span><span class="dataset-badge dataset-' . strtolower((string)$row['dataset_label']) . '">' . $this->h($row['dataset_label']) . '</span><small>' . $this->h(\App\Core\Lang::status((string)$row['verified_status'])) . '</small><small>' . $this->h($row['review_purpose'] ?? '') . '</small></div>'
-            . '<div class="review-main-block"><h2>' . $this->h($row['full_name']) . '</h2>' . $this->textWarnings($row) . '<p>' . $this->h($this->short($row['display_title'] ?? $row['raw_title'] ?? '-', 130)) . '</p><small>' . $this->h($this->x('tbl.source_label')) . $this->h($row['source_name'] ?? $this->x('v.unknown_source')) . '</small></div>'
-            . '<div class="review-price-block"><b>&#3647;' . number_format((float)$row['display_price']) . '</b><small>' . $this->h($priceType) . '</small></div>'
-            . '<div class="review-lane-block"><span class="lane-badge lane-' . $this->h($lane) . '">' . $this->h(strtoupper($lane)) . '</span><small>' . $this->h(\App\Core\Lang::status($quality)) . '</small><small>' . $this->h($row['observed_at'] ?? '-') . '</small></div>'
-            . '<a class="btn btn-primary review-open" href="' . $this->h($detail) . '"><i class="fas fa-search mr-2"></i>' . $this->x('tbl.review') . '</a>'
-            . '</article>';
+        return [
+            '#' . (int)$row['id'] . '<small class="d-block"><span class="dataset-badge dataset-' . strtolower((string)$row['dataset_label']) . '">' . $this->h($row['dataset_label']) . '</span></small><small class="d-block text-nowrap">' . $this->h(\App\Core\Lang::status((string)$row['verified_status'])) . '</small>',
+            $this->rowTitle($row['full_name'], $this->short($row['display_title'] ?? $row['raw_title'] ?? '-', 110)) . $this->textWarnings($row) . '<small class="d-block text-muted">' . $this->h($this->x('tbl.source_label')) . $this->h($row['source_name'] ?? $this->x('v.unknown_source')) . '</small>',
+            '<strong>&#3647;' . number_format((float)$row['display_price']) . '</strong><small class="d-block">' . $this->h($priceType) . '</small>',
+            '<span class="lane-badge lane-' . $this->h($lane) . '">' . $this->h(strtoupper($lane)) . '</span><small class="d-block">' . $this->h(\App\Core\Lang::status($quality)) . '</small><small class="d-block text-muted">' . $this->h($row['review_purpose'] ?? '') . '</small>',
+            $this->h($row['observed_at'] ?? '-'),
+            '<a class="btn btn-sm btn-primary" href="' . $this->h($detail) . '"><i class="fas fa-search mr-1"></i>' . $this->x('tbl.review') . '</a>',
+        ];
     }
 
     /** LS-90 T2: what the listing text says that matters before approving (new item, sold or reserved) */
@@ -400,7 +417,7 @@ final class AdminDataTableService
     {
         $out = '';
         foreach ($row['warning_items'] ?? [] as $item) {
-            if (in_array($item['code'], ['BRAND_NEW_CLAIM', 'SOLD_OR_RESERVED'], true)) {
+            if (in_array($item['code'], ['BRAND_NEW_CLAIM', 'SOLD_OR_RESERVED', 'OLD_POST', 'DOUBTFUL_PRICE', 'PROBABLE_DUPLICATE', 'rule_approved', 'rule_withdrawn'], true)) {
                 $out .= '<span class="badge badge-warning mr-1">' . $this->h($item['label']) . '</span>';
             }
         }
@@ -547,10 +564,15 @@ final class AdminDataTableService
         return $columns[$index] . ' ' . $req['order_dir'];
     }
 
-    private function reviewSort(array $req): string
+    /** $offset is 1 when the checkbox column stands before the others */
+    private function reviewSort(array $req, int $offset = 0): string
     {
-        return match ($req['order_column']) {
-            0 => $req['order_dir'] === 'ASC' ? 'oldest' : 'newest',
+        if ($req['order_column'] === null) { return 'attention'; }
+        $up = $req['order_dir'] === 'ASC';
+        return match ($req['order_column'] - $offset) {
+            0 => $up ? 'oldest' : 'newest',
+            2 => $up ? 'price_asc' : 'price_desc',
+            4 => $up ? 'oldest' : 'newest',
             default => 'attention',
         };
     }

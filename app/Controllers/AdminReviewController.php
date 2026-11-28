@@ -12,7 +12,7 @@ use App\Services\Review\ReviewCalibrationService;
 
 /** LS-89 BE-4: price observations, the review queue, review decisions and unresolved listings. */
 final class AdminReviewController extends AdminBaseController {
-    public function observations(): void { if(!$this->requirePermission('review.view')) return; $d=new Dashboard();$this->render('observations','Price Observations',['observations'=>$d->observations($_GET['status']??null,trim((string)($_GET['q']??''))),'products'=>$d->reviewProductOptions(),'sources'=>$d->reviewSourceOptions(),'batch_options'=>$d->reviewBatchOptions(),'status'=>$_GET['status']??'','q'=>trim((string)($_GET['q']??''))]); }
+    public function observations(): void { if(!$this->requirePermission('review.view')) return; $d=new Dashboard();$this->render('observations','Price Observations',['can_decide'=>$this->can('review.decide'),'categories'=>$d->rows("SELECT slug,name FROM product_categories ORDER BY sort_order,name"),'observations'=>$d->observations($_GET['status']??null,trim((string)($_GET['q']??''))),'products'=>$d->reviewProductOptions(),'sources'=>$d->reviewSourceOptions(),'batch_options'=>$d->reviewBatchOptions(),'status'=>$_GET['status']??'','q'=>trim((string)($_GET['q']??''))]); }
     public function review(): void {
         if(!$this->requirePermission('review.view')) return;
         $d=new Dashboard();
@@ -34,8 +34,9 @@ final class AdminReviewController extends AdminBaseController {
         if (!Csrf::verify($_POST['_token']??null)) { http_response_code(419); $this->view('errors/419',['title'=>'แบบฟอร์มหมดอายุ']); return; }
         $decision=(string)($_POST['decision']??'');
         $rows=in_array($decision,ReviewDecisionService::DECISIONS,true) ? (new BulkReview())->preview(BulkReview::ids($_POST['ids']??'')) : [];
-        if($rows===[]){ $this->flash('danger',t('review.bulk.none')); $this->redirect('/admin/review-queue'); }
-        $this->render('review-bulk','Bulk review',['rows'=>$rows,'decision'=>$decision]);
+        $back=$this->safeReviewReturnPath((string)($_POST['return_to']??''),'/admin/review-queue');
+        if($rows===[]){ $this->flash('danger',t('review.bulk.none')); $this->redirect($back); }
+        $this->render('review-bulk','Bulk review',['rows'=>$rows,'decision'=>$decision,'back_path'=>$back]);
     }
     /** step 2: saves the ticked rows one by one, then recalculates the models whose price inputs changed */
     public function reviewBulkApply(): void {
@@ -43,7 +44,8 @@ final class AdminReviewController extends AdminBaseController {
         if (!Csrf::verify($_POST['_token']??null)) { http_response_code(419); $this->view('errors/419',['title'=>'แบบฟอร์มหมดอายุ']); return; }
         $decision=(string)($_POST['decision']??'');
         $ids=BulkReview::ids($_POST['ids']??[]);
-        if(!in_array($decision,ReviewDecisionService::DECISIONS,true) || $ids===[] || ($_POST['confirm']??'')!=='1'){ $this->flash('danger',t('review.bulk.none')); $this->redirect('/admin/review-queue'); }
+        $back=$this->safeReviewReturnPath((string)($_POST['return_to']??''),'/admin/review-queue');
+        if(!in_array($decision,ReviewDecisionService::DECISIONS,true) || $ids===[] || ($_POST['confirm']??'')!=='1'){ $this->flash('danger',t('review.bulk.none')); $this->redirect($back); }
         $result=(new BulkReview())->apply($ids,$decision,(int)$this->user()['id'],trim((string)($_POST['note']??'')));
         $text=t('review.bulk.done',['done'=>$result['done'],'failed'=>count($result['failed'])]);
         foreach(array_slice($result['failed'],0,5,true) as $id=>$code) $text.=' · #'.$id.' '.t('review.err.'.$code,['codes'=>'']);
@@ -55,7 +57,7 @@ final class AdminReviewController extends AdminBaseController {
             if($price['type']==='danger') $type='danger';
         }
         $this->flash($type,$text);
-        $this->redirect('/admin/review-queue');
+        $this->redirect($back);
     }
     /** LS-90 T2: every pending real listing with what approving it would do, as a CSV for checking outside the browser. Admin only. */
     public function reviewExport(): void {
@@ -168,8 +170,8 @@ final class AdminReviewController extends AdminBaseController {
         $price=$this->priceResultMessage((new PriceRefresh())->refresh($result['product_ids']));
         $this->flash($price['type'],t($doneKey).($price['text']==='' ? '' : ' · '.$price['text']));
     }
-    public function observationsData(): void { if(!$this->requirePermission('review.view')) return; $this->json((new AdminDataTableService())->observations($_GET,$this->baseUrl())); }
-    public function reviewData(): void { if(!$this->requirePermission('review.view')) return; $this->json((new AdminDataTableService())->reviewQueue($_GET,$this->baseUrl())); }
+    public function observationsData(): void { if(!$this->requirePermission('review.view')) return; $this->json((new AdminDataTableService())->observations($_GET,$this->baseUrl(),$this->can('review.decide'))); }
+    public function reviewData(): void { if(!$this->requirePermission('review.view')) return; $this->json((new AdminDataTableService())->reviewQueue($_GET,$this->baseUrl(),$this->can('review.decide'))); }
     private function reviewFilters(): array {
         $dataset=strtoupper(trim((string)($_GET['dataset'] ?? 'REAL')));
         if(!in_array($dataset,['REAL','MOCK_TEST','UNKNOWN','ALL'],true)) $dataset='REAL';
@@ -210,7 +212,7 @@ final class AdminReviewController extends AdminBaseController {
     private function safeReviewReturnPath(string $path,string $fallback): string {
         $path=trim($path);
         if($path==='' || $path[0] !== '/' || str_starts_with($path,'//')) return $fallback;
-        if(preg_match('#^/admin/review-queue(\?.*)?$#',$path) || preg_match('#^/admin/review/[0-9]+(\?.*)?$#',$path)) return $path;
+        if(preg_match('#^/admin/(review-queue|price-observations)(\?[^\r\n]*)?$#',$path) || preg_match('#^/admin/review/[0-9]+(\?.*)?$#',$path)) return $path;
         return $fallback;
     }
 }

@@ -105,3 +105,7 @@ body.mi-admin-body input:not([type=checkbox]):not([type=radio]):not([type=hidden
 body.mi-admin-body input[type=checkbox], body.mi-admin-body input[type=radio] { accent-color: var(--ci-primary); }
 body.mi-admin-body .mi-admin-main, body.mi-admin-body .mi-admin-content { min-width: 0; }
 body.mi-admin-body .mi-table-card, body.mi-admin-body .mi-admin-card { overflow-x: auto; }
+/* LS-91: a ticked table row stays readable in both themes: the elevated surface token instead of the library's solid blue */
+body.mi-admin-body table.dataTable > tbody > tr.selected, body.mi-admin-body table.dataTable > tbody > tr.selected > *, body.mi-admin-body table.dataTable > tbody > tr > .selected { background-color: var(--ci-elevated) !important; color: var(--ci-text) !important; box-shadow: none !important; }
+body.mi-admin-body table.dataTable > tbody > tr.selected > td.select-checkbox::before { border-color: var(--ci-text) !important; }
+body.mi-admin-body table.dataTable > tbody > tr.selected > td.select-checkbox::after { color: var(--ci-text) !important; text-shadow: none !important; }
