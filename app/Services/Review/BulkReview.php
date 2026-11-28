@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Services\Review;
 
 use App\Core\Database;
-use App\Services\Pricing\BrandNewClaim;
+use App\Services\Collection\ListingFields;
 use PDO;
 
 /**
@@ -48,7 +48,7 @@ final class BulkReview
         if ($ids === []) {
             return [];
         }
-        $stmt = $this->db->prepare('SELECT o.id,p.full_name,o.price_type,COALESCE(o.price_value,o.asking_price) price,r.raw_title
+        $stmt = $this->db->prepare('SELECT o.id,p.full_name,o.price_type,COALESCE(o.price_value,o.asking_price) price,r.raw_title,(SELECT x.excerpt FROM market_evidence x WHERE x.raw_observation_id=r.id ORDER BY x.id LIMIT 1) excerpt
             FROM price_observations o JOIN products p ON p.id=o.product_id LEFT JOIN raw_price_observations r ON r.id=o.raw_observation_id
             WHERE o.verified_status=\'pending\' AND o.id IN (' . implode(',', array_fill(0, count($ids), '?')) . ') ORDER BY p.full_name,o.id');
         $stmt->execute($ids);
@@ -56,13 +56,7 @@ final class BulkReview
         $more = (new RowWarnings($this->db))->pending();
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
             $title = (string)$r['raw_title'];
-            $warnings = [];
-            if (BrandNewClaim::detect($title) !== null) {
-                $warnings[] = 'BRAND_NEW_CLAIM';
-            }
-            if (preg_match('/ขายแล้ว|\bsold\b|จองแล้ว|reserved|ติดจอง/iu', $title) === 1) {
-                $warnings[] = 'SOLD_OR_RESERVED';
-            }
+            $warnings = ListingFields::titleWarnings($title, ListingFields::fromExcerpt((string)$r['excerpt']));
             array_push($warnings, ...($more[(int)$r['id']] ?? []));
             $rows[] = ['id' => (int)$r['id'], 'model' => (string)$r['full_name'], 'price' => (float)$r['price'], 'price_type' => (string)$r['price_type'], 'title' => $title, 'warnings' => $warnings];
         }

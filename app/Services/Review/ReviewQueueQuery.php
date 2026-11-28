@@ -233,8 +233,7 @@ final class ReviewQueueQuery {
     private function warningItems(array $row): array {
         $codes=array_values(array_unique(array_merge($row['reason_codes_list'] ?? [],$row['quality_flags'] ?? [])));
         $items=[];
-        if(\App\Services\Pricing\BrandNewClaim::detect((string)($row['raw_title'] ?? ''))!==null) $codes[]='BRAND_NEW_CLAIM';
-        if(preg_match('/ขายแล้ว|\bsold\b|จองแล้ว|reserved|ติดจอง/iu',(string)($row['raw_title'] ?? ''))===1) $codes[]='SOLD_OR_RESERVED';
+        array_push($codes,...\App\Services\Collection\ListingFields::titleWarnings((string)($row['raw_title'] ?? ''),\App\Services\Collection\ListingFields::fromExcerpt((string)($row['excerpt'] ?? ''))));
         if(($row['verified_status'] ?? '')==='pending') array_push($codes,...($this->rowWarnings()->pending()[(int)($row['id'] ?? 0)] ?? []));
         foreach($codes as $code){
             $code=(string)$code;
@@ -264,7 +263,7 @@ final class ReviewQueueQuery {
             }
             return 'A validation confidence sub-check did not meet the Green threshold; verify the resolved product and listing evidence before approval.';
         }
-        if(in_array($code,['rule_approved','rule_withdrawn','BRAND_NEW_CLAIM','SOLD_OR_RESERVED',RowWarnings::OLD_POST,RowWarnings::DOUBTFUL_PRICE,RowWarnings::PROBABLE_DUPLICATE],true)) return \App\Core\Lang::t('review.warn.'.$code);
+        if(in_array($code,['rule_approved','rule_withdrawn','BRAND_NEW_CLAIM','SOLD_OR_RESERVED','FIELD_DEFECTIVE','FIELD_BUNDLE',RowWarnings::OLD_POST,RowWarnings::DOUBTFUL_PRICE,RowWarnings::PROBABLE_DUPLICATE],true)) return \App\Core\Lang::t('review.warn.'.$code);
         $labels=[
             'BOARD_PARTNER_CONTEXT'=>'Board partner wording is present; confirm the title still matches the resolved GPU model.',
             'VARIANT_AMBIGUOUS'=>'Variant or suffix may be ambiguous; confirm the exact Product Master match.',

@@ -473,6 +473,8 @@ final class OfflineEvidenceImportService
             $this->firstValue($record, ['evidence_snapshot_json']) !== '' ? 'EVIDENCE_SNAPSHOT_JSON=' . $this->firstValue($record, ['evidence_snapshot_json']) : null,
             isset($record['ingestion_note']) && trim((string)$record['ingestion_note']) !== '' ? 'INGESTION_NOTE=' . trim((string)$record['ingestion_note']) : null,
             ...array_map(static fn(string $k, string $v): string => strtoupper($k) . '=' . $v, array_keys($this->ramFields($record)), array_values($this->ramFields($record))),
+            // LS-92: the stated post date, sale state, item state and set flag, only when valid
+            ...array_map(static fn(string $k, string $v): string => strtoupper($k) . '=' . $v, array_keys(ListingFields::clean($record)), array_values(ListingFields::clean($record))),
             isset($record['notes']) ? 'NOTES=' . trim((string)$record['notes']) : null,
         ])));
     }

@@ -11,6 +11,8 @@ use App\Services\Pricing\BrandNewClaim;
  * It is a text rule that leans to caution: a flag keeps a row away from the automatic paths and a person can still review it.
  * It never changes an observation and never decides that a row is good.
  *
+ * LS-92: fields the collector states (ListingFields) win over what the words suggest.
+ *
  * $title is the listing title, $text the listing text, $notes the collector's note. The note often covers a whole post, so it is only
  * read for what is true of every row of that post (age, sale state, damage, set price), never for "new item".
  */
@@ -32,8 +34,11 @@ final class RowSignals
 
     private const MONTH = '(january|february|march|april|may|june|july|august|september|october|november|december)';
 
-    /** @return list<string> the flags, in the order of the constants above */
-    public static function detect(string $title, string $text, string $notes, string $capturedAt): array
+    /**
+     * @param array<string,string> $fields the stated fields of the row (ListingFields)
+     * @return list<string> the flags, in the order of the constants above
+     */
+    public static function detect(string $title, string $text, string $notes, string $capturedAt, array $fields = []): array
     {
         $flags = [];
         $all = $title . "\n" . $text . "\n" . $notes;
@@ -45,7 +50,24 @@ final class RowSignals
         if (self::oldPost($text . "\n" . $notes, $capturedAt)) { $flags[] = self::OLD_POST; }
         if (preg_match('/\bplaceholder\b|\bprice\b[^.;]{0,40}\b(?:joke|dummy|not\s+real)\b/i', $all) === 1) { $flags[] = self::DOUBTFUL_PRICE; }
         if (preg_match('/\blikely\s+(?:the\s+)?same\s+(?:physical\s+)?(?:stock|offer|item|unit)\b|\bsame\s+(?:account|seller)\s+repeats?\b|\brepeats?\s+(?:the\s+)?(?:same\s+)?offer\b|โพสต์ซ้ำ|ลงซ้ำ/iu', $all) === 1) { $flags[] = self::POSSIBLE_REPEAT; }
-        return $flags;
+        return $fields === [] ? $flags : self::applyFields($flags, $fields, $capturedAt);
+    }
+
+    /** a stated field replaces the guess from the words about the same thing; personal data, doubtful price and repeats are not fields */
+    private static function applyFields(array $flags, array $fields, string $capturedAt): array
+    {
+        $set = array_fill_keys($flags, true);
+        $put = static function (string $flag, bool $on) use (&$set): void { if ($on) { $set[$flag] = true; } else { unset($set[$flag]); } };
+        $sale = $fields['sale_state'] ?? 'unknown';
+        if ($sale !== 'unknown') { $put(self::SOLD_OR_RESERVED, $sale !== 'available'); }
+        $state = $fields['item_state'] ?? 'unknown';
+        if ($state !== 'unknown') { $put(self::DEFECTIVE, $state === 'defective'); $put(self::NEW_ITEM, $state === 'new'); }
+        if (isset($fields['is_bundle'])) { $put(self::BUNDLE, $fields['is_bundle'] === '1'); }
+        $posted = strtotime((string)($fields['posted_at'] ?? ''));
+        $captured = strtotime($capturedAt);
+        if ($posted !== false && $captured !== false && ($fields['posted_at_basis'] ?? '') !== 'unknown') { $put(self::OLD_POST, $posted < $captured - self::OLD_DAYS * 86400); }
+        $order = [self::PERSONAL_DATA, self::SOLD_OR_RESERVED, self::DEFECTIVE, self::BUNDLE, self::NEW_ITEM, self::OLD_POST, self::DOUBTFUL_PRICE, self::POSSIBLE_REPEAT];
+        return array_values(array_filter($order, static fn(string $f): bool => isset($set[$f])));
     }
 
     public static function personalData(string $s): bool
