@@ -32,6 +32,7 @@ final class ReviewExport
             LEFT JOIN raw_price_observations r ON r.id=o.raw_observation_id LEFT JOIN data_sources s ON s.id=r.source_id
             WHERE o.verified_status='pending' ORDER BY p.full_name,o.id");
         $rows = [];
+        $more = (new RowWarnings($this->db))->pending();
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
             if (DatasetLabel::of((string)$r['source_key'], (string)$r['source_name']) !== DatasetLabel::REAL) {
                 continue;
@@ -45,6 +46,7 @@ final class ReviewExport
             if (preg_match('/ขายแล้ว|\bsold\b|จองแล้ว|reserved|ติดจอง/iu', $title) === 1) {
                 $warnings[] = 'SOLD_OR_RESERVED';
             }
+            array_push($warnings, ...($more[$id] ?? []));
             $rows[] = [
                 'observation_id' => $id,
                 'impact' => isset($first[$id]) ? 'first_price' : (isset($eligible[$id]) ? 'price' : 'none'),

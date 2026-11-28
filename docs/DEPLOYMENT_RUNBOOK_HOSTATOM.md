@@ -113,6 +113,16 @@ The route that works without a shell:
 php cli/smoke_check.php https://modinspect.thuliamdev.com   # exit 0 = every check passed
 ```
 
+**Standard step after every deploy (LS-91 T6).** The host answers the GitHub runner with a "One moment, please..." bot page, so the workflow's
+`smoke` job fails without saying anything about the site. The deciding check is run from the Studio machine, with links followed:
+
+```bash
+php cli/smoke_check.php https://modinspect.thuliamdev.com --links
+```
+
+Exit 0 means the release stays. Any failure that is not explained by the checker being blocked means: deploy the previous commit again.
+Write both results (workflow and local) in `docs/PROJECT_STATUS.md`.
+
 5. **Optional features are closed unless the owner opens them in `.env`** (all default to off or empty):
 
 ```

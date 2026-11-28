@@ -53,6 +53,7 @@ final class BulkReview
             WHERE o.verified_status=\'pending\' AND o.id IN (' . implode(',', array_fill(0, count($ids), '?')) . ') ORDER BY p.full_name,o.id');
         $stmt->execute($ids);
         $rows = [];
+        $more = (new RowWarnings($this->db))->pending();
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
             $title = (string)$r['raw_title'];
             $warnings = [];
@@ -62,6 +63,7 @@ final class BulkReview
             if (preg_match('/ขายแล้ว|\bsold\b|จองแล้ว|reserved|ติดจอง/iu', $title) === 1) {
                 $warnings[] = 'SOLD_OR_RESERVED';
             }
+            array_push($warnings, ...($more[(int)$r['id']] ?? []));
             $rows[] = ['id' => (int)$r['id'], 'model' => (string)$r['full_name'], 'price' => (float)$r['price'], 'price_type' => (string)$r['price_type'], 'title' => $title, 'warnings' => $warnings];
         }
         return $rows;

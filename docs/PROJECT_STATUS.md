@@ -1241,3 +1241,14 @@ PR 16 and 17 merged to main (17 allows the reviewed select2 LICENSE.md by exact 
 - Daily backup task `ModInspect daily DB backup` (Windows Task Scheduler, 12:00) created and run once with result 0.
 - **Not done:** the studio folder was not updated to `main`. Another program was writing collection files in it during the sprint. Its uncommitted work is saved on the local branch `backup/studio-2026-11-28` (checked identical to the folder at 17:57; later writes are not in it). Do not push that branch.
 - Not verified: signed-in admin pages on the live host, a real member sign-in, and a real browser check of the live site.
+
+## LS-91 part 1 (T1-T8) 2026-11-28: collected data into the review queue, approval by rule
+- T1/T4: `cli/capture_inventory.php` puts every row of the collector's files in one category and writes a curated copy, a row list and a list of unknown model names on this machine only. It writes nothing to the database and never changes the original files.
+- T2: curated rows are imported with the existing importer as pending.
+- T3: review queue warnings for old post, doubtful price and probable duplicate; filters "age and duplicates" and "import run".
+- T5: `docs/COLLECTOR_HANDOFF_TH.md` (post date, sale state, folder rules for the collector).
+- T6: `cli/daily_jobs.php --no-backup --log=` for the report-only task on the Studio machine; the local smoke check is the deciding check after a deploy.
+- T7: recalculating on the same day updates that day's price history row (the unique key never applied because the variant column is NULL). Older duplicate rows are left in place.
+- T8: `cli/rule_approve.php` (`rule-v1`, at most 150 rows, on the owner's order only). A rule approval has no reviewer, its own reason code and audit action, is labelled in the queue, is not counted as a human decision in calibration, and a run can be withdrawn.
+- Test files added: `row_signals_test`, `capture_rule_test`.
+- Release and live data results: see the release record below.
