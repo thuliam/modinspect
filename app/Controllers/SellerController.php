@@ -82,7 +82,8 @@ final class SellerController extends Controller
             $this->notice('ลบรูปแล้ว'); $this->redirect('/seller/listings/' . $uuid);
         }
         $r = $this->svc()->act((int)$m['id'], $uuid, $action);
-        $this->notice($r['ok'] ? ['submit' => 'ส่งประกาศให้ทีมงานตรวจแล้ว', 'withdraw' => 'ถอนประกาศแล้ว', 'delete' => 'ลบประกาศแล้ว'][$action] : 'ทำรายการไม่สำเร็จ');
+        $why = ['LEGAL_NOT_ACCEPTED' => 'ยังส่งตรวจไม่ได้ กรุณายอมรับนโยบายและข้อกำหนดฉบับปัจจุบันที่หน้า "บัญชีของฉัน" ก่อน', 'LEGAL_NOT_PUBLISHED' => 'ยังไม่เปิดรับประกาศขาย'];
+        $this->notice($r['ok'] ? ['submit' => 'ส่งประกาศให้ทีมงานตรวจแล้ว', 'withdraw' => 'ถอนประกาศแล้ว', 'delete' => 'ลบประกาศแล้ว'][$action] : ($why[$r['error'] ?? ''] ?? 'ทำรายการไม่สำเร็จ'));
         $this->redirect($r['ok'] && $action === 'delete' ? '/seller' : '/seller/listings/' . $uuid);
     }
 

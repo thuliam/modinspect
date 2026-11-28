@@ -40,6 +40,7 @@
             <form method="post" action="<?= $base ?>/account/legal/accept" class="mb-2">
                 <input type="hidden" name="_token" value="<?= $token ?>"><input type="hidden" name="document_id" value="<?= (int) $d['id'] ?>">
                 <?= htmlspecialchars((string) $d['title']) ?> (เวอร์ชัน <?= htmlspecialchars((string) $d['version']) ?>) <button type="submit" class="button ghost">ยอมรับ</button>
+                <details class="mt-1"><summary>อ่านเอกสารก่อนยอมรับ</summary><div class="card-body" style="white-space: pre-line"><?= htmlspecialchars(str_replace("\r\n", "\n", (string) $d['body_text'])) ?></div></details>
             </form>
         <?php endforeach; ?>
     </div>

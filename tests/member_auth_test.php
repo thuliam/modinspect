@@ -77,6 +77,14 @@ try {
     $auth = new MemberAuth($db);
     $google = $reg['google'];
     $redirect = 'https://site.example/account/callback/google';
+    require_once __DIR__ . '/support/LegalFixture.php';
+    $db->exec("UPDATE legal_documents SET status = 'retired' WHERE status = 'published'");
+    $config['legal_pages']['enabled'] = true;
+    try { $auth->start($google, $redirect, true, $now); ok_m(false, 'start without published documents must fail'); } catch (RuntimeException $e) { ok_m($e->getMessage() === 'LEGAL_NOT_PUBLISHED', 'No documents: sign-in is closed'); }
+    LegalFixture::publish($db);
+    $config['legal_pages']['enabled'] = false;
+    try { $auth->start($google, $redirect, true, $now); ok_m(false, 'start with the legal pages off must fail'); } catch (RuntimeException $e) { ok_m($e->getMessage() === 'LEGAL_NOT_PUBLISHED', 'Pages off: sign-in is closed'); }
+    $config['legal_pages']['enabled'] = true;
 
     try { $auth->start($google, $redirect, false); ok_m(false, 'start without consent must fail'); } catch (RuntimeException $e) { ok_m($e->getMessage() === 'CONSENT_REQUIRED', 'Consent is required before sign-in'); }
     $url = $auth->start($google, $redirect, true, $now);

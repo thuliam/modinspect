@@ -67,6 +67,9 @@ try {
 
     // moderation: submit, then reviewer may moderate, operator may not
     $_SESSION = [MemberAuth::SESSION_MEMBER_ID => $alice];
+    require_once __DIR__ . '/support/LegalFixture.php';
+    LegalFixture::publish($db);
+    LegalFixture::accept($db, $alice);
     (new SellerListings($db))->act($alice, $uuid, 'submit');
     $mkUser = static function (string $role): int { $u = (new AuthService())->createUser("sc-$role-" . bin2hex(random_bytes(4)) . '@example.test', $role, 'CorrectHorseBattery99', $role); return (int)$u['user_id']; };
     $asUser = static function (int $id): void { $_SESSION = [AuthService::SESSION_USER_ID => $id, AuthService::SESSION_LOGIN_AT => time(), AuthService::SESSION_LAST_SEEN_AT => time()]; };

@@ -17,13 +17,18 @@ final class MemberAuth
     public const SESSION_PENDING = 'member_oauth_pending';
     public const PENDING_TTL = 600;
 
-    public function __construct(private PDO $db, private ?\App\Services\Listing\ListingPhotoStore $photos = null) {}
+    public function __construct(private PDO $db, private ?\App\Services\Listing\ListingPhotoStore $photos = null, private ?LegalGate $gate = null) {}
+
+    /** LS-91 T9: sign-in is closed until the privacy notice and terms can be read */
+    public function legalGate(): LegalGate { return $this->gate ?? new LegalGate($this->db); }
 
     public function start(OAuthProvider $p, string $redirectUri, bool $consent, ?int $now = null): string
     {
+        if (!$this->legalGate()->open()) { throw new \RuntimeException('LEGAL_NOT_PUBLISHED'); }
         if (!$consent) { throw new \RuntimeException('CONSENT_REQUIRED'); }
         $verifier = Jwt::b64url(random_bytes(32));
-        $pending = ['provider' => $p->key(), 'state' => bin2hex(random_bytes(16)), 'verifier' => $verifier, 'nonce' => bin2hex(random_bytes(16)), 'at' => $now ?? time()];
+        // the versions shown beside the consent box: exactly these are recorded as accepted
+        $pending = ['provider' => $p->key(), 'state' => bin2hex(random_bytes(16)), 'verifier' => $verifier, 'nonce' => bin2hex(random_bytes(16)), 'at' => $now ?? time(), 'documents' => $this->legalGate()->memberDocumentIds()];
         $_SESSION[self::SESSION_PENDING] = $pending;
         return $p->authorizeUrl($redirectUri, $pending['state'], Jwt::b64url(hash('sha256', $verifier, true)), $pending['nonce']);
     }
@@ -36,6 +41,7 @@ final class MemberAuth
         if ($providerError !== null && $providerError !== '') { return ['ok' => false, 'error' => 'PROVIDER_DENIED']; }
         if (!is_array($pending) || ($pending['provider'] ?? '') !== $p->key() || (($now ?? time()) - (int)($pending['at'] ?? 0)) > self::PENDING_TTL) { return ['ok' => false, 'error' => 'STATE_EXPIRED']; }
         if (!is_string($state) || !hash_equals((string)$pending['state'], $state) || !is_string($code) || $code === '' || strlen($code) > 2048) { return ['ok' => false, 'error' => 'STATE_MISMATCH']; }
+        if (!$this->legalGate()->open()) { return ['ok' => false, 'error' => 'LEGAL_NOT_PUBLISHED']; }
         try {
             $who = $p->exchange($code, $redirectUri, (string)$pending['verifier'], (string)$pending['nonce']);
         } catch (\RuntimeException $e) {
@@ -64,6 +70,8 @@ final class MemberAuth
             }
             $created = true;
         }
+        $documents = new LegalDocuments($this->db, new MemberAudit($this->db));
+        foreach ((array)($pending['documents'] ?? []) as $documentId) { $documents->accept($id, (int)$documentId); }   // a version retired meanwhile is refused and stays to be accepted
         $this->db->prepare('UPDATE members SET last_login_at = NOW() WHERE id = :id')->execute(['id' => $id]);
         if (session_status() === PHP_SESSION_ACTIVE) { session_regenerate_id(true); }
         $_SESSION[self::SESSION_MEMBER_ID] = $id;
