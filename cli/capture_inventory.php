@@ -6,6 +6,7 @@ declare(strict_types=1);
  * files are only read.
  *
  * Usage: php cli/capture_inventory.php --dir=<folder with observations*.json> [--out=<new folder>]
+ *   Outside Windows the folder must be inside the project (the importer reads no other absolute path).
  *   Without --out only the counts are printed. With --out the folder must not exist yet; it receives:
  *     ready_01.json ...   the rows that may be imported as pending (php cli/import_market_evidence.php --file=... --dataset=real --limit=1000)
  *     rows.csv            every row with its category

@@ -23,8 +23,9 @@ function assert_ls91(bool $condition, string $message): void
 }
 
 $fx = new PriceFixture('rule');
-$dir = sys_get_temp_dir() . '/mi_ls91_' . bin2hex(random_bytes(4));
-mkdir($dir);
+// inside the project: outside Windows the importer reads files only from there
+$dir = ROOT_PATH . '/storage/cache/mi_ls91_' . bin2hex(random_bytes(4));
+mkdir($dir, 0700, true);
 $db = $fx->db;
 $product = $fx->productId;
 $name = (string)$db->query("SELECT full_name FROM products WHERE id=$product")->fetchColumn();
