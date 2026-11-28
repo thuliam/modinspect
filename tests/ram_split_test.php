@@ -60,6 +60,12 @@ try {
 
     // one row sits on the wrong size, as the old matcher left some
     $db->prepare('UPDATE price_observations SET product_id=? WHERE id=?')->execute([$class32, $rows[6]['id']]);
+    $read = new \App\Services\Review\RamReviewFacts($db);
+    $wrong = $read->forObservation((int) $rows[6]['id']);
+    ok_rs($wrong['facts']['capacity_gb'] === 16 && $wrong['facts']['kit_modules'] === 2 && $wrong['conflicts'] === ['capacity_gb'], 'the review page names the contradiction: ' . json_encode($wrong));
+    ok_rs($read->forObservation((int) $rows[2]['id'])['facts']['series'] === 'Vengeance LPX' && $read->forObservation((int) $rows[0]['id'])['conflicts'] === [], 'collector fields are read, and a fitting row shows no contradiction');
+    $ram_facts = $wrong; ob_start(); require ROOT_PATH . '/app/Views/components/ram-facts.php'; $panel = (string) ob_get_clean();
+    ok_rs(str_contains($panel, 'id="ram-facts"') && str_contains($panel, 'badge-danger') && str_contains($panel, t('review.ram.capacity_gb')), 'the panel is drawn with the warning');
     $db->exec('UPDATE price_observations SET verified_status=\'approved\', listing_type=\'single_item\', is_duplicate=0, quality_flags=NULL WHERE id IN (' . implode(',', array_column($rows, 'id')) . ')');
     $db->prepare('UPDATE data_sources s JOIN raw_price_observations r ON r.source_id=s.id JOIN price_observations o ON o.raw_observation_id=r.id SET s.source_key=?, s.name=?, s.domain=? WHERE o.id=?')->execute(["market_$suffix", "Market $suffix", 'market.local', $rows[0]['id']]);
 

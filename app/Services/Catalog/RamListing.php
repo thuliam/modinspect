@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Services\Catalog;
 
+use App\Services\Collection\EvidenceFields;
+
 /**
  * What one used-RAM listing states: maker, series, type, bus, total size, stick count and form factor. Pure: nothing is guessed; a fact
  * the words do not state, or state two different ways, stays null. The collector's own fields (ram_*) win over the words.
@@ -60,6 +62,23 @@ final class RamListing
             'form_factor' => preg_match('/so[- ]?dimm|notebook|laptop|โน[้๊]?ตบุ[๊]?[กค]/iu', $t) === 1 ? 'SO-DIMM' : null,
             'mixed' => $mixed || preg_match('/mixed\s+brand|คละ(?:ยี่ห้อ|รุ่น|บัส)/iu', $t) === 1];
         return self::applyGiven($out, $given);
+    }
+
+    /** the facts of one stored listing: the collector's fields and the title first, the full stored words for what they leave out */
+    public static function fromStored(string $rawTitle, string $excerpt): array
+    {
+        $given = [];
+        foreach (['ram_brand', 'ram_series', 'ram_type', 'ram_form', 'ram_bus_mhz', 'ram_total_gb', 'ram_module_count', 'ram_mixed'] as $k) {
+            $v = EvidenceFields::value($excerpt, strtoupper($k));
+            if ($v !== '') { $given[$k] = $v; }
+        }
+        $title = EvidenceFields::value($excerpt, 'LISTING_TITLE');
+        $facts = self::facts($title !== '' ? $title : $rawTitle, $given);
+        if ($title !== '' && $title !== $rawTitle) {
+            $more = self::facts($rawTitle, $given);
+            foreach ($facts as $k => $v) { if ($v === null && !$facts['mixed']) { $facts[$k] = $more[$k]; } }
+        }
+        return $facts;
     }
 
     /** maker name as one spelling ("g skill", "HyperX", "T-Force" and so on); null when the word is not a known maker */

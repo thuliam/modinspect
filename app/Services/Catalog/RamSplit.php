@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace App\Services\Catalog;
 
-use App\Services\Collection\EvidenceFields;
 use App\Services\Pricing\CohortRules;
 use App\Services\Pricing\PriceSnapshotService;
 use App\Services\Pricing\PublicSnapshot;
@@ -36,7 +35,7 @@ final class RamSplit
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
             $id = (int) $row['id'];
             if (isset($placed[$id])) { continue; }
-            $facts = $this->rowFacts((string) $row['raw_title'], (string) $row['excerpt']);
+            $facts = RamListing::fromStored((string) $row['raw_title'], (string) $row['excerpt']);
             $from = (int) $row['product_id'];
             // many posts give bus and size but not the generation: when both equal the product the row was filed under, its generation stands
             if ($facts['memory_type'] === null && $facts['memory_speed_mhz'] !== null && $facts['capacity_gb'] !== null) {
@@ -134,23 +133,6 @@ final class RamSplit
             throw $e;
         }
         return ['moved' => $moved, 'hidden' => $hidden];
-    }
-
-    /** the facts of one stored listing: the collector's fields and the title first, the full stored words for what they leave out */
-    private function rowFacts(string $rawTitle, string $excerpt): array
-    {
-        $given = [];
-        foreach (['ram_brand', 'ram_series', 'ram_type', 'ram_form', 'ram_bus_mhz', 'ram_total_gb', 'ram_module_count', 'ram_mixed'] as $k) {
-            $v = EvidenceFields::value($excerpt, strtoupper($k));
-            if ($v !== '') { $given[$k] = $v; }
-        }
-        $title = EvidenceFields::value($excerpt, 'LISTING_TITLE');
-        $facts = RamListing::facts($title !== '' ? $title : $rawTitle, $given);
-        if ($title !== '' && $title !== $rawTitle) {
-            $more = RamListing::facts($rawTitle, $given);
-            foreach ($facts as $k => $v) { if ($v === null && !$facts['mixed']) { $facts[$k] = $more[$k]; } }
-        }
-        return $facts;
     }
 
     /** what the pages would show after the move, worked out from the same rules without writing anything */
