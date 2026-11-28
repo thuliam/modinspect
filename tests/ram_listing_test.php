@@ -38,10 +38,16 @@ foreach ($cases as $title => $want) {
 ok_rl(L::facts('Kingston DDR4 16GB 3200 SO-DIMM')['form_factor'] === 'SO-DIMM' && L::facts('Kingston DDR4 16GB 3200')['form_factor'] === null, 'form factor only when stated');
 ok_rl(L::isRamListing('แรม DDR4 16GB bus 3200') && !L::isRamListing('i5-12400F + B660 + DDR4 16GB') && !L::isRamListing('GT 710 2GB DDR3') && !L::isRamListing('RTX 3060 12GB'), 'only a memory listing is read as one');
 
-// the collector's own fields win over the words
+// the collector's own fields fill what the words leave out
 $g = L::facts('DDR4 16GB', ['ram_brand' => 'HyperX', 'ram_series' => 'HyperX Fury', 'ram_type' => 'DDR4', 'ram_bus_mhz' => '2666', 'ram_total_gb' => '16', 'ram_module_count' => '2']);
 ok_rl([$g['brand'], $g['series'], $g['memory_speed_mhz'], $g['kit_modules']] === ['Kingston', 'HyperX Fury', 2666, 2], 'given fields: ' . json_encode($g));
 ok_rl(L::facts('Corsair LPX DDR4 3200 16GB', ['ram_mixed' => 'yes'])['brand'] === null, 'a mixed set has no maker');
+// where they disagree the words stand, unless the field was read from the label
+$w = L::facts('Corsair Vengeance RGB DDR4 3200 16GB 2x8', ['ram_bus_mhz' => '2290', 'ram_series' => 'Vengeance', 'ram_total_gb' => '32']);
+ok_rl([$w['memory_speed_mhz'], $w['series'], $w['capacity_gb']] === [3200, 'Vengeance RGB', 16], 'words win: ' . json_encode($w));
+ok_rl(L::facts('DDR4 16GB 2x8', ['ram_bus_mhz' => '2290'])['memory_speed_mhz'] === null, 'a bus that is no memory speed is not taken');
+ok_rl(L::facts('DDR4 3200 16GB', ['ram_bus_mhz' => '3600', 'ram_facts_basis' => 'photo_label'])['memory_speed_mhz'] === 3600, 'the label wins');
+ok_rl(L::facts('Corsair SL PRO RGB DDR4-3600 32GB (2x16GB)')['series'] === 'Vengeance RGB Pro SL', 'the line named backwards');
 
 $p = static fn(int $id, string $name, string $brand, ?int $kit, int $gb, int $bus = 3200, string $type = 'DDR4'): array => ['id' => $id, 'full_name' => $name, 'aliases' => [], 'category' => 'ram', 'brand' => $brand, 'model_name' => '', 'memory_type' => $type, 'memory_speed_mhz' => $bus, 'capacity_gb' => $gb, 'kit_modules' => $kit, 'form_factor' => 'DIMM'];
 $catalog = [

@@ -24,7 +24,7 @@ final class OfflineEvidenceImportService
     private const MAX_TEXT_LENGTH = 2000;
     private const SUPPORTED_CURRENCIES = ['THB', ''];
     /** optional RAM facts a record may carry (docs/CODEX_DRAM_PROMPT_TH.md) */
-    private const RAM_FIELDS = ['ram_brand', 'ram_series', 'ram_type', 'ram_form', 'ram_bus_mhz', 'ram_module_count', 'ram_module_gb', 'ram_total_gb', 'ram_kit_text', 'ram_cl', 'ram_rgb', 'ram_ecc', 'ram_mixed', 'ram_part_number', 'price_basis'];
+    private const RAM_FIELDS = ['ram_brand', 'ram_series', 'ram_type', 'ram_form', 'ram_bus_mhz', 'ram_module_count', 'ram_module_gb', 'ram_total_gb', 'ram_kit_text', 'ram_cl', 'ram_rgb', 'ram_ecc', 'ram_mixed', 'ram_part_number', 'ram_facts_basis', 'price_basis'];
 
     private PDO $db;
     private CollectionPipeline $pipeline;
