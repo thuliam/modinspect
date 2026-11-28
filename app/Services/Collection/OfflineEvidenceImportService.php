@@ -24,7 +24,7 @@ final class OfflineEvidenceImportService
     private const MAX_TEXT_LENGTH = 2000;
     private const SUPPORTED_CURRENCIES = ['THB', ''];
     /** optional RAM facts a record may carry (docs/CODEX_DRAM_PROMPT_TH.md) */
-    private const RAM_FIELDS = ['ram_brand', 'ram_series', 'ram_type', 'ram_form', 'ram_bus_mhz', 'ram_module_count', 'ram_module_gb', 'ram_total_gb', 'ram_kit_text', 'ram_cl', 'ram_rgb', 'ram_ecc', 'ram_mixed', 'ram_part_number', 'price_basis'];
+    private const RAM_FIELDS = ['ram_brand', 'ram_series', 'ram_type', 'ram_form', 'ram_bus_mhz', 'ram_module_count', 'ram_module_gb', 'ram_total_gb', 'ram_kit_text', 'ram_cl', 'ram_rgb', 'ram_ecc', 'ram_mixed', 'ram_part_number', 'ram_facts_basis', 'price_basis'];
 
     private PDO $db;
     private CollectionPipeline $pipeline;
@@ -473,6 +473,8 @@ final class OfflineEvidenceImportService
             $this->firstValue($record, ['evidence_snapshot_json']) !== '' ? 'EVIDENCE_SNAPSHOT_JSON=' . $this->firstValue($record, ['evidence_snapshot_json']) : null,
             isset($record['ingestion_note']) && trim((string)$record['ingestion_note']) !== '' ? 'INGESTION_NOTE=' . trim((string)$record['ingestion_note']) : null,
             ...array_map(static fn(string $k, string $v): string => strtoupper($k) . '=' . $v, array_keys($this->ramFields($record)), array_values($this->ramFields($record))),
+            // LS-92: the stated post date, sale state, item state and set flag, only when valid
+            ...array_map(static fn(string $k, string $v): string => strtoupper($k) . '=' . $v, array_keys(ListingFields::clean($record)), array_values(ListingFields::clean($record))),
             isset($record['notes']) ? 'NOTES=' . trim((string)$record['notes']) : null,
         ])));
     }

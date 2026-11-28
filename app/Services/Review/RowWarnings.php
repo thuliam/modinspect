@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Services\Review;
 
 use App\Services\Collection\EvidenceFields;
+use App\Services\Collection\ListingFields;
 use App\Services\Collection\RowSignals;
 use PDO;
 
@@ -42,7 +43,7 @@ final class RowWarnings
             $excerpt = (string)$row['excerpt'];
             $rows[$id] = ['id' => $id, 'product_id' => (int)$row['product_id'], 'price' => (float)$row['price'], 'post' => EvidenceFields::postKey(EvidenceFields::value($excerpt, 'SOURCE_LISTING_URL'))];
             if ($row['verified_status'] === 'pending') {
-                $own[$id] = RowSignals::detect(EvidenceFields::value($excerpt, 'LISTING_TITLE') ?: (string)$row['raw_title'], (string)$row['raw_title'], EvidenceFields::notes($excerpt), (string)$row['observed_at']);
+                $own[$id] = RowSignals::detect(EvidenceFields::value($excerpt, 'LISTING_TITLE') ?: (string)$row['raw_title'], (string)$row['raw_title'], EvidenceFields::notes($excerpt), (string)$row['observed_at'], ListingFields::fromExcerpt($excerpt));
             }
         }
         $duplicates = DuplicateFinder::find(array_values($rows));

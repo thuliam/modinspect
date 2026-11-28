@@ -75,7 +75,7 @@ final class CaptureInventory
                     } else {
                         $seen[$key] = true;
                         $candidate = $p['candidate'];
-                        $row['flags'] = RowSignals::detect($title, (string)($record['listing_text'] ?? ''), trim((string)($record['ingestion_note'] ?? '') . "\n" . (string)($record['notes'] ?? '')), (string)($record['observed_at'] ?? ''));
+                        $row['flags'] = RowSignals::detect($title, (string)($record['listing_text'] ?? ''), trim((string)($record['ingestion_note'] ?? '') . "\n" . (string)($record['notes'] ?? '')), (string)($record['observed_at'] ?? ''), ListingFields::clean($record));
                         $extraction = $extractor->extract($candidate);
                         $resolution = $resolver->resolve($candidate->title);
                         if ($resolution->productId !== null && $resolution->confidence >= self::MIN_CONFIDENCE) {

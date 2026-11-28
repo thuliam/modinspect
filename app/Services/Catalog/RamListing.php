@@ -7,7 +7,7 @@ use App\Services\Collection\EvidenceFields;
 
 /**
  * What one used-RAM listing states: maker, series, type, bus, total size, stick count and form factor. Pure: nothing is guessed; a fact
- * the words do not state, or state two different ways, stays null. The collector's own fields (ram_*) win over the words.
+ * the words do not state, or state two different ways, stays null. The collector's own fields (ram_*) fill the gaps (see applyGiven).
  */
 final class RamListing
 {
@@ -27,7 +27,7 @@ final class RamListing
     /** most specific first; $1 (when captured) completes the name */
     private const SERIES = [
         'Kingston' => ['Fury Renegade' => 'renegade', 'Fury Beast' => '\bbeast\b', 'Fury Impact' => 'fury\s*impact', 'HyperX Fury' => 'hyper\s*x?\s*fury', 'HyperX Predator' => 'predator', 'HyperX Impact' => 'hyper\s*x\s*impact', 'HyperX Savage' => 'savage', 'ValueRAM' => 'value\s*ram'],
-        'Corsair' => ['Vengeance RGB Pro SL' => 'pro\s*sl\b', 'Vengeance RGB Pro' => 'rgb\s*pro\b|vengeance\s*pro\s*rgb', 'Vengeance RGB RS' => '(?:rgb|vengeance)\s*rs\b', 'Vengeance RGB RT' => '(?:rgb|vengeance)\s*rt\b', 'Vengeance LPX' => '\blpx\b', 'Dominator Titanium' => 'dominator\s*titanium', 'Dominator Platinum' => 'dominator\s*platinum', 'Dominator' => 'dominator', 'Vengeance LED' => 'vengeance\s*led', 'Vengeance Pro' => 'vengeance\s*pro\b', 'Vengeance RGB' => 'ven?ge?a?nce.*\brgb\b|\brgb\b.*ven?ge?a?nce', 'Vengeance' => 'ven?ge?a?nce'],
+        'Corsair' => ['Vengeance RGB Pro SL' => 'pro\s*sl\b|\bsl\s*pro\b', 'Vengeance RGB Pro' => 'rgb\s*pro\b|vengeance\s*pro\s*rgb', 'Vengeance RGB RS' => '(?:rgb|vengeance)\s*rs\b', 'Vengeance RGB RT' => '(?:rgb|vengeance)\s*rt\b', 'Vengeance LPX' => '\blpx\b', 'Dominator Titanium' => 'dominator\s*titanium', 'Dominator Platinum' => 'dominator\s*platinum', 'Dominator' => 'dominator', 'Vengeance LED' => 'vengeance\s*led', 'Vengeance Pro' => 'vengeance\s*pro\b', 'Vengeance RGB' => 'ven?ge?a?nce.*\brgb\b|\brgb\b.*ven?ge?a?nce', 'Vengeance' => 'ven?ge?a?nce'],
         'G.Skill' => ['Trident Z5 Neo' => 'trident\s*z\s*5\s*neo', 'Trident Z5 Royal' => 'trident\s*z\s*5\s*royal', 'Trident Z5' => 'trident\s*z\s*5', 'Trident Z Neo' => 'trident\s*z\s*neo', 'Trident Z Royal' => 'trident\s*z\s*royal', 'Trident Z' => 'trident', 'Ripjaws S5' => 'ripjaws\s*s5', 'Ripjaws V' => 'ripjaws\s*v\b', 'Ripjaws' => 'ripjaws', 'Flare X5' => 'flare\s*x5', 'Flare X' => 'flare', 'Aegis' => 'aegis'],
         'TeamGroup' => ['T-Force Delta' => '\bdelta\b', 'T-Force Vulcan' => 'vulcan', 'T-Force Dark Z' => 'dark\s*z\b', 'T-Force Dark' => 't-?force.*\bdark\b|\bdark\b.*t-?force', 'T-Force Zeus' => '\bzeus\b', 'T-Force Xtreem' => 'xtreem', 'Elite' => '\belite\b'],
         'XPG' => ['Spectrix D60G' => '\bd60g?\b', 'Spectrix D50' => '\bd50g?\b', 'Spectrix D41' => '\bd41\b', 'Gammix D35' => 'gammix\s*d35', 'Gammix D30' => 'gammix\s*d30', 'Gammix' => 'gammix', 'Spectrix' => 'spectrix', 'Lancer' => 'lancer', 'Hunter' => '\bhunter\b'],
@@ -68,7 +68,7 @@ final class RamListing
     public static function fromStored(string $rawTitle, string $excerpt): array
     {
         $given = [];
-        foreach (['ram_brand', 'ram_series', 'ram_type', 'ram_form', 'ram_bus_mhz', 'ram_total_gb', 'ram_module_count', 'ram_mixed'] as $k) {
+        foreach (['ram_brand', 'ram_series', 'ram_type', 'ram_form', 'ram_bus_mhz', 'ram_total_gb', 'ram_module_count', 'ram_mixed', 'ram_facts_basis'] as $k) {
             $v = EvidenceFields::value($excerpt, strtoupper($k));
             if ($v !== '') { $given[$k] = $v; }
         }
@@ -158,16 +158,23 @@ final class RamListing
         return count($stated) === 1 ? [$stated[0], $single ? 1 : null] : [null, null];
     }
 
+    /**
+     * The collector's fields fill what the words leave out. Where the two disagree the words stand, because a field is derived from them
+     * and a derived value has been seen to be wrong (a price filed as the bus speed). A field read from a photo of the label
+     * (ram_facts_basis=photo_label) is the better source and wins.
+     */
     private static function applyGiven(array $out, array $given): array
     {
         $g = static fn(string $k): string => trim((string) ($given[$k] ?? ''));
-        if ($g('ram_brand') !== '') { $out['brand'] = self::canonicalBrand($g('ram_brand')) ?? mb_substr($g('ram_brand'), 0, 60); }
-        if ($g('ram_series') !== '') { $out['series'] = ($out['brand'] !== null ? self::series($g('ram_series'), $out['brand']) : null) ?? mb_substr($g('ram_series'), 0, 80); }
-        if (preg_match('/^DDR[345]$/i', $g('ram_type'))) { $out['memory_type'] = strtoupper($g('ram_type')); }
-        foreach (['ram_bus_mhz' => 'memory_speed_mhz', 'ram_total_gb' => 'capacity_gb', 'ram_module_count' => 'kit_modules'] as $from => $to) {
-            if (ctype_digit($g($from)) && (int) $g($from) > 0) { $out[$to] = (int) $g($from); }
-        }
-        if (strcasecmp($g('ram_form'), 'SO-DIMM') === 0) { $out['form_factor'] = 'SO-DIMM'; } elseif (strcasecmp($g('ram_form'), 'DIMM') === 0) { $out['form_factor'] = 'DIMM'; }
+        $label = strcasecmp($g('ram_facts_basis'), 'photo_label') === 0;
+        $put = static function (string $key, mixed $value) use (&$out, $label): void { if ($value !== null && ($label || $out[$key] === null)) { $out[$key] = $value; } };
+        if ($g('ram_brand') !== '') { $put('brand', self::canonicalBrand($g('ram_brand')) ?? mb_substr($g('ram_brand'), 0, 60)); }
+        if ($g('ram_series') !== '') { $put('series', ($out['brand'] !== null ? self::series($g('ram_series'), $out['brand']) : null) ?? mb_substr($g('ram_series'), 0, 80)); }
+        if (preg_match('/^DDR[345]$/i', $g('ram_type'))) { $put('memory_type', strtoupper($g('ram_type'))); }
+        if (ctype_digit($g('ram_bus_mhz')) && in_array((int) $g('ram_bus_mhz'), self::SPEEDS, true)) { $put('memory_speed_mhz', (int) $g('ram_bus_mhz')); }
+        if (ctype_digit($g('ram_total_gb')) && (int) $g('ram_total_gb') > 0) { $put('capacity_gb', (int) $g('ram_total_gb')); }
+        if (ctype_digit($g('ram_module_count')) && in_array((int) $g('ram_module_count'), RamFormat::MODULES, true)) { $put('kit_modules', (int) $g('ram_module_count')); }
+        if (strcasecmp($g('ram_form'), 'SO-DIMM') === 0) { $put('form_factor', 'SO-DIMM'); } elseif (strcasecmp($g('ram_form'), 'DIMM') === 0) { $put('form_factor', 'DIMM'); }
         if (strcasecmp($g('ram_mixed'), 'yes') === 0) { $out['mixed'] = true; }
         if ($out['mixed']) { $out['brand'] = null; $out['series'] = null; }
         return $out;

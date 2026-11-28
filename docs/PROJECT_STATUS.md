@@ -1,12 +1,12 @@
 # ModInspect Project Status
 
-## Current state (2026-11-28)
+## Current state (2026-11-29)
 
 | Item | State |
 |---|---|
-| Live site | https://modinspect.thuliamdev.com runs `b5855bc` (PR 35), released 2026-11-28. The studio folder is at the same commit |
+| Live site | https://modinspect.thuliamdev.com runs `fd5b824` (PR 36), released 2026-11-29. `RAM_SERIES_PRICING_ENABLED` is not set on the host yet (owner item A13) |
 | Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 044 applied and recorded |
-| Prices | 51 public used-asking prices, all from one platform. 426 listings wait for review. 19 listings were approved by rule `rule-v1` (not by a person) on 2026-11-28 |
+| Prices | 45 public used-asking prices (RAM 7, GPU 21, CPU 12, storage 3, motherboard 2), all from one platform. RAM is priced per model and stick count since 2026-11-29. 426 listings wait for review |
 | Optional modules | Seller listings and marketplace pages, seller check, community reports, forum, push, two-step sign-in, legal pages, seller price helper: off. Member sign-in has no OAuth keys (opening steps: `docs/MARKET_OPENING_GUIDE_TH.md`) |
 | Open owner items | `docs/OWNER_TODO_TH.md` |
 
@@ -1324,3 +1324,22 @@ PR 16 and 17 merged to main (17 allows the reviewed select2 LICENSE.md by exact 
 - Task `ModInspect daily report` now runs from the studio folder; run once with result 0.
 - Removed the ten worktrees under `.claude/worktrees/` (with their database dumps and test files) and the eleven merged local branches. Kept: `studio`, `main`, both `backup/studio-*` branches, and the branches on GitHub.
 - Local rehearsal databases `modinspect_ls90_restore`, `modinspect_ls91_restore` and `modinspect_ls91b_restore` dropped on 2026-11-29 on the owner's word (item A10).
+
+## LS-92 (owner: "ทาง A + C", "เริ่มตาม prompt", 2026-11-29)
+
+### Part 1: RAM per model and stick count, released
+- Work done in the studio folder on branch `studio`; PR 36 into `main` after CI passed (3 jobs) and the full local suite passed. `studio` fast-forwarded to `fd5b824`.
+- Deploy run 46179777925: 26 files differed, staged and switched in 13.5 s, none written in place. 50 requests during the upload, no server error. The workflow smoke job failed on the host's bot page; the check from this machine passed 48 of 48, before and after the data move.
+- Backup before the move: `storage/backups/thuliam_modinspect-20261129-021042.sql`.
+- Rehearsal on a local copy (`modinspect_ls92_restore`, dropped afterwards): the copy matched live; the plan matched the live plan; apply gave the planned prices; revert restored links, products and public prices exactly. The rehearsal's undo file was renamed `rehearsal_...`.
+- Live apply: 121 products created (88 models, 29 stick-count classes, 4 without a count), 297 listings moved (180 approved, 99 pending, 18 excluded), 140 RAM models recalculated. The live result matched the rehearsal. Observation count and statuses and everything outside RAM unchanged. Undo: `storage/backups/ram_split_20261129-022107-1ed852.json` (turn the switch off first, then `php cli/ram_split.php --revert=<file>`).
+- RAM public prices 13 → 7 models of their own. Pages without their own price show a reference price only where the switch is on: the studio folder (set in its `.env`), not yet the host.
+- Rehearsed pages: 7 with their own price, 83 with a reference, 30 without a number, 20 classes without a stick count (one product without spec facts is among the 30).
+- 11 listings could not be placed from their words (7 contradict their product); they stay where they were.
+- Review queue after the move: 187 pending rows would count if approved (was 248), 67 would give a first price (was 111). Rows on all-makers classes now feed only the reference price, which these two numbers do not count. Rule `rule-v1` approves none.
+
+### Part 2: collector fields
+- The importer keeps `posted_at`, `posted_at_basis`, `sale_state`, `item_state`, `is_bundle` when valid, and the warnings follow a stated field before the words.
+- `cli/ram_facts_compare.php` on the verified back-fill (317 rows): total size agrees on 315; 70 bus values equal the price (collector error). The reader now lets the words stand where a field disagrees.
+- New collector rounds (`storage/import/facebook_dram_20261129/`) appeared while this work ran and were only read; nothing was imported.
+- Part 2 is committed and merged but not deployed.

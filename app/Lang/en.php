@@ -466,6 +466,8 @@ return [
     'review.warn.SOLD_OR_RESERVED' => 'Text says sold or reserved',
     'review.warn.rule_approved' => 'Approved by rule, not reviewed by a person',
     'review.warn.rule_withdrawn' => 'Rule approval withdrawn',
+    'review.warn.FIELD_DEFECTIVE' => 'Collector states defective',
+    'review.warn.FIELD_BUNDLE' => 'Collector states a set price',
     'review.warn.OLD_POST' => 'Old post',
     'review.warn.DOUBTFUL_PRICE' => 'Price may be a placeholder',
     'review.warn.PROBABLE_DUPLICATE' => 'Probably a duplicate',

@@ -45,6 +45,7 @@ $commands = [
     ['label' => 'tests/class_reference_test.php', 'args' => ['tests/class_reference_test.php']],
     ['label' => 'tests/brand_new_claim_test.php', 'args' => ['tests/brand_new_claim_test.php']],
     ['label' => 'tests/row_signals_test.php', 'args' => ['tests/row_signals_test.php']],
+    ['label' => 'tests/listing_fields_test.php', 'args' => ['tests/listing_fields_test.php']],
     ['label' => 'tests/capture_rule_test.php', 'args' => ['tests/capture_rule_test.php']],
     ['label' => 'tests/review_impact_test.php', 'args' => ['tests/review_impact_test.php']],
     ['label' => 'tests/public_gates_test.php', 'args' => ['tests/public_gates_test.php']],

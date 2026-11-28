@@ -477,6 +477,8 @@ return [
     'review.warn.SOLD_OR_RESERVED' => 'ข้อความบอกว่าขายหรือจองแล้ว',
     'review.warn.rule_approved' => 'อนุมัติด้วยกฎ ยังไม่มีคนตรวจ',
     'review.warn.rule_withdrawn' => 'ถอนการอนุมัติของกฎแล้ว',
+    'review.warn.FIELD_DEFECTIVE' => 'ผู้เก็บข้อมูลระบุว่าชำรุด',
+    'review.warn.FIELD_BUNDLE' => 'ผู้เก็บข้อมูลระบุว่าเป็นราคาชุดรวม',
     'review.warn.OLD_POST' => 'โพสต์เก่า',
     'review.warn.DOUBTFUL_PRICE' => 'ราคาอาจเป็นตัวเลขสมมติ',
     'review.warn.PROBABLE_DUPLICATE' => 'น่าจะซ้ำ',

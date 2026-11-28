@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Services\Review;
 
 use App\Core\Database;
-use App\Services\Pricing\BrandNewClaim;
+use App\Services\Collection\ListingFields;
 use PDO;
 
 /**
@@ -27,7 +27,7 @@ final class ReviewExport
         $impact = (new PriceImpact($this->db))->pending();
         $eligible = array_flip($impact['eligible']);
         $first = array_flip($impact['first_price']);
-        $stmt = $this->db->query("SELECT o.id,p.full_name,c.name category,o.price_type,COALESCE(o.price_value,o.asking_price) price,o.observed_at,r.raw_title,s.source_key,s.name source_name
+        $stmt = $this->db->query("SELECT o.id,p.full_name,c.name category,o.price_type,COALESCE(o.price_value,o.asking_price) price,o.observed_at,r.raw_title,s.source_key,s.name source_name,(SELECT x.excerpt FROM market_evidence x WHERE x.raw_observation_id=r.id ORDER BY x.id LIMIT 1) excerpt
             FROM price_observations o JOIN products p ON p.id=o.product_id JOIN product_categories c ON c.id=p.category_id
             LEFT JOIN raw_price_observations r ON r.id=o.raw_observation_id LEFT JOIN data_sources s ON s.id=r.source_id
             WHERE o.verified_status='pending' ORDER BY p.full_name,o.id");
@@ -39,13 +39,7 @@ final class ReviewExport
             }
             $id = (int)$r['id'];
             $title = (string)$r['raw_title'];
-            $warnings = [];
-            if (BrandNewClaim::detect($title) !== null) {
-                $warnings[] = 'BRAND_NEW_CLAIM';
-            }
-            if (preg_match('/ขายแล้ว|\bsold\b|จองแล้ว|reserved|ติดจอง/iu', $title) === 1) {
-                $warnings[] = 'SOLD_OR_RESERVED';
-            }
+            $warnings = ListingFields::titleWarnings($title, ListingFields::fromExcerpt((string)$r['excerpt']));
             array_push($warnings, ...($more[$id] ?? []));
             $rows[] = [
                 'observation_id' => $id,

@@ -6,6 +6,7 @@ namespace App\Services\Review;
 use App\Core\Database;
 use App\Models\CollectionPipeline;
 use App\Services\Collection\EvidenceFields;
+use App\Services\Collection\ListingFields;
 use App\Services\Collection\RowSignals;
 use App\Services\Pricing\CohortRules;
 use App\Services\Pricing\PriceRefresh;
@@ -161,7 +162,7 @@ final class RuleApproval
         $title = EvidenceFields::value($excerpt, 'LISTING_TITLE') ?: (string)$row['raw_title'];
         $observed = strtotime((string)$row['observed_at']);
         if ($observed === false || $observed < $now - self::MAX_AGE_DAYS * 86400) { return 'CAPTURE_TOO_OLD'; }
-        $signals = RowSignals::detect($title, (string)$row['raw_title'], EvidenceFields::notes($excerpt), (string)$row['observed_at']);
+        $signals = RowSignals::detect($title, (string)$row['raw_title'], EvidenceFields::notes($excerpt), (string)$row['observed_at'], ListingFields::fromExcerpt($excerpt));
         if ($signals !== []) { return 'TEXT_' . $signals[0]; }
         if (OwnerApprovalPlan::untrusted($row + $product + ['is_deposit' => 0])) { return 'NOT_TRUSTED'; }
         $resolution = $resolver->resolve($title);
