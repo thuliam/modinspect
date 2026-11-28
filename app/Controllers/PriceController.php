@@ -28,7 +28,8 @@ final class PriceController extends Controller {
         // F-7: the names feed the browser's own autocomplete; when nothing was found, a typo-tolerant "did you mean" (suggestion only, results are never changed)
         $names=array_map(static fn(array $p):array=>['slug'=>$p['slug'],'full_name'=>$p['full_name']],$catalog);
         $didYouMean=!$products && $q!=='' ? \App\Services\Search\DidYouMean::suggest($q,$names) : [];
-        $this->view('price/index',['title'=>'ดัชนีราคา','products'=>$products,'q'=>$q,'category'=>$category,'sort'=>$sort,'pricedOnly'=>$pricedOnly,'minPrice'=>$minPrice,'maxPrice'=>$maxPrice,'specFilters'=>$specFilters,'specOptions'=>$specOptions,'suggestions'=>$products ? [] : $model->popular(6),'names'=>$names,'didYouMean'=>$didYouMean]);
+        global $config; $ramReferences=\App\Services\Pricing\RamReference::enabled() ? (new \App\Services\Pricing\RamReference(\App\Core\Database::connection($config['db'])))->forList(array_column($products,'id')) : [];
+        $this->view('price/index',['ramReferences'=>$ramReferences,'title'=>'ดัชนีราคา','products'=>$products,'q'=>$q,'category'=>$category,'sort'=>$sort,'pricedOnly'=>$pricedOnly,'minPrice'=>$minPrice,'maxPrice'=>$maxPrice,'specFilters'=>$specFilters,'specOptions'=>$specOptions,'suggestions'=>$products ? [] : $model->popular(6),'names'=>$names,'didYouMean'=>$didYouMean]);
     }
     /** LS-24 C1: the price card of a model as a PNG (1200 x 630). Only for a model whose page shows a price, drawn from the same stored snapshot, cached per snapshot. */
     public function card(string $slug): void {

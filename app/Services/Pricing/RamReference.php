@@ -23,6 +23,45 @@ final class RamReference
     public function __construct(private PDO $db) {}
 
     /**
+     * The reference prices of many products at once, for the lists. One query for the products and one for their listings.
+     * @param list<int> $productIds
+     * @return array<int,array{median:float,spec:string,rows:int}> only RAM products with a stick count whose spec has enough listings
+     */
+    public function forList(array $productIds): array
+    {
+        $wanted = array_flip(array_map('intval', $productIds));
+        if (!self::enabled() || $wanted === []) { return []; }
+        $classOf = []; $spec = []; $needed = [];
+        foreach ($this->db->query("SELECT p.id, p.memory_type, p.memory_speed_mhz, p.capacity_gb, p.kit_modules, p.form_factor FROM products p
+            JOIN product_categories c ON c.id = p.category_id AND c.slug = 'ram'
+            WHERE p.is_active = 1 AND p.kit_modules IS NOT NULL AND p.memory_type IS NOT NULL AND p.memory_speed_mhz IS NOT NULL AND p.capacity_gb IS NOT NULL")->fetchAll(PDO::FETCH_ASSOC) as $p) {
+            $facts = ['memory_type' => (string) $p['memory_type'], 'memory_speed_mhz' => (int) $p['memory_speed_mhz'], 'capacity_gb' => (int) $p['capacity_gb'], 'kit_modules' => (int) $p['kit_modules'], 'form_factor' => (string) $p['form_factor']];
+            $label = (string) preg_replace('/^RAM /', '', RamFormat::name('Generic', '', $facts));
+            $classOf[(int) $p['id']] = $label;
+            if (isset($wanted[(int) $p['id']])) { $needed[$label] = true; }
+        }
+        $ids = array_keys(array_filter($classOf, static fn(string $label): bool => isset($needed[$label])));
+        if ($ids === []) { return []; }
+        $rows = $this->db->prepare(CohortRules::selectSql() . ' WHERE o.product_id IN (' . implode(',', array_fill(0, count($ids), '?')) . ') ORDER BY o.id');
+        $rows->execute($ids);
+        $prices = []; $seen = [];
+        foreach ($rows->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $id = (int) $row['observation_id'];
+            if (isset($seen[$id]) || CohortRules::exclusionReason($row, 'asking', true) !== null) { continue; }
+            $seen[$id] = true;
+            $prices[$classOf[(int) $row['product_id']]][] = (float) $row['calculation_price'];
+        }
+        foreach ($prices as $label => $list) {
+            if (count($list) < PublicSnapshot::MIN_SAMPLE) { continue; }
+            sort($list);
+            $spec[$label] = ['median' => PriceSnapshotService::percentile($list, 0.50), 'spec' => $label, 'rows' => count($list)];
+        }
+        $out = [];
+        foreach (array_keys($wanted) as $id) { if (isset($classOf[$id], $spec[$classOf[$id]])) { $out[$id] = $spec[$classOf[$id]]; } }
+        return $out;
+    }
+
+    /**
      * @return array{kit_not_stated:bool,all_models_page:bool,spec:string,own_rows:int,rows:int,models:int,q1:?float,median:?float,q3:?float,newest:?string}|null
      *         null when the switch is off or the product is not RAM
      */

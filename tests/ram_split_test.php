@@ -94,7 +94,15 @@ try {
     ok_rs(str_contains($html, 'id="ram-reference"') && str_contains($html, 'ราคาอ้างอิง ฿2,100') && str_contains($html, 'ไม่ใช่ราคาของรุ่นนี้') && str_contains($html, 'DDR4-3733 16GB (2x8GB)'), 'the thin model page shows a labelled reference price');
     ok_rs(!str_contains($page($lpx), 'id="ram-reference"'), 'a model with its own price shows no reference');
 
+    // the lists: a model without its own price carries the labelled reference, a priced model keeps its own
+    $list = $ref->forList([$id($rs), $id($kit), $class16]);
+    ok_rs(($list[$id($rs)]['median'] ?? 0.0) === 2100.0 && ($list[$id($kit)]['rows'] ?? 0) === 7 && !isset($list[$class16]), 'list references: ' . json_encode($list));
+    $index = static function (): string { $_SERVER['REQUEST_METHOD'] = 'GET'; $_SERVER['REQUEST_URI'] = '/price'; $_GET = ['q' => '3733']; ob_start(); (new PriceController())->index(); return (string) ob_get_clean(); };
+    $listed = $index();
+    ok_rs(str_contains($listed, 'data-ram-reference') && str_contains($listed, 'อ้างอิง ฿2,100'), 'the search list labels the reference');
+
     $config['ram_series_pricing'] = ['enabled' => false];
+    ok_rs(!str_contains($index(), 'data-ram-reference') && $ref->forList([$id($rs)]) === [], 'switch off: the list is as before');
     ok_rs((new RamReference($db))->forProduct($id($rs)) === null && !str_contains($page($rs), 'id="ram-reference"'), 'switch off: pages are as before');
     $back = $split->revert($done['undo']);
     ok_rs($back['moved'] === $done['moved'] && $count($class32) === 1 && $count($class16) === 7 && (int) $db->query("SELECT is_active FROM products WHERE slug='$lpx'")->fetchColumn() === 0, 'revert puts every row back and hides the new products');
