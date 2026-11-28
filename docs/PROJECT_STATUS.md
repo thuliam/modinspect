@@ -4,10 +4,10 @@
 
 | Item | State |
 |---|---|
-| Live site | https://modinspect.thuliamdev.com, released by the manual FTPS workflow from `main`. Last release: PR 27 (LS-90), 2026-11-28 |
+| Live site | https://modinspect.thuliamdev.com, released by the manual FTPS workflow from `main`. Last release recorded here: PR 30 (LS-91 part 1), 2026-11-28 |
 | Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 044 applied and recorded |
-| Prices | 51 public used-asking prices, all from one platform. 309 listings wait for review |
-| Optional modules | Seller listings and marketplace pages, seller check, community reports, forum, push, two-step sign-in, legal pages, seller price helper: off. Member sign-in has no OAuth keys |
+| Prices | 51 public used-asking prices, all from one platform. 426 listings wait for review. 19 listings were approved by rule `rule-v1` (not by a person) on 2026-11-28 |
+| Optional modules | Seller listings and marketplace pages, seller check, community reports, forum, push, two-step sign-in, legal pages, seller price helper: off. Member sign-in has no OAuth keys (opening steps: `docs/MARKET_OPENING_GUIDE_TH.md`) |
 | Open owner items | `docs/OWNER_TODO_TH.md` |
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
@@ -1252,3 +1252,22 @@ PR 16 and 17 merged to main (17 allows the reviewed select2 LICENSE.md by exact 
 - T8: `cli/rule_approve.php` (`rule-v1`, at most 150 rows, on the owner's order only). A rule approval has no reviewer, its own reason code and audit action, is labelled in the queue, is not counted as a human decision in calibration, and a run can be withdrawn.
 - Test files added: `row_signals_test`, `capture_rule_test`.
 - Release and live data results: see the release record below.
+
+## LS-91 part 1 release and live data, 2026-11-28 (owner: "เริ่มตาม prompt")
+- PR 30 merged after CI passed on PHP 8.1, 8.3 and 8.4 (the first CI run failed: a new test put its files outside the project, which the importer refuses on Linux; fixed in the test).
+- Deploy: plan then deploy, 557 files, 6 new sent first. The workflow smoke job passed this time (37 checks); the check from the Studio machine passed 38 of 38.
+- Collector files: 273 files, 1,526 rows. 904 already stored, 2 repeats, left out: 117 old post, 85 set or bundle, 54 flagged by the extractor (many look like a post-wide reservation deposit or a shipping "+" read as a deposit or bundle), 34 damaged, 18 same offer in one post, 12 sold or reserved, 8 new, 1 doubtful price, 155 without a known model (115 groups for the owner). 136 rows curated.
+- Shared database: backed up, rehearsed on a local copy, then 136 rows imported as pending. Public prices unchanged by the import (51, no median change).
+- Rule approval `rule-v1`, run `ls91-20261128-202157`: backed up again; the plan matched the rehearsal; 19 rows approved over 10 models that already had a price; no new first price. Largest median move 6.06% (RTX 3080, 9,900 to 10,500). Audit after: 51 replay MATCH, P0 0, P1 0. Withdrawing the run was rehearsed on the copy and restored every public price.
+- Why only 19: of the pending Facebook rows 152 carry `VARIANT_AMBIGUOUS`; other sources (141 rows) are not covered by the rule.
+- Waiting for a person: 267 pending rows would count if approved; 111 of them could give 18 models a first price (50 without an age or duplicate warning).
+- No new duplicate price history rows were created by the recalculations; 12 models have older duplicates for that day, left in place.
+- Windows task `ModInspect daily report` (12:30) created and run once with result 0; `job_runs` has its three records. It runs from the worktree `.claude/worktrees/ops-daily`; its backup check warns because that checkout holds no backup file.
+- The collector's original files were not changed. Curated files and lists are on this machine only.
+
+## LS-91 part 2 (T9-T12): ready to open, not opened
+- Sign-in is refused unless the legal pages are on and the privacy notice and buyer terms are published; the versions shown are recorded as accepted. A listing cannot be sent before the member accepted the current documents (seller terms too once published).
+- Found in the browser rehearsal and fixed: the account page asked members to accept a document without showing its text.
+- `cli/market_preflight.php` (read-only readiness report), `docs/MARKET_OPENING_GUIDE_TH.md`, `market_journey_test` (stand-in sign-in provider; no real provider was contacted).
+- Browser check on the local test database: sign-in page, refusal before acceptance, accept, send, approve, search, save, report, moderation queue.
+- No migration, no switch changed on the host, no legal text published on the shared database, no OAuth app created.
