@@ -21,7 +21,7 @@ final class DataHealthReport
     {
         $latest = "pi.id = " . \App\Services\Pricing\PublicSnapshot::idSql('pi.product_id');   // the public snapshot of the model, if it has one
 
-        $categories = $this->db->query("SELECT c.name category, COUNT(DISTINCT p.id) products,
+        $categories = $this->db->query("SELECT c.id category_id, c.slug, c.name category, COUNT(DISTINCT p.id) products,
                 COUNT(DISTINCT pi.product_id) priced,
                 COUNT(DISTINCT CASE WHEN o.verified_status = 'pending' THEN o.id END) pending,
                 COUNT(DISTINCT CASE WHEN o.verified_status = 'approved' THEN o.id END) approved

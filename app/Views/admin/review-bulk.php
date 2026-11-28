@@ -1,9 +1,10 @@
 <?php /** LS-90 T8: confirm one decision for several pending listings. Inputs: $rows (BulkReview::preview), $decision, $base. */ ?>
 <?php $label = t('review.bulk.' . $decision); ?>
-<?= mi_page_header($base, ['Market data', 'Review queue'], htmlspecialchars($label), htmlspecialchars(t('review.bulk.help')), '<a class="btn btn-outline-secondary" href="' . $base . '/admin/review-queue">' . htmlspecialchars(t('review.bulk.back')) . '</a>') ?>
+<?= mi_page_header($base, ['Market data', 'Review queue'], htmlspecialchars($label), htmlspecialchars(t('review.bulk.help')), '<a class="btn btn-outline-secondary" href="' . $base . htmlspecialchars($back_path ?? '/admin/review-queue') . '">' . htmlspecialchars(t('review.bulk.back')) . '</a>') ?>
 <form method="post" action="<?= $base ?>/admin/review-queue/bulk-apply">
     <input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>">
     <input type="hidden" name="decision" value="<?= htmlspecialchars($decision) ?>">
+    <input type="hidden" name="return_to" value="<?= htmlspecialchars($back_path ?? '/admin/review-queue') ?>">
     <div class="card mi-admin-card mi-table-card">
         <div class="table-responsive">
             <table class="table table-hover mi-admin-table mb-0">

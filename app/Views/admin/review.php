@@ -98,6 +98,7 @@ foreach($batchOptions as $batchOption){ if((string)($filters['run_id'] ?? '') ==
     <form class="card-body border-bottom js-bulk-review" method="post" action="<?= $base ?>/admin/review-queue/bulk" data-table="#review-table" data-empty="<?= htmlspecialchars(t('review.bulk.none')) ?>">
         <input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>">
         <input type="hidden" name="ids" value="">
+        <input type="hidden" name="return_to" value="<?= htmlspecialchars('/admin/review-queue' . ($_GET ? '?' . http_build_query($_GET) : '')) ?>">
         <p class="text-muted small mb-2"><?= htmlspecialchars(t('review.bulk.pick', ['n' => \App\Services\Review\BulkReview::MAX_ROWS])) ?></p>
         <button class="btn btn-sm btn-success mr-1" type="submit" name="decision" value="approved"><?= htmlspecialchars(t('review.bulk.approved')) ?></button>
         <button class="btn btn-sm btn-outline-danger mr-1" type="submit" name="decision" value="rejected"><?= htmlspecialchars(t('review.bulk.rejected')) ?></button>
@@ -105,8 +106,8 @@ foreach($batchOptions as $batchOption){ if((string)($filters['run_id'] ?? '') ==
     </form>
 <?php endif; ?>
     <div class="table-responsive">
-        <table id="review-table" class="table mi-admin-table mb-0 js-server-data-table mi-review-dt" data-source-url="<?= $base ?>/admin/review-queue/data" data-filters="#review-filters" data-page-length="25"<?= $canBulk ? ' data-bulk-form="1"' : '' ?>>
-            <thead><tr><th><?= htmlspecialchars(t('v.review_item')) ?></th></tr></thead>
+        <table id="review-table" class="table table-hover mi-admin-table mb-0 js-server-data-table" data-source-url="<?= $base ?>/admin/review-queue/data" data-filters="#review-filters" data-page-length="25"<?= $canBulk ? ' data-bulk-form="1"' : '' ?>>
+            <thead><tr><?php if ($canBulk): ?><th data-orderable="false"><input type="checkbox" class="js-select-page" aria-label="<?= htmlspecialchars(t('review.pick_page')) ?>" title="<?= htmlspecialchars(t('review.pick_page')) ?>"></th><?php endif; ?><th><?= htmlspecialchars(t('v.review_item')) ?></th><th data-orderable="false"><?= htmlspecialchars(t('v.product')) ?></th><th><?= htmlspecialchars(t('v.price')) ?></th><th data-orderable="false"><?= htmlspecialchars(t('v.provenance')) ?></th><th><?= htmlspecialchars(t('v.date')) ?></th><th data-orderable="false"><?= htmlspecialchars(t('v.action')) ?></th></tr></thead>
             <tbody></tbody>
         </table>
     </div>

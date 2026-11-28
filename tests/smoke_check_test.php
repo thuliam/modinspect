@@ -36,6 +36,25 @@ try {
     ok_sm(preg_match('/ok    every internal link answers \((\d+) checked\)/', $lo, $lm) === 1 && (int)$lm[1] >= 20, 'With --links every internal link of the key pages and the sitemap answers, and enough were found to mean something: ' . $lo);
     [$badCode, $bad] = $run("http://127.0.0.1:$port/nowhere");
     ok_sm($badCode === 1 && str_contains($bad, 'FAIL  GET /price is 200') && str_contains($bad, 'SMOKE FAIL'), 'A site where nothing lives fails with exit 1: ' . $bad);
+    // LS-91: a server error on an optional page fails the check even though every key page is fine
+    $broken = $root . '/storage/cache/smoke-500-router-' . bin2hex(random_bytes(4)) . '.php';
+    file_put_contents($broken, "<?php\nif (parse_url(\$_SERVER['REQUEST_URI'], PHP_URL_PATH) === '/account/login') { http_response_code(500); echo 'broken'; return true; }\nreturn false;\n");
+    $socket2 = stream_socket_server('tcp://127.0.0.1:0', $errno, $errstr);
+    $port2 = (int)parse_url('tcp://' . stream_socket_get_name($socket2, false), PHP_URL_PORT);
+    fclose($socket2);
+    $proc2 = proc_open([PHP_BINARY, '-S', "127.0.0.1:$port2", '-t', $root . '/public', $broken],
+        [0 => ['pipe', 'r'], 1 => ['file', sys_get_temp_dir() . '/modinspect-sm-server.log', 'a'], 2 => ['file', sys_get_temp_dir() . '/modinspect-sm-server.log', 'a']],
+        $pipes2, $root, array_merge(getenv() ?: [], ['MODINSPECT_ENV_FILE' => $env]));
+    try {
+        for ($i = 0, $ready = false; $i < 50 && !$ready; $i++) { usleep(100000); $ready = @fsockopen('127.0.0.1', $port2, $e1, $e2, 0.2) !== false; }
+        ok_sm($ready, 'Second PHP test server did not start');
+        [$code500, $out500] = $run("http://127.0.0.1:$port2");
+        ok_sm($code500 === 1 && str_contains($out500, 'FAIL  /account/login answers without a server error (got 500)'), 'A 500 on the sign-in page fails the check: ' . $out500);
+    } finally {
+        if (is_resource($proc2)) { proc_terminate($proc2); proc_close($proc2); }
+        @unlink($broken);
+    }
+    ok_sm(str_contains($out, 'ok    /account/login answers without a server error'), 'The healthy sign-in page passes: ' . $out);
     [$usage] = $run('not a url');
     ok_sm($usage === 2, 'A bad argument exits 2');
     ok_sm(!str_contains($out . $bad, 'password') && !str_contains(strtolower($out . $bad), 'cookie'), 'The script prints no credentials or cookies');

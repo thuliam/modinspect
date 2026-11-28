@@ -70,9 +70,13 @@ if ($links) {
     foreach (array_slice(array_keys($todo), 0, 400) as $u) { $c = smoke_get($u)['code']; if (!in_array($c, [200, 301, 302], true)) { $bad[] = "$c " . substr($u, strlen($base)); } }
     $check('every internal link answers (' . min(400, count($todo)) . ' checked)', $bad === [], implode(', ', array_slice($bad, 0, 8)));
 }
-// optional features: closed unless the owner opened them (a 200 here is not a failure, it only says what is on)
-foreach (['/seller-check' => 'seller check (HG-14)', '/account/login' => 'member sign-in (HG-13)'] as $p => $label) {
-    $r = smoke_get($base . $p); echo "  info  $label is " . ($r['code'] === 404 ? 'OFF' : 'reachable') . " ($p: {$r['code']})\n";
+// optional features: closed unless the owner opened them (a 200 here is not a failure, it only says what is on). LS-91: open or closed,
+// none of these may answer with a server error; a half-uploaded release once passed this check while the sign-in page answered 500.
+$labels = ['/seller-check' => 'seller check (HG-14)', '/account/login' => 'member sign-in (HG-13)'];
+foreach (['/seller-check', '/account/login', '/account', '/seller', '/listings', '/community', '/privacy', '/terms'] as $p) {
+    $r = smoke_get($base . $p);
+    $check("$p answers without a server error", $r['code'] > 0 && $r['code'] < 500, 'got ' . $r['code']);
+    if (isset($labels[$p])) { echo "  info  {$labels[$p]} is " . ($r['code'] === 404 ? 'OFF' : 'reachable') . " ($p: {$r['code']})\n"; }
 }
 // LS-90: when checks fail, say whether this checker is seeing the site at all (a host block page answers every address, even one that does not exist)
 if ($fail > 0) {

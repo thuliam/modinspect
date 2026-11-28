@@ -128,6 +128,11 @@ try {
     $asAdmin();
     $queue = j_call(fn() => (new AdminModerationController())->index());
     ok_j($queue['code'] === 200, 'the moderation page opens');
+    $ready = MarketReadiness::evaluate($db, $config, $writable);
+    ok_j($status($ready)['MODERATOR_ACCESS'] === 'pass' && $status($ready)['MODERATOR_NAMED'] === 'warn', 'an admin account counts as able to moderate: ' . json_encode($status($ready)));
+    $helper = (int)(new AuthService())->createUser('helper-' . bin2hex(random_bytes(4)) . '@example.test', 'Helper', bin2hex(random_bytes(12)) . 'Aa9', 'operator')['user_id'];
+    (new App\Services\Auth\UserCapabilities($db))->set($helper, 'content_moderator', true, $admin);
+    ok_j($status(MarketReadiness::evaluate($db, $config, $writable))['MODERATOR_NAMED'] === 'pass', 'a named moderator is seen');
     j_call(fn() => (new AdminCommunityController())->sellerListingAction(), 'POST', ['id' => (string)$mine[0]['id'], 'decision' => 'approved']);
     ok_j($listings->find($uuid)['status'] === 'approved', 'approved');
 
