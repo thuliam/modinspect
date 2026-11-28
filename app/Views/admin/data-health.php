@@ -5,10 +5,11 @@ ob_start(); ?><a class="btn btn-outline-secondary" href="<?= $base ?>/admin/pric
 <?= mi_page_header($base, ['Market Data', 'Data health'], htmlspecialchars(t('v.data_health')), htmlspecialchars(t('v.how_complete_fresh_and_well_evidence')), $dxA) ?>
 
 <div class="row mi-metric-row">
-    <div class="col-xl-3 col-md-6"><div class="card mi-metric-card gradient-primary"><span><?= htmlspecialchars(t('v.products_with_a_public_price')) ?></span><strong><?= (int) $priced ?> / <?= (int) $products ?></strong><small><?= $products > 0 ? number_format(100 * $priced / $products, 1) : '0' ?><?= htmlspecialchars(t('v.of_active_products')) ?></small></div></div>
-    <div class="col-xl-3 col-md-6"><div class="card mi-metric-card gradient-success"><span><?= htmlspecialchars(t('v.approved_observations')) ?></span><strong><?= (int) $t['approved'] ?></strong><small><?= htmlspecialchars(t('v.newest')) ?> <?= htmlspecialchars((string) ($t['newest_approved'] ?? 'none')) ?> <?= htmlspecialchars(t('v.excluded')) ?> <?= (int) $t['excluded'] ?></small></div></div>
-    <div class="col-xl-3 col-md-6"><div class="card mi-metric-card gradient-warning"><span><?= htmlspecialchars(t('v.waiting_for_review')) ?></span><strong><?= (int) $t['pending'] ?></strong><small><?= htmlspecialchars(t('v.oldest')) ?> <?= $t['oldest_pending_days'] === null ? 'none' : (int) $t['oldest_pending_days'] . ' days' ?></small></div></div>
-    <div class="col-xl-3 col-md-6"><div class="card mi-metric-card gradient-info"><span><?= htmlspecialchars(t('v.confidence_public_prices')) ?></span><strong><?= (int) $conf['low'] ?> <?= htmlspecialchars(t('v.low')) ?></strong><small><?= htmlspecialchars(t('v.medium')) ?> <?= (int) $conf['medium'] ?> <?= htmlspecialchars(t('v.high')) ?> <?= (int) $conf['high'] ?></small></div></div>
+    <div class="col-xl-3 col-md-6"><a class="card mi-metric-card gradient-primary" href="<?= $base ?>/admin/price-indices?public=1"><span><?= htmlspecialchars(t('v.products_with_a_public_price')) ?></span><strong><?= (int) $priced ?> / <?= (int) $products ?></strong><small><?= $products > 0 ? number_format(100 * $priced / $products, 1) : '0' ?><?= htmlspecialchars(t('v.of_active_products')) ?></small></a></div>
+    <div class="col-xl-3 col-md-6"><a class="card mi-metric-card gradient-success" href="<?= $base ?>/admin/price-observations?status=approved&amp;price_type=asking"><span><?= htmlspecialchars(t('v.approved_observations')) ?></span><strong><?= (int) $t['approved'] ?></strong><small><?= htmlspecialchars(t('v.newest')) ?> <?= htmlspecialchars((string) ($t['newest_approved'] ?? 'none')) ?> <?= htmlspecialchars(t('v.excluded')) ?> <?= (int) $t['excluded'] ?></small></a></div>
+    <div class="col-xl-3 col-md-6"><a class="card mi-metric-card gradient-warning" href="<?= $base ?>/admin/price-observations?status=pending&amp;price_type=asking"><span><?= htmlspecialchars(t('v.waiting_for_review')) ?></span><strong><?= (int) $t['pending'] ?></strong><small><?= htmlspecialchars(t('v.oldest')) ?> <?= $t['oldest_pending_days'] === null ? 'none' : (int) $t['oldest_pending_days'] . ' days' ?></small></a></div>
+    <?php $byConfidence = static fn(string $c): string => $base . '/admin/price-indices?public=1&amp;confidence=' . $c; ?>
+    <div class="col-xl-3 col-md-6"><div class="card mi-metric-card gradient-info"><span><?= htmlspecialchars(t('v.confidence_public_prices')) ?></span><strong><a class="text-white" href="<?= $byConfidence('low') ?>"><?= (int) $conf['low'] ?> <?= htmlspecialchars(t('v.low')) ?></a></strong><small><a class="text-white" href="<?= $byConfidence('medium') ?>"><u><?= htmlspecialchars(t('v.medium')) ?> <?= (int) $conf['medium'] ?></u></a> <a class="text-white" href="<?= $byConfidence('high') ?>"><u><?= htmlspecialchars(t('v.high')) ?> <?= (int) $conf['high'] ?></u></a></small></div></div>
 </div>
 
 <div class="card mi-admin-card mb-3">
@@ -30,14 +31,15 @@ ob_start(); ?><a class="btn btn-outline-secondary" href="<?= $base ?>/admin/pric
         <table class="table table-hover mi-admin-table mb-0">
             <thead><tr><th><?= htmlspecialchars(t('v.category')) ?></th><th class="text-right"><?= htmlspecialchars(t('v.products')) ?></th><th class="text-right"><?= htmlspecialchars(t('v.with_a_price')) ?></th><th class="text-right"><?= htmlspecialchars(t('v.coverage')) ?></th><th class="text-right"><?= htmlspecialchars(t('v.approved')) ?></th><th class="text-right"><?= htmlspecialchars(t('v.pending')) ?></th></tr></thead>
             <tbody>
-            <?php foreach ($report['categories'] as $c): ?>
+            <?php foreach ($report['categories'] as $c): $slug = rawurlencode((string) $c['slug']);
+                $rows = static fn(string $status): string => $base . '/admin/price-observations?status=' . $status . '&amp;price_type=asking&amp;category=' . $slug; ?>
                 <tr>
-                    <td><?= htmlspecialchars($c['category']) ?></td>
-                    <td class="text-right"><?= (int) $c['products'] ?></td>
-                    <td class="text-right"><?= (int) $c['priced'] ?></td>
+                    <td><a href="<?= $base ?>/admin/price-indices?category=<?= $slug ?>"><?= htmlspecialchars($c['category']) ?></a></td>
+                    <td class="text-right"><a href="<?= $base ?>/admin/products?category_id=<?= (int) $c['category_id'] ?>"><?= (int) $c['products'] ?></a></td>
+                    <td class="text-right"><a href="<?= $base ?>/admin/price-indices?public=1&amp;category=<?= $slug ?>"><?= (int) $c['priced'] ?></a></td>
                     <td class="text-right"><?= number_format($c['priced_pct'], 1) ?>%</td>
-                    <td class="text-right"><?= (int) $c['approved'] ?></td>
-                    <td class="text-right"><?= (int) $c['pending'] ?></td>
+                    <td class="text-right"><a href="<?= $rows('approved') ?>"><?= (int) $c['approved'] ?></a></td>
+                    <td class="text-right"><a href="<?= $rows('pending') ?>"><?= (int) $c['pending'] ?></a></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>

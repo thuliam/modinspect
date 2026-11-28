@@ -1281,3 +1281,16 @@ PR 16 and 17 merged to main (17 allows the reviewed select2 LICENSE.md by exact 
 - The sprint rule says to stop after such a rollback, so part 2 was **not** deployed again.
 - Found after the merge and fixed on the branch of this record: the readiness check queried a column that does not exist and hid the error, so it reported that nobody could moderate. Run read-only from the Studio machine after the fix: database tables pass, 2 accounts can moderate; address, sign-in keys, legal pages, legal documents and (on that checkout) folders fail as expected.
 - To do before the next release: make the smoke check fail on a 500 from any page it visits, and make the upload reconnect and retry.
+
+## LS-91 UI follow-up 2026-11-28 (owner asked during the sprint)
+- Data health: the metric cards and the numbers in the category table open the list they count (new filters: observation category, public prices only).
+- Observations and review queue: a checkbox per pending row with "select the whole page", then the existing confirmation page; it returns to the page it came from.
+- The review queue is an ordinary table instead of large cards.
+- Fixed: the old-post, doubtful-price, probable-duplicate and rule-approval labels of LS-91 were computed but not drawn in the queue list.
+- A ticked row uses the theme's surface colour; the library's solid blue made the text unreadable.
+- Checked on a local copy of the database in a browser and by `admin_drilldown_test`. No migration.
+
+## LS-91 deploy fix, 2026-11-28 (owner: "แก้ตัวอัปแล้วขึ้น")
+- The upload retries a dropped or timed-out FTP connection on a new connection (5 attempts per file); a refusal from the host stays final. Job limit 50 minutes.
+- `cli/smoke_check.php` fails when an optional page (sign-in, account, seller, listings, community, privacy, terms, seller check) answers with a server error. The live site on `7e04184` passed 46 of 46 with it.
+- `ftps_upload_retry_test` runs the workflow's own script against a stand-in FTP library; it needs python3, so it runs on CI and is skipped on the Studio machine.
