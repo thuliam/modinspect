@@ -95,6 +95,9 @@ try {
     $addSpec = $db->prepare("INSERT INTO product_reference_specs (product_id, spec_key, spec_value, source_url, date_checked, review_status) VALUES (:p, :k, :v, :u, CURDATE(), 'official_checked')");
     $addSpec->execute(['p' => $cpu['id'], 'k' => 'memory_support', 'v' => 'DDR4', 'u' => $marker]);
     $addSpec->execute(['p' => $ram, 'k' => 'memory_type', 'v' => 'DDR5', 'u' => $marker]);
+    // the stored column is the fact the system uses (a reference spec only fills what it lacks), so the kit says DDR5 there too; put back afterwards
+    $ramColumn = [$ram, $db->query("SELECT memory_type FROM products WHERE id = $ram")->fetchColumn()];
+    $db->prepare("UPDATE products SET memory_type = 'DDR5' WHERE id = ?")->execute([$ram]);
     $mem = json_decode($req("$b/build/preview", $jar, ['_token' => $token, 'budget' => '25000', 'parts' => ['cpu' => (string)$cpu['id'], 'ram' => (string)$ram]])['body'], true);
     ok_bh($mem['blocked'] === true && str_contains($mem['summary_html'], 'DDR5'), 'DDR5 RAM with a DDR4-only CPU is blocked in the preview even with no motherboard chosen');
     $rowsBefore = $rows();
@@ -102,6 +105,7 @@ try {
     ok_bh($save['code'] === 200 && $rows() === $rowsBefore, 'The server refuses to save it: the guard that mirrors the preview runs at save time (no redirect, no row)');
 } finally {
     if (isset($marker)) { $db->prepare('DELETE FROM product_reference_specs WHERE source_url = :u')->execute(['u' => $marker]); }
+    if (isset($ramColumn)) { $db->prepare('UPDATE products SET memory_type = ? WHERE id = ?')->execute([$ramColumn[1] === false ? null : $ramColumn[1], $ramColumn[0]]); }
     if ($savedUuid !== null) {
         $id = $db->prepare('SELECT id FROM spec_builds WHERE uuid = :u'); $id->execute(['u' => $savedUuid]);
         if ($bid = $id->fetchColumn()) { $db->prepare('DELETE FROM spec_build_items WHERE spec_build_id = :i')->execute(['i' => $bid]); $db->prepare('DELETE FROM spec_builds WHERE id = :i')->execute(['i' => $bid]); }

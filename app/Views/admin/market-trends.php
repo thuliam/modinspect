@@ -27,7 +27,7 @@
                             <td class="text-right"><?= $x['change_pct'] === null ? '<span class="badge badge-secondary">' . htmlspecialchars(t('misc.one_month')) . '</span>' : '<span class="badge ' . ($x['change_pct'] >= 0 ? 'badge-warning' : 'badge-success') . '">' . ($x['change_pct'] >= 0 ? '+' : '') . number_format((float) $x['change_pct'], 1) . '%</span>' ?></td>
                         </tr>
                     <?php endforeach; ?>
-                    <?php if (!$report['trends']): ?><tr><td colspan="6" class="text-muted">No trend yet. Run <code>php cli/price_trend_build.php</code> after approving observations.</td></tr><?php endif; ?>
+                    <?php if (!$report['trends']): ?><tr><td colspan="6" class="text-muted"><?= htmlspecialchars(t('misc.no_trend')) ?></td></tr><?php endif; ?>
                     </tbody>
                 </table>
             </div>
@@ -46,7 +46,7 @@
                     <?php $repost = []; foreach (($dup['provinces'] ?? []) as $dp) { $repost[$dp['province']] = $dp['repost_rate']; } foreach (array_slice($report['locations'], 0, 40) as $l): ?>
                         <tr><td><?= htmlspecialchars($l['province']) ?></td><td><?= htmlspecialchars((string) $l['category']) ?></td><td class="text-right"><?= (int) $l['n'] ?></td><td class="text-right"><?= $l['median'] === null ? '<span class="text-muted">needs 3+</span>' : '฿' . number_format((float) $l['median']) ?></td><td class="text-right"><?php $rr = $repost[$l['province']] ?? null; echo $rr === null ? '-' : '<span class="badge ' . ($rr >= 0.5 ? 'badge-warning' : 'badge-secondary') . '">' . number_format($rr * 100) . '%</span>'; ?></td></tr>
                     <?php endforeach; ?>
-                    <?php if (!$report['locations']): ?><tr><td colspan="5" class="text-muted">No location log yet. Import with <code>php cli/location_log_import.php --file=...</code>.</td></tr><?php endif; ?>
+                    <?php if (!$report['locations']): ?><tr><td colspan="5" class="text-muted"><?= htmlspecialchars(t('misc.no_location')) ?><details class="mt-1"><summary><?= htmlspecialchars(t('misc.admin_command')) ?></summary><code>php cli/location_log_import.php --file=...</code></details></td></tr><?php endif; ?>
                     </tbody>
                 </table>
             </div>

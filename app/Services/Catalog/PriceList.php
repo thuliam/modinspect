@@ -12,6 +12,35 @@ final class PriceList
 {
     public const SORTS = ['' => 'แนะนำ', 'price_asc' => 'ราคาต่ำไปสูง', 'price_desc' => 'ราคาสูงไปต่ำ', 'samples' => 'ตัวอย่างมากสุด', 'name' => 'ชื่อ A–Z'];
 
+    /** LS-93 A1: models on one page of the index; the page shows categories in this order */
+    public const PER_PAGE = 24;
+    public const CATEGORY_ORDER = ['cpu', 'gpu', 'motherboard', 'ram', 'storage', 'psu', 'case', 'cooling'];
+
+    /**
+     * One page of the index, in the order the page shows it: category by category, priced models first inside a category, the given order otherwise.
+     * The category totals come from the whole list, so a headline never counts only the models of the page. An out-of-range page becomes the nearest real one.
+     * @param list<array> $products
+     * @return array{items:list<array>,page:int,pages:int,total:int,priced:int,groups:array<string,array{all:int,priced:int}>}
+     */
+    public static function paginate(array $products, int $page, int $perPage = self::PER_PAGE): array
+    {
+        $rows = []; $groups = []; $priced = 0;
+        foreach (array_values($products) as $i => $p) {
+            $name = trim((string)($p['category_name'] ?? ''));
+            $rank = array_search(strtolower($name), self::CATEGORY_ORDER, true);
+            $has = self::isPriced($p);
+            $groups[$name] ??= ['all' => 0, 'priced' => 0];
+            $groups[$name]['all']++;
+            if ($has) { $groups[$name]['priced']++; $priced++; }
+            $rows[] = [[$rank === false ? 99 : $rank, $name, $has ? 0 : 1, $i], $p];
+        }
+        usort($rows, static fn(array $a, array $b): int => $a[0] <=> $b[0]);
+        $pages = max(1, (int)ceil(count($rows) / max(1, $perPage)));
+        $page = min(max(1, $page), $pages);
+        $items = array_map(static fn(array $r): array => $r[1], array_slice($rows, ($page - 1) * max(1, $perPage), max(1, $perPage)));
+        return ['items' => $items, 'page' => $page, 'pages' => $pages, 'total' => count($rows), 'priced' => $priced, 'groups' => $groups];
+    }
+
     public static function isPriced(array $p): bool
     {
         return !empty($p['median']) && (int)($p['valid_sample_size'] ?? 0) > 0 && (int)($p['accepted_observation_count'] ?? 0) > 0;

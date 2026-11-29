@@ -26,6 +26,9 @@ jQuery(function ($) {
     };
     window.miSelectInit(document);
 
+    /* A <label> passes a click on to its control. For an enhanced select that is the hidden native one, so its own list opened over Select2. */
+    $(document).on('click', 'label', function (e) { if ($(this.control).hasClass('select2-hidden-accessible')) { e.preventDefault(); } });
+
     /* LS-16 / LS-21: a sort or filter control marked data-autosubmit applies at once (the form still has a submit button when scripts are off).
        Here, not in site.js, so it works in Admin too. */
     $('[data-autosubmit]').on('change', function () { this.form.submit(); });

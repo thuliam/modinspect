@@ -525,8 +525,8 @@ body.mi-admin-body {
     border-radius: 6px;
     display: grid;
     gap: 14px;
-    grid-template-columns: repeat(6, minmax(120px, 1fr)) auto;
-    margin-bottom: 18px;
+    grid-template-columns: repeat(3, minmax(120px, 1fr)) auto;
+    margin-bottom: 12px;
     padding: 16px;
 }
 
@@ -557,6 +557,9 @@ body.mi-admin-body {
     padding: 8px 10px;
     width: 100%;
 }
+
+.review-filter-more { grid-column: 1 / -1; }
+.review-filter-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
 
 .review-filter-actions {
     align-items: end;
@@ -1100,3 +1103,9 @@ summary:focus-visible {
         flex-direction: column;
     }
 }
+
+/* LS-93 B: the place in the queue and the decision stay at the foot of the screen */
+.mi-review-bar { position: fixed; left: 252px; right: 0; bottom: 0; z-index: 1020; margin: 0; border-radius: 0; box-shadow: 0 -4px 16px rgba(0, 0, 0, .12); }
+.mi-sidebar-collapsed .mi-review-bar { left: 60px; }
+.dx-content:has(.mi-review-bar) { padding-bottom: 96px; }
+@media (max-width: 991.98px) { .mi-review-bar, .mi-sidebar-collapsed .mi-review-bar { left: 0; } .dx-content:has(.mi-review-bar) { padding-bottom: 180px; } }

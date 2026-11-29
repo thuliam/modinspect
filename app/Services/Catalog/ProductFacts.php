@@ -25,6 +25,12 @@ final class ProductFacts
         'kit_modules' => ['จำนวนแท่งในชุด', 'modules_in_kit', ' แท่ง'],
         'interface_type' => ['ช่องต่อ', 'interface', ''], 'media_type' => ['ชนิดไดรฟ์', 'media_type', ''], // LS-74 (storage)
         'power_watt' => ['กำลังไฟ', 'psu_capacity_watt', ' W'], 'efficiency_rating' => ['มาตรฐานประสิทธิภาพ', 'efficiency_rating', ''], 'modular_type' => ['ชนิดสาย', 'modular_type', ''], // LS-74 (PSU)
+        // migration 045: spec columns of the Admin product window
+        'cpu_cores' => ['จำนวนคอร์', 'cores', ''], 'cpu_threads' => ['จำนวนเธรด', 'threads', ''], 'base_ghz' => ['ความเร็วพื้นฐาน', 'base_ghz', ' GHz'], 'boost_ghz' => ['ความเร็วบูสต์สูงสุด', 'boost_ghz', ' GHz'],
+        'vram_gb' => ['VRAM', 'vram_gb', ' GB'], 'vram_type' => ['ชนิด VRAM', 'vram_type', ''], 'ram_slots' => ['จำนวนช่องแรม', 'memory_slots', ''], 'max_memory_gb' => ['หน่วยความจำสูงสุด', 'max_memory_gb', ' GB'], 'm2_slots' => ['ช่อง M.2', 'm2_slots', ''],
+        'cas_latency' => ['CAS Latency', 'cas_latency', ''], 'memory_voltage' => ['แรงดันไฟแรม', 'memory_voltage', ' V'], 'pcie_gen' => ['PCIe รุ่น', 'pcie_gen', '.0'], 'read_mbps' => ['ความเร็วอ่านสูงสุด', 'read_mbps', ' MB/s'], 'write_mbps' => ['ความเร็วเขียนสูงสุด', 'write_mbps', ' MB/s'],
+        'max_gpu_length_mm' => ['การ์ดจอยาวสุดที่ใส่ได้', 'max_gpu_length_mm', ' mm'], 'max_cooler_height_mm' => ['ซิงก์ CPU สูงสุดที่ใส่ได้', 'max_cpu_cooler_height_mm', ' mm'], 'cooler_type' => ['ชนิดการระบายความร้อน', 'cooler_type', ''], 'cooler_height_mm' => ['ความสูงซิงก์', 'cooler_height_mm', ' mm'], 'radiator_mm' => ['ขนาดหม้อน้ำ', 'radiator_mm', ' mm'],
+        'has_igpu' => ['กราฟิกในตัว', 'has_igpu', ''], 'has_wifi' => ['Wi-Fi บนบอร์ด', 'has_wifi', ''], 'has_rgb' => ['ไฟ RGB', 'has_rgb', ''],
     ];
     /** manufacturer spec key => [label, unit shown after the value] */
     private const REFERENCE = [
@@ -86,6 +92,7 @@ final class ProductFacts
         }
         foreach (self::CATALOG as $col => [$label, $key, $unit]) {
             $v = trim((string)($product[$col] ?? ''));
+            if (str_starts_with($col, 'has_') && $v !== '') { $v = $v === '1' ? 'มี' : 'ไม่มี'; }
             if ($v === '' || $v === '0') { continue; }
             $rows[$key] = ['label' => $label, 'value' => $v . $unit, 'source' => null, 'checked' => null, 'note' => null];
         }

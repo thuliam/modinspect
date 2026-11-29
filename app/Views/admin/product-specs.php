@@ -2,32 +2,28 @@
 /** LS-89 BE-5: @var array $product  @var list<array> $specs  @var bool $ready  @var bool $canManage */
 $token = htmlspecialchars(\App\Core\Csrf::token());
 ob_start(); ?><a class="btn btn-outline-secondary" href="<?= $base ?>/admin/products"><i class="fas fa-arrow-left mr-2"></i><?= htmlspecialchars(t('md.back_to_products')) ?></a>
-<a class="btn btn-outline-primary" href="<?= $base ?>/admin/products/<?= (int)$product['id'] ?>/pictures"><?= htmlspecialchars(t('md.pictures')) ?></a><?php $actions = ob_get_clean(); ?>
+<a class="btn btn-outline-primary" href="<?= $base ?>/admin/products/<?= (int)$product['id'] ?>/pictures"><?= htmlspecialchars(t('md.pictures')) ?></a><?php if ($ready && $canManage): ?> <?= mi_modal_button('spec-modal', htmlspecialchars(t('md.spec_add')), 'btn btn-primary ml-2') ?><?php endif; $actions = ob_get_clean(); ?>
 <?= mi_page_header($base, ['Catalog', 'Product specs'], htmlspecialchars((string)$product['full_name']), htmlspecialchars(t('md.specs_intro')), $actions) ?>
 
 <?php if (!$ready): ?>
     <div class="alert alert-warning"><?= htmlspecialchars(t('md.err.TABLE_MISSING')) ?></div>
 <?php else: ?>
 <?php if ($canManage): ?>
-<form class="card mi-admin-card mb-3" method="post" action="<?= $base ?>/admin/products/specs/action" autocomplete="off">
+<?= mi_modal_open('spec-modal', htmlspecialchars(t('md.spec_form')), 'action="' . $base . '/admin/products/specs/action" autocomplete="off"') ?>
     <input type="hidden" name="_token" value="<?= $token ?>"><input type="hidden" name="action" value="save"><input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
-    <div class="card-header"><h2><?= htmlspecialchars(t('md.spec_form')) ?></h2></div>
-    <div class="card-body">
         <div class="form-row">
-            <div class="form-group col-md-3"><label><?= htmlspecialchars(t('md.spec_key')) ?><input class="form-control" name="spec_key" list="spec-keys" pattern="[a-z][a-z0-9_]{1,59}" required></label>
+            <div class="form-group col-md-6"><label><?= htmlspecialchars(t('md.spec_key')) ?><?= mi_req() ?><input<?= mi_eg('vram_gb') ?> class="form-control" name="spec_key" list="spec-keys" pattern="[a-z][a-z0-9_]{1,59}" required></label>
                 <datalist id="spec-keys"><?php foreach ($specs as $s): ?><option value="<?= htmlspecialchars((string)$s['spec_key']) ?>"></option><?php endforeach; ?></datalist></div>
-            <div class="form-group col-md-3"><label><?= htmlspecialchars(t('md.spec_value')) ?><input class="form-control" name="spec_value" maxlength="120" required></label></div>
-            <div class="form-group col-md-2"><label><?= htmlspecialchars(t('md.unit')) ?><input class="form-control" name="unit" maxlength="12"></label></div>
-            <div class="form-group col-md-4"><label><?= htmlspecialchars(t('md.source_url')) ?><input class="form-control" type="url" name="source_url" maxlength="500" placeholder="https://" required></label></div>
+            <div class="form-group col-md-6"><label><?= htmlspecialchars(t('md.spec_value')) ?><?= mi_req() ?><input<?= mi_eg('12') ?> class="form-control" name="spec_value" maxlength="120" required></label></div>
+            <div class="form-group col-md-4"><label><?= htmlspecialchars(t('md.unit')) ?><input<?= mi_eg('GB') ?> class="form-control" name="unit" maxlength="12"></label></div>
+            <div class="form-group col-md-8"><label><?= htmlspecialchars(t('md.source_url')) ?><?= mi_req() ?><input<?= mi_eg('https://maker.example.com/specs') ?> class="form-control" type="url" name="source_url" maxlength="500" required></label></div>
         </div>
-        <div class="form-row align-items-end">
-            <div class="form-group col-md-2"><label><?= htmlspecialchars(t('md.date_checked')) ?><input class="form-control" type="date" name="date_checked" value="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d') ?>" required></label></div>
-            <div class="form-group col-md-3"><label><?= htmlspecialchars(t('md.review_status')) ?><select class="form-control" name="review_status"><?php foreach (\App\Services\Catalog\SpecImport::STATUSES as $status): ?><option value="<?= $status ?>"<?= $status === 'needs_variant_review' ? ' selected' : '' ?>><?= htmlspecialchars(t('md.status.' . $status)) ?></option><?php endforeach; ?></select></label></div>
-            <div class="form-group col-md-5"><label><?= htmlspecialchars(t('md.note')) ?><input class="form-control" name="review_note" maxlength="500"></label></div>
-            <div class="form-group col-md-2"><button class="btn btn-primary btn-block" type="submit"><?= htmlspecialchars(t('md.save')) ?></button></div>
+        <div class="form-row">
+            <div class="form-group col-md-5"><label><?= htmlspecialchars(t('md.date_checked')) ?><?= mi_req() ?><input class="form-control" type="date" name="date_checked" value="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d') ?>" required></label></div>
+            <div class="form-group col-md-7"><label><?= htmlspecialchars(t('md.review_status')) ?><select class="form-control" name="review_status"><?php foreach (\App\Services\Catalog\SpecImport::STATUSES as $status): ?><option value="<?= $status ?>"<?= $status === 'needs_variant_review' ? ' selected' : '' ?>><?= htmlspecialchars(t('md.status.' . $status)) ?></option><?php endforeach; ?></select></label></div>
+            <div class="form-group col-md-12"><label><?= htmlspecialchars(t('md.note')) ?><input<?= mi_eg(t('ph.note')) ?> class="form-control" name="review_note" maxlength="500"></label></div>
         </div>
-    </div>
-</form>
+<?= mi_modal_close('<button class="btn btn-primary" type="submit">' . htmlspecialchars(t('md.save')) . '</button>') ?>
 <?php endif; ?>
 
 <div class="card mi-admin-card mi-table-card">

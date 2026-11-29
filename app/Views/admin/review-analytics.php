@@ -6,7 +6,7 @@
     <div class="card-body">
         <div class="form-row align-items-end">
             <div class="form-group col-md-2"><label><?= htmlspecialchars(t('v.category')) ?><select class="form-control" name="category"><option value=""><?= htmlspecialchars(t('v.all')) ?></option><?php foreach(['cpu'=>'CPU','gpu'=>'GPU','ram'=>'RAM','storage'=>'Storage'] as $v=>$l): ?><option value="<?= $v ?>" <?= ($filters['category'] ?? '')===$v ? 'selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select></label></div>
-            <div class="form-group col-md-2"><label><?= htmlspecialchars(t('v.lane')) ?><select class="form-control" name="lane"><option value=""><?= htmlspecialchars(t('v.all')) ?></option><?php foreach(['green','amber','red'] as $lane): ?><option value="<?= $lane ?>" <?= ($filters['lane'] ?? '')===$lane ? 'selected' : '' ?>><?= strtoupper($lane) ?></option><?php endforeach; ?></select></label></div>
+            <div class="form-group col-md-2"><label><?= htmlspecialchars(t('v.lane')) ?><select class="form-control" name="lane"><option value=""><?= htmlspecialchars(t('v.all')) ?></option><?php foreach(['green','amber','red'] as $lane): ?><option value="<?= $lane ?>" <?= ($filters['lane'] ?? '')===$lane ? 'selected' : '' ?>><?= htmlspecialchars(\App\Core\Lang::status($lane)) ?></option><?php endforeach; ?></select></label></div>
             <div class="form-group col-md-2"><label><?= htmlspecialchars(t('v.outcome')) ?><select class="form-control" name="outcome"><option value=""><?= htmlspecialchars(t('v.all')) ?></option><?php foreach(['pending','approved','rejected','excluded'] as $outcome): ?><option value="<?= $outcome ?>" <?= ($filters['outcome'] ?? '')===$outcome ? 'selected' : '' ?>><?= htmlspecialchars($outcome) ?></option><?php endforeach; ?></select></label></div>
             <div class="form-group col-md-2"><label><?= htmlspecialchars(t('v.from')) ?><input class="form-control" type="date" name="from" value="<?= htmlspecialchars((string)($filters['from'] ?? '')) ?>"></label></div>
             <div class="form-group col-md-2"><label><?= htmlspecialchars(t('v.xe12167aa')) ?><input class="form-control" type="date" name="to" value="<?= htmlspecialchars((string)($filters['to'] ?? '')) ?>"></label></div>
@@ -29,12 +29,12 @@
 <div class="row">
     <div class="col-xl-6">
         <div class="card mi-admin-card mb-3"><div class="card-header"><h2><?= htmlspecialchars(t('v.lane_outcomes')) ?></h2></div><div class="card-body mi-status-list">
-            <?php foreach($report['lanes'] as $lane=>$row): ?><div><span><span class="lane-badge lane-<?= htmlspecialchars($lane) ?>"><?= strtoupper(htmlspecialchars($lane)) ?></span></span><strong><?= (int)$row['total'] ?></strong><small>A <?= (int)$row['approved'] ?> / R <?= (int)$row['rejected'] ?> / X <?= (int)$row['excluded'] ?> / C <?= (int)$row['corrected'] ?></small></div><?php endforeach; ?>
+            <?php foreach($report['lanes'] as $lane=>$row): ?><div><span><span class="lane-badge lane-<?= htmlspecialchars($lane) ?>"><?= htmlspecialchars(\App\Core\Lang::status((string)$lane)) ?></span></span><strong><?= (int)$row['total'] ?></strong><small><?= htmlspecialchars(t('review.counts', ['a' => (int)$row['approved'], 'r' => (int)$row['rejected'], 'x' => (int)$row['excluded'], 'c' => (int)$row['corrected']])) ?></small></div><?php endforeach; ?>
         </div></div>
     </div>
     <div class="col-xl-6">
         <div class="card mi-admin-card mb-3"><div class="card-header"><h2><?= htmlspecialchars(t('v.source_quality')) ?></h2></div><div class="card-body mi-status-list">
-            <?php foreach(array_slice($report['source_quality'],0,8) as $source): ?><div><span><?= htmlspecialchars((string)$source['source_name']) ?><small><?= htmlspecialchars(strtoupper((string)$source['dataset_type'])) ?></small></span><strong><?= $source['valid_observation_yield']===null ? '-' : number_format((float)$source['valid_observation_yield'],1).'%' ?></strong><small><?= htmlspecialchars(t('v.reviewed')) ?> <?= (int)$source['reviewed'] ?></small></div><?php endforeach; ?>
+            <?php foreach(array_slice($report['source_quality'],0,8) as $source): ?><div><span><?= htmlspecialchars((string)$source['source_name']) ?><small><?= htmlspecialchars(\App\Core\Lang::status((string)$source['dataset_type'])) ?></small></span><strong><?= $source['valid_observation_yield']===null ? '-' : number_format((float)$source['valid_observation_yield'],1).'%' ?></strong><small><?= htmlspecialchars(t('v.reviewed')) ?> <?= (int)$source['reviewed'] ?></small></div><?php endforeach; ?>
             <?php if(!$report['source_quality']): ?><div class="empty"><?= htmlspecialchars(t('v.no_source_quality_data_yet')) ?></div><?php endif; ?>
         </div></div>
     </div>

@@ -7,7 +7,7 @@
 $token = htmlspecialchars(\App\Core\Csrf::token());
 $badge = ['draft' => 'badge-warning', 'published' => 'badge-success', 'retired' => 'badge-secondary'];
 ?>
-<?= mi_page_header($base, [htmlspecialchars(t('pr.crumb_members')), htmlspecialchars(t('ld.crumb'))], htmlspecialchars(t('ld.title')), htmlspecialchars(t('ld.desc')), '') ?>
+<?= mi_page_header($base, [htmlspecialchars(t('pr.crumb_members')), htmlspecialchars(t('ld.crumb'))], htmlspecialchars(t('ld.title')), htmlspecialchars(t('ld.desc')), $ready ? mi_modal_button('legal-add-modal', htmlspecialchars(t('ld.add'))) : '') ?>
 <?php if (!$ready): ?>
     <div class="alert alert-warning"><?= htmlspecialchars(t('common.not_ready_pre')) ?> <code>php cli/migrate.php database/migrations/032_member_identity_trust.sql</code> <?= htmlspecialchars(t('common.not_ready_post')) ?></div>
 <?php else: ?>
@@ -42,17 +42,14 @@ $badge = ['draft' => 'badge-warning', 'published' => 'badge-success', 'retired' 
             </tbody>
         </table></div>
     </div>
-    <div class="card mi-admin-card"><div class="card-header"><h2><?= htmlspecialchars(t('ld.add')) ?></h2></div><div class="card-body">
-        <form method="post" action="<?= $base ?>/admin/legal-documents/create">
+    <?= mi_modal_open('legal-add-modal', htmlspecialchars(t('ld.add')), 'action="' . $base . '/admin/legal-documents/create"') ?>
             <input type="hidden" name="_token" value="<?= $token ?>">
             <div class="form-row">
                 <div class="form-group col-md-4"><label for="ld-type"><?= htmlspecialchars(t('ld.f.type')) ?></label>
                     <select class="form-control" id="ld-type" name="doc_type"><?php foreach ($types as $tp): ?><option value="<?= htmlspecialchars($tp) ?>"><?= htmlspecialchars($tp) ?></option><?php endforeach; ?></select></div>
-                <div class="form-group col-md-2"><label for="ld-version"><?= htmlspecialchars(t('ld.f.version')) ?></label><input class="form-control" id="ld-version" name="version" maxlength="20" required></div>
-                <div class="form-group col-md-6"><label for="ld-title"><?= htmlspecialchars(t('ld.f.title')) ?></label><input class="form-control" id="ld-title" name="title" maxlength="160" required></div>
+                <div class="form-group col-md-2"><label for="ld-version"><?= htmlspecialchars(t('ld.f.version')) ?><?= mi_req() ?></label><input<?= mi_eg('1.0') ?> class="form-control" id="ld-version" name="version" maxlength="20" required></div>
+                <div class="form-group col-md-6"><label for="ld-title"><?= htmlspecialchars(t('ld.f.title')) ?><?= mi_req() ?></label><input<?= mi_eg(t('ph.legal_title')) ?> class="form-control" id="ld-title" name="title" maxlength="160" required></div>
             </div>
-            <div class="form-group"><label for="ld-body"><?= htmlspecialchars(t('ld.f.body')) ?></label><textarea class="form-control" id="ld-body" name="body" rows="8" required></textarea></div>
-            <button class="btn btn-primary" type="submit"><?= htmlspecialchars(t('ld.save')) ?></button>
-        </form>
-    </div></div>
+            <div class="form-group"><label for="ld-body"><?= htmlspecialchars(t('ld.f.body')) ?><?= mi_req() ?></label><textarea<?= mi_eg(t('ph.legal_body')) ?> class="form-control" id="ld-body" name="body" rows="8" required></textarea></div>
+    <?= mi_modal_close('<button class="btn btn-primary" type="submit">' . htmlspecialchars(t('ld.save')) . '</button>') ?>
 <?php endif; ?>

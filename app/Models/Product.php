@@ -199,7 +199,15 @@ final class Product
             $rows = $this->db->query("SELECT product_id, spec_key, spec_value FROM product_reference_specs WHERE spec_key IN ('socket','memory_type','form_factor','vram_gb','capacity_gb','speed_mhz','interface','psu_capacity_watt','cooler_type')")->fetchAll();
         } catch (\PDOException $e) { return []; }
         $map = []; foreach ($rows as $r) { $map[(int)$r['product_id']][(string)$r['spec_key']] = (string)$r['spec_value']; }
-        return $map;
+        return \App\Services\Catalog\ProductFields::overlay($map, $this->specRows(), ['socket','memory_type','form_factor','vram_gb','capacity_gb','speed_mhz','interface','psu_capacity_watt','cooler_type']);
+    }
+    /** active products with their spec columns, for laying the columns over the reference specs; empty before migration 045 */
+    private function specRows(?string $categorySlug = null): array {
+        try {
+            $st = $this->db->prepare('SELECT p.id, c.slug category_slug, p.' . implode(', p.', \App\Services\Catalog\ProductFields::columns()) . ' FROM products p JOIN product_categories c ON c.id=p.category_id WHERE p.is_active=1' . ($categorySlug === null ? '' : ' AND c.slug=?'));
+            $st->execute($categorySlug === null ? [] : [$categorySlug]);
+            return $st->fetchAll();
+        } catch (\PDOException $e) { return []; }
     }
     /** LS-25: spec values for the given keys across one category (one query), product id => key => value. */
     public function specsFor(array $keys, string $categorySlug): array {
@@ -210,7 +218,7 @@ final class Product
             $st->execute(array_merge([$categorySlug], array_values($keys)));
         } catch (\PDOException $e) { return []; }
         $map = []; foreach ($st->fetchAll() as $r) { $map[(int)$r["product_id"]][(string)$r["spec_key"]] = (string)$r["spec_value"]; }
-        return $map;
+        return \App\Services\Catalog\ProductFields::overlay($map, $this->specRows($categorySlug), array_values($keys));
     }
     public function referenceSpecs(int $productId): array {
         try {

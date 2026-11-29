@@ -5,12 +5,78 @@
 | Item | State |
 |---|---|
 | Live site | https://modinspect.thuliamdev.com runs `fd5b824` (PR 36), released 2026-11-29. `RAM_SERIES_PRICING_ENABLED` is not set on the host yet (owner item A13) |
-| Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 044 applied and recorded |
-| Prices | 45 public used-asking prices (RAM 7, GPU 21, CPU 12, storage 3, motherboard 2), all from one platform. RAM is priced per model and stick count since 2026-11-29. 426 listings wait for review |
+| Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 045 applied and recorded (045 on 2026-11-29) |
+| Prices | 45 public used-asking prices (RAM 7, GPU 21, CPU 12, storage 3, motherboard 2), all from one platform. RAM is priced per model and stick count since 2026-11-29. 498 real listings wait for review (2026-11-29 night) |
 | Optional modules | Seller listings and marketplace pages, seller check, community reports, forum, push, two-step sign-in, legal pages, seller price helper: off. Member sign-in has no OAuth keys (opening steps: `docs/MARKET_OPENING_GUIDE_TH.md`) |
 | Open owner items | `docs/OWNER_TODO_TH.md` |
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
+
+## LS-94 local part (2026-11-29)
+
+Owner chose option 3 of `docs/LS94_PRICES_LONG_SPRINT_PLAN_TH.md` and later approved items 1-3: shared-database writes, push and merge. Deploy waits for the owner's own trial; the uploaded Ryzen 5 7500F picture was not approved and is not committed.
+
+Shared database, 2026-11-29 night (backup `storage/backups/thuliam_modinspect-20261129-220432.sql`, details in plan section 9): added Intel Core i5-14500 (specs read on Intel's page); Hyper 212 Halo socket set to AM4/AM5/LGA1700; 83 pending listings created by re-matching; 59 unmatched listings dismissed after reading them (not 113: many carried the bundle flag wrongly). Public prices (45) unchanged. Found 4 pending rows matched to the wrong model because a price was read as a model number (#2754, #2755, #2967, #3069); not touched, the owner should reject them.
+
+- Unmatched listings: rows that cannot give a price are listed by reason (already has a price row; bundle, wanted or deposit), can be dismissed up to 50 at once (only rows of that reason, one audit line each), and a dismissed row can be put back. The page now matches the queue once per view instead of twice.
+- First page: a button opens the review queue filtered to rows that give a model its first price and carry no age or duplicate warning.
+- Missing CPU models: specs of 16 collected from search summaries of maker pages (`database/reference/ls94_cpu_candidates.csv`, not verified on the pages, not imported). Read-only simulation: 27 more pending rows, only 1 model reaching 3 rows, and adding i3-8100 would move 2 listings away from Ryzen 9 9800X3D.
+- Duplicate warning: measured, rule unchanged (plan section 7).
+- Test: `tests/unresolved_bulk_test.php`.
+
+## LS-93 easier to use (2026-11-29)
+
+Owner chose option 3 (groups A, B, C of `docs/LS93_UX_LONG_SPRINT_PLAN_TH.md`). In the studio folder; not released. No database change, no download.
+
+Public pages
+- The price index shows 24 models a page, keeping the filters; headlines and the summary count the whole result. On the local site: about 5 screens on desktop (was 23) and 13 on a 375 px phone (was 68).
+- Drawn pictures and checkboxes no longer pass the phone screen; no overflow found on the public pages checked at 375 px.
+- Every price-engine reason has Thai words in one place (`PublicReasons`); a code without words is never shown.
+- The model page has named buttons (one primary) instead of coloured icon tiles; the section jump bar names its sections. A card without a picture shows the category icon, not the name twice.
+
+Review queue
+- Counts are one line and three filters stay open (the rest fold), so the first row is on a 1366x768 screen.
+- The detail page keeps previous / next, the place in the queue and the decision at the foot of the screen; a decision opens the next row of the same queue. Keys: A approve, R reject, E exclude, arrows to move (physical keys, so a Thai layout works; a held key counts once).
+
+Back office
+- The menu is grouped by task, 21 entries with the optional parts off (was 31). Entries of switched-off parts are hidden unless something is waiting there; the system status page links to them. Review analytics and beta readiness open from buttons on the review queue and data health.
+- Look-alike names changed (คำนวณราคา, ราคาที่คำนวณแล้ว, ความครบของข้อมูล, สถานะระบบ, คิวประกาศและรายงาน, นำเข้าสินค้าและรูป, นำเข้าประกาศราคา, ตรวจไฟล์เจ้าของ).
+- Datasets, lanes, statuses, provenance, review warnings, audit actions and system checks are shown as words; stored codes stay in "technical details". Left as they are: source keys on the sources page, folder and extension names on the system status page, the beta readiness document (English), and set-up commands that show only when a table is missing.
+- The first page shows the work of the day (listings to review, unmatched listings, products with missing specs, prices without a listing in 30 days), each card opening the filtered page; the earlier numbers fold below.
+- No list scrolls sideways at 1366 px on the test database.
+- Counting the unmatched listings took about 5.5 s against the shared database, so the number is kept until listings, products or aliases change (about 0.2 s after that; read-only timing). The menu adds about 0.1 s a page for the waiting counts.
+
+Checked on: local site (public pages, shared data, read only) and an isolated test database (Admin; small data). Not checked: Admin screens with real data, use by a person, the live site.
+Tests: `tests/public_pages_wording_test.php`, `tests/review_next_row_test.php`, `tests/admin_friendly_test.php`.
+
+## Product window by category (2026-11-29)
+
+Owner chose to build in one go (`docs/PRODUCT_FORM_UX_PLAN_TH.md`, option B). In the studio folder; not released to the live site.
+
+- The product window has three tabs: basics, specs, picture. The spec fields follow the category (`ProductFields`); lists replace typing where the values are known; required fields are those used for prices or fit checks.
+- The save now stores the spec columns (before this, a model added in Admin had none). Names, slug and summary are made when left empty; a live check shows broken combinations and models that look the same; a refused save reopens the window with what was typed.
+- A model with listings shows a warning that changing specs does not move them. Older incomplete models can still be saved, carry an "incomplete" badge, and can be filtered.
+- Filters, the PC builder and upgrades read the stored column first (CPU memory support still follows the maker text first).
+- Migration 045 adds 22 nullable columns, applied to the shared database 2026-11-29 after backup `storage/backups/thuliam_modinspect-20261129-193301.sql` (products 28 to 50 columns; rows, spec values and public prices unchanged; live smoke 47/47).
+- `cli/spec_backfill.php` fills empty columns from the reference specs; plan on the shared database: 203 values, 2 disagreements, 10 left for a person. Applied on the owner's word 2026-11-29 after backup `storage/backups/thuliam_modinspect-20261129-195610.sql`: 203 empty columns filled, no other column changed, listings and public prices unchanged, live smoke 47/47; undo `storage/backups/spec_backfill_20261129-195621-d889e9.json`. Models lacking a required spec: 70 of 245 before, 29 after. Remaining disagreements: Hyper 212 Halo sockets, RX 6500 XT TDP (107 stored, 113 maker). 10 values with several figures are left for a person.
+- Known disagreement that matters since the column now comes first: Cooler Master Hyper 212 Halo stores sockets AM4/LGA1700 while the maker lists AM4, AM5 and LGA1700, so the studio PC builder no longer counts AM5 for it until the model is edited. The live site runs the old code and is not affected.
+- Tests: `tests/product_fields_test.php`.
+
+
+## Admin windows and product pictures (2026-11-29)
+
+Owner standard for every Admin add / edit window (test: `tests/admin_window_standard_test.php`). In the studio folder; not released to the live site.
+
+- Each window is a Bootstrap modal that is the form (`mi_modal_open`, `mi_modal_close`, `mi_modal_button` in the admin header): products, aliases and their bulk import, articles, categories and brands, users (add, role, password), new-price references, specs, pictures, game FPS, legal drafts, member capabilities.
+- Editing shows the stored values, lists included (one shared function in `admin.js`; a saved value that a list no longer offers is added to it). Fixed: the product window showed "choose" for category and brand.
+- Required fields carry a red mark. Every empty typed box shows an example, in new entries and edits (owner 2026-11-29, replaces "new entries only"). Choosing a picture fills in its source and permission texts (editable; shown as the public credit).
+- Aliases, new-price references and game FPS show the same model thumbnail (`ProductThumb::named`).
+- Product rows show a thumbnail (`ProductThumb`): stored picture, catalogue photo, category picture `public/assets/brand/cat-{category}.jpg` (only GPU and RAM exist), else the category icon.
+- The product window takes a main picture by drag and drop (Dropify 0.2.2, owner approved), below a line, with source and permission required; saving goes through `PictureUpload`, the same checks as the pictures page.
+- Brands and categories page: the two lists sit side by side on wide screens, each row with a picture (category picture or icon; brand logo or its letters).
+- Clicking a model's own picture opens it large (Lightbox2 2.12.0, owner approved), in lists, in the product window and on the pictures page. The pictures button left the product rows (owner); the pictures page, for slots 2 to 5, is linked from the picture tab of a saved model (new tab) and from the specs page.
+- Select2 over native list: fixed by commit `b4738ed`.
+- Not changed: import and dry-run screens, review decisions, the unresolved-listing queue, single-button actions in table rows.
 
 ## 0. Canonical Current State (2026-11-14, Asia/Bangkok, Claude takeover baseline)
 

@@ -6,6 +6,7 @@ namespace App\Controllers;
 use App\Core\Csrf;
 use App\Core\Database;
 use App\Services\Catalog\ImageImport;
+use App\Services\Catalog\PictureUpload;
 use App\Services\Catalog\MasterData;
 
 /** LS-89 BE-5: brands and categories, the reference specs of one model, and its pictures. */
@@ -97,7 +98,7 @@ final class AdminMasterDataController extends AdminBaseController
         $action = $this->text('action');
         $slot = $this->number('slot');
         $result = match ($action) {
-            'upload' => $this->upload($product, $slot),
+            'upload' => PictureUpload::store($this->db(), $product, $slot, $_FILES['picture'] ?? null, ['source_name' => $this->text('source_name'), 'source_url' => $this->text('source_url'), 'license_note' => $this->text('license_note'), 'alt' => $this->text('alt')]),
             'move' => $data->movePicture($productId, $slot, $this->number('to')),
             'remove' => $this->confirmed() ? $data->removePicture($productId, $slot) : ['ok' => false, 'error' => 'CONFIRM_REQUIRED'],
             'clear_primary' => $this->confirmed() ? $data->clearPrimary($productId) : ['ok' => false, 'error' => 'CONFIRM_REQUIRED'],
@@ -108,36 +109,6 @@ final class AdminMasterDataController extends AdminBaseController
         }
         $this->report($result);
         $this->redirect('/admin/products/' . $productId . '/pictures');
-    }
-
-    /** one picture into one slot, through the same checks as the bulk picture import (type, size, dimensions, source and licence) */
-    private function upload(array $product, int $slot): array
-    {
-        $db = $this->db();
-        if (!ImageImport::tableExists($db)) return ['ok' => false, 'error' => 'TABLE_MISSING'];
-        if ($slot < 1 || $slot > ImageImport::MAX_SLOTS) return ['ok' => false, 'error' => 'SLOT_INVALID'];
-        $file = $_FILES['picture'] ?? null;
-        if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) return ['ok' => false, 'error' => 'NO_FILE'];
-        $dir = ROOT_PATH . '/storage/import_uploads';
-        if (!is_dir($dir) && !mkdir($dir, 0775, true)) return ['ok' => false, 'error' => 'UPLOAD_FAILED'];
-        $tmp = $dir . '/picture-' . bin2hex(random_bytes(6)) . '.bin';
-        $source = (string)$file['tmp_name'];
-        if (!(move_uploaded_file($source, $tmp) || (defined('MODINSPECT_TESTING') && is_file($source) && copy($source, $tmp)))) return ['ok' => false, 'error' => 'UPLOAD_FAILED'];
-        try {
-            $name = $product['slug'] . '_' . $slot . '.jpg';
-            $meta = ['source_name' => $this->text('source_name'), 'source_url' => $this->text('source_url'), 'license_note' => $this->text('license_note'), 'alt' => $this->text('alt')];
-            $plan = ImageImport::plan($db, [['name' => $name, 'path' => $tmp]], $meta);
-            // the slot the person chose wins over anything the file name could suggest
-            if (($plan[0]['data'] ?? null) === null) return ['ok' => false, 'error' => 'PICTURE_REFUSED', 'detail' => (string)$plan[0]['error']];
-            if ((int)$plan[0]['product_id'] !== (int)$product['id'] || (int)$plan[0]['data']['slot'] !== $slot) return ['ok' => false, 'error' => 'SLOT_INVALID'];
-            ImageImport::apply($db, $plan, ROOT_PATH . '/public/assets/products');
-            return ['ok' => true, 'error' => null, 'source' => $meta['source_name'], 'licence' => $meta['license_note']];
-        } catch (\Throwable $e) {
-            error_log('PICTURE_UPLOAD_FAILED product=' . (int)$product['id'] . ' ' . get_class($e) . ': ' . $e->getMessage());
-            return ['ok' => false, 'error' => 'UPLOAD_FAILED'];
-        } finally {
-            @unlink($tmp);
-        }
     }
 
     private function productOr404(MasterData $data, string $id): ?array

@@ -83,7 +83,7 @@ $errorLabel=static fn(string $value): string => ucwords(strtolower(str_replace('
                             </div>
                             <div class="form-group col-md-3">
                                 <label><?= htmlspecialchars(t('v.row_limit')) ?>
-                                    <input class="form-control" type="number" min="1" max="1000" name="limit" value="100">
+                                    <input<?= mi_eg('100') ?> class="form-control" type="number" min="1" max="1000" name="limit" value="100">
                                 </label>
                             </div>
                             <div class="form-group col-md-5">
@@ -110,7 +110,7 @@ $errorLabel=static fn(string $value): string => ucwords(strtolower(str_replace('
                 <?php else: ?>
                     <dl class="mi-definition-grid">
                         <dt><?= htmlspecialchars(t('v.dry_run_file')) ?></dt><dd><?= htmlspecialchars((string)($pending['name'] ?? '-')) ?></dd>
-                        <dt><?= htmlspecialchars(t('v.dataset')) ?></dt><dd><?= htmlspecialchars(strtoupper((string)($pending['dataset'] ?? '-'))) ?></dd>
+                        <dt><?= htmlspecialchars(t('v.dataset')) ?></dt><dd><?= htmlspecialchars(\App\Core\Lang::status((string)($pending['dataset'] ?? '-'))) ?></dd>
                         <dt><?= htmlspecialchars(t('v.eligible_rows')) ?></dt><dd><?= (int)($pending['summary']['valid_rows'] ?? 0) ?></dd>
                         <dt><?= htmlspecialchars(t('v.dry_run_time')) ?></dt><dd><?= htmlspecialchars((string)($pending['created_at'] ?? '-')) ?></dd>
                     </dl>

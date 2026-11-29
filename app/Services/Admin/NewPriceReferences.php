@@ -20,7 +20,7 @@ final class NewPriceReferences
     /** @return list<array> latest first, with product and category names */
     public function list(int $limit = 300): array
     {
-        $stmt = $this->db->prepare("SELECT r.id, r.product_id, r.price, r.source_url, r.checked_on, r.note, r.created_at, p.full_name, c.name category_name, u.name created_by_name
+        $stmt = $this->db->prepare("SELECT r.id, r.product_id, r.price, r.source_url, r.checked_on, r.note, r.created_at, p.full_name, p.slug product_slug, p.image_path, c.slug category_slug, c.name category_name, u.name created_by_name
             FROM new_price_references r JOIN products p ON p.id = r.product_id JOIN product_categories c ON c.id = p.category_id LEFT JOIN users u ON u.id = r.created_by
             ORDER BY r.id DESC LIMIT " . max(1, min(1000, $limit)));
         $stmt->execute();

@@ -11,26 +11,6 @@ if (!function_exists('mi_public_confidence_label')) {
     }
 }
 
-if (!function_exists('mi_public_confidence_reason')) {
-    function mi_public_confidence_reason(array $confidence): string
-    {
-        $th = [
-            'FRESH_OBSERVATIONS' => 'ข้อมูลใหม่', 'GOOD_SOURCE_DIVERSITY' => 'แหล่งข้อมูลหลากหลาย', 'HIGH_SOURCE_CONCENTRATION' => 'ข้อมูลกระจุกอยู่ในไม่กี่แหล่ง',
-            'INSUFFICIENT_SAMPLE' => 'ตัวอย่างไม่พอ', 'LIMITED_FRESHNESS' => 'ข้อมูลเริ่มเก่า', 'LOW_SAMPLE_SIZE' => 'ตัวอย่างน้อย', 'MIXED_EVIDENCE_QUALITY' => 'คุณภาพหลักฐานปะปนกัน',
-            'MIXED_FRESHNESS' => 'อายุข้อมูลปะปนกัน', 'MODERATE_SAMPLE_SIZE' => 'ตัวอย่างพอสมควร', 'MODERATE_SOURCE_DIVERSITY' => 'แหล่งข้อมูลพอสมควร', 'SINGLE_SOURCE' => 'มาจากแหล่งเดียว',
-            'SINGLE_SOURCE_CAP' => 'จำกัดเพราะมาจากแหล่งเดียว', 'OWNER_TEXT_ONLY_CAP' => 'จำกัดเพราะเป็นข้อความที่ทีมงานรวบรวมทั้งหมด ไม่มีลิงก์ต้นทาง', 'SOURCE_CONCENTRATION_CAP' => 'จำกัดเพราะข้อมูลกระจุกตัว', 'STALE_COHORT_CAP' => 'จำกัดเพราะข้อมูลเก่า', 'STALE_DATA' => 'ข้อมูลเก่า',
-            'STRONG_EVIDENCE' => 'หลักฐานแข็งแรง', 'STRONG_SAMPLE_SIZE' => 'ตัวอย่างมาก', 'SUFFICIENT_SAMPLE' => 'ตัวอย่างเพียงพอ', 'TINY_SAMPLE_CAP' => 'จำกัดเพราะตัวอย่างน้อยมาก',
-            'WEAK_EVIDENCE' => 'หลักฐานอ่อน', 'WEAK_EVIDENCE_CAP' => 'จำกัดเพราะหลักฐานอ่อน', 'HUMAN_RECORDED_EVIDENCE_CAP' => 'จำกัดเพราะข้อมูลทั้งหมดเป็นข้อมูลที่ทีมงานบันทึกเอง ยังไม่มีการเก็บหน้าประกาศโดยระบบ',
-        ];
-        $reasons = array_map(static fn($c) => $th[$c] ?? (string) $c, array_values(array_filter($confidence['reasons'] ?? [])));
-        if ($reasons) {
-            return implode(' · ', array_slice($reasons, 0, 3));
-        }
-
-        return 'พิจารณาจากจำนวนข้อมูล ความสด และความหลากหลายของแหล่งข้อมูล';
-    }
-}
-
 $hasMarketSnapshot = !empty($product['median'])
     && (int) ($product['valid_sample_size'] ?? 0) > 0
     && (int) ($product['accepted_observation_count'] ?? 0) > 0;
@@ -95,22 +75,19 @@ $confidenceClass = strtolower((string) ($product['confidence_label'] ?? 'insuffi
                     <p class="mi-sum-empty"><i class="fas fa-info-circle" aria-hidden="true"></i> ข้อมูลที่ผ่านการตรวจสอบยังไม่พอ จึงไม่แสดงช่วงราคา ระบบไม่สร้างราคาตลาดปลอม</p>
                     <?php endif; ?>
                 <?php endif; ?>
-                <?php // LS-51: the actions as one primary button and a dock (icon tile, label under it, springy hover) instead of a crowded row of buttons; the watch form sits outside the dock (the button points at it with form="") so the dock items stay direct siblings
-                $wl = \App\Services\Catalog\WatchList::parse(is_string($_COOKIE[\App\Services\Catalog\WatchList::COOKIE] ?? null) ? $_COOKIE[\App\Services\Catalog\WatchList::COOKIE] : null); $watching = \App\Services\Catalog\WatchList::has($wl, (string) $product['slug']); $wFlash = $_SESSION['watch_flash'] ?? null; unset($_SESSION['watch_flash']);
-                $dockH = 0; ?>
+                <?php // LS-93 A4: the actions as named buttons (one primary, the rest quiet) instead of coloured icon tiles; the watch form sits apart and its button points at it with form=""
+                $wl = \App\Services\Catalog\WatchList::parse(is_string($_COOKIE[\App\Services\Catalog\WatchList::COOKIE] ?? null) ? $_COOKIE[\App\Services\Catalog\WatchList::COOKIE] : null); $watching = \App\Services\Catalog\WatchList::has($wl, (string) $product['slug']); $wFlash = $_SESSION['watch_flash'] ?? null; unset($_SESSION['watch_flash']); ?>
                 <div class="mi-act">
                     <form id="watch-form" method="post" action="<?= $base ?>/watch" hidden><input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>"><input type="hidden" name="slug" value="<?= htmlspecialchars((string) $product['slug']) ?>"></form>
-                    <div class="mi-cat-dock mi-act-dock" role="group" aria-label="เครื่องมือของรุ่นนี้">
-                        <a class="mi-cat-item mi-cat-item-main" style="--h:<?= $dockH++ * 45 ?>" href="<?= $base ?>/deal-checker?product=<?= (int) $product['id'] ?>"><span class="mi-cat-ico"><i class="fas fa-balance-scale" aria-hidden="true"></i></span><span class="mi-cat-lbl">เช็กดีล</span></a>
-                        <a class="mi-cat-item" style="--h:<?= $dockH++ * 45 ?>" href="<?= $base ?>/compare/<?= rawurlencode((string) $product['slug']) ?>"><span class="mi-cat-ico"><i class="fas fa-columns" aria-hidden="true"></i></span><span class="mi-cat-lbl">เทียบรุ่น</span></a>
-                        <?php if (\App\Services\Catalog\UpgradeFinder::supports((string) ($product['category_slug'] ?? ''))): ?><a class="mi-cat-item" style="--h:<?= $dockH++ * 45 ?>" href="<?= $base ?>/upgrade/<?= rawurlencode((string) $product['slug']) ?>"><span class="mi-cat-ico"><i class="fas fa-level-up-alt" aria-hidden="true"></i></span><span class="mi-cat-lbl">อัปเกรด</span></a><?php endif; ?>
-                        <button class="mi-cat-item" style="--h:<?= $dockH++ * 45 ?>" type="submit" form="watch-form"><span class="mi-cat-ico"><i class="<?= $watching ? 'fas' : 'far' ?> fa-star" aria-hidden="true"></i></span><span class="mi-cat-lbl"><?= $watching ? 'เลิกติดตาม' : 'ติดตาม' ?></span></button>
-                        <?php if (!empty($shareText)): ?><button class="mi-cat-item" style="--h:<?= $dockH++ * 45 ?>" type="button" data-copy-text="<?= htmlspecialchars($shareText) ?>"><span class="mi-cat-ico"><i class="fas fa-share-alt" aria-hidden="true"></i></span><span class="mi-cat-lbl"><span>แชร์</span></span></button><?php endif; ?>
-                        <?php if (!empty($cardUrl)): ?><a class="mi-cat-item" style="--h:<?= $dockH++ * 45 ?>" href="<?= htmlspecialchars($cardUrl) ?>" download="modinpect-price.png"><span class="mi-cat-ico"><i class="fas fa-image" aria-hidden="true"></i></span><span class="mi-cat-lbl">การ์ดราคา</span></a><?php endif; ?>
-                        <a class="mi-cat-item" style="--h:<?= $dockH++ * 45 ?>" href="<?= $base ?>/price"><span class="mi-cat-ico"><i class="fas fa-search" aria-hidden="true"></i></span><span class="mi-cat-lbl">รุ่นอื่น</span></a>
-                        <a class="mi-cat-item" style="--h:<?= $dockH++ * 45 ?>" href="<?= $base ?>/methodology"><span class="mi-cat-ico"><i class="fas fa-book" aria-hidden="true"></i></span><span class="mi-cat-lbl">วิธีคำนวณ</span></a>
+                    <a class="btn btn-lime mi-act-main" href="<?= $base ?>/deal-checker?product=<?= (int) $product['id'] ?>"><i class="fas fa-balance-scale mr-2" aria-hidden="true"></i>เช็กราคาดีลที่เจอ</a>
+                    <div class="mi-act-more" role="group" aria-label="เครื่องมือของรุ่นนี้">
+                        <a class="btn btn-ghost" href="<?= $base ?>/compare/<?= rawurlencode((string) $product['slug']) ?>"><i class="fas fa-columns mr-2" aria-hidden="true"></i>เทียบกับรุ่นอื่น</a>
+                        <?php if (\App\Services\Catalog\UpgradeFinder::supports((string) ($product['category_slug'] ?? ''))): ?><a class="btn btn-ghost" href="<?= $base ?>/upgrade/<?= rawurlencode((string) $product['slug']) ?>"><i class="fas fa-level-up-alt mr-2" aria-hidden="true"></i>ดูรุ่นอัปเกรด</a><?php endif; ?>
+                        <button class="btn btn-ghost" type="submit" form="watch-form"><i class="<?= $watching ? 'fas' : 'far' ?> fa-star mr-2" aria-hidden="true"></i><?= $watching ? 'เลิกติดตามรุ่นนี้' : 'ติดตามรุ่นนี้' ?></button>
+                        <?php if (!empty($shareText)): ?><button class="btn btn-ghost" type="button" data-copy-text="<?= htmlspecialchars($shareText) ?>"><i class="fas fa-share-alt mr-2" aria-hidden="true"></i><span>คัดลอกข้อความแชร์</span></button><?php endif; ?>
+                        <?php if (!empty($cardUrl)): ?><a class="btn btn-ghost" href="<?= htmlspecialchars($cardUrl) ?>" download="modinpect-price.png"><i class="fas fa-image mr-2" aria-hidden="true"></i>บันทึกรูปการ์ดราคา</a><?php endif; ?>
                     </div>
-                    <?php if ($wl || $wFlash): ?><small class="text-muted"><?= $wFlash ? htmlspecialchars((string) $wFlash) . ' · ' : '' ?><a href="<?= $base ?>/watching">รุ่นที่ติดตาม (<?= count($wl) ?>)</a></small><?php endif; ?>
+                    <small class="mi-act-links"><a href="<?= $base ?>/price"><i class="fas fa-search mr-1" aria-hidden="true"></i>ค้นหารุ่นอื่น</a><a href="<?= $base ?>/methodology"><i class="fas fa-book mr-1" aria-hidden="true"></i>วิธีคำนวณ</a><?php if ($wl || $wFlash): ?><span><?= $wFlash ? htmlspecialchars((string) $wFlash) . ' · ' : '' ?><a href="<?= $base ?>/watching">รุ่นที่ติดตาม (<?= count($wl) ?>)</a></span><?php endif; ?></small>
                 </div>
             </div>
         </div>
@@ -175,7 +152,7 @@ $confidenceClass = strtolower((string) ($product['confidence_label'] ?? 'insuffi
                 <span class="confidence-badge confidence-<?= htmlspecialchars($confidenceClass) ?>">
                     <?= htmlspecialchars(mi_public_confidence_label($product['confidence_label'] ?? null)) ?>
                 </span>
-                <p><?= htmlspecialchars(mi_public_confidence_reason($confidence)) ?></p>
+                <p><?= htmlspecialchars(\App\Services\Pricing\PublicReasons::confidence($confidence['reasons'] ?? [])) ?></p>
                 <p class="mi-trend-note">ราคานี้มาจากราคาประกาศมือสองที่ผ่านการตรวจสอบ ไม่ใช่ราคาปิดดีลจริง และอาจต่างตามสภาพ ประกัน อุปกรณ์ และบริการของผู้ขาย</p>
                 <dl class="mi-context-list">
                     <div><dt>จำนวนตัวอย่าง</dt><dd><?= (int) $product['valid_sample_size'] ?> รายการ</dd></div>

@@ -1,7 +1,7 @@
 <?php
 $conf = $report['confidence']; $t = $report['totals']; $f = $report['freshness']; $g = $report['grades']; $l = $report['ladder'];
 $priced = array_sum(array_column($report['categories'], 'priced')); $products = array_sum(array_column($report['categories'], 'products'));
-ob_start(); ?><a class="btn btn-outline-secondary" href="<?= $base ?>/admin/price-indices"><i class="fas fa-tags mr-2"></i><?= htmlspecialchars(t('v.price_index')) ?></a><?php $dxA = ob_get_clean(); ?>
+ob_start(); ?><a class="btn btn-outline-secondary" href="<?= $base ?>/admin/price-indices"><i class="fas fa-tags mr-2"></i><?= htmlspecialchars(t('v.price_index')) ?></a><?php if ((new \App\Services\Auth\AuthorizationService())->can($auth_user ?? (new \App\Services\Auth\AuthService())->currentUser(), 'products.manage')): ?><a class="btn btn-outline-secondary ml-2" href="<?= $base ?>/admin/beta-readiness"><i class="fas fa-clipboard-list mr-2"></i><?= htmlspecialchars(t('nav.beta_readiness')) ?></a><?php endif; $dxA = ob_get_clean(); ?>
 <?= mi_page_header($base, ['Market Data', 'Data health'], htmlspecialchars(t('v.data_health')), htmlspecialchars(t('v.how_complete_fresh_and_well_evidence')), $dxA) ?>
 
 <div class="row mi-metric-row">

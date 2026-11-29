@@ -7,7 +7,9 @@ use App\Services\Admin\AdminDataTableService;
 use App\Services\Auth\AuthorizationService;
 use App\Services\Pricing\PriceRefresh;
 use App\Services\Review\BulkReview;
+use App\Services\Review\ReviewCursor;
 use App\Services\Review\ReviewDecisionService;
+use App\Services\Review\ReviewQueueQuery;
 use App\Services\Review\ReviewCalibrationService;
 
 /** LS-89 BE-4: price observations, the review queue, review decisions and unresolved listings. */
@@ -89,6 +91,7 @@ final class AdminReviewController extends AdminBaseController {
             'observation'=>$observation,
             'products'=>$d->reviewProductOptions(),
             'back_path'=>$backPath,
+            'cursor'=>$this->queueFiltersOf($backPath)===null ? null : ReviewCursor::around((new ReviewQueueQuery())->reviewQueueIds($this->queueFiltersOf($backPath)),(int)$observationId),
             'ram_facts'=>(new \App\Services\Review\RamReviewFacts(\App\Core\Database::connection($GLOBALS['config']['db'])))->forObservation((int)$observation['id']),
         ]);
     }
@@ -97,20 +100,34 @@ final class AdminReviewController extends AdminBaseController {
         if(!$this->requirePermission('products.view')) return;
         // LS-20 C4: read the value once; the old form read $_GET['status'] again after testing its default, so a missing parameter gave '' and a PHP warning instead of 'open'
         $status=(string)($_GET['status'] ?? 'open'); if(!in_array($status,['open','stale','decided','all'],true)){ $status='open'; }
-        $page=max(1,(int)($_GET['page']??1)); $per=25;
+        $kind=$status==='open' && in_array($_GET['kind'] ?? '',\App\Services\Admin\UnresolvedListingQueue::KINDS,true) ? (string)$_GET['kind'] : null;
+        $page=max(1,(int)($_GET['page']??1)); $per=$kind===null ? 25 : \App\Services\Admin\UnresolvedListingQueue::BULK_MAX;
         $svc=new \App\Services\Admin\UnresolvedListingQueue();
-        $this->render('unresolved','Unresolved listings',['rows'=>$svc->page($per,($page-1)*$per,$status),'total'=>$svc->count($status),'status'=>$status,'page'=>$page,'per'=>$per,
+        $list=$svc->overview($per,($page-1)*$per,$status,$kind);
+        $this->render('unresolved','Unresolved listings',['rows'=>$list['rows'],'total'=>$list['total'],'kinds'=>$list['kinds'],'kind'=>$kind,'status'=>$status,'page'=>$page,'per'=>$per,
             'actionsAvailable'=>$svc->actionsAvailable(),'canManage'=>(new AuthorizationService())->can($this->user(),'products.manage')]);
     }
     public function unresolvedAction(): void {
         if(!$this->requirePermission('products.manage')) return;
         if(!Csrf::verify($_POST['_token']??null)) { $this->flash('danger','Session expired. Please retry.'); $this->redirect('/admin/unresolved-listings'); }
         $svc=new \App\Services\Admin\UnresolvedListingQueue();
-        $rawId=(int)(filter_input(INPUT_POST,'raw_id',FILTER_VALIDATE_INT) ?: 0);
+        $rawId=$this->postId('raw_id');
         $actor=(int)$this->user()['id'];
         $note=trim((string)($_POST['note'] ?? '')) ?: null;
         $messages=['MIGRATION_019_NOT_APPLIED'=>'The decision table is not installed yet (migration 019).','ALIAS_TOO_SHORT'=>'The alias is too short.','ALIAS_ONLY_DIGITS'=>'A number alone is not an alias.','ALIAS_HAS_NO_MODEL_NUMBER'=>'The alias must contain a model number.','ALIAS_SUFFIX_DIFFERS_FROM_PRODUCT'=>'The alias and the product must agree on Ti / Super / XT: a Super alias cannot point at a plain model, and a plain alias cannot point at a Ti.','LISTING_NOT_IN_QUEUE'=>'That listing is not in the queue.','PRODUCT_NOT_FOUND'=>'Choose a product.','ALIAS_DOES_NOT_RESOLVE_THIS_LISTING'=>'With this alias the listing would still not resolve to the chosen product.','ALREADY_DECIDED'=>'This listing already has a decision.','ALIAS_OR_DECISION_ALREADY_EXISTS'=>'That alias or decision already exists.'];
+        // LS-94 Q: several rows that can never give a price at once, and putting a dismissed row back
+        if(($_POST['action']??'')==='bulk_dismiss') {
+            $kind=(string)($_POST['kind']??'');
+            $r=$svc->dismissMany(is_array($_POST['ids']??null) ? array_filter($_POST['ids'],'is_scalar') : [],$kind,$actor);
+            $this->flash($r['done']>0?'success':'danger',t('unres.bulk_done',['done'=>$r['done'],'skipped'=>$r['skipped']]));
+            $this->redirect('/admin/unresolved-listings'.(in_array($kind,\App\Services\Admin\UnresolvedListingQueue::KINDS,true) ? '?status=open&kind='.$kind : ''));
+        }
         if(!$rawId) { $this->flash('danger','Choose a listing.'); $this->redirect('/admin/unresolved-listings'); }
+        if(($_POST['action']??'')==='restore') {
+            $r=$svc->restore($rawId,$actor);
+            $this->flash($r['ok']?'success':'danger',t($r['ok']?'unres.restored':'unres.restore_failed'));
+            $this->redirect('/admin/unresolved-listings?status=decided');
+        }
         if(($_POST['action']??'')==='dismiss') {
             $r=$svc->dismiss($rawId,$actor,$note);
             $this->flash($r['ok']?'success':'danger',$r['ok']?'Listing dismissed.':($messages[$r['error']]??'Could not dismiss.'));
@@ -140,10 +157,21 @@ final class AdminReviewController extends AdminBaseController {
         if (!Csrf::verify($_POST['_token']??null)) { http_response_code(419); $this->view('errors/419',['title'=>'แบบฟอร์มหมดอายุ']); return; }
         $id=$this->postId('observation_id');
         $decision=(string)($_POST['decision']??'');
+        // LS-93 B2: a decision made while stepping through a queue opens the next row of that queue
+        $queuePath=$this->safeReviewReturnPath((string)($_POST['queue_path']??''),'');
+        $filters=$queuePath==='' ? null : $this->queueFiltersOf($queuePath);
         if($id){
+            $query=new ReviewQueueQuery();
+            $before=$filters===null ? [] : $query->reviewQueueIds($filters);
             $result=(new ReviewDecisionService())->decide((int)$id,$decision,trim((string)($_POST['notes']??'')),(int)$this->user()['id']);
             // only an approval changes what a price is calculated from; rejecting a pending row leaves every price as it was
             $this->reviewOutcome($result,'review.done.'.$decision,$decision==='approved');
+            if($filters!==null && $result['ok']){
+                $next=ReviewCursor::afterDecision($before,(int)$id,$query->reviewQueueIds($filters));
+                if($next!==null) $this->redirect('/admin/review/'.$next.'?return_to='.rawurlencode($queuePath));
+                $_SESSION['flash']['message']=($_SESSION['flash']['message']??'').' · '.t('review.nav.done');
+                $this->redirect($queuePath);
+            }
         }
         $this->redirect($this->safeReviewReturnPath((string)($_POST['return_to'] ?? ''),$id ? '/admin/review/'.(int)$id : '/admin/review-queue'));
     }
@@ -173,26 +201,33 @@ final class AdminReviewController extends AdminBaseController {
     }
     public function observationsData(): void { if(!$this->requirePermission('review.view')) return; $this->json((new AdminDataTableService())->observations($_GET,$this->baseUrl(),$this->can('review.decide'))); }
     public function reviewData(): void { if(!$this->requirePermission('review.view')) return; $this->json((new AdminDataTableService())->reviewQueue($_GET,$this->baseUrl(),$this->can('review.decide'))); }
-    private function reviewFilters(): array {
-        $dataset=strtoupper(trim((string)($_GET['dataset'] ?? 'REAL')));
+    /** the filters of a review queue address, or null when the address is not the review queue */
+    private function queueFiltersOf(string $path): ?array {
+        if(!preg_match('#^/admin/review-queue(\?|$)#',$path)) return null;
+        parse_str((string)parse_url($path,PHP_URL_QUERY),$query);
+        return $this->reviewFilters(array_filter($query,'is_scalar'));
+    }
+    private function reviewFilters(?array $input=null): array {
+        $input ??= array_filter($_GET,'is_scalar');
+        $dataset=strtoupper(trim((string)($input['dataset'] ?? 'REAL')));
         if(!in_array($dataset,['REAL','MOCK_TEST','UNKNOWN','ALL'],true)) $dataset='REAL';
-        $status=strtolower(trim((string)($_GET['status'] ?? 'pending')));
+        $status=strtolower(trim((string)($input['status'] ?? 'pending')));
         if(!in_array($status,['pending','approved','rejected','excluded','all'],true)) $status='pending';
-        $lane=strtolower(trim((string)($_GET['lane'] ?? '')));
+        $lane=strtolower(trim((string)($input['lane'] ?? '')));
         if(!in_array($lane,['','green','amber','red'],true)) $lane='';
-        $provenance=strtoupper(trim((string)($_GET['provenance'] ?? '')));
+        $provenance=strtoupper(trim((string)($input['provenance'] ?? '')));
         if(!in_array($provenance,['','LISTING_LEVEL','SEARCH_RESULT_LEVEL','GENERIC_SOURCE'],true)) $provenance='';
-        $runId=trim((string)($_GET['run_id'] ?? ''));
+        $runId=trim((string)($input['run_id'] ?? ''));
         $runId=preg_replace('/[^A-Za-z0-9_.:-]/','',$runId) ?? '';
         if(strlen($runId)>120) $runId=substr($runId,0,120);
-        $sort=strtolower(trim((string)($_GET['sort'] ?? 'attention')));
+        $sort=strtolower(trim((string)($input['sort'] ?? 'attention')));
         if(!in_array($sort,['attention','newest','oldest','price_asc','price_desc'],true)) $sort='attention';
-        $productId=filter_input(INPUT_GET,'product_id',FILTER_VALIDATE_INT) ?: null;
-        $sourceId=filter_input(INPUT_GET,'source_id',FILTER_VALIDATE_INT) ?: null;
-        $page=filter_input(INPUT_GET,'page',FILTER_VALIDATE_INT) ?: 1;
-        $impact=in_array($_GET['impact'] ?? '',['price','first_price'],true) ? (string)$_GET['impact'] : '';
-        $signal=in_array($_GET['signal'] ?? '',['clean','old','duplicate'],true) ? (string)$_GET['signal'] : '';
-        $importRun=preg_replace('/[^A-Za-z0-9_.:-]/','',(string)($_GET['import_run'] ?? '')) ?? '';
+        $productId=filter_var($input['product_id'] ?? null,FILTER_VALIDATE_INT) ?: null;
+        $sourceId=filter_var($input['source_id'] ?? null,FILTER_VALIDATE_INT) ?: null;
+        $page=filter_var($input['page'] ?? null,FILTER_VALIDATE_INT) ?: 1;
+        $impact=in_array($input['impact'] ?? '',['price','first_price'],true) ? (string)$input['impact'] : '';
+        $signal=in_array($input['signal'] ?? '',['clean','old','duplicate'],true) ? (string)$input['signal'] : '';
+        $importRun=preg_replace('/[^A-Za-z0-9_.:-]/','',(string)($input['import_run'] ?? '')) ?? '';
         return [
             'impact'=>$impact,
             'signal'=>$signal,
@@ -205,7 +240,7 @@ final class AdminReviewController extends AdminBaseController {
             'sort'=>$sort,
             'product_id'=>$productId,
             'source_id'=>$sourceId,
-            'q'=>trim((string)($_GET['q'] ?? '')),
+            'q'=>trim((string)($input['q'] ?? '')),
             'page'=>max(1,$page),
             'per_page'=>25,
         ];

@@ -8,7 +8,7 @@ use App\Services\Admin\AdminDataTableService;
 
 /** LS-89 BE-4: products, aliases, new-price references, articles and game FPS results. */
 final class AdminCatalogController extends AdminBaseController {
-    public function products(): void { if(!$this->requirePermission('products.view')) return; $d=new Dashboard();$this->render('products','Product Master',['canManage'=>$this->canManage(),'products'=>$d->products(),'categories'=>$d->rows("SELECT id,name,slug FROM product_categories ORDER BY sort_order,name"),'brands'=>$d->rows("SELECT id,name FROM brands ORDER BY name")]); }
+    public function products(): void { if(!$this->requirePermission('products.view')) return; $d=new Dashboard();$old=$_SESSION['product_old'] ?? null; unset($_SESSION['product_old']);$this->render('products','Product Master',['canManage'=>$this->canManage(),'old'=>$old,'products'=>$d->products(),'categories'=>$d->rows("SELECT id,name,slug FROM product_categories ORDER BY sort_order,name"),'brands'=>$d->rows("SELECT id,name FROM brands ORDER BY name")]); }
     public function aliases(): void { if(!$this->requirePermission('products.view')) return; $d=new Dashboard();$this->render('aliases','Product Aliases',['canManage'=>$this->canManage(),'aliases'=>$d->aliases(),'products'=>$d->reviewProductOptions()]); }
     /** LS-14 Module 6.5 (OD-2): new retail prices for the Build page, entered by an admin with the shop link and check date */
     public function newPrices(): void {
@@ -36,37 +36,61 @@ final class AdminCatalogController extends AdminBaseController {
     public function productsData(): void { if(!$this->requirePermission('products.view')) return; $this->json($this->withoutActions((new AdminDataTableService())->products($_GET,$this->baseUrl()))); }
     public function aliasesData(): void { if(!$this->requirePermission('products.view')) return; $this->json($this->withoutActions((new AdminDataTableService())->aliases($_GET,$this->baseUrl()))); }
     public function articlesData(): void { if(!$this->requirePermission('products.view')) return; $this->json($this->withoutActions((new AdminDataTableService())->articles($_GET,$this->baseUrl()))); }
+    /** the picture dropped into the product window becomes the main picture (slot 1); the model is already saved, so a refusal is reported beside it */
+    private function productPicture(\PDO $db, int $id, string $slug): void
+    {
+        $file = $_FILES['picture'] ?? null;
+        if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return;
+        $meta = [];
+        foreach (['source_name', 'source_url', 'license_note'] as $key) { $meta[$key] = trim((string)($_POST[$key] ?? '')); }
+        $result = \App\Services\Catalog\PictureUpload::store($db, ['id' => $id, 'slug' => $slug], 1, $file, $meta + ['alt' => '']);
+        if ($result['ok']) { $this->audit('master_picture_upload', 'product', $id, ['slot' => 1, 'source' => $meta['source_name'], 'licence' => $meta['license_note']]); return; }
+        $this->flash('danger', t('md.picture_not_saved', ['why' => t('md.err.' . $result['error']) . (empty($result['detail']) ? '' : ' (' . $result['detail'] . ')')]));
+    }
     public function productSave(): void {
         if(!$this->requirePermission('products.manage')) return;
         if(!Csrf::verify($_POST['_token']??null)) { $this->flash('danger','Session expired. Please retry.'); $this->redirect('/admin/products'); }
         global $config;
         $db=Database::connection($config['db']);
-        $id=filter_input(INPUT_POST,'product_id',FILTER_VALIDATE_INT) ?: null;
-        $categoryId=filter_input(INPUT_POST,'category_id',FILTER_VALIDATE_INT) ?: 0;
-        $brandId=filter_input(INPUT_POST,'brand_id',FILTER_VALIDATE_INT) ?: 0;
-        $model=trim((string)($_POST['model_name'] ?? ''));
-        $full=trim((string)($_POST['full_name'] ?? ''));
-        $slug=$this->slug(trim((string)($_POST['slug'] ?? ($full ?: $model))));
-        if($categoryId<=0 || $brandId<=0 || $model==='' || $full==='' || $slug===''){
-            $this->flash('danger','Product requires category, brand, model, full name, and slug.');
+        $id=(int)(is_scalar($_POST['product_id'] ?? 0) ? ($_POST['product_id'] ?? 0) : 0) ?: null;
+        $draft=\App\Services\Catalog\ProductDraft::build($db,$_POST,$id);
+        if($draft['errors']!==[]){
+            // the typed values come back into the window, so nothing has to be typed again
+            $_SESSION['product_old']=['record'=>\App\Services\Catalog\ProductDraft::record($_POST),'errors'=>$draft['errors']];
+            $this->flash('danger',implode(' ',$draft['errors']));
             $this->redirect('/admin/products');
         }
+        // column names come from ProductDraft (its own list and ProductFields), never from the request
+        $values=$draft['values']; $columns=array_keys($values);
         try{
             if($id){
-                $stmt=$db->prepare("UPDATE products SET category_id=:category_id,brand_id=:brand_id,model_name=:model_name,slug=:slug,full_name=:full_name,generation=:generation,spec_summary=:spec_summary,image_path=:image_path,is_active=:is_active WHERE id=:id");
-                $stmt->execute(['category_id'=>$categoryId,'brand_id'=>$brandId,'model_name'=>$model,'slug'=>$slug,'full_name'=>$full,'generation'=>trim((string)($_POST['generation'] ?? '')) ?: null,'spec_summary'=>trim((string)($_POST['spec_summary'] ?? '')) ?: null,'image_path'=>trim((string)($_POST['image_path'] ?? '')) ?: null,'is_active'=>isset($_POST['is_active']) ? 1 : 0,'id'=>$id]);
-                $this->audit('product_updated','product',$id,['slug'=>$slug,'full_name'=>$full]);
+                $stmt=$db->prepare('UPDATE products SET '.implode(',',array_map(static fn(string $c):string=>"$c=:$c",$columns)).' WHERE id=:id');
+                $stmt->execute($values+['id'=>$id]);
+                $this->audit('product_updated','product',$id,['slug'=>$values['slug'],'full_name'=>$values['full_name'],'spec'=>$draft['spec']]);
                 $this->flash('success','Product updated.');
+                $this->productPicture($db,(int)$id,(string)$values['slug']);
             } else {
-                $stmt=$db->prepare("INSERT INTO products (category_id,brand_id,model_name,slug,full_name,generation,spec_summary,image_path,is_active,created_at,updated_at) VALUES (:category_id,:brand_id,:model_name,:slug,:full_name,:generation,:spec_summary,:image_path,:is_active,NOW(),NOW())");
-                $stmt->execute(['category_id'=>$categoryId,'brand_id'=>$brandId,'model_name'=>$model,'slug'=>$slug,'full_name'=>$full,'generation'=>trim((string)($_POST['generation'] ?? '')) ?: null,'spec_summary'=>trim((string)($_POST['spec_summary'] ?? '')) ?: null,'image_path'=>trim((string)($_POST['image_path'] ?? '')) ?: null,'is_active'=>isset($_POST['is_active']) ? 1 : 0]);
-                $this->audit('product_created','product',(int)$db->lastInsertId(),['slug'=>$slug,'full_name'=>$full]);
+                $stmt=$db->prepare('INSERT INTO products ('.implode(',',$columns).',created_at,updated_at) VALUES (:'.implode(',:',$columns).',NOW(),NOW())');
+                $stmt->execute($values);
+                $newId=(int)$db->lastInsertId();
+                $this->audit('product_created','product',$newId,['slug'=>$values['slug'],'full_name'=>$values['full_name'],'spec'=>$draft['spec']]);
                 $this->flash('success','Product created.');
+                $this->productPicture($db,$newId,(string)$values['slug']);
             }
         } catch(\PDOException $e){
-            $this->flash('danger',$e->getCode()==='23000' ? 'Product slug already exists.' : 'Product save failed.');
+            error_log('PRODUCT_SAVE_FAILED '.$e->getCode().': '.$e->getMessage());
+            $message=$e->getCode()==='23000' ? 'Product slug already exists.' : 'Product save failed.';
+            $_SESSION['product_old']=['record'=>\App\Services\Catalog\ProductDraft::record($_POST),'errors'=>[\App\Core\Lang::message($message)]];
+            $this->flash('danger',$message);
         }
         $this->redirect('/admin/products');
+    }
+    /** while the window is being filled: the names the system would give, rules that are broken, and models that look the same. Writes nothing. */
+    public function productPreview(): void {
+        if(!$this->requirePermission('products.manage')) return;
+        global $config;
+        $db=Database::connection($config['db']);
+        $this->json(\App\Services\Catalog\ProductDraft::preview($db,$_GET,(int)($_GET['product_id'] ?? 0) ?: null));
     }
     public function productToggle(): void {
         if(!$this->requirePermission('products.manage')) return;
@@ -207,7 +231,7 @@ final class AdminCatalogController extends AdminBaseController {
         if(!$this->requirePermission('products.view')) return;
         global $config; $db=Database::connection($config['db']);
         $has=\App\Services\Catalog\GameFpsImport::tableExists($db);
-        $rows=$has ? $db->query("SELECT r.id,r.game_key,r.resolution,r.quality,r.avg_fps,r.low1_fps,r.paired_part,r.source_name,r.source_url,r.sponsor_name,p.full_name FROM game_fps_results r JOIN products p ON p.id=r.product_id ORDER BY r.id DESC LIMIT 200")->fetchAll() : [];
+        $rows=$has ? $db->query("SELECT r.id,r.game_key,r.resolution,r.quality,r.avg_fps,r.low1_fps,r.paired_part,r.source_name,r.source_url,r.sponsor_name,p.full_name,p.slug product_slug,p.image_path,c.slug category_slug FROM game_fps_results r JOIN products p ON p.id=r.product_id JOIN product_categories c ON c.id=p.category_id ORDER BY r.id DESC LIMIT 200")->fetchAll() : [];
         $this->render('game-fps','Game FPS',['has_table'=>$has,'rows'=>$rows,'products'=>$has ? \App\Services\Catalog\GameFpsImport::products($db) : [],'can_manage'=>$this->canManage()]);
     }
     public function gameFpsSave(): void {

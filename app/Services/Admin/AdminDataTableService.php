@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 namespace App\Services\Admin;
 
+use App\Services\Catalog\ProductDraft;
+use App\Services\Catalog\ProductFields;
+
 use App\Core\Database;
 use App\Models\Dashboard;
 use App\Services\Auth\AuthorizationService;
@@ -38,6 +41,9 @@ final class AdminDataTableService
             $where[] = 'p.is_active=:active';
             $params[':active'] = (int)$input['active'];
         }
+        if (in_array($input['complete'] ?? '', ['yes', 'no'], true)) {
+            $where[] = ($input['complete'] === 'yes' ? 'NOT ' : '') . ProductFields::incompleteSql();
+        }
         $this->addSearch($where, $params, ['p.full_name', 'p.model_name', 'p.slug', 'b.name', 'c.name', 'p.generation', 'p.spec_summary'], $req['search']);
         $from = "FROM products p
             JOIN brands b ON b.id=p.brand_id
@@ -50,7 +56,7 @@ final class AdminDataTableService
                 GROUP BY product_id
             ) obs ON obs.product_id=p.id";
         $columns = ['p.full_name', 'b.name', 'c.name', 'p.spec_summary', 'obs.pending_count', 'p.is_active', 'p.id'];
-        $sql = "SELECT p.id,p.category_id,p.brand_id,p.model_name,p.slug,p.full_name,p.generation,p.spec_summary,p.image_path,p.is_active,b.name brand,c.name category,COALESCE(obs.pending_count,0) pending_count,COALESCE(obs.approved_count,0) approved_count $from WHERE " . implode(' AND ', $where) . ' ORDER BY ' . $this->orderSql($req, $columns, 'p.id DESC') . ' LIMIT :limit OFFSET :offset';
+        $sql = "SELECT p.id,p.category_id,p.brand_id,p.model_name,p.slug,p.full_name,p.generation,p.spec_summary,p.image_path,p.is_active,p.release_year,p." . implode(',p.', ProductFields::columns()) . ",b.name brand,c.name category,c.slug category_slug,COALESCE(obs.pending_count,0) pending_count,COALESCE(obs.approved_count,0) approved_count $from WHERE " . implode(' AND ', $where) . ' ORDER BY ' . $this->orderSql($req, $columns, 'p.id DESC') . ' LIMIT :limit OFFSET :offset';
         $rows = $this->pagedRows($sql, $params, $req);
         $total = $this->count("SELECT COUNT(*) FROM products p", []);
         $filtered = $this->count("SELECT COUNT(*) $from WHERE " . implode(' AND ', $where), $params);
@@ -67,9 +73,9 @@ final class AdminDataTableService
             $params[':product_id'] = (int)$input['product_id'];
         }
         $this->addSearch($where, $params, ['pa.alias_text', 'pa.normalized_alias', 'pa.source_note', 'p.full_name'], $req['search']);
-        $from = "FROM product_aliases pa JOIN products p ON p.id=pa.product_id LEFT JOIN product_variants pv ON pv.id=pa.product_variant_id";
+        $from = "FROM product_aliases pa JOIN products p ON p.id=pa.product_id JOIN product_categories c ON c.id=p.category_id LEFT JOIN product_variants pv ON pv.id=pa.product_variant_id";
         $columns = ['pa.alias_text', 'p.full_name', 'pa.normalized_alias', 'pa.confidence', 'pa.source_note', 'pa.id'];
-        $sql = "SELECT pa.id,pa.product_id,pa.product_variant_id,pa.alias_text,pa.normalized_alias,pa.source_note,pa.confidence,p.full_name,pv.variant_name $from WHERE " . implode(' AND ', $where) . ' ORDER BY ' . $this->orderSql($req, $columns, 'pa.id DESC') . ' LIMIT :limit OFFSET :offset';
+        $sql = "SELECT pa.id,pa.product_id,pa.product_variant_id,pa.alias_text,pa.normalized_alias,pa.source_note,pa.confidence,p.full_name,p.slug product_slug,p.image_path,c.slug category_slug,pv.variant_name $from WHERE " . implode(' AND ', $where) . ' ORDER BY ' . $this->orderSql($req, $columns, 'pa.id DESC') . ' LIMIT :limit OFFSET :offset';
         $rows = $this->pagedRows($sql, $params, $req);
         $total = $this->count("SELECT COUNT(*) FROM product_aliases pa", []);
         $filtered = $this->count("SELECT COUNT(*) $from WHERE " . implode(' AND ', $where), $params);
@@ -147,7 +153,10 @@ final class AdminDataTableService
         }
         $this->addSearch($where, $params, ['p.full_name', 'b.name', 'c.name'], $req['search']);
         // LS-91 UI: "public prices only" joins the snapshot the public sees, so the list matches the counts on the data health page
-        $publicOnly = ($input['public'] ?? '') === '1';
+        // LS-93 C3: "old prices" are public prices without a recent listing
+        $old = ($input['old'] ?? '') === '1';
+        $publicOnly = $old || ($input['public'] ?? '') === '1';
+        if ($old) { $where[] = TodayWork::oldPriceSql(); }
         if ($publicOnly) { $where[] = 'p.is_active=1 AND pi.id IS NOT NULL'; }
         $from = "FROM products p JOIN brands b ON b.id=p.brand_id JOIN product_categories c ON c.id=p.category_id LEFT JOIN price_indices pi ON pi.id=" . ($publicOnly ? \App\Services\Pricing\PublicSnapshot::idSql('p.id') : '(SELECT id FROM price_indices WHERE product_id=p.id ORDER BY last_calculated_at DESC LIMIT 1)');
         $columns = ['p.full_name', 'pi.price_type', 'pi.median', 'pi.valid_sample_size', 'pi.confidence_label', 'pi.fresh_sample_ratio', 'pi.provenance_status', 'pi.last_calculated_at'];
@@ -355,21 +364,30 @@ final class AdminDataTableService
         $toggle = (int)$row['is_active'] === 1 ? $this->x('tbl.deactivate') : $this->x('tbl.activate');
         $toggleConfirm = (int)$row['is_active'] === 1 ? $this->x('tbl.deactivate_confirm') : $this->x('tbl.activate_confirm');
         return [
-            $this->rowTitle($row['full_name'], $row['slug']),
+            '<div class="d-flex align-items-center"><span class="js-thumb mr-3 flex-shrink-0">' . ProductThumb::html($base, $row['image_path'], (string)$row['slug'], (string)$row['category_slug'], (string)$row['full_name']) . '</span><span>' . $this->rowTitle($row['full_name'], $row['slug']) . '</span></div>',
             $this->h($row['brand']),
             $this->h($row['category']),
-            $this->h($this->short($row['spec_summary'] ?: $row['generation'] ?: $row['model_name'] ?: '-', 90)),
+            $this->h($this->short($row['spec_summary'] ?: $row['generation'] ?: $row['model_name'] ?: '-', 90)) . $this->missingBadge($row),
             '<span class="mi-row-title">' . $this->h($market) . '</span><span class="mi-row-subtitle">' . $this->h($this->x('tbl.pending_n', ['n' => (int)$row['pending_count'], 'm' => (int)$row['approved_count']])) . '</span>',
             $status,
-            '<button class="btn btn-sm btn-outline-primary js-product-edit" type="button" data-product=\'' . $this->h($this->json($row)) . '\'>' . $this->x('tbl.edit') . '</button> <a class="btn btn-sm btn-outline-secondary" href="' . $base . '/admin/products/' . (int)$row['id'] . '/specs">' . $this->x('md.specs_button') . '</a> <a class="btn btn-sm btn-outline-secondary" href="' . $base . '/admin/products/' . (int)$row['id'] . '/pictures">' . $this->x('md.pictures') . '</a> <form method="post" action="' . $base . '/admin/products/toggle" class="d-inline js-confirm-form" data-confirm="' . $this->h($toggleConfirm) . '"><input type="hidden" name="_token" value="' . $this->csrf() . '"><input type="hidden" name="product_id" value="' . (int)$row['id'] . '"><button class="btn btn-sm btn-outline-secondary">' . $toggle . '</button></form>',
+            '<button class="btn btn-sm btn-outline-primary js-product-edit" type="button" data-product=\'' . $this->h($this->json($row)) . '\'>' . $this->x('tbl.edit') . '</button> <a class="btn btn-sm btn-outline-secondary" href="' . $base . '/admin/products/' . (int)$row['id'] . '/specs">' . $this->x('md.specs_button') . '</a> <form method="post" action="' . $base . '/admin/products/toggle" class="d-inline js-confirm-form" data-confirm="' . $this->h($toggleConfirm) . '"><input type="hidden" name="_token" value="' . $this->csrf() . '"><input type="hidden" name="product_id" value="' . (int)$row['id'] . '"><button class="btn btn-sm btn-outline-secondary">' . $toggle . '</button></form>',
         ];
+    }
+
+    /** which required specs a model still lacks */
+    private function missingBadge(array $row): string
+    {
+        $slug = (string)$row['category_slug'];
+        $missing = ProductFields::missing($slug, $row, (string)$row['brand']);
+        if ($missing === []) { return ''; }
+        return '<br><span class="badge badge-warning mi-badge-wrap">' . $this->h($this->x('pf.incomplete', ['fields' => implode(', ', array_map(static fn(string $c): string => ProductDraft::label($slug, $c), $missing))])) . '</span>';
     }
 
     private function aliasRow(array $row, string $base): array
     {
         return [
             $this->rowTitle($row['alias_text'], $this->x('tbl.alias_n', ['n' => (int)$row['id']])),
-            $this->h($row['full_name']) . ($row['variant_name'] ? '<small>' . $this->h($row['variant_name']) . '</small>' : ''),
+            ProductThumb::named($base, $row, $this->h($row['full_name']) . ($row['variant_name'] ? '<small class="d-block">' . $this->h($row['variant_name']) . '</small>' : '')),
             '<code>' . $this->h($row['normalized_alias']) . '</code>',
             number_format((float)$row['confidence'], 0) . '%',
             $this->h($row['source_note'] ?: $this->x('tbl.manual')),
@@ -384,11 +402,11 @@ final class AdminDataTableService
         return [
             '#' . (int)$row['id'] . '<small>' . $this->h($this->x('tbl.raw_n', ['n' => (int)($row['raw_observation_id'] ?? 0)])) . '</small>',
             $this->rowTitle($row['full_name'], $this->short($row['raw_title'] ?? '-', 90)),
-            '<span class="mi-dataset-' . strtolower((string)$row['dataset_label']) . '">' . $this->h($row['dataset_label']) . '</span>',
+            '<span class="mi-dataset-' . strtolower((string)$row['dataset_label']) . '">' . $this->h(\App\Core\Lang::status((string)$row['dataset_label'])) . '</span>',
             '<span class="badge badge-light">' . $this->h(\App\Core\Lang::status((string)$quality['quality'])) . '</span>',
             $this->h(\App\Core\Lang::status((string)($row['price_type'] ?? 'asking'))),
             '<strong>&#3647;' . number_format((float)$row['display_price']) . '</strong>',
-            $this->h($row['source_name'] ?? '-') . '<small>' . $this->h($row['source_key'] ?? '') . '</small>',
+            $this->h($row['source_name'] ?? '-'),
             '<span class="mi-status-badge mi-status-' . $this->h($row['verified_status']) . '">' . $this->h(\App\Core\Lang::status((string)$row['verified_status'])) . '</span>',
             $this->h($row['observed_at'] ?? '-'),
             '<a class="btn btn-sm btn-primary" href="' . $base . '/admin/review/' . (int)$row['id'] . '">' . $this->x('tbl.detail') . '</a>',
@@ -403,10 +421,10 @@ final class AdminDataTableService
         $priceType = (string)($row['price_type'] ?? 'asking') === 'sold' ? $this->x('v.sold_final_price') : $this->x('v.listing_asking_price');
         $detail = $base . '/admin/review/' . (int)$row['id'] . '?return_to=' . rawurlencode($returnPath);
         return [
-            '#' . (int)$row['id'] . '<small class="d-block"><span class="dataset-badge dataset-' . strtolower((string)$row['dataset_label']) . '">' . $this->h($row['dataset_label']) . '</span></small><small class="d-block text-nowrap">' . $this->h(\App\Core\Lang::status((string)$row['verified_status'])) . '</small>',
+            '#' . (int)$row['id'] . '<small class="d-block"><span class="dataset-badge dataset-' . strtolower((string)$row['dataset_label']) . '">' . $this->h(\App\Core\Lang::status((string)$row['dataset_label'])) . '</span></small><small class="d-block text-nowrap">' . $this->h(\App\Core\Lang::status((string)$row['verified_status'])) . '</small>',
             $this->rowTitle($row['full_name'], $this->short($row['display_title'] ?? $row['raw_title'] ?? '-', 110)) . $this->textWarnings($row) . '<small class="d-block text-muted">' . $this->h($this->x('tbl.source_label')) . $this->h($row['source_name'] ?? $this->x('v.unknown_source')) . '</small>',
             '<strong>&#3647;' . number_format((float)$row['display_price']) . '</strong><small class="d-block">' . $this->h($priceType) . '</small>',
-            '<span class="lane-badge lane-' . $this->h($lane) . '">' . $this->h(strtoupper($lane)) . '</span><small class="d-block">' . $this->h(\App\Core\Lang::status($quality)) . '</small><small class="d-block text-muted">' . $this->h($row['review_purpose'] ?? '') . '</small>',
+            '<span class="lane-badge lane-' . $this->h($lane) . '">' . $this->h(\App\Core\Lang::status($lane)) . '</span><small class="d-block">' . $this->h(\App\Core\Lang::status($quality)) . '</small><small class="d-block text-muted">' . $this->h(\App\Core\Lang::status((string)($row['review_purpose'] ?? ''))) . '</small>',
             $this->h($row['observed_at'] ?? '-'),
             '<a class="btn btn-sm btn-primary" href="' . $this->h($detail) . '"><i class="fas fa-search mr-1"></i>' . $this->x('tbl.review') . '</a>',
         ];
@@ -472,9 +490,10 @@ final class AdminDataTableService
             $action = '<form method="post" action="' . $base . '/admin/collector-jobs/requeue"><input type="hidden" name="_token" value="' . $this->csrf() . '"><input type="hidden" name="job_id" value="' . (int)$row['id'] . '"><button class="btn btn-sm btn-primary">' . $this->x('tbl.requeue') . '</button></form>';
         }
         return [
-            '#' . (int)$row['id'] . '<small>' . $this->h($row['job_type']) . '</small><small>' . $this->h($row['run_id'] ?? '') . '</small>',
+            // LS-93 C2: the kind of job in words; the stored kind and run number show when the pointer rests on it
+            '#' . (int)$row['id'] . '<small title="' . $this->h(trim($row['job_type'] . ' ' . ($row['run_id'] ?? ''))) . '">' . $this->h(\App\Core\Lang::status((string)$row['job_type'])) . '</small>',
             $this->h($row['full_name'] ?? $row['query_text'] ?? '-'),
-            $this->h($row['source_name']) . '<small>' . $this->h($row['source_key'] ?? '-') . '</small>',
+            $this->h($row['source_name']),
             (int)$row['raw_count'] . '<small>' . $this->h($this->x('tbl.valid_n', ['n' => (int)$row['valid_count']])) . '</small>',
             '<span class="badge badge-light">' . $this->h(\App\Core\Lang::status((string)$row['status'])) . '</span>',
             (int)$row['attempt_count'],
@@ -499,14 +518,16 @@ final class AdminDataTableService
 
     private function auditRow(array $row): array
     {
-        $summary = $this->short($row['after_data'] ?? $row['before_data'] ?? $this->x('tbl.no_payload'), 130);
+        // LS-93 C2: how much was recorded; the record itself (stored names) is one click away
+        $payload = json_decode((string)($row['after_data'] ?? $row['before_data'] ?? ''), true);
+        $summary = is_array($payload) && $payload !== [] ? $this->x('tbl.fields_n', ['n' => count($payload)]) : $this->x('tbl.no_payload');
         return [
             $this->h($row['created_at'] ?? '-'),
             $this->h($row['actor_name'] ?? ($this->x('tbl.user_n', ['n' => (string)($row['user_id'] ?? '-')]))) . '<small>' . $this->h($row['actor_email'] ?? '') . '</small>',
-            '<span class="badge badge-light">' . $this->h($row['action']) . '</span>',
-            $this->h($row['entity_type'] ?? '-') . ' #' . $this->h($row['entity_id'] ?? '-'),
+            '<span class="badge badge-light">' . $this->h(AdminWords::action((string)$row['action'])) . '</span>',
+            $this->h(AdminWords::entity((string)($row['entity_type'] ?? '-'))) . ' #' . $this->h($row['entity_id'] ?? '-'),
             $this->h($summary),
-            '<details class="audit-details"><summary>' . $this->x('tbl.open') . '</summary><pre>' . $this->h($this->json(['before' => $row['before_data'] ?? null, 'after' => $row['after_data'] ?? null])) . '</pre></details>',
+            '<details class="audit-details"><summary>' . $this->x('tbl.open') . '</summary><pre>' . $this->h($this->json(['action' => $row['action'], 'entity' => $row['entity_type'] ?? null, 'before' => $row['before_data'] ?? null, 'after' => $row['after_data'] ?? null])) . '</pre></details>',
         ];
     }
 

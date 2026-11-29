@@ -126,6 +126,14 @@ body.mi-admin-body .table thead th, body.mi-admin-body table.dataTable thead th,
 body.mi-admin-body .table td, body.mi-admin-body table.dataTable td, body.mi-admin-body .mi-admin-table td { padding: 14px 16px; font-size: 14px; vertical-align: middle; }
 body.mi-admin-body .table-hover tbody tr:hover td, body.mi-admin-body table.dataTable tbody tr:hover td, body.mi-admin-body .mi-admin-table tbody tr:hover td { background: var(--ci-elevated); }
 body.mi-admin-body .table-striped tbody tr:nth-of-type(odd) td, body.mi-admin-body table.dataTable.stripe tbody tr.odd td { background: transparent; }
+/* LS-93 C4: a badge with a long text breaks into lines instead of widening its column (Bootstrap 4.1 has no text-wrap class) */
+body.mi-admin-body .badge.mi-badge-wrap { white-space: normal; text-align: left; line-height: 1.5; }
+/* LS-93 C4: below 1600 px the columns sit closer, so the lists fit a laptop screen without sideways scrolling */
+@media (max-width: 1599.98px) {
+    body.mi-admin-body .table thead th, body.mi-admin-body table.dataTable thead th, body.mi-admin-body .mi-admin-table thead th, body.mi-admin-body .table td, body.mi-admin-body table.dataTable td, body.mi-admin-body .mi-admin-table td { padding-left: 7px; padding-right: 7px; }
+    body.mi-admin-body .table tr > :first-child, body.mi-admin-body table.dataTable tr > :first-child { padding-left: 14px; }
+    body.mi-admin-body .table tr > :last-child, body.mi-admin-body table.dataTable tr > :last-child { padding-right: 14px; }
+}
 body.mi-admin-body .mi-table-card { border-radius: 8px; }
 
 /* ---- badges (badge.tsx: soft pill), buttons, forms ---- */

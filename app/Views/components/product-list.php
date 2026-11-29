@@ -3,7 +3,7 @@
  * Product listing used by Home and Price Index.
  * Products with an eligible market snapshot get a full card. Products without one are a compact row each:
  * dozens of identical "no price yet" cards bury the answer and look broken.
- * Expects: $products (array), $base (string).
+ * Expects: $products (array), $base (string). A paged list also passes $mi_group_totals (counts of the whole result per category).
  */
 $mi_has_price = static fn(array $p): bool => !empty($p['median'])
     && (int) ($p['valid_sample_size'] ?? 0) > 0
@@ -20,18 +20,20 @@ if (!empty($mi_group_by_category)) {
         return ($ia === false ? 99 : $ia) <=> ($ib === false ? 99 : $ib);
     });
 }
-$mi_headed = !empty($mi_group_by_category) && count($mi_groups) > 1;
+$mi_totals = $mi_group_totals ?? [];
+$mi_headed = !empty($mi_group_by_category) && count($mi_totals ?: $mi_groups) > 1;
 $mi_h2_done = false;
 foreach ($mi_groups as $mi_gname => $mi_gitems):
 $mi_ready = array_values(array_filter($mi_gitems, $mi_has_price));
 $mi_pending = array_values(array_filter($mi_gitems, static fn(array $p): bool => !$mi_has_price($p)));
+$mi_all = $mi_totals[$mi_gname] ?? ['all' => count($mi_gitems), 'priced' => count($mi_ready)];
 ?>
 <?php if ($mi_headed): ?>
 <section class="mi-cat-group" aria-labelledby="mi-grp-<?= htmlspecialchars(strtolower($mi_gname)) ?>">
     <header class="mi-cat-head">
         <span class="mi-cat-head-ico"><i class="fas <?= $mi_icons[strtolower($mi_gname)] ?? 'fa-microchip' ?>" aria-hidden="true"></i></span>
         <h2 id="mi-grp-<?= htmlspecialchars(strtolower($mi_gname)) ?>"><?= htmlspecialchars($mi_gname) ?></h2>
-        <span class="mi-cat-head-n"><?= count($mi_gitems) ?> รุ่น<?= $mi_ready ? ' · มีราคา ' . count($mi_ready) : '' ?></span>
+        <span class="mi-cat-head-n"><?= (int) $mi_all['all'] ?> รุ่น<?= $mi_all['priced'] ? ' · มีราคา ' . (int) $mi_all['priced'] : '' ?></span>
     </header>
 <?php endif; ?>
 <?php if ($mi_ready): ?>
@@ -39,7 +41,7 @@ $mi_pending = array_values(array_filter($mi_gitems, static fn(array $p): bool =>
     <?php $miArtFor = static fn(string $n): string => match (strtolower(trim($n))) { 'cpu' => 'cpu', 'gpu' => 'gpu', 'ram' => 'ram', default => 'ssd' }; ?>
     <?php
     // adaptive layout: one answer is a wide featured card; 2-4 share the row; 5+ become a grid of at most four columns
-    $mi_n = count($mi_ready);
+    $mi_n = !empty($mi_group_by_category) ? max(count($mi_ready), (int) $mi_all['priced']) : count($mi_ready);
     $mi_col = !empty($mi_group_by_category)
         ? ($mi_n === 1 ? 'col-12' : 'col-sm-6 col-xl-4')
         : match (true) { $mi_n === 1 => 'col-12', $mi_n === 2 => 'col-md-6', $mi_n === 3 => 'col-md-6 col-lg-4', default => 'col-sm-6 col-lg-4 col-xl-3' };
@@ -56,8 +58,8 @@ $mi_pending = array_values(array_filter($mi_gitems, static fn(array $p): bool =>
 
 <?php if ($mi_pending): ?>
     <div class="mi-pending-block">
-        <?php if ($mi_ready): ?>
-            <h2 class="mi-pending-title">ยังไม่มีราคาตลาด (<?= count($mi_pending) ?> รุ่น)</h2>
+        <?php if ($mi_all['priced']): ?>
+            <h2 class="mi-pending-title">ยังไม่มีราคาตลาด (<?= (int) ($mi_all['all'] - $mi_all['priced']) ?> รุ่น)</h2>
         <?php else: ?>
             <p class="mi-pending-note">ยังไม่มีรุ่นที่มีข้อมูลราคาผ่านการตรวจสอบเพียงพอ จึงไม่แสดงราคา คุณยังเปิดดูสเปกและใช้ Deal Checker ได้</p>
         <?php endif; ?>

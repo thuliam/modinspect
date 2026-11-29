@@ -42,6 +42,9 @@
         if (!window.confirm(message)) event.preventDefault();
     });
 
+    // LS-94 Q: a header box ticks every box of its list
+    $(document).on('change', '.js-check-all', function () { $($(this).data('target')).prop('checked', this.checked); });
+
     function activeFilters($table) {
         var selector = $table.data('filters');
         var data = {};
@@ -122,100 +125,216 @@
         });
     }
 
-    function showProductForm() {
-        var panel = $('#product-form-panel');
-        if (panel.length && $.fn.collapse) {
-            panel.collapse('show');
-        } else {
-            panel.show();
-        }
-        $('.js-product-new').attr('aria-expanded', 'true');
+    // LS-93 B3: on the review detail page a physical key presses the button marked with it (the key code, so a Thai keyboard layout works too); one decision per page load
+    var $reviewKeys = $('[data-review-key]');
+    if ($reviewKeys.length) {
+        $(document).on('keydown', function (event) {
+            var e = event.originalEvent;
+            if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || $('.modal.show').length || $(event.target).closest('input,textarea,select,[contenteditable],.select2-container').length) return;
+            var $hit = $reviewKeys.filter('[data-review-key="' + e.code + '"]');
+            if (!$hit.length) return;
+            event.preventDefault();
+            $hit[0].click();
+        });
+        $('.js-review-decision').on('submit', function (event) {
+            if ($(this).data('sent')) { event.preventDefault(); return; }
+            $(this).data('sent', true);
+        });
     }
 
-    function hideProductForm() {
-        var panel = $('#product-form-panel');
-        if (panel.length && $.fn.collapse) {
-            panel.collapse('hide');
-        } else {
-            panel.hide();
-        }
-        $('.js-product-new').attr('aria-expanded', 'false');
+    // Picture fields: the Dropify library draws the drop area. A field with data-needs makes the fields marked data-needed there required once a file is in.
+    if ($.fn.dropify) {
+        $('.dropify').dropify(i18n.drop || {})
+            .on('change dropify.afterClear', function () {
+                var needs = $(this).data('needs');
+                if (needs) { $(needs).find('[data-needed]').prop('required', this.files.length > 0); }
+            });
+    }
+
+    // Lightbox2 opens a thumbnail large (a[data-lightbox]); titles are shown as plain text.
+    if (window.lightbox) { window.lightbox.option({ sanitizeTitle: true, albumLabel: tx('photo_of', 'Image %1 of %2') }); }
+
+    // A chosen picture fills in its credit (shown on the public page), so an upload is not stopped by two empty boxes; the editor can change both.
+    $(document).on('change dropify.afterClear', 'input[type=file]', function () {
+        var chosen = this.files.length > 0;
+        $(this).closest('form').find('[data-autofill]').each(function () {
+            var $field = $(this), text = $field.data('autofill');
+            if (chosen && $field.val() === '') { $field.val(text); } else if (!chosen && $field.val() === text) { $field.val(''); }
+        });
+    });
+    $(document).on('change', 'input[name=source_url]', function () {   // with a source address, its site is the source
+        var $name = $(this).closest('form').find('[name=source_name][data-autofill]');
+        var host = (this.value.match(/^https?:\/\/(?:www\.)?([^\/?#:]+)/i) || [])[1];
+        if (host && ($name.val() === '' || $name.val() === $name.data('autofill'))) { $name.val(host); }
+    });
+
+    // One standard for every edit window: the fields take the saved record (keys are field names), so a list shows what is stored, not "choose".
+    // labels = text for a saved value that the list does not offer (an inactive product, for example); an empty record means a new entry.
+    function fillWindow($form, record, labels) {
+        $form[0].reset();
+        $form.find('input.dropify').each(function () {
+            var drop = $(this).data('dropify');
+            if (drop) { drop.resetPreview(); drop.clearElement(); }
+        });
+        $form.find('[data-needed]').prop('required', false);
+        $form.find('option[data-saved]').remove();
+        $.each(record, function (name, value) {
+            var $field = $form.find('[name="' + name + '"]').filter(function () { return !$(this).closest('fieldset:disabled').length; });
+            if ($field.is(':checkbox')) { $field.prop('checked', String(value) === '1'); return; }
+            if ($field.is('select') && value && !$field.find('option').filter(function () { return this.value === String(value); }).length) {
+                $(new Option((labels || {})[name] || value, value)).attr('data-saved', '').appendTo($field);
+            }
+            $field.val(value === null || value === undefined ? '' : String(value));
+        });
+        $form.find('select').trigger('change');   // Select2 redraws only when told
+        $form.closest('.modal').modal('show');
+    }
+
+    function productTexts(title, subtitle, submit) {
+        $('#product-form-title').text(title);
+        $('#product-form-subtitle').text(subtitle);
+        $('#product-form-submit-label').empty().append('<i class="fas fa-save mr-2"></i>').append(document.createTextNode(submit));
+    }
+
+    // The product window: the spec block of the chosen category, its required fields, and a preview of the names with warnings about double entries.
+    var $product = $('#product-form');
+    function showSpec(slug) {
+        var found = false;
+        $product.find('fieldset.js-spec').each(function () {
+            var on = $(this).data('category') === slug;
+            found = found || on;
+            $(this).toggleClass('d-none', !on).prop('disabled', !on);
+        });
+        $('#product-spec-none').toggleClass('d-none', found);
+        var ram = slug === 'ram';
+        $('#product-model').prop('required', !ram);
+        $('.js-model-mark').toggleClass('d-none', ram);
+        $('.js-ram-help').toggleClass('d-none', !ram);
+    }
+    // a new model must state every required spec; an older one only has to keep what it already states
+    function applyRequired(isNew) {
+        var generic = $product.find('[name=brand_id] option:selected').is('[data-generic]');
+        $product.find('[data-required]').each(function () {
+            var optional = generic && this.name === 'spec[kit_modules]';
+            if ($(this).data('had') === undefined || isNew) { $(this).data('had', !isNew && $(this).val() !== ''); }
+            $(this).prop('required', !optional && (isNew || $(this).data('had')));
+        });
+    }
+    function categorySlug() { return $product.find('[name=category_id] option:selected').data('slug') || ''; }
+    // #product-alerts: why a save was refused. #product-preview-alerts: what the live check says about the fields as they are now.
+    function alerts(list, box) {
+        var $box = $(box || '#product-alerts').empty();
+        $.each(list, function (i, item) { $('<div class="alert d-block py-2"></div>').addClass('alert-' + item[0]).text(item[1]).appendTo($box); });
+    }
+    function openProduct(record, labels, slug) {
+        $product.find('[data-required]').removeData('had');
+        showSpec(slug);
+        alerts([]);
+        alerts([], '#product-preview-alerts');
+        $('#product-linked').addClass('d-none');
+        $('#product-tab-main-link').tab('show');
+        var $more = $('#product-pictures-link'), saved = parseInt(record.id, 10) || 0;
+        $('#product-pictures-more').toggleClass('d-none', !saved);
+        $more.attr('href', saved ? $more.data('base') + saved + '/pictures' : '#');
+        var spec = {};
+        $product.find('fieldset.js-spec:not(:disabled) [name^="spec["]').each(function () {
+            var column = this.name.replace(/^spec\[([a-z0-9_]+)\].*$/, '$1');
+            if (record[column] !== undefined && this.type !== 'checkbox') { spec[this.name] = record[column]; }
+        });
+        fillWindow($product, $.extend({}, record, spec), labels);
+        $product.find('fieldset.js-spec:not(:disabled) [data-multi]').each(function () {   // a list stored as "AM4;AM5": tick its boxes, add a box for a value not offered
+            var $group = $(this), column = $group.data('multi');
+            $.each(String(record[column] || '').split(/[;,\/]+/), function (i, value) {
+                value = $.trim(value);
+                if (!value) { return; }
+                var $box = $group.find('input').filter(function () { return this.value.toUpperCase() === value.toUpperCase(); });
+                if (!$box.length) {
+                    var $copy = $group.find('.custom-control').first().clone().attr('data-added', ''), id = 'spec-extra-' + i;
+                    $copy.find('input').attr({ id: id, value: value });
+                    $copy.find('label').attr('for', id).text(value);
+                    $box = $copy.appendTo($group).find('input');
+                }
+                $box.prop('checked', true);
+            });
+        });
+        applyRequired(!record.id);
     }
 
     $(document).on('click', '.js-product-edit', function () {
         var data = $(this).data('product') || {};
-        var form = $('#product-form');
-        form.find('[name=product_id]').val(data.id || '');
-        form.find('[name=category_id]').val(data.category_id || '');
-        form.find('[name=brand_id]').val(data.brand_id || '');
-        form.find('[name=model_name]').val(data.model_name || '');
-        form.find('[name=slug]').val(data.slug || '');
-        form.find('[name=full_name]').val(data.full_name || '');
-        form.find('[name=generation]').val(data.generation || '');
-        form.find('[name=spec_summary]').val(data.spec_summary || '');
-        form.find('[name=image_path]').val(data.image_path || '');
-        form.find('[name=is_active]').prop('checked', String(data.is_active) === '1');
-        $('#product-form-title').text(tx('edit_product', 'Edit Product'));
-        $('#product-form-subtitle').text(tx('edit_product_sub', 'Update the canonical Product Master record without changing market observations.'));
-        $('#product-form-submit-label').empty().append('<i class="fas fa-save mr-2"></i>').append(document.createTextNode(tx('save_changes', 'Save Changes')));
-        showProductForm();
-        $('html, body').animate({ scrollTop: form.offset().top - 90 }, 200);
+        $('#product-current-picture').empty().append($(this).closest('tr').find('.js-thumb').contents().clone());
+        $('#product-current-picture a[data-lightbox]').attr('data-lightbox', 'p-current');   // not one gallery with the row it was copied from
+        $('#product-current-picture-row').removeClass('d-none');
+        productTexts(tx('edit_product', 'Edit Product'), tx('edit_product_sub', 'Update the canonical Product Master record without changing market observations.'), tx('save_changes', 'Save Changes'));
+        $product.find('[data-added]').remove();
+        openProduct($.extend({}, data, { product_id: data.id }), { category_id: data.category, brand_id: data.brand }, data.category_slug);
+        var listings = Number(data.approved_count || 0) + Number(data.pending_count || 0);
+        if (listings) { $('#product-linked').text($('#product-linked').data('text').replace('{n}', listings)).removeClass('d-none'); }
     });
 
     $('.js-product-new').on('click', function () {
-        var form = $('#product-form');
-        form[0].reset();
-        form.find('[name=product_id]').val('');
-        form.find('[name=is_active]').prop('checked', true);
-        $('#product-form-title').text(tx('add_product', 'Add Product'));
-        $('#product-form-subtitle').text(tx('add_product_sub', 'Create a canonical Product Master record for resolver and price workflows.'));
-        $('#product-form-submit-label').empty().append('<i class="fas fa-save mr-2"></i>').append(document.createTextNode(tx('save_product', 'Save Product')));
-        showProductForm();
-        setTimeout(function () { form.find('[name=category_id]').trigger('focus'); }, 150);
+        $('#product-current-picture-row').addClass('d-none');
+        productTexts(tx('add_product', 'Add Product'), tx('add_product_sub', 'Create a canonical Product Master record for resolver and price workflows.'), tx('save_product', 'Save Product'));
+        $product.find('[data-added]').remove();
+        openProduct({ product_id: '' }, {}, '');
     });
 
-    $('.js-product-form-close').on('click', function () {
-        hideProductForm();
+    $product.on('change', '[name=category_id]', function () { showSpec(categorySlug()); applyRequired(!$product.find('[name=product_id]').val()); });
+    $product.on('change', '[name=brand_id]', function () { applyRequired(!$product.find('[name=product_id]').val()); });
+    if ($product.length) {   // a required box on a tab that is not shown would stop the save without a word: open its tab
+        $product[0].addEventListener('invalid', function (event) {
+            var pane = $(event.target).closest('.tab-pane').attr('id');
+            if (pane) { $('#' + pane + '-link').tab('show'); }
+        }, true);
+    }
+    var previewTimer = null;
+    $product.on('change input', '[name=category_id], [name=brand_id], [name=model_name], [name=full_name], [name=slug], [name^="spec["]', function () {
+        window.clearTimeout(previewTimer);
+        previewTimer = window.setTimeout(function () {
+            if (!categorySlug() || !$product.find('[name=brand_id]').val()) { return; }
+            var query = $product.find(':input').not('[name=_token], [type=file]').serialize();
+            $.getJSON($product.data('preview-url'), query).done(function (res) {
+                var isNew = !$product.find('[name=product_id]').val();
+                $.each({ full_name: res.names.full, slug: res.names.slug, spec_summary: res.names.summary }, function (name, value) {
+                    var $field = $product.find('[name=' + name + ']');
+                    if (isNew || $field.val() === '') { $field.attr('placeholder', value ? tx('will_be', 'Will be:') + ' ' + value : ''); }
+                });
+                var list = $.map(res.problems, function (text) { return [['danger', text]]; });
+                if (res.duplicates.length) { list.push(['warning', tx('duplicate', 'A model with this name exists:') + ' ' + res.duplicates.join(', ')]); }
+                if (res.similar.length) { list.push(['info', tx('similar', 'Same brand and specs:') + ' ' + res.similar.join(', ')]); }
+                alerts(list, '#product-preview-alerts');
+            });
+        }, 450);
     });
-
+    var $old = $('#product-old');
+    if ($old.length) {   // a refused save comes back with what was typed
+        var record = $old.data('record'), editing = !!record.product_id;
+        productTexts(editing ? tx('edit_product', 'Edit Product') : tx('add_product', 'Add Product'), '', editing ? tx('save_changes', 'Save Changes') : tx('save_product', 'Save Product'));
+        var slug = $product.find('[name=category_id] option[value="' + parseInt(record.category_id, 10) + '"]').data('slug') || '';
+        openProduct($.extend({ id: record.product_id }, record), {}, slug);
+        alerts($.map($old.data('errors'), function (text) { return [['danger', text]]; }));
+    }
     $(document).on('click', '.js-alias-edit', function () {
         var data = $(this).data('alias') || {};
-        var form = $('#alias-form');
-        form.find('[name=alias_id]').val(data.id || '');
-        form.find('[name=product_id]').val(data.product_id || '');
-        form.find('[name=alias_text]').val(data.alias_text || '');
-        form.find('[name=source_note]').val(data.source_note || '');
-        form.find('[name=confidence]').val(data.confidence || 100);
         $('#alias-form-title').text(tx('edit_alias', 'Edit Alias'));
-        $('html, body').animate({ scrollTop: form.offset().top - 90 }, 200);
+        fillWindow($('#alias-form'), $.extend({}, data, { alias_id: data.id }), { product_id: data.full_name });
     });
 
     $('.js-alias-new').on('click', function () {
-        var form = $('#alias-form');
-        form[0].reset();
-        form.find('[name=alias_id]').val('');
-        form.find('[name=confidence]').val(100);
         $('#alias-form-title').text(tx('add_alias', 'Add Alias'));
+        fillWindow($('#alias-form'), { alias_id: '' });
     });
 
     $(document).on('click', '.js-article-edit', function () {
         var data = $(this).data('article') || {};
-        var form = $('#article-form');
-        form.find('[name=article_id]').val(data.id || '');
-        form.find('[name=title]').val(data.title || '');
-        form.find('[name=slug]').val(data.slug || '');
-        form.find('[name=excerpt]').val(data.excerpt || '');
-        form.find('[name=body]').val(data.body || '');
-        form.find('[name=status]').val(data.status || 'draft');
-        form.find('[name=category]').val(data.category || '');
         $('#article-form-title').text(tx('edit_article', 'Edit Article'));
-        $('html, body').animate({ scrollTop: form.offset().top - 90 }, 200);
+        fillWindow($('#article-form'), $.extend({}, data, { article_id: data.id }));
     });
 
     $('.js-article-new').on('click', function () {
-        var form = $('#article-form');
-        form[0].reset();
-        form.find('[name=article_id]').val('');
         $('#article-form-title').text(tx('add_article', 'Add Article'));
+        fillWindow($('#article-form'), { article_id: '' });
     });
+
+    $('[data-show-on-load]').closest('.modal').modal('show');   // the alias import check comes back with its result inside the window
 })(jQuery);

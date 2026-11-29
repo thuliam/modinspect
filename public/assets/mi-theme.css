@@ -147,6 +147,8 @@ body.mi .mi-gallery { position: relative; display: flex; flex-direction: column;
 body.mi .mi-gallery-badge { align-self: flex-start; padding: 4px 12px; border-radius: var(--ci-r-pill); background: rgba(187, 242, 70, .14); color: var(--mi-lime); font-size: 12px; font-weight: 700; }
 body.mi .mi-gallery-art { flex: 1; display: grid; place-items: center; padding: 16px 0; }
 body.mi .mi-gallery-art svg { width: 62%; max-height: 240px; height: auto; filter: drop-shadow(0 18px 36px rgba(187, 242, 70, .25)); }
+body.mi .mi-gallery-art { grid-template-columns: minmax(0, 1fr); }
+body.mi .mi-gallery-art .mi-art-img { width: 100%; max-width: 480px; max-height: 320px; height: auto; object-fit: contain; border-radius: var(--ci-r-md); }
 body.mi .mi-gallery-meta { display: flex; flex-wrap: wrap; gap: 8px; }
 body.mi .mi-gallery-meta span { padding: 3px 12px; border: 1px solid var(--mb-line); border-radius: var(--ci-r-pill); color: var(--mb-soft); font-size: 13px; }
 body.mi .mi-gallery small { margin-top: 12px; color: var(--mb-muted); }
@@ -560,8 +562,8 @@ body.mi .mi-detail-single { grid-template-columns: 1fr; }
 body.mi .mi-detail-single .mi-context-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 24px; }
 @media (max-width: 767px) { body.mi .mi-card-wide { flex-direction: column; align-items: stretch; } body.mi .mi-card-wide .pc-art { flex-basis: auto; } }
 body.mi .pc-art-type { align-content: center; justify-items: center; gap: 4px; text-align: center; padding: 28px 16px 8px; }
-body.mi .pc-art-type .pc-art-cat { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ci-text-2); }
-body.mi .pc-art-type strong { font-size: 1.35rem; line-height: 1.2; color: var(--ci-text); overflow-wrap: anywhere; }
+
+body.mi .pc-art-type .pc-art-icon { font-size: 3rem; color: var(--ci-primary); opacity: .75; }
 body.mi .mi-skip:focus { position: fixed; top: 8px; left: 8px; z-index: 2000; padding: 8px 16px; border-radius: var(--ci-r-md); background: var(--ci-primary); color: var(--ci-on-primary); }
 body.mi main:focus { outline: 0; }
 /* ---- LS-14 4.2: no readable text under 12px on public pages (price cards, badges, the build list); only the size changes, nothing else ---- */
@@ -591,18 +593,15 @@ body.mi .text-muted { color: var(--ci-text-2) !important; }
 /* LS-19 B1 / LS-35: product page jump bar as an icon dock (layout idea from the 21st.dev floating dock; Bootstrap .nav + scrollspy, no script of its own). A floating pill under the 72 px site header; the
    label of each icon is its tooltip. Where there is motion and a pointer, the hovered icon grows and its neighbours grow a little (a stepped version of the dock's distance curve); phones and
    reduced-motion readers get the plain dock. */
-body.mi .mi-section-nav { position: sticky; top: 84px; z-index: 15; display: flex; width: fit-content; max-width: 100%; margin: 0 auto 24px; padding: 8px 14px; gap: 14px; align-items: center; flex-wrap: nowrap; overflow-x: auto; background: var(--ci-surface); border: 1px solid var(--ci-border); border-radius: var(--ci-r-lg); box-shadow: 0 8px 24px rgba(0, 0, 0, .35); scrollbar-width: none; }
-body.mi .mi-section-nav .nav-link { position: relative; flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: var(--ci-r-pill); background: transparent; color: var(--ci-text-2); }
+body.mi .mi-section-nav { position: sticky; top: 84px; z-index: 15; display: flex; width: fit-content; max-width: 100%; margin: 0 auto 24px; padding: 8px 14px; gap: 14px; height: auto; align-items: flex-start; flex-wrap: nowrap; overflow-x: auto; background: var(--ci-surface); border: 1px solid var(--ci-border); border-radius: var(--ci-r-lg); box-shadow: 0 8px 24px rgba(0, 0, 0, .35); scrollbar-width: none; }
+body.mi .mi-section-nav .nav-link { position: relative; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; padding: 0 2px; border-radius: var(--ci-r-md); background: transparent; color: var(--ci-text-2); text-align: center; }
+body.mi .mi-dock-lbl { font-size: 12px; line-height: 1.25; }
 body.mi .mi-dock-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--ci-r-pill); background: var(--ci-elevated); font-size: 16px; transition: transform .2s cubic-bezier(.3, 1.4, .5, 1), background .2s, color .2s; }
 body.mi .mi-section-nav .nav-link:hover, body.mi .mi-section-nav .nav-link:focus { background: transparent; color: var(--ci-text); }
-body.mi .mi-section-nav .nav-link.active, body.mi .mi-section-nav.nav-pills .nav-link.active { background: transparent; color: var(--ci-on-primary); }
+body.mi .mi-section-nav .nav-link.active, body.mi .mi-section-nav.nav-pills .nav-link.active { background: transparent; color: var(--ci-text); font-weight: 600; }
 body.mi .mi-section-nav .nav-link.active .mi-dock-ico { background: var(--ci-primary); color: var(--ci-on-primary); }
 body.mi .mi-section-nav .nav-link:focus-visible .mi-dock-ico { outline: 2px solid var(--ci-primary); outline-offset: 2px; }
-@media (hover: hover) {
-    body.mi .mi-section-nav { overflow: visible; }
-    body.mi .mi-section-nav .nav-link::after { content: attr(data-title); position: absolute; top: calc(100% + 26px); left: 50%; transform: translate(-50%, -4px); padding: 2px 8px; border: 1px solid var(--ci-border); border-radius: var(--ci-r-md); background: var(--ci-elevated); color: var(--ci-text); font-size: 12px; line-height: 20px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
-    body.mi .mi-section-nav .nav-link:hover::after, body.mi .mi-section-nav .nav-link:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
-}
+@media (hover: hover) { body.mi .mi-section-nav { overflow: visible; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     body.mi .mi-section-nav .nav-link:hover .mi-dock-ico, body.mi .mi-section-nav .nav-link:focus-visible .mi-dock-ico { transform: scale(1.55); }
     body.mi .mi-section-nav .nav-link:hover + .nav-link .mi-dock-ico, body.mi .mi-section-nav .nav-link:has(+ .nav-link:hover) .mi-dock-ico { transform: scale(1.22); }
@@ -611,13 +610,13 @@ body.mi .mi-section-nav .nav-link:focus-visible .mi-dock-ico { outline: 2px soli
 /* LS-35b: screens from 1720 px (the content tops out near 1480 px, so the bar clears it) get the dock as a vertical floating bar at the right edge (a short horizontal bar looked stubby); phones get it edge to edge. In between it stays the centred horizontal pill. */
 @media (min-width: 1720px) {
     body.mi .mi-section-nav { position: fixed; top: 50%; right: 24px; transform: translateY(-50%); flex-direction: column; width: fit-content; height: auto; margin: 0; padding: 14px 8px; gap: 14px; z-index: 20; overflow: visible; }
-    body.mi .mi-section-nav .nav-link::after { top: 50%; left: auto; right: calc(100% + 26px); transform: translate(4px, -50%); }
-    body.mi .mi-section-nav .nav-link:hover::after, body.mi .mi-section-nav .nav-link:focus-visible::after { transform: translate(0, -50%); }
+    body.mi .mi-section-nav .nav-link { max-width: 84px; }
     html { scroll-padding-top: 100px; }
 }
 @media (max-width: 991.98px) {
     body.mi .mi-section-nav { top: 72px; width: 100vw; max-width: none; margin: 0 0 16px calc(50% - 50vw); padding: 6px 8px; gap: 0; justify-content: space-around; border-width: 1px 0; border-radius: 0; box-shadow: none; }
-    body.mi .mi-section-nav .nav-link { flex: 1 1 0; width: auto; height: 52px; }
+    body.mi .mi-section-nav .nav-link { flex: 1 1 0; min-width: 0; min-height: 60px; }
+    body.mi .mi-dock-lbl { font-size: 11px; }
     body.mi .mi-dock-ico { width: 44px; height: 44px; font-size: 18px; }
 }
 /* the home page search box: the old stylesheet turns every ".mi-search > div" into a column on phones, which broke the Bootstrap input group (icon, field and button stacked) */
@@ -860,6 +859,8 @@ body.mi input[type=checkbox]:not(.custom-control-input):checked::before { transf
 body.mi input[type=checkbox]:not(.custom-control-input):focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--ci-border-glow); }
 body.mi input[type=checkbox]:disabled { opacity: .5; cursor: not-allowed; }
 body.mi .custom-checkbox.custom-control { padding-left: 1.9rem; min-height: 1.5rem; }
+/* LS-93 A2: the hidden native box stays under the drawn one (a page-wide input width made it stick out of phone screens) */
+body.mi .custom-control-input { left: 0; width: 1.25rem; }
 body.mi .custom-checkbox .custom-control-label::before, body.mi .custom-checkbox .custom-control-label::after { left: 0; top: .1rem; width: 20px; height: 20px; border-radius: 6px; }
 body.mi .custom-checkbox .custom-control-label::before { background-color: var(--ci-search); border: 1.5px solid var(--ci-border-active); box-shadow: none; transition: background-color .15s, border-color .15s, box-shadow .15s; }
 body.mi .custom-checkbox .custom-control-label:hover::before { border-color: var(--ci-primary); }
@@ -935,9 +936,12 @@ body.mi .mi-budget-chip:hover { border-color: var(--ci-primary); color: var(--ci
 body.mi .mi-budget-chip.active { border-color: var(--ci-primary); color: var(--ci-text); background: rgba(187, 242, 70, .1); }
 body.mi .mi-act { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 16px; }
 body.mi .mi-act-main { min-height: 52px; padding: 0 28px; border-radius: var(--ci-r-pill); font-size: 1.05rem; }
-body.mi .mi-act-dock { margin: 0; width: 100%; }
 body.mi button.mi-cat-item { border: 0; background: transparent; cursor: pointer; font-family: inherit; }
-body.mi .mi-act-dock .mi-cat-item { min-width: 60px; }
+body.mi .mi-act-more { display: flex; flex-wrap: wrap; gap: 10px; }
+body.mi .mi-act-more button.btn-ghost[type=submit] { background: var(--ci-elevated); border-color: var(--ci-btn-border); color: var(--ci-text); }
+body.mi .mi-act-more button.btn-ghost[type=submit]:hover { border-color: var(--ci-primary); color: var(--ci-primary); box-shadow: none; }
+body.mi .mi-act-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+@media (max-width: 575.98px) { body.mi .mi-act-main { align-self: stretch; } body.mi .mi-act-more { align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } body.mi .mi-act-more .btn { width: auto; padding: 8px 6px; font-size: .875rem; line-height: 1.35; white-space: normal; } }
 body.mi .mi-sim-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 body.mi .mi-sim-tabs .nav-link { padding: 6px 14px; border: 1px solid var(--ci-border-active); border-radius: var(--ci-r-pill); color: var(--ci-text-2); font-size: 14px; }
 body.mi .mi-sim-tabs .nav-link:hover { color: var(--ci-text); border-color: var(--ci-primary); }
@@ -1023,9 +1027,7 @@ body.mi .mi-cats .mi-cat-art > i { display: grid; place-items: center; width: 72
 body.mi .mi-cats .mi-cat:hover .mi-cat-art > i { transform: scale(1.08); }
 body.mi .mi-cta-act .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 
-/* LS-59: product page: the dock holds the deal check too (its tile gets the lime ring), dock labels are white, the condition-guide link is a card, and the in-game FPS panel. */
-body.mi .mi-act-dock .mi-cat-item, body.mi button.mi-cat-item { color: var(--ci-text); }
-body.mi .mi-cat-item-main .mi-cat-ico { outline: 2px solid var(--ci-primary); outline-offset: 3px; }
+/* LS-59: product page: the condition-guide link is a card, and the in-game FPS panel. */
 body.mi .mi-guide-card { display: flex; flex-direction: row; align-items: center; gap: 16px; padding: 18px 22px; color: var(--ci-text); text-decoration: none; transition: border-color .2s, background-color .2s, transform .25s cubic-bezier(.3, 1.4, .5, 1); }
 body.mi .mi-guide-card:hover, body.mi .mi-guide-card:focus-visible { border-color: var(--ci-primary); background: rgba(187, 242, 70, .06); color: var(--ci-text); text-decoration: none; transform: translateY(-2px); }
 body.mi .mi-guide-ico { display: grid; flex: 0 0 auto; place-items: center; width: 52px; height: 52px; border: 2px solid var(--ci-primary); border-radius: 14px; color: var(--ci-primary); font-size: 22px; }
@@ -1067,3 +1069,10 @@ body.mi .mi-carousel .carousel-indicators { bottom: 0; margin-bottom: 8px; }
 body.mi .mi-carousel .carousel-indicators li { width: 8px; height: 8px; margin: 0 4px; border: 0; border-radius: 50%; background: var(--ci-border-active); opacity: 1; }
 body.mi .mi-carousel .carousel-indicators li.active { background: var(--ci-primary); }
 body.mi .mi-carousel .carousel-control-prev, body.mi .mi-carousel .carousel-control-next { width: 44px; }
+
+/* LS-93 A1: Bootstrap pagination in the theme's colours */
+body.mi .mi-pages .page-link { display: grid; place-items: center; min-width: 40px; height: 40px; background: var(--ci-elevated); border-color: var(--ci-border); color: var(--ci-text); }
+body.mi .mi-pages .page-link:hover { color: var(--ci-primary); border-color: var(--ci-primary); }
+body.mi .mi-pages .page-item.active .page-link { background: var(--ci-primary); border-color: var(--ci-primary); color: var(--ci-on-primary); }
+body.mi .mi-pages .page-item.disabled .page-link { background: var(--ci-surface); color: var(--ci-text-2); }
+body.mi #mi-results { scroll-margin-top: 90px; }

@@ -11,7 +11,7 @@ $reasonTh = \App\Services\Community\Forum::REASONS;
 <?php if (!$ready): ?>
     <div class="alert alert-warning"><?= htmlspecialchars(t('misc.mig_community_pre')) ?> <code>php cli/migrate.php database/migrations/027_community_forum.sql</code> <?= htmlspecialchars(t('misc.mig_community_post')) ?></div>
 <?php else: ?>
-    <?php if (!$featureOn): ?><div class="alert alert-info">ชุมชนสำหรับผู้เข้าชมยังปิดอยู่ (ตั้งค่า <code>COMMUNITY_FORUM_ENABLED</code> หลังเจ้าของอนุมัติกฎชุมชนและข้อความความเป็นส่วนตัว) คิวนี้ยังดูและตัดสินรายการที่มีอยู่ได้</div><?php endif; ?>
+    <?php if (!$featureOn): ?><div class="alert alert-info"><?= htmlspecialchars(t('misc.forum_off')) ?></div><?php endif; ?>
     <div class="card mi-admin-card mb-3"><div class="card-body">
         <?= htmlspecialchars(t('v.x5c8fd392')) ?> <?= (int) ($counts['threads'] ?? 0) ?> <?= htmlspecialchars(t('v.x641979b4')) ?> <?= (int) ($counts['threads_hidden'] ?? 0) ?><?= htmlspecialchars(t('v.xc362a617')) ?> <?= (int) ($counts['posts'] ?? 0) ?> <?= htmlspecialchars(t('v.x641979b4')) ?> <?= (int) ($counts['posts_hidden'] ?? 0) ?><?= htmlspecialchars(t('v.xb9d57f7e')) ?> <?= (int) ($counts['reviews'] ?? 0) ?> <?= htmlspecialchars(t('v.x641979b4')) ?> <?= (int) ($counts['reviews_hidden'] ?? 0) ?><?= htmlspecialchars(t('v.x7398bb72')) ?> <strong><?= (int) ($counts['open_flags'] ?? 0) ?></strong> <?= htmlspecialchars(t('v.x4514cb25')) ?>
     </div></div>

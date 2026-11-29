@@ -34,7 +34,7 @@
 <div class="card mi-admin-card mi-table-card">
     <div class="card-header"><h2><?= htmlspecialchars(t('v.approval_plan_for_pending_owner_text')) ?></h2></div>
     <div class="card-body pb-0">
-        <p class="text-muted"><?= htmlspecialchars(t('misc.intake_rule')) ?> <code>php cli/owner_intake_approve.php --actor=&lt;your user id&gt; --apply</code>.</p>
+        <p class="text-muted"><?= htmlspecialchars(t('misc.intake_rule')) ?></p><details class="mb-3"><summary><?= htmlspecialchars(t('misc.admin_command')) ?></summary><code>php cli/owner_intake_approve.php --actor=&lt;your user id&gt; --apply</code></details>
     </div>
     <div class="table-responsive">
         <table class="table table-hover mi-admin-table mb-0">

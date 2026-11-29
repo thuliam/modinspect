@@ -187,7 +187,7 @@ try {
     [$status, , $json] = e2e_http('GET', "{$base}/admin/review-queue/data?draw=1&start=0&length=100&dataset=MOCK_TEST&status=pending", $jar);
     $payload = json_decode($json, true);
     assert_e2e($status === 200 && is_array($payload), 'Review data endpoint should return JSON');
-    assert_e2e(str_contains((string)json_encode($payload['data']), "E2E {$suffix}") && str_contains((string)json_encode($payload['data']), 'MOCK_TEST'), 'Imported rows should be listed as MOCK_TEST');
+    assert_e2e(str_contains((string)json_encode($payload['data']), "E2E {$suffix}") && str_contains((string)json_encode($payload['data']), 'dataset-mock_test'), 'Imported rows should be listed as MOCK_TEST');
     [, , $json] = e2e_http('GET', "{$base}/admin/review-queue/data?draw=1&start=0&length=100&dataset=REAL&status=pending", $jar);
     assert_e2e(!str_contains($json, "E2E {$suffix}"), 'MOCK_TEST rows must not appear in the default REAL review view');
 

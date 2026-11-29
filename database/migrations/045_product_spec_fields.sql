@@ -1,0 +1,25 @@
+-- Spec fields of the Admin product window (owner 2026-11-29): the facts each category needs for filters and fit checks that had no column yet.
+-- Additive and nullable: every existing row stays as it is. Filled by the product window, and by cli/spec_backfill.php from the reference specs.
+ALTER TABLE products
+  ADD COLUMN IF NOT EXISTS cpu_cores SMALLINT UNSIGNED NULL AFTER modular_type,
+  ADD COLUMN IF NOT EXISTS cpu_threads SMALLINT UNSIGNED NULL AFTER cpu_cores,
+  ADD COLUMN IF NOT EXISTS base_ghz DECIMAL(4,2) NULL AFTER cpu_threads,
+  ADD COLUMN IF NOT EXISTS boost_ghz DECIMAL(4,2) NULL AFTER base_ghz,
+  ADD COLUMN IF NOT EXISTS has_igpu TINYINT(1) NULL AFTER boost_ghz,
+  ADD COLUMN IF NOT EXISTS vram_gb SMALLINT UNSIGNED NULL AFTER has_igpu,
+  ADD COLUMN IF NOT EXISTS vram_type VARCHAR(10) NULL AFTER vram_gb,
+  ADD COLUMN IF NOT EXISTS ram_slots TINYINT UNSIGNED NULL AFTER vram_type,
+  ADD COLUMN IF NOT EXISTS max_memory_gb SMALLINT UNSIGNED NULL AFTER ram_slots,
+  ADD COLUMN IF NOT EXISTS m2_slots TINYINT UNSIGNED NULL AFTER max_memory_gb,
+  ADD COLUMN IF NOT EXISTS has_wifi TINYINT(1) NULL AFTER m2_slots,
+  ADD COLUMN IF NOT EXISTS cas_latency TINYINT UNSIGNED NULL AFTER has_wifi,
+  ADD COLUMN IF NOT EXISTS memory_voltage DECIMAL(4,2) NULL AFTER cas_latency,
+  ADD COLUMN IF NOT EXISTS has_rgb TINYINT(1) NULL AFTER memory_voltage,
+  ADD COLUMN IF NOT EXISTS pcie_gen TINYINT UNSIGNED NULL AFTER has_rgb,
+  ADD COLUMN IF NOT EXISTS read_mbps SMALLINT UNSIGNED NULL AFTER pcie_gen,
+  ADD COLUMN IF NOT EXISTS write_mbps SMALLINT UNSIGNED NULL AFTER read_mbps,
+  ADD COLUMN IF NOT EXISTS max_gpu_length_mm SMALLINT UNSIGNED NULL AFTER write_mbps,
+  ADD COLUMN IF NOT EXISTS max_cooler_height_mm SMALLINT UNSIGNED NULL AFTER max_gpu_length_mm,
+  ADD COLUMN IF NOT EXISTS cooler_type VARCHAR(10) NULL AFTER max_cooler_height_mm,
+  ADD COLUMN IF NOT EXISTS cooler_height_mm SMALLINT UNSIGNED NULL AFTER cooler_type,
+  ADD COLUMN IF NOT EXISTS radiator_mm SMALLINT UNSIGNED NULL AFTER cooler_height_mm;
