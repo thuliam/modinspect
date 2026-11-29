@@ -23,7 +23,7 @@
             </table>
         </div>
         <div class="card-body">
-            <div class="form-group"><label for="bulk-note"><?= htmlspecialchars(t('review.bulk.note')) ?></label><input id="bulk-note" class="form-control" name="note" maxlength="200"></div>
+            <div class="form-group"><label for="bulk-note"><?= htmlspecialchars(t('review.bulk.note')) ?></label><input<?= mi_eg(t('ph.review_note')) ?> id="bulk-note" class="form-control" name="note" maxlength="200"></div>
             <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="bulk-confirm" name="confirm" value="1" required><label class="form-check-label" for="bulk-confirm"><?= htmlspecialchars(t('review.bulk.confirm')) ?></label></div>
             <button class="btn <?= $decision === 'approved' ? 'btn-success' : 'btn-danger' ?>" type="submit"><?= htmlspecialchars($label) ?></button>
         </div>

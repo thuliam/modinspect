@@ -44,7 +44,7 @@ final class BuildCompatibility
         }
         if ($has('ram') && $has('cpu')) {
             $ram = BuildSpecs::memoryType($p('ram'), $s('ram'));
-            $support = strtoupper((string)($s('cpu')['memory_support'] ?? ''));
+            $support = strtoupper((string)(($s('cpu')['memory_support'] ?? '') ?: ($p('cpu')['memory_type'] ?? '')));   // the manufacturer text first, the stored column when there is none
             if ($ram !== null && $support !== '' && preg_match('/DDR\d/', $support) === 1) {
                 $out[] = str_contains($support, $ram)
                     ? self::row('cpu_memory', 'ชนิด RAM กับ CPU', 'ok', false, "CPU รองรับ $ram")

@@ -58,6 +58,18 @@ $components = [
         'provenance' => 'official-npm-verified',
         'npm_integrity' => ['select2@4.0.13' => 'sha512-1JeB87s6oN/TDxQQYCvS5EFoQyvV6eYMZZ0AeA4tdFDYWN3BAGZ8npr17UBFddU0lgAt3H0yjX3X6/ekOj1yjw=='],
     ],
+    'dropify' => [
+        'dir' => 'dropify', 'version' => '0.2.2', 'license' => 'MIT',
+        'source' => 'npm dropify@0.2.2 (JeremyFagis/dropify), tarball sha512 verified at install; only dist/js/dropify.min.js, dist/css/dropify.min.css, dist/fonts and LICENCE.md are kept. Drag and drop picture field in Admin. Downloaded 2026-11-29 with owner approval.',
+        'provenance' => 'official-npm-verified',
+        'npm_integrity' => ['dropify@0.2.2' => 'sha512-SK9IaPaRLn6/EFGKkNcly9yPSxQwpgLac7nqbDEh2PfFtY4nDH3NR6YXNG0v/sGcu9Q1/3ufuGBTCvPpVPMRLA=='],
+    ],
+    'lightbox2' => [
+        'dir' => 'lightbox2', 'version' => '2.12.0', 'license' => 'MIT',
+        'source' => 'npm lightbox2@2.12.0 (lokesh/lightbox2), tarball sha512 verified at install; only dist/js/lightbox.min.js, dist/css/lightbox.min.css, dist/images and LICENSE are kept. Opens a picture large from its thumbnail in Admin. Downloaded 2026-11-29 with owner approval.',
+        'provenance' => 'official-npm-verified',
+        'npm_integrity' => ['lightbox2@2.12.0' => 'sha512-RqMxVb15JXhsrE24wdC2yNT/lc4JY/cWnaPTEfaCMofN4sPcnSihERJga3zcEnldJrttDLtWvWuMEiuDoOqvjA=='],
+    ],
 ];
 
 $mode = in_array('--write', $argv ?? [], true) ? 'write' : 'verify';

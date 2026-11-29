@@ -130,6 +130,7 @@ $router->get('/admin',[AdminController::class,'index']);
 $router->get('/admin/products',[AdminCatalogController::class,'products']);
 $router->get('/admin/products/data',[AdminCatalogController::class,'productsData']);
 $router->post('/admin/products/save',[AdminCatalogController::class,'productSave']);
+$router->get('/admin/products/preview',[AdminCatalogController::class,'productPreview']);
 $router->post('/admin/products/toggle',[AdminCatalogController::class,'productToggle']);
 $router->get('/admin/product-aliases',[AdminCatalogController::class,'aliases']);
 $router->get('/admin/product-aliases/data',[AdminCatalogController::class,'aliasesData']);

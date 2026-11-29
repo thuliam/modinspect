@@ -68,6 +68,8 @@ $groups = [
     ],
 ];
 
+require_once ROOT_PATH . '/app/Views/admin/_windows.php';
+
 if (!function_exists('mi_page_header')) {
     /** DropX-style page header: breadcrumb (home icon + chevrons), title, description, right-aligned actions. */
     function mi_page_header(string $base, array $crumbs, string $title, string $description = '', string $actions = ''): string {
@@ -107,6 +109,8 @@ $langBack = $requestPath . ($backQuery !== '' ? '?' . $backQuery : '');
     <link rel="stylesheet" href="<?= $base ?>/assets/admin/vendor/datatables-select/css/select.bootstrap4.min.css">
 <link rel="stylesheet" href="<?= $base ?>/assets/admin/css/admin.css?v=<?= (int) @filemtime(ROOT_PATH . "/public/assets/admin/css/admin.css") ?>">
 <link rel="stylesheet" href="<?= $base ?>/assets/ci-tokens.css?v=<?= (int) @filemtime(ROOT_PATH . "/public/assets/ci-tokens.css") ?>">
+<link rel="stylesheet" href="<?= $base ?>/assets/admin/vendor/dropify/css/dropify.min.css">
+<link rel="stylesheet" href="<?= $base ?>/assets/admin/vendor/lightbox2/css/lightbox.min.css">
 <link rel="stylesheet" href="<?= $base ?>/assets/admin/vendor/select2/select2.min.css">
 <link rel="stylesheet" href="<?= $base ?>/assets/mi-select2.css?v=<?= (int) @filemtime(ROOT_PATH . "/public/assets/mi-select2.css") ?>">
 <link rel="stylesheet" href="<?= $base ?>/assets/mi-admin.css?v=<?= (int) @filemtime(ROOT_PATH . "/public/assets/mi-admin.css") ?>">

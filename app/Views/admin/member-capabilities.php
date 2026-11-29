@@ -6,20 +6,17 @@
  */
 $token = htmlspecialchars(\App\Core\Csrf::token());
 ?>
-<?= mi_page_header($base, [htmlspecialchars(t('pr.crumb_members')), htmlspecialchars(t('mc.crumb'))], htmlspecialchars(t('mc.title')), htmlspecialchars(t('mc.desc')), '') ?>
+<?= mi_page_header($base, [htmlspecialchars(t('pr.crumb_members')), htmlspecialchars(t('mc.crumb'))], htmlspecialchars(t('mc.title')), htmlspecialchars(t('mc.desc')), $ready ? mi_modal_button('capability-modal', htmlspecialchars(t('mc.grant_btn'))) : '') ?>
 <?php if (!$ready): ?>
     <div class="alert alert-warning"><?= htmlspecialchars(t('common.not_ready_pre')) ?> <code>php cli/migrate.php database/migrations/032_member_identity_trust.sql</code> <?= htmlspecialchars(t('common.not_ready_post')) ?></div>
 <?php else: ?>
-    <div class="card mi-admin-card mb-3"><div class="card-header"><h2><?= htmlspecialchars(t('mc.grant_h')) ?></h2></div><div class="card-body">
-        <form class="form-inline" method="post" action="<?= $base ?>/admin/member-capabilities/action">
-            <input type="hidden" name="_token" value="<?= $token ?>"><input type="hidden" name="do" value="grant">
-            <label class="mr-2 mb-0" for="mc-member"><?= htmlspecialchars(t('mc.member_id')) ?></label>
-            <input class="form-control mr-3" id="mc-member" name="member_id" type="number" min="1" required>
-            <label class="mr-2 mb-0" for="mc-cap"><?= htmlspecialchars(t('mc.capability')) ?></label>
-            <select class="form-control mr-3" id="mc-cap" name="capability"><?php foreach ($allowed as $a): ?><option value="<?= htmlspecialchars($a) ?>"><?= htmlspecialchars($a) ?></option><?php endforeach; ?></select>
-            <button class="btn btn-primary" type="submit"><?= htmlspecialchars(t('mc.grant_btn')) ?></button>
-        </form>
-    </div></div>
+    <?= mi_modal_open('capability-modal', htmlspecialchars(t('mc.grant_h')), 'action="' . $base . '/admin/member-capabilities/action"') ?>
+        <input type="hidden" name="_token" value="<?= $token ?>"><input type="hidden" name="do" value="grant">
+        <div class="form-group"><label for="mc-member"><?= htmlspecialchars(t('mc.member_id')) ?><?= mi_req() ?></label>
+            <input<?= mi_eg('12') ?> class="form-control" id="mc-member" name="member_id" type="number" min="1" required></div>
+        <div class="form-group mb-0"><label for="mc-cap"><?= htmlspecialchars(t('mc.capability')) ?></label>
+            <select class="form-control" id="mc-cap" name="capability"><?php foreach ($allowed as $a): ?><option value="<?= htmlspecialchars($a) ?>"><?= htmlspecialchars($a) ?></option><?php endforeach; ?></select></div>
+    <?= mi_modal_close('<button class="btn btn-primary" type="submit">' . htmlspecialchars(t('mc.grant_btn')) . '</button>') ?>
     <div class="card mi-admin-card mi-table-card"><div class="card-header"><h2><?= htmlspecialchars(t('mc.holders')) ?> (<?= count($rows) ?>)</h2></div>
         <div class="table-responsive"><table class="table table-hover mi-admin-table mb-0">
             <thead><tr><th><?= htmlspecialchars(t('mc.col.member')) ?></th><th><?= htmlspecialchars(t('mc.col.account')) ?></th><th><?= htmlspecialchars(t('mc.col.capability')) ?></th><th><?= htmlspecialchars(t('mc.col.granted_at')) ?></th><th><?= htmlspecialchars(t('mc.col.granted_by')) ?></th><th></th></tr></thead>

@@ -33,6 +33,14 @@ PHP dependencies: none (custom MVC, no Composer packages).
 
 - Source: https://select2.org (npm `select2@4.0.13`, tarball SHA-512 verified at install), MIT licence, `public/assets/admin/vendor/select2/` (`select2.min.js`, `select2.min.css`, `th.js`, `LICENSE.md`). Downloaded 2026-11-19 with owner approval (LS-18). Pinned in `public/assets/admin/vendor/MANIFEST.json`.
 
+## Dropify 0.2.2
+
+- Source: https://github.com/JeremyFagis/dropify (npm `dropify@0.2.2`, tarball SHA-512 verified at install), MIT licence, `public/assets/admin/vendor/dropify/` (`js/dropify.min.js`, `css/dropify.min.css`, `fonts/`, `LICENCE.md`). Downloaded 2026-11-29 with owner approval: drag and drop picture field in Admin. Pinned in `public/assets/admin/vendor/MANIFEST.json`.
+
+## Lightbox2 2.12.0
+
+- Source: https://github.com/lokesh/lightbox2 (npm `lightbox2@2.12.0`, tarball SHA-512 verified at install), MIT licence, `public/assets/admin/vendor/lightbox2/` (`js/lightbox.min.js`, `css/lightbox.min.css`, `images/`, `LICENSE`). Downloaded 2026-11-29 with owner approval: large picture view in Admin. Pinned in `public/assets/admin/vendor/MANIFEST.json`.
+
 ## Prompt TrueType files (share card)
 
 - `public/assets/fonts/Prompt-Regular.ttf` (168,932 bytes) and `Prompt-SemiBold.ttf` (175,300 bytes): Prompt by Cadson Demak, SIL Open Font License 1.1 (text in `Prompt-OFL-LICENSE.txt` beside them, identical in substance to the upstream `OFL.txt`). Downloaded 2026-11-19 with owner approval (LS-21) from the official Google Fonts repository (`github.com/google/fonts`, `ofl/prompt/`), each checked against the git blob hash GitHub reports for the file (`2a736dbba7d0bcb384bc1866516574f96e3d4893`, `011a0507ab4e2ae83384acb0185d6593f3c35605`). PHP's GD reads TrueType, not woff2, to draw the Deal Checker share card; the pages never request these files.

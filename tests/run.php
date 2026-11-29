@@ -176,6 +176,8 @@ $commands = [
     ['label' => 'tests/seller_check_test.php', 'args' => ['tests/seller_check_test.php']],
     ['label' => 'tests/seller_check_http_test.php', 'args' => ['tests/seller_check_http_test.php']],
     ['label' => 'tests/admin_readonly_controls_test.php', 'args' => ['tests/admin_readonly_controls_test.php']],
+    ['label' => 'tests/admin_window_standard_test.php', 'args' => ['tests/admin_window_standard_test.php']],
+    ['label' => 'tests/product_fields_test.php', 'args' => ['tests/product_fields_test.php']],
     ['label' => 'tests/smoke_check_test.php', 'args' => ['tests/smoke_check_test.php']],
     ['label' => 'tests/production_error_page_test.php', 'args' => ['tests/production_error_page_test.php']],
     ['label' => 'tests/private_storage_ignore_test.php', 'args' => ['tests/private_storage_ignore_test.php']],

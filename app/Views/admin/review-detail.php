@@ -230,7 +230,7 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
                         </select>
                     </label>
                     <label><?= htmlspecialchars(t('review.withdraw.reason')) ?>
-                        <textarea class="form-control" name="reason" required maxlength="500"></textarea>
+                        <textarea<?= mi_eg(t('ph.withdraw_reason')) ?> class="form-control" name="reason" required maxlength="500"></textarea>
                     </label>
                     <button class="btn btn-danger" type="submit"><i class="fas fa-undo mr-2"></i><?= htmlspecialchars(t('review.withdraw.button')) ?></button>
                 </form>

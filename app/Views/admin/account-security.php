@@ -19,7 +19,7 @@ $token = htmlspecialchars(\App\Core\Csrf::token());
         <?php elseif ($enrolled): ?>
             <form method="post" action="<?= $base ?>/admin/account-security" autocomplete="off">
                 <input type="hidden" name="_token" value="<?= $token ?>"><input type="hidden" name="action" value="disable">
-                <div class="form-group"><label><?= htmlspecialchars(t('mfa.code')) ?><input class="form-control" name="code" maxlength="20" required></label></div>
+                <div class="form-group"><label><?= htmlspecialchars(t('mfa.code')) ?><input<?= mi_eg('123456') ?> class="form-control" name="code" maxlength="20" required></label></div>
                 <button class="btn btn-outline-danger" type="submit"><?= htmlspecialchars(t('mfa.disable')) ?></button>
             </form>
         <?php elseif (!$canEnrol): ?>
@@ -30,7 +30,7 @@ $token = htmlspecialchars(\App\Core\Csrf::token());
             <p class="text-break"><small><a href="<?= htmlspecialchars($pending['uri']) ?>"><?= htmlspecialchars($pending['uri']) ?></a></small></p>
             <form method="post" action="<?= $base ?>/admin/account-security" autocomplete="off">
                 <input type="hidden" name="_token" value="<?= $token ?>"><input type="hidden" name="action" value="confirm">
-                <div class="form-group"><label><?= htmlspecialchars(t('mfa.code')) ?><input class="form-control" name="code" inputmode="numeric" maxlength="10" required></label></div>
+                <div class="form-group"><label><?= htmlspecialchars(t('mfa.code')) ?><input<?= mi_eg('123456') ?> class="form-control" name="code" inputmode="numeric" maxlength="10" required></label></div>
                 <button class="btn btn-primary" type="submit"><?= htmlspecialchars(t('mfa.confirm')) ?></button>
             </form>
         <?php else: ?>

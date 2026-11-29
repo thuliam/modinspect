@@ -43,11 +43,11 @@ ob_start(); ?><?= $tt('crumb.import_centre') ?><?php $dxT = ob_get_clean(); ob_s
                     <small class="form-text text-muted"><?= htmlspecialchars(t('misc.imp_img_limit', ['n' => (int) $max_images])) ?></small>
                 </div>
                 <div class="form-row">
-                    <div class="form-group col-md-4"><label for="img-src"><?= $tt('misc.imp_src_name') ?></label><input class="form-control" id="img-src" name="source_name" maxlength="120" required></div>
-                    <div class="form-group col-md-4"><label for="img-lic"><?= $tt('misc.imp_license') ?></label><input class="form-control" id="img-lic" name="license_note" maxlength="120" required></div>
-                    <div class="form-group col-md-4"><label for="img-url"><?= $tt('misc.imp_src_url') ?></label><input class="form-control" id="img-url" type="url" name="source_url" maxlength="500"></div>
+                    <div class="form-group col-md-4"><label for="img-src"><?= $tt('misc.imp_src_name') ?></label><input<?= mi_eg(t('ph.picture_source')) ?> data-autofill="<?= htmlspecialchars(t('pf.auto_source')) ?>" class="form-control" id="img-src" name="source_name" maxlength="120" required></div>
+                    <div class="form-group col-md-4"><label for="img-lic"><?= $tt('misc.imp_license') ?></label><input<?= mi_eg(t('ph.license')) ?> data-autofill="<?= htmlspecialchars(t('pf.auto_license')) ?>" class="form-control" id="img-lic" name="license_note" maxlength="120" required></div>
+                    <div class="form-group col-md-4"><label for="img-url"><?= $tt('misc.imp_src_url') ?></label><input<?= mi_eg('https://maker.example.com/photo') ?> class="form-control" id="img-url" type="url" name="source_url" maxlength="500"></div>
                 </div>
-                <div class="form-group"><label for="img-alt"><?= $tt('misc.imp_alt') ?></label><input class="form-control" id="img-alt" name="alt" maxlength="160"></div>
+                <div class="form-group"><label for="img-alt"><?= $tt('misc.imp_alt') ?></label><input<?= mi_eg(t('ph.alt')) ?> class="form-control" id="img-alt" name="alt" maxlength="160"></div>
             <?php else: ?>
             <div class="form-group">
                 <label for="import-file"><?= $tt('misc.imp_file') ?></label>

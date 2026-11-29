@@ -84,6 +84,42 @@
                 "select2/select2.min.js": "00501810e93307a8882a74d864e7547fd1458deea539361dc1124ac133799a4b",
                 "select2/th.js": "b1a0cf2e4fb676ae5fb4a0af5b5c1d76424e83e99703e194a0f3d53a5499ac86"
             }
+        },
+        "dropify": {
+            "version": "0.2.2",
+            "license": "MIT",
+            "source": "npm dropify@0.2.2 (JeremyFagis/dropify), tarball sha512 verified at install; only dist/js/dropify.min.js, dist/css/dropify.min.css, dist/fonts and LICENCE.md are kept. Drag and drop picture field in Admin. Downloaded 2026-11-29 with owner approval.",
+            "provenance": "official-npm-verified",
+            "npm_integrity": {
+                "dropify@0.2.2": "sha512-SK9IaPaRLn6/EFGKkNcly9yPSxQwpgLac7nqbDEh2PfFtY4nDH3NR6YXNG0v/sGcu9Q1/3ufuGBTCvPpVPMRLA=="
+            },
+            "files": {
+                "dropify/LICENCE.md": "7140f60cbd47254f04d7eb813abe44071a3fa7cc074b012e0c8d2055ffe6ec3d",
+                "dropify/css/dropify.min.css": "01675e54c518b702c7d3d17a647c4d82f248dfba7eb5ef2126e48ca38e0d566d",
+                "dropify/fonts/dropify.eot": "3e77179801eecf0550561526ad687de97567a3ecb814944b645733a41d660712",
+                "dropify/fonts/dropify.svg": "4e7273920d78a93d302351dfb37238567fba5db4be5066ae7951f675796204fc",
+                "dropify/fonts/dropify.ttf": "8d7f9685b0c938ddefdf84a0285d694f2ec3faec637d11a3f8cf4b6e44961a04",
+                "dropify/fonts/dropify.woff": "3cc36619fb3ad9232c8b05fb426e463cd3c5346a315d16881a2a937b903c424a",
+                "dropify/js/dropify.min.js": "49469aa3943b89faf6b70c044f48b25d5cb43959ee149846562e44fdda8488b5"
+            }
+        },
+        "lightbox2": {
+            "version": "2.12.0",
+            "license": "MIT",
+            "source": "npm lightbox2@2.12.0 (lokesh/lightbox2), tarball sha512 verified at install; only dist/js/lightbox.min.js, dist/css/lightbox.min.css, dist/images and LICENSE are kept. Opens a picture large from its thumbnail in Admin. Downloaded 2026-11-29 with owner approval.",
+            "provenance": "official-npm-verified",
+            "npm_integrity": {
+                "lightbox2@2.12.0": "sha512-RqMxVb15JXhsrE24wdC2yNT/lc4JY/cWnaPTEfaCMofN4sPcnSihERJga3zcEnldJrttDLtWvWuMEiuDoOqvjA=="
+            },
+            "files": {
+                "lightbox2/LICENSE": "4468f5c71227b4b4797f0f4785c8c551ea3c8a643bc6a8738a5aff7baee28b83",
+                "lightbox2/css/lightbox.min.css": "5a84f4d3bcc035a49e7c323da27addb85edc0a00572f17f3e29a51d7704c875e",
+                "lightbox2/images/close.png": "5d62e6c90005bfb71f6abb440f9e4753681cb23bbd5e60477ab6f442d2f0e69c",
+                "lightbox2/images/loading.gif": "225aa88b6ab02c06222ec9468d62e15fa188e39cdb9431d1f55401ad380753ed",
+                "lightbox2/images/next.png": "15b869b02c6fbaa8c6c26445a2dd2d9bad80fd27b1409f8179e5dd89dc89d90a",
+                "lightbox2/images/prev.png": "7fd9273f20fdb1229c224341271a119020a5eee74ccf6b4605730917c864caf2",
+                "lightbox2/js/lightbox.min.js": "c02b1fdd46a15d65387447668bc3ad9b2b3cb47638d4c0c210273b82c7006e6b"
+            }
         }
     }
 }

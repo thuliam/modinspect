@@ -105,3 +105,12 @@ body.mi-admin-body input:not([type=checkbox]):not([type=radio]):not([type=hidden
 body.mi-admin-body input[type=checkbox], body.mi-admin-body input[type=radio] { accent-color: var(--ci-primary); }
 body.mi-admin-body .mi-admin-main, body.mi-admin-body .mi-admin-content { min-width: 0; }
 body.mi-admin-body .mi-table-card, body.mi-admin-body .mi-admin-card { overflow-x: auto; }
+
+/* Picture drop area (Dropify): theme colours only */
+body.mi-admin-body .dropify-wrapper { background-color: var(--ci-surface); border: 2px dashed var(--ci-border); border-radius: var(--ci-r-md); color: var(--ci-text-2); font-family: inherit; }
+body.mi-admin-body .dropify-wrapper .dropify-message p { font-size: 14px; }
+
+/* Tabs inside Admin windows: theme colours only */
+body.mi-admin-body .modal .nav-tabs { border-bottom-color: var(--ci-border); }
+body.mi-admin-body .modal .nav-tabs .nav-link.active { background-color: var(--ci-elevated); color: var(--ci-text); border-color: var(--ci-border) var(--ci-border) var(--ci-elevated); }
+

@@ -5,12 +5,41 @@
 | Item | State |
 |---|---|
 | Live site | https://modinspect.thuliamdev.com runs `fd5b824` (PR 36), released 2026-11-29. `RAM_SERIES_PRICING_ENABLED` is not set on the host yet (owner item A13) |
-| Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 044 applied and recorded |
+| Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 045 applied and recorded (045 on 2026-11-29) |
 | Prices | 45 public used-asking prices (RAM 7, GPU 21, CPU 12, storage 3, motherboard 2), all from one platform. RAM is priced per model and stick count since 2026-11-29. 426 listings wait for review |
 | Optional modules | Seller listings and marketplace pages, seller check, community reports, forum, push, two-step sign-in, legal pages, seller price helper: off. Member sign-in has no OAuth keys (opening steps: `docs/MARKET_OPENING_GUIDE_TH.md`) |
 | Open owner items | `docs/OWNER_TODO_TH.md` |
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
+
+## Product window by category (2026-11-29)
+
+Owner chose to build in one go (`docs/PRODUCT_FORM_UX_PLAN_TH.md`, option B). In the studio folder; not released to the live site.
+
+- The product window has three tabs: basics, specs, picture. The spec fields follow the category (`ProductFields`); lists replace typing where the values are known; required fields are those used for prices or fit checks.
+- The save now stores the spec columns (before this, a model added in Admin had none). Names, slug and summary are made when left empty; a live check shows broken combinations and models that look the same; a refused save reopens the window with what was typed.
+- A model with listings shows a warning that changing specs does not move them. Older incomplete models can still be saved, carry an "incomplete" badge, and can be filtered.
+- Filters, the PC builder and upgrades read the stored column first (CPU memory support still follows the maker text first).
+- Migration 045 adds 22 nullable columns, applied to the shared database 2026-11-29 after backup `storage/backups/thuliam_modinspect-20261129-193301.sql` (products 28 to 50 columns; rows, spec values and public prices unchanged; live smoke 47/47).
+- `cli/spec_backfill.php` fills empty columns from the reference specs; plan on the shared database: 203 values, 2 disagreements, 10 left for a person. Applied on the owner's word 2026-11-29 after backup `storage/backups/thuliam_modinspect-20261129-195610.sql`: 203 empty columns filled, no other column changed, listings and public prices unchanged, live smoke 47/47; undo `storage/backups/spec_backfill_20261129-195621-d889e9.json`. Models lacking a required spec: 70 of 245 before, 29 after. Remaining disagreements: Hyper 212 Halo sockets, RX 6500 XT TDP (107 stored, 113 maker). 10 values with several figures are left for a person.
+- Known disagreement that matters since the column now comes first: Cooler Master Hyper 212 Halo stores sockets AM4/LGA1700 while the maker lists AM4, AM5 and LGA1700, so the studio PC builder no longer counts AM5 for it until the model is edited. The live site runs the old code and is not affected.
+- Tests: `tests/product_fields_test.php`.
+
+
+## Admin windows and product pictures (2026-11-29)
+
+Owner standard for every Admin add / edit window (test: `tests/admin_window_standard_test.php`). In the studio folder; not released to the live site.
+
+- Each window is a Bootstrap modal that is the form (`mi_modal_open`, `mi_modal_close`, `mi_modal_button` in the admin header): products, aliases and their bulk import, articles, categories and brands, users (add, role, password), new-price references, specs, pictures, game FPS, legal drafts, member capabilities.
+- Editing shows the stored values, lists included (one shared function in `admin.js`; a saved value that a list no longer offers is added to it). Fixed: the product window showed "choose" for category and brand.
+- Required fields carry a red mark. Every empty typed box shows an example, in new entries and edits (owner 2026-11-29, replaces "new entries only"). Choosing a picture fills in its source and permission texts (editable; shown as the public credit).
+- Aliases, new-price references and game FPS show the same model thumbnail (`ProductThumb::named`).
+- Product rows show a thumbnail (`ProductThumb`): stored picture, catalogue photo, category picture `public/assets/brand/cat-{category}.jpg` (only GPU and RAM exist), else the category icon.
+- The product window takes a main picture by drag and drop (Dropify 0.2.2, owner approved), below a line, with source and permission required; saving goes through `PictureUpload`, the same checks as the pictures page.
+- Brands and categories page: the two lists sit side by side on wide screens, each row with a picture (category picture or icon; brand logo or its letters).
+- Clicking a model's own picture opens it large (Lightbox2 2.12.0, owner approved), in lists, in the product window and on the pictures page. The pictures button left the product rows (owner); the pictures page, for slots 2 to 5, is linked from the picture tab of a saved model (new tab) and from the specs page.
+- Select2 over native list: fixed by commit `b4738ed`.
+- Not changed: import and dry-run screens, review decisions, the unresolved-listing queue, single-button actions in table rows.
 
 ## 0. Canonical Current State (2026-11-14, Asia/Bangkok, Claude takeover baseline)
 

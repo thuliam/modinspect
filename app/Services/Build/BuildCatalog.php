@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Services\Build;
 
+use App\Services\Catalog\ProductFields;
 use PDO;
 
 /**
@@ -42,7 +43,13 @@ final class BuildCatalog
         }
         $out = [];
         foreach ($rows as $r) { $out[(int)$r['product_id']][(string)$r['spec_key']] = (string)$r['spec_value']; }
-        return $out;
+        try {   // the stored column is the fact the system uses; before migration 045 the reference specs stand alone
+            $stmt = $this->db->prepare('SELECT p.id, c.slug category_slug, p.' . implode(', p.', ProductFields::columns()) . ' FROM products p JOIN product_categories c ON c.id = p.category_id WHERE p.id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')');
+            $stmt->execute($ids);
+            return ProductFields::overlay($out, $stmt->fetchAll(PDO::FETCH_ASSOC));
+        } catch (\PDOException) {
+            return $out;
+        }
     }
 
     /** the reference specs of every given product in one query (the live preview judges all candidate parts against the same data) */

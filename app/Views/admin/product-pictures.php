@@ -5,7 +5,7 @@ $id = (int)$product['id'];
 $hidden = static fn(string $action, int $slot = 0): string => '<input type="hidden" name="_token" value="' . $token . '"><input type="hidden" name="action" value="' . $action . '"><input type="hidden" name="product_id" value="' . $id . '">' . ($slot > 0 ? '<input type="hidden" name="slot" value="' . $slot . '">' : '');
 $src = static fn(string $path): string => preg_match('#^https?://#i', $path) ? $path : $base . '/' . ltrim($path, '/');
 ob_start(); ?><a class="btn btn-outline-secondary" href="<?= $base ?>/admin/products"><i class="fas fa-arrow-left mr-2"></i><?= htmlspecialchars(t('md.back_to_products')) ?></a>
-<a class="btn btn-outline-primary" href="<?= $base ?>/admin/products/<?= $id ?>/specs"><?= htmlspecialchars(t('md.specs_button')) ?></a><?php $actions = ob_get_clean(); ?>
+<a class="btn btn-outline-primary" href="<?= $base ?>/admin/products/<?= $id ?>/specs"><?= htmlspecialchars(t('md.specs_button')) ?></a><?php if ($ready && $canManage): ?> <?= mi_modal_button('picture-modal', htmlspecialchars(t('md.upload')), 'btn btn-primary ml-2', 'fa-upload') ?><?php endif; $actions = ob_get_clean(); ?>
 <?= mi_page_header($base, ['Catalog', 'Product pictures'], htmlspecialchars((string)$product['full_name']), htmlspecialchars(t('md.pictures_intro')), $actions) ?>
 
 <?php if (!$ready): ?><div class="alert alert-warning"><?= htmlspecialchars(t('md.err.TABLE_MISSING')) ?></div><?php endif; ?>
@@ -14,7 +14,7 @@ ob_start(); ?><a class="btn btn-outline-secondary" href="<?= $base ?>/admin/prod
 <div class="card mi-admin-card mb-3">
     <div class="card-header"><h2><?= htmlspecialchars(t('md.single_picture')) ?></h2></div>
     <div class="card-body">
-        <img class="img-thumbnail mb-2" width="240" src="<?= htmlspecialchars($src($pictures['primary'])) ?>" alt="<?= htmlspecialchars((string)$product['full_name']) ?>">
+        <?= \App\Services\Admin\ProductThumb::zoom($src($pictures['primary']), (string)$product['full_name'], 'product-pictures', '<img class="img-thumbnail mb-2" width="240" src="' . htmlspecialchars($src($pictures['primary'])) . '" alt="' . htmlspecialchars((string)$product['full_name']) . '">') ?>
         <p><code><?= htmlspecialchars($pictures['primary']) ?></code></p>
         <?php if (($pictures['shared'][$pictures['primary']] ?? 0) > 0): ?><p><span class="badge badge-warning"><?= htmlspecialchars(t('md.shared', ['n' => $pictures['shared'][$pictures['primary']]])) ?></span></p><?php endif; ?>
         <?php if ($canManage): ?>
@@ -34,7 +34,8 @@ ob_start(); ?><a class="btn btn-outline-secondary" href="<?= $base ?>/admin/prod
         <div class="card mi-admin-card mb-3">
             <div class="card-header"><h2><?= htmlspecialchars(t('md.slot', ['n' => $slot])) ?></h2></div>
             <div class="card-body">
-                <img class="img-fluid img-thumbnail mb-2" src="<?= htmlspecialchars($src((string)$picture['path'])) ?>" alt="<?= htmlspecialchars((string)($picture['alt_text'] ?: $product['full_name'])) ?>">
+                <?php $alt = (string)($picture['alt_text'] ?: $product['full_name']); ?>
+                <?= \App\Services\Admin\ProductThumb::zoom($src((string)$picture['path']), $alt, 'product-pictures', '<img class="img-fluid img-thumbnail mb-2" src="' . htmlspecialchars($src((string)$picture['path'])) . '" alt="' . htmlspecialchars($alt) . '">') ?>
                 <p class="mb-1"><small><?= htmlspecialchars($picture['source_name'] . ' · ' . $picture['license_note']) ?></small></p>
                 <?php if (($pictures['shared'][$picture['path']] ?? 0) > 0): ?><p><span class="badge badge-warning"><?= htmlspecialchars(t('md.shared', ['n' => $pictures['shared'][$picture['path']]])) ?></span></p><?php endif; ?>
                 <?php if ($canManage): ?>
@@ -57,21 +58,18 @@ ob_start(); ?><a class="btn btn-outline-secondary" href="<?= $base ?>/admin/prod
 </div>
 
 <?php if ($ready && $canManage): ?>
-<form class="card mi-admin-card" method="post" action="<?= $base ?>/admin/products/pictures/action" enctype="multipart/form-data" autocomplete="off">
+<?= mi_modal_open('picture-modal', htmlspecialchars(t('md.upload_title')), 'action="' . $base . '/admin/products/pictures/action" enctype="multipart/form-data" autocomplete="off"') ?>
     <?= $hidden('upload') ?>
-    <div class="card-header"><h2><?= htmlspecialchars(t('md.upload_title')) ?></h2></div>
-    <div class="card-body">
+        <div class="form-group"><label for="picture-file"><?= htmlspecialchars(t('md.file')) ?><?= mi_req() ?></label><input id="picture-file" class="dropify" type="file" name="picture" accept="image/jpeg,image/png,image/webp" data-height="170" data-max-file-size="3M" data-allowed-file-extensions="jpg jpeg png webp" required></div>
+        <hr>
         <div class="form-row">
-            <div class="form-group col-md-2"><label><?= htmlspecialchars(t('md.slot_label')) ?><select class="form-control" name="slot"><?php for ($i = 1; $i <= $maxSlots; $i++): ?><option value="<?= $i ?>"><?= $i ?></option><?php endfor; ?></select></label></div>
-            <div class="form-group col-md-4"><label><?= htmlspecialchars(t('md.file')) ?><input class="form-control-file" type="file" name="picture" accept="image/jpeg,image/png,image/webp" required></label></div>
-            <div class="form-group col-md-3"><label><?= htmlspecialchars(t('md.source_name')) ?><input class="form-control" name="source_name" maxlength="120" required></label></div>
-            <div class="form-group col-md-3"><label><?= htmlspecialchars(t('md.license')) ?><input class="form-control" name="license_note" maxlength="120" required></label></div>
+            <div class="form-group col-md-4"><label><?= htmlspecialchars(t('md.slot_label')) ?><select class="form-control" name="slot"><?php for ($i = 1; $i <= $maxSlots; $i++): ?><option value="<?= $i ?>"><?= $i ?></option><?php endfor; ?></select></label></div>
+            <div class="form-group col-md-8"><label><?= htmlspecialchars(t('md.source_name')) ?><?= mi_req() ?><input<?= mi_eg(t('ph.picture_source')) ?> class="form-control" name="source_name" maxlength="120" required data-autofill="<?= htmlspecialchars(t('pf.auto_source')) ?>"></label></div>
+            <div class="form-group col-12"><label><?= htmlspecialchars(t('md.license')) ?><?= mi_req() ?><input<?= mi_eg(t('ph.license')) ?> class="form-control" name="license_note" maxlength="120" required data-autofill="<?= htmlspecialchars(t('pf.auto_license')) ?>"></label><small class="form-text text-muted"><?= htmlspecialchars(t('pf.auto_credit_note')) ?></small></div>
         </div>
-        <div class="form-row align-items-end">
-            <div class="form-group col-md-5"><label><?= htmlspecialchars(t('md.source_url')) ?><input class="form-control" type="url" name="source_url" maxlength="500" placeholder="https://"></label></div>
-            <div class="form-group col-md-5"><label><?= htmlspecialchars(t('md.alt')) ?><input class="form-control" name="alt" maxlength="160"></label></div>
-            <div class="form-group col-md-2"><button class="btn btn-primary btn-block" type="submit"><i class="fas fa-upload mr-2"></i><?= htmlspecialchars(t('md.upload')) ?></button></div>
+        <div class="form-row">
+            <div class="form-group col-md-12"><label><?= htmlspecialchars(t('md.source_url')) ?><input<?= mi_eg('https://maker.example.com/photo') ?> class="form-control" type="url" name="source_url" maxlength="500"></label></div>
+            <div class="form-group col-md-12"><label><?= htmlspecialchars(t('md.alt')) ?><input<?= mi_eg(t('ph.alt')) ?> class="form-control" name="alt" maxlength="160"></label></div>
         </div>
-    </div>
-</form>
+<?= mi_modal_close('<button class="btn btn-primary" type="submit"><i class="fas fa-upload mr-2"></i>' . htmlspecialchars(t('md.upload')) . '</button>') ?>
 <?php endif; ?>

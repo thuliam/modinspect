@@ -83,7 +83,7 @@ $errorLabel=static fn(string $value): string => ucwords(strtolower(str_replace('
                             </div>
                             <div class="form-group col-md-3">
                                 <label><?= htmlspecialchars(t('v.row_limit')) ?>
-                                    <input class="form-control" type="number" min="1" max="1000" name="limit" value="100">
+                                    <input<?= mi_eg('100') ?> class="form-control" type="number" min="1" max="1000" name="limit" value="100">
                                 </label>
                             </div>
                             <div class="form-group col-md-5">

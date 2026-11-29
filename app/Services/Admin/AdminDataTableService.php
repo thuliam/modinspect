@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 namespace App\Services\Admin;
 
+use App\Services\Catalog\ProductDraft;
+use App\Services\Catalog\ProductFields;
+
 use App\Core\Database;
 use App\Models\Dashboard;
 use App\Services\Auth\AuthorizationService;
@@ -38,6 +41,9 @@ final class AdminDataTableService
             $where[] = 'p.is_active=:active';
             $params[':active'] = (int)$input['active'];
         }
+        if (in_array($input['complete'] ?? '', ['yes', 'no'], true)) {
+            $where[] = ($input['complete'] === 'yes' ? 'NOT ' : '') . ProductFields::incompleteSql();
+        }
         $this->addSearch($where, $params, ['p.full_name', 'p.model_name', 'p.slug', 'b.name', 'c.name', 'p.generation', 'p.spec_summary'], $req['search']);
         $from = "FROM products p
             JOIN brands b ON b.id=p.brand_id
@@ -50,7 +56,7 @@ final class AdminDataTableService
                 GROUP BY product_id
             ) obs ON obs.product_id=p.id";
         $columns = ['p.full_name', 'b.name', 'c.name', 'p.spec_summary', 'obs.pending_count', 'p.is_active', 'p.id'];
-        $sql = "SELECT p.id,p.category_id,p.brand_id,p.model_name,p.slug,p.full_name,p.generation,p.spec_summary,p.image_path,p.is_active,b.name brand,c.name category,COALESCE(obs.pending_count,0) pending_count,COALESCE(obs.approved_count,0) approved_count $from WHERE " . implode(' AND ', $where) . ' ORDER BY ' . $this->orderSql($req, $columns, 'p.id DESC') . ' LIMIT :limit OFFSET :offset';
+        $sql = "SELECT p.id,p.category_id,p.brand_id,p.model_name,p.slug,p.full_name,p.generation,p.spec_summary,p.image_path,p.is_active,p.release_year,p." . implode(',p.', ProductFields::columns()) . ",b.name brand,c.name category,c.slug category_slug,COALESCE(obs.pending_count,0) pending_count,COALESCE(obs.approved_count,0) approved_count $from WHERE " . implode(' AND ', $where) . ' ORDER BY ' . $this->orderSql($req, $columns, 'p.id DESC') . ' LIMIT :limit OFFSET :offset';
         $rows = $this->pagedRows($sql, $params, $req);
         $total = $this->count("SELECT COUNT(*) FROM products p", []);
         $filtered = $this->count("SELECT COUNT(*) $from WHERE " . implode(' AND ', $where), $params);
@@ -67,9 +73,9 @@ final class AdminDataTableService
             $params[':product_id'] = (int)$input['product_id'];
         }
         $this->addSearch($where, $params, ['pa.alias_text', 'pa.normalized_alias', 'pa.source_note', 'p.full_name'], $req['search']);
-        $from = "FROM product_aliases pa JOIN products p ON p.id=pa.product_id LEFT JOIN product_variants pv ON pv.id=pa.product_variant_id";
+        $from = "FROM product_aliases pa JOIN products p ON p.id=pa.product_id JOIN product_categories c ON c.id=p.category_id LEFT JOIN product_variants pv ON pv.id=pa.product_variant_id";
         $columns = ['pa.alias_text', 'p.full_name', 'pa.normalized_alias', 'pa.confidence', 'pa.source_note', 'pa.id'];
-        $sql = "SELECT pa.id,pa.product_id,pa.product_variant_id,pa.alias_text,pa.normalized_alias,pa.source_note,pa.confidence,p.full_name,pv.variant_name $from WHERE " . implode(' AND ', $where) . ' ORDER BY ' . $this->orderSql($req, $columns, 'pa.id DESC') . ' LIMIT :limit OFFSET :offset';
+        $sql = "SELECT pa.id,pa.product_id,pa.product_variant_id,pa.alias_text,pa.normalized_alias,pa.source_note,pa.confidence,p.full_name,p.slug product_slug,p.image_path,c.slug category_slug,pv.variant_name $from WHERE " . implode(' AND ', $where) . ' ORDER BY ' . $this->orderSql($req, $columns, 'pa.id DESC') . ' LIMIT :limit OFFSET :offset';
         $rows = $this->pagedRows($sql, $params, $req);
         $total = $this->count("SELECT COUNT(*) FROM product_aliases pa", []);
         $filtered = $this->count("SELECT COUNT(*) $from WHERE " . implode(' AND ', $where), $params);
@@ -355,21 +361,30 @@ final class AdminDataTableService
         $toggle = (int)$row['is_active'] === 1 ? $this->x('tbl.deactivate') : $this->x('tbl.activate');
         $toggleConfirm = (int)$row['is_active'] === 1 ? $this->x('tbl.deactivate_confirm') : $this->x('tbl.activate_confirm');
         return [
-            $this->rowTitle($row['full_name'], $row['slug']),
+            '<div class="d-flex align-items-center"><span class="js-thumb mr-3 flex-shrink-0">' . ProductThumb::html($base, $row['image_path'], (string)$row['slug'], (string)$row['category_slug'], (string)$row['full_name']) . '</span><span>' . $this->rowTitle($row['full_name'], $row['slug']) . '</span></div>',
             $this->h($row['brand']),
             $this->h($row['category']),
-            $this->h($this->short($row['spec_summary'] ?: $row['generation'] ?: $row['model_name'] ?: '-', 90)),
+            $this->h($this->short($row['spec_summary'] ?: $row['generation'] ?: $row['model_name'] ?: '-', 90)) . $this->missingBadge($row),
             '<span class="mi-row-title">' . $this->h($market) . '</span><span class="mi-row-subtitle">' . $this->h($this->x('tbl.pending_n', ['n' => (int)$row['pending_count'], 'm' => (int)$row['approved_count']])) . '</span>',
             $status,
-            '<button class="btn btn-sm btn-outline-primary js-product-edit" type="button" data-product=\'' . $this->h($this->json($row)) . '\'>' . $this->x('tbl.edit') . '</button> <a class="btn btn-sm btn-outline-secondary" href="' . $base . '/admin/products/' . (int)$row['id'] . '/specs">' . $this->x('md.specs_button') . '</a> <a class="btn btn-sm btn-outline-secondary" href="' . $base . '/admin/products/' . (int)$row['id'] . '/pictures">' . $this->x('md.pictures') . '</a> <form method="post" action="' . $base . '/admin/products/toggle" class="d-inline js-confirm-form" data-confirm="' . $this->h($toggleConfirm) . '"><input type="hidden" name="_token" value="' . $this->csrf() . '"><input type="hidden" name="product_id" value="' . (int)$row['id'] . '"><button class="btn btn-sm btn-outline-secondary">' . $toggle . '</button></form>',
+            '<button class="btn btn-sm btn-outline-primary js-product-edit" type="button" data-product=\'' . $this->h($this->json($row)) . '\'>' . $this->x('tbl.edit') . '</button> <a class="btn btn-sm btn-outline-secondary" href="' . $base . '/admin/products/' . (int)$row['id'] . '/specs">' . $this->x('md.specs_button') . '</a> <form method="post" action="' . $base . '/admin/products/toggle" class="d-inline js-confirm-form" data-confirm="' . $this->h($toggleConfirm) . '"><input type="hidden" name="_token" value="' . $this->csrf() . '"><input type="hidden" name="product_id" value="' . (int)$row['id'] . '"><button class="btn btn-sm btn-outline-secondary">' . $toggle . '</button></form>',
         ];
+    }
+
+    /** which required specs a model still lacks */
+    private function missingBadge(array $row): string
+    {
+        $slug = (string)$row['category_slug'];
+        $missing = ProductFields::missing($slug, $row, (string)$row['brand']);
+        if ($missing === []) { return ''; }
+        return '<br><span class="badge badge-warning">' . $this->h($this->x('pf.incomplete', ['fields' => implode(', ', array_map(static fn(string $c): string => ProductDraft::label($slug, $c), $missing))])) . '</span>';
     }
 
     private function aliasRow(array $row, string $base): array
     {
         return [
             $this->rowTitle($row['alias_text'], $this->x('tbl.alias_n', ['n' => (int)$row['id']])),
-            $this->h($row['full_name']) . ($row['variant_name'] ? '<small>' . $this->h($row['variant_name']) . '</small>' : ''),
+            ProductThumb::named($base, $row, $this->h($row['full_name']) . ($row['variant_name'] ? '<small class="d-block">' . $this->h($row['variant_name']) . '</small>' : '')),
             '<code>' . $this->h($row['normalized_alias']) . '</code>',
             number_format((float)$row['confidence'], 0) . '%',
             $this->h($row['source_note'] ?: $this->x('tbl.manual')),

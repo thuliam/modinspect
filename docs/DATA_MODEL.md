@@ -113,3 +113,10 @@ Do not add this schema until the Phase 4.5 Community Data Feedback Loop mileston
 It holds no prices and is not read by the price engine, the review queue or the snapshot services. Nothing reads it yet; it is the place future compatibility checks (GPU length against case, cooler height against case) will read from. Source rows live in `database/reference/official_hardware_sources.csv`; `cli/gen_hardware_reference_migration.php` turns them into the migration.
 
 Migration 021 (F-2) adds CPU and GPU facts to the same table from `database/reference/official_cpu_specs.csv` and `official_gpu_specs.csv`: `release_date` or `release_quarter`, `architecture`, `cores`, `threads`, `p_cores`, `e_cores`, `base_ghz`, `boost_ghz`, `l2_mb`, `l3_mb`, `memory_support` (CPU), `gpu_cores`, `boost_mhz`, `vram_gb`, `memory_type`, `bus_width_bit`, `board_power_watt`, `power_connector`, `system_psu_recommendation_watt`, `interface` (GPU). A GPU row whose page lists more than one configuration is stored as `needs_variant_review`. `ProductFacts` reads these keys and prefers the manufacturer launch date over the catalog `release_year`. Still no prices, and no benchmark of any kind.
+
+## Product spec columns (migration 045)
+
+- One definition per category: `app/Services/Catalog/ProductFields.php` (fields, which are required, checks, generated names, reader keys). The product window, the save, the incomplete list and the readers all use it.
+- Columns of `products` hold the fact the system uses. `product_reference_specs` stays the sourced evidence and fills what a column lacks (`ProductFields::overlay`). The public product page still shows the sourced reference value, with its link, where both exist.
+- Added by migration 045 (nullable): cpu_cores, cpu_threads, base_ghz, boost_ghz, has_igpu, vram_gb, vram_type, ram_slots, max_memory_gb, m2_slots, has_wifi, cas_latency, memory_voltage, has_rgb, pcie_gen, read_mbps, write_mbps, max_gpu_length_mm, max_cooler_height_mm, cooler_type, cooler_height_mm, radiator_mm.
+- `php cli/spec_backfill.php` fills empty columns from the reference specs (plan first; `--apply` writes an undo file).

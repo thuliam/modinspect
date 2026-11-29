@@ -7,7 +7,7 @@
             <div class="form-group col-md-3"><label for="kit-b">Select</label><select class="form-control" id="kit-b"><option>Option</option></select></div>
             <div class="form-group col-md-3"><span class="mi-field-label">Status</span><div class="custom-control custom-checkbox mi-product-active-switch"><input id="kit-c" class="custom-control-input" type="checkbox" checked><label class="custom-control-label" for="kit-c">Active</label></div></div>
         </div>
-        <div class="form-group"><label for="kit-d">Text area</label><textarea class="form-control" id="kit-d" rows="3"></textarea><small class="form-text text-muted">Helper text sits 4px under the field.</small></div>
+        <div class="form-group"><label for="kit-d">Text area</label><textarea placeholder="Placeholder" class="form-control" id="kit-d" rows="3"></textarea><small class="form-text text-muted">Helper text sits 4px under the field.</small></div>
     </div>
     <div class="card-footer"><button class="btn btn-primary" type="button">Save</button><button class="btn btn-outline-secondary" type="button">Cancel</button></div>
 </form>
