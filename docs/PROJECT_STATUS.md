@@ -12,6 +12,16 @@
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
 
+## LS-94 local part (2026-11-29)
+
+Owner chose option 3 of `docs/LS94_PRICES_LONG_SPRINT_PLAN_TH.md`. Only the part that stays on this machine was done; shared-database writes, push and deploy wait for the owner's approval.
+
+- Unmatched listings: rows that cannot give a price are listed by reason (already has a price row; bundle, wanted or deposit), can be dismissed up to 50 at once (only rows of that reason, one audit line each), and a dismissed row can be put back. The page now matches the queue once per view instead of twice.
+- First page: a button opens the review queue filtered to rows that give a model its first price and carry no age or duplicate warning.
+- Missing CPU models: specs of 16 collected from search summaries of maker pages (`database/reference/ls94_cpu_candidates.csv`, not verified on the pages, not imported). Read-only simulation: 27 more pending rows, only 1 model reaching 3 rows, and adding i3-8100 would move 2 listings away from Ryzen 9 9800X3D.
+- Duplicate warning: measured, rule unchanged (plan section 7).
+- Test: `tests/unresolved_bulk_test.php`.
+
 ## LS-93 easier to use (2026-11-29)
 
 Owner chose option 3 (groups A, B, C of `docs/LS93_UX_LONG_SPRINT_PLAN_TH.md`). In the studio folder; not released. No database change, no download.

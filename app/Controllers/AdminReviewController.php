@@ -100,20 +100,34 @@ final class AdminReviewController extends AdminBaseController {
         if(!$this->requirePermission('products.view')) return;
         // LS-20 C4: read the value once; the old form read $_GET['status'] again after testing its default, so a missing parameter gave '' and a PHP warning instead of 'open'
         $status=(string)($_GET['status'] ?? 'open'); if(!in_array($status,['open','stale','decided','all'],true)){ $status='open'; }
-        $page=max(1,(int)($_GET['page']??1)); $per=25;
+        $kind=$status==='open' && in_array($_GET['kind'] ?? '',\App\Services\Admin\UnresolvedListingQueue::KINDS,true) ? (string)$_GET['kind'] : null;
+        $page=max(1,(int)($_GET['page']??1)); $per=$kind===null ? 25 : \App\Services\Admin\UnresolvedListingQueue::BULK_MAX;
         $svc=new \App\Services\Admin\UnresolvedListingQueue();
-        $this->render('unresolved','Unresolved listings',['rows'=>$svc->page($per,($page-1)*$per,$status),'total'=>$svc->count($status),'status'=>$status,'page'=>$page,'per'=>$per,
+        $list=$svc->overview($per,($page-1)*$per,$status,$kind);
+        $this->render('unresolved','Unresolved listings',['rows'=>$list['rows'],'total'=>$list['total'],'kinds'=>$list['kinds'],'kind'=>$kind,'status'=>$status,'page'=>$page,'per'=>$per,
             'actionsAvailable'=>$svc->actionsAvailable(),'canManage'=>(new AuthorizationService())->can($this->user(),'products.manage')]);
     }
     public function unresolvedAction(): void {
         if(!$this->requirePermission('products.manage')) return;
         if(!Csrf::verify($_POST['_token']??null)) { $this->flash('danger','Session expired. Please retry.'); $this->redirect('/admin/unresolved-listings'); }
         $svc=new \App\Services\Admin\UnresolvedListingQueue();
-        $rawId=(int)(filter_input(INPUT_POST,'raw_id',FILTER_VALIDATE_INT) ?: 0);
+        $rawId=$this->postId('raw_id');
         $actor=(int)$this->user()['id'];
         $note=trim((string)($_POST['note'] ?? '')) ?: null;
         $messages=['MIGRATION_019_NOT_APPLIED'=>'The decision table is not installed yet (migration 019).','ALIAS_TOO_SHORT'=>'The alias is too short.','ALIAS_ONLY_DIGITS'=>'A number alone is not an alias.','ALIAS_HAS_NO_MODEL_NUMBER'=>'The alias must contain a model number.','ALIAS_SUFFIX_DIFFERS_FROM_PRODUCT'=>'The alias and the product must agree on Ti / Super / XT: a Super alias cannot point at a plain model, and a plain alias cannot point at a Ti.','LISTING_NOT_IN_QUEUE'=>'That listing is not in the queue.','PRODUCT_NOT_FOUND'=>'Choose a product.','ALIAS_DOES_NOT_RESOLVE_THIS_LISTING'=>'With this alias the listing would still not resolve to the chosen product.','ALREADY_DECIDED'=>'This listing already has a decision.','ALIAS_OR_DECISION_ALREADY_EXISTS'=>'That alias or decision already exists.'];
+        // LS-94 Q: several rows that can never give a price at once, and putting a dismissed row back
+        if(($_POST['action']??'')==='bulk_dismiss') {
+            $kind=(string)($_POST['kind']??'');
+            $r=$svc->dismissMany(is_array($_POST['ids']??null) ? array_filter($_POST['ids'],'is_scalar') : [],$kind,$actor);
+            $this->flash($r['done']>0?'success':'danger',t('unres.bulk_done',['done'=>$r['done'],'skipped'=>$r['skipped']]));
+            $this->redirect('/admin/unresolved-listings'.(in_array($kind,\App\Services\Admin\UnresolvedListingQueue::KINDS,true) ? '?status=open&kind='.$kind : ''));
+        }
         if(!$rawId) { $this->flash('danger','Choose a listing.'); $this->redirect('/admin/unresolved-listings'); }
+        if(($_POST['action']??'')==='restore') {
+            $r=$svc->restore($rawId,$actor);
+            $this->flash($r['ok']?'success':'danger',t($r['ok']?'unres.restored':'unres.restore_failed'));
+            $this->redirect('/admin/unresolved-listings?status=decided');
+        }
         if(($_POST['action']??'')==='dismiss') {
             $r=$svc->dismiss($rawId,$actor,$note);
             $this->flash($r['ok']?'success':'danger',$r['ok']?'Listing dismissed.':($messages[$r['error']]??'Could not dismiss.'));

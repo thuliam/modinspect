@@ -42,6 +42,9 @@
         if (!window.confirm(message)) event.preventDefault();
     });
 
+    // LS-94 Q: a header box ticks every box of its list
+    $(document).on('change', '.js-check-all', function () { $($(this).data('target')).prop('checked', this.checked); });
+
     function activeFilters($table) {
         var selector = $table.data('filters');
         var data = {};

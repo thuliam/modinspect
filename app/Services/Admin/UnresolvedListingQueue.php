@@ -22,6 +22,10 @@ final class UnresolvedListingQueue
 {
     private const SUFFIX = '/(?<![a-z])(ti|super|xtx|xt|gre)(?![a-z])/';
     public const MIN_ALIAS_LENGTH = 5;
+    /** LS-94 Q: waiting rows that can never give a price: the listing already has a price row, or it is not the sale of one part */
+    public const KINDS = ['has_row', 'not_single'];
+    private const NOT_SINGLE = ['BUNDLE', 'WANTED', 'DEPOSIT'];
+    public const BULK_MAX = 50;
 
     private PDO $db;
     public function __construct(?PDO $db = null) { global $config; $this->db = $db ?? Database::connection($config['db']); }
@@ -100,14 +104,29 @@ final class UnresolvedListingQueue
      * (decided before the catalog grew; it needs no alias, LS-4 K-1b), decided, all.
      * @return list<array<string,mixed>>
      */
-    public function page(int $limit = 50, int $offset = 0, string $status = 'open'): array
+    public function page(int $limit = 50, int $offset = 0, string $status = 'open', ?string $kind = null): array
+    {
+        return $this->overview($limit, $offset, $status, $kind)['rows'];
+    }
+
+    /**
+     * One page of a status with its total and, for open rows, how many can never give a price, from one pass over the queue (matching the
+     * titles is the slow part).
+     * @return array{rows:list<array<string,mixed>>,total:int,kinds:array<string,int>}
+     */
+    public function overview(int $limit = 50, int $offset = 0, string $status = 'open', ?string $kind = null): array
     {
         $limit = max(1, min(200, $limit)); $offset = max(0, $offset);
-        $filtered = in_array($status, ['open', 'stale'], true);
-        $rows = $this->fetch($filtered ? 'undecided' : $status, $filtered ? null : $limit, $filtered ? null : $offset);
-        if ($filtered) {
-            $rows = $this->splitStale($rows)[$status === 'stale' ? 'stale' : 'open'];
+        $kinds = array_fill_keys(self::KINDS, 0);
+        if (in_array($status, ['open', 'stale'], true)) {
+            $rows = $this->splitStale($this->fetch('undecided', null, null))[$status === 'stale' ? 'stale' : 'open'];
+            if ($status === 'open') { foreach ($rows as $r) { $k = self::kindOf($r); if ($k !== null) { $kinds[$k]++; } } }
+            if ($kind !== null) { $rows = array_values(array_filter($rows, static fn(array $r): bool => self::kindOf($r) === $kind)); }
+            $total = count($rows);
             $rows = array_slice($rows, $offset, $limit);
+        } else {
+            $total = $this->count($status);
+            $rows = $this->fetch($status, $limit, $offset);
         }
         $catalog = (new CollectionPipeline())->catalog();
         foreach ($rows as &$r) {
@@ -115,7 +134,17 @@ final class UnresolvedListingQueue
             $r['proposed_alias'] = self::proposeAlias((string)$r['title']);
         }
         unset($r);
-        return $rows;
+        return ['rows' => $rows, 'total' => $total, 'kinds' => $kinds];
+    }
+
+    /** why a waiting row can never give a price, or null. A price row of its own counts first, as in the re-matching rules. @param array<string,mixed> $row */
+    public static function kindOf(array $row): ?string
+    {
+        if ((int)($row['observations'] ?? 0) > 0) { return 'has_row'; }
+        foreach (explode('|', (string)($row['codes'] ?? '')) as $codes) {
+            if (array_intersect((array)json_decode($codes, true), self::NOT_SINGLE) !== []) { return 'not_single'; }
+        }
+        return null;
     }
 
     public function count(string $status = 'open'): int
@@ -128,7 +157,6 @@ final class UnresolvedListingQueue
         return (int)$this->db->query("SELECT COUNT(DISTINCT r.id) FROM observation_review_decisions d JOIN raw_price_observations r ON r.id = d.raw_observation_id $join
             WHERE d.price_observation_id IS NULL AND d.reason_codes LIKE '%UNRESOLVED_PRODUCT%' $where")->fetchColumn();
     }
-
     /** @param list<array<string,mixed>> $rows @return array{open:list<array<string,mixed>>,stale:list<array<string,mixed>>} */
     private function splitStale(array $rows): array
     {
@@ -146,6 +174,7 @@ final class UnresolvedListingQueue
         $where = $this->actionsAvailable() ? ($which === 'undecided' ? 'AND u.id IS NULL' : ($which === 'decided' ? 'AND u.id IS NOT NULL' : '')) : '';
         $lim = $limit !== null ? 'LIMIT ' . (int)$limit . ' OFFSET ' . (int)$offset : '';
         return $this->db->query("SELECT r.id raw_id, r.raw_title title, r.raw_price_text price_text, r.captured_at,
+                (SELECT COUNT(*) FROM price_observations po WHERE po.raw_observation_id = r.id) observations, GROUP_CONCAT(d.reason_codes SEPARATOR '|') codes,
                 CASE WHEN LOWER(COALESCE(s.source_key,'')) LIKE 'offline_owner_text_%' THEN 'owner_text' ELSE 'other' END grade $sel
             FROM observation_review_decisions d
             JOIN raw_price_observations r ON r.id = d.raw_observation_id
@@ -228,6 +257,48 @@ final class UnresolvedListingQueue
             return ['ok' => true, 'error' => null];
         } catch (PDOException $e) {
             return ['ok' => false, 'error' => $e->getCode() === '23000' ? 'ALREADY_DECIDED' : 'WRITE_FAILED'];
+        }
+    }
+
+    /**
+     * Dismisses several waiting rows of one kind at once. Only rows that are of that kind now are taken (the ids come from a form), each
+     * gets its own decision and audit entry, and any of them can be put back with restore().
+     * @param list<int> $rawIds @return array{done:int,skipped:int}
+     */
+    public function dismissMany(array $rawIds, string $kind, int $reviewerId): array
+    {
+        $rawIds = array_slice(array_values(array_unique(array_filter(array_map('intval', $rawIds)))), 0, self::BULK_MAX);
+        if (!in_array($kind, self::KINDS, true) || $rawIds === [] || !$this->actionsAvailable()) { return ['done' => 0, 'skipped' => count($rawIds)]; }
+        $allowed = [];
+        foreach ($this->fetch('undecided', null, null) as $row) { if (self::kindOf($row) === $kind) { $allowed[(int)$row['raw_id']] = true; } }
+        $done = 0;
+        foreach ($rawIds as $id) {
+            if (isset($allowed[$id]) && $this->dismiss($id, $reviewerId, 'bulk:' . $kind)['ok']) { $done++; }
+        }
+        return ['done' => $done, 'skipped' => count($rawIds) - $done];
+    }
+
+    /** puts a dismissed listing back into the queue; the audit entry keeps who had dismissed it and why @return array{ok:bool,error:?string} */
+    public function restore(int $rawId, int $reviewerId): array
+    {
+        if (!$this->actionsAvailable()) { return ['ok' => false, 'error' => 'MIGRATION_019_NOT_APPLIED']; }
+        $own = !$this->db->inTransaction();
+        if ($own) { $this->db->beginTransaction(); }
+        try {
+            $find = $this->db->prepare("SELECT reviewer_id, note, created_at FROM unresolved_listing_reviews WHERE raw_observation_id = :r AND status = 'dismissed' FOR UPDATE");
+            $find->execute(['r' => $rawId]);
+            $before = $find->fetch(PDO::FETCH_ASSOC);
+            if ($before === false) {
+                if ($own) { $this->db->rollBack(); }
+                return ['ok' => false, 'error' => 'NOT_DISMISSED'];
+            }
+            $this->db->prepare("DELETE FROM unresolved_listing_reviews WHERE raw_observation_id = :r AND status = 'dismissed'")->execute(['r' => $rawId]);
+            $this->audit($reviewerId, 'unresolved_listing_restored', 'raw_price_observation', $rawId, ['raw_observation_id' => $rawId, 'dismissed' => $before]);
+            if ($own) { $this->db->commit(); }
+            return ['ok' => true, 'error' => null];
+        } catch (PDOException) {
+            if ($own && $this->db->inTransaction()) { $this->db->rollBack(); }
+            return ['ok' => false, 'error' => 'WRITE_FAILED'];
         }
     }
 

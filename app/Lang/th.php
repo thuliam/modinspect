@@ -61,6 +61,28 @@ return [
 
     'idx.old.yes' => 'ไม่มีประกาศใหม่ใน 30 วัน',
 
+    'today.first_price' => 'ตรวจก่อน: จะได้ราคาแรก',
+
+    'unres.unusable' => 'ใช้ทำราคาไม่ได้:',
+
+    'unres.kind.has_row' => 'มีแถวราคาแล้ว',
+
+    'unres.kind.not_single' => 'ขายรวม รับซื้อ หรือมัดจำ',
+
+    'unres.bulk_button' => 'ไม่ใช้แถวที่เลือก',
+
+    'unres.bulk_confirm' => 'ไม่ใช้แถวที่ติ๊กไว้ใช่ไหม ย้อนได้ที่แท็บตัดสินแล้ว',
+
+    'unres.bulk_done' => 'ไม่ใช้แล้ว {done} แถว ข้าม {skipped} แถว',
+
+    'unres.restore' => 'ย้อน',
+
+    'unres.restored' => 'นำกลับเข้าคิวแล้ว',
+
+    'unres.restore_failed' => 'ย้อนไม่ได้ แถวนี้ไม่ได้ถูกปัดตก',
+
+    'act.unresolved_listing_restored' => 'นำประกาศที่ปัดตกกลับเข้าคิว',
+
     'navg.dashboard' => 'ภาพรวม',
     'navg.catalog' => 'แคตตาล็อก',
     'navg.market_data' => 'ข้อมูลตลาด',

@@ -59,6 +59,28 @@ return [
 
     'idx.old.yes' => 'No listing in 30 days',
 
+    'today.first_price' => 'Review first: first prices',
+
+    'unres.unusable' => 'Cannot give a price:',
+
+    'unres.kind.has_row' => 'Already has a price row',
+
+    'unres.kind.not_single' => 'Bundle, wanted or deposit',
+
+    'unres.bulk_button' => 'Dismiss the ticked rows',
+
+    'unres.bulk_confirm' => 'Dismiss the ticked rows? They can be put back from the Decided tab.',
+
+    'unres.bulk_done' => '{done} rows dismissed, {skipped} skipped',
+
+    'unres.restore' => 'Put back',
+
+    'unres.restored' => 'The listing is back in the queue',
+
+    'unres.restore_failed' => 'This listing is not dismissed',
+
+    'act.unresolved_listing_restored' => 'Dismissed listing put back',
+
     'navg.dashboard' => 'Dashboard',
     'navg.catalog' => 'Catalog',
     'navg.market_data' => 'Market data',

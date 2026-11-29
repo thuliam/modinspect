@@ -83,6 +83,7 @@ $commands = [
     ['label' => 'tests/heading_levels_test.php', 'args' => ['tests/heading_levels_test.php']],
     ['label' => 'tests/spec_builder_compat_test.php', 'args' => ['tests/spec_builder_compat_test.php']],
     ['label' => 'tests/unresolved_proposal_report_test.php', 'args' => ['tests/unresolved_proposal_report_test.php']],
+    ['label' => 'tests/unresolved_bulk_test.php', 'args' => ['tests/unresolved_bulk_test.php']],
     ['label' => 'tests/public_a11y_scan_test.php', 'args' => ['tests/public_a11y_scan_test.php']],
     ['label' => 'tests/db_error_no_secret_test.php', 'args' => ['tests/db_error_no_secret_test.php']],
     ['label' => 'tests/public_confidence_labels_test.php', 'args' => ['tests/public_confidence_labels_test.php']],
