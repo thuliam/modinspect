@@ -97,7 +97,7 @@ final class RowSignals
 
     public static function bundle(string $title, string $text, string $notes): bool
     {
-        $title = (string)preg_replace('/80\s*\+/', '80 PLUS', $title);
+        $title = \App\Services\Extraction\PlusSign::strip($title);
         if (preg_match('/\+|\bbundle\b|\bcombo\b|ชุด|บันเดิล|\bset\b|\bdesktop\b|complete\s+(?:pc|system)|คอมประกอบ|คอมพิวเตอร์|\blaptop\b|notebook|โน[้๊]?ตบ[ุู][๊้]?[คก]|\blot\b|ยกล็อต/iu', $title)) {
             return true;
         }

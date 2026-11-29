@@ -8,7 +8,7 @@ $token = htmlspecialchars(\App\Core\Csrf::token());
 ?>
 <?= mi_page_header($base, [htmlspecialchars(t('pr.crumb_members')), htmlspecialchars(t('mc.crumb'))], htmlspecialchars(t('mc.title')), htmlspecialchars(t('mc.desc')), $ready ? mi_modal_button('capability-modal', htmlspecialchars(t('mc.grant_btn'))) : '') ?>
 <?php if (!$ready): ?>
-    <div class="alert alert-warning"><?= htmlspecialchars(t('common.not_ready_pre')) ?> <code>php cli/migrate.php database/migrations/032_member_identity_trust.sql</code> <?= htmlspecialchars(t('common.not_ready_post')) ?></div>
+    <?= mi_not_ready('php cli/migrate.php database/migrations/032_member_identity_trust.sql') ?>
 <?php else: ?>
     <?= mi_modal_open('capability-modal', htmlspecialchars(t('mc.grant_h')), 'action="' . $base . '/admin/member-capabilities/action"') ?>
         <input type="hidden" name="_token" value="<?= $token ?>"><input type="hidden" name="do" value="grant">

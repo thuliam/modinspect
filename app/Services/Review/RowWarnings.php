@@ -10,13 +10,15 @@ use PDO;
 
 /**
  * LS-91 T3: the warnings the review queue shows about pending asking rows that need the stored evidence or the other rows to see:
- * an old post, a doubtful price and a probable duplicate. Read-only and computed on each request, so it is never out of date.
+ * an old post, a doubtful price and a probable duplicate; and (LS-95) a title that does not name the matched model.
+ * Read-only and never out of date: the model check keeps its answer only while the rows and the catalog are unchanged.
  */
 final class RowWarnings
 {
     public const OLD_POST = RowSignals::OLD_POST;
     public const DOUBTFUL_PRICE = RowSignals::DOUBTFUL_PRICE;
     public const PROBABLE_DUPLICATE = 'PROBABLE_DUPLICATE';
+    public const MODEL_MISMATCH = 'MODEL_MISMATCH';
 
     private ?array $cache = null;
 
@@ -48,10 +50,14 @@ final class RowWarnings
         }
         $duplicates = DuplicateFinder::find(array_values($rows));
         $out = [];
+        $mismatch = (new ModelMismatch($this->db))->ids();
         foreach ($own as $id => $flags) {
             $codes = array_values(array_intersect($flags, [self::OLD_POST, self::DOUBTFUL_PRICE]));
             if (isset($duplicates[$id]) || in_array(RowSignals::POSSIBLE_REPEAT, $flags, true)) {
                 $codes[] = self::PROBABLE_DUPLICATE;
+            }
+            if (isset($mismatch[$id])) {
+                array_unshift($codes, self::MODEL_MISMATCH);
             }
             if ($codes !== []) {
                 $out[$id] = $codes;

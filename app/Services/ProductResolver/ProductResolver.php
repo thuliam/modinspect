@@ -24,6 +24,8 @@ final class ProductResolver
         if (RamListing::isRamListing($title)) {
             return $this->resolveRam($title, $ramGiven);
         }
+        // LS-95: amounts written as money are blanked first, so a price is never read as a model number
+        $title = PriceText::strip($title);
         $normalizedTitle = $this->normalize($title);
         $titleMarkers = ModelMarker::all($title);
         $best = [null, null, 0.0, 'none', 0];
@@ -31,6 +33,8 @@ final class ProductResolver
         foreach ($this->catalog as $product) {
             // LS-82: a title that names only another hardware category (a DDR5 kit, a motherboard) never resolves to this product
             if (!empty($product['category']) && \App\Services\Catalog\SpecConsistency::categoryConflict($title, (string)$product['category']) !== null) { continue; }
+            // LS-95: a 5500GT is not a 5500
+            if ($this->namesAnotherVariant($title, (string)$product['full_name'])) { continue; }
             $productMarkers = ModelMarker::all((string)$product['full_name']);
             $names = array_merge([(string)$product['full_name']], $product['aliases'] ?? []);
             foreach ($names as $name) {
@@ -47,6 +51,8 @@ final class ProductResolver
                 }
 
                 if (str_contains($normalizedTitle, $normalizedName)) {
+                    // LS-95: an alias that is only a number must still agree with the family and suffix the title states
+                    if (ctype_digit($normalizedName) && !$this->sameSuffixAndFamily($title, (string)$product['full_name'])) { continue; }
                     $score = $normalizedName === $normalizedTitle ? 1.0 : min(0.99, 0.82 + strlen($normalizedName) / max(strlen($normalizedTitle), 1));
                     if ($sharedMarkers !== []) {
                         $score = max($score, 0.98);
@@ -100,6 +106,7 @@ final class ProductResolver
     private function sameSuffixAndFamily(string $title, string $productName): bool
     {
         $suffix = static function (string $v): array {
+            $v = preg_replace('/\b(rtx|gtx)\s*(\d{4})s(?![a-z\d])/i', '$1 $2 super', $v) ?? $v;   // LS-95: "RTX 4070S" is the Super
             preg_match_all('/(?<![a-z])(ti|super|xtx|xt|gre)(?![a-z])/', mb_strtolower($v, 'UTF-8'), $m);
             $set = array_values(array_unique($m[1])); sort($set);
             return $set;
@@ -121,6 +128,20 @@ final class ProductResolver
             return true;
         }
         return $p !== [] && array_intersect($t, $p) !== [];
+    }
+
+    /** True when every place the title writes the product's model number has variant letters on it that the product's name does not. */
+    private function namesAnotherVariant(string $title, string $productName): bool
+    {
+        $product = $this->normalize($productName);
+        if (preg_match_all('/(?<!\d)(\d{3,5})(x3d|xtx|xt|x|gre|gt|ge|g|super|ti|s|kf|ks|k|f|t|e|hx|h|u|m)?(?![a-z\d])/', mb_strtolower($title, 'UTF-8'), $m, PREG_SET_ORDER) === false) { return false; }
+        $other = [];
+        $same = [];
+        foreach ($m as $hit) {
+            if (!str_contains($product, $hit[1])) { continue; }
+            if (str_contains($product, $hit[0])) { $same[$hit[1]] = true; } else { $other[$hit[1]] = true; }
+        }
+        return array_diff_key($other, $same) !== [];
     }
 
     private function normalize(string $value): string

@@ -31,7 +31,14 @@ ok_f(AdminMenu::waitingByPage([['url' => '/admin/moderation#sellers', 'count' =>
 // ---- words
 ok_f(AdminWords::action('review_approved') === t('act.review_approved') && AdminWords::action('capability.granted:seller') === t('act.start.capability_granted') && AdminWords::action('something_new') === t('act.other'), 'Audit actions are words');
 ok_f(AdminWords::entity('price_observation') === t('ent.price_observation') && AdminWords::entity('zzz') === t('ent.other') && AdminWords::entity('-') === '-', 'Record kinds are words');
-ok_f(AdminWords::healthCheck('job:prices') === t('health.check.job', ['name' => t('health.job.prices')]) && AdminWords::healthCheck('folder:storage/logs') === t('health.check.folder', ['name' => 'storage/logs']), 'Checks are named');
+ok_f(AdminWords::healthCheck('job:prices') === t('health.check.job', ['name' => t('health.job.prices')]) && AdminWords::healthCheck('folder:storage/logs') === t('health.check.folder', ['name' => t('health.folder.storage_logs')]), 'Checks are named');
+// LS-95: every folder and extension the status page checks has words, and so does every line of the readiness checklist
+foreach (App\Services\Ops\SystemHealth::FOLDERS as $folder) { ok_f(!str_contains(AdminWords::healthCheck('folder:' . $folder), 'storage'), "words for $folder"); }
+foreach (array_keys(App\Services\Ops\SystemHealth::EXTENSIONS) as $ext) { ok_f(!str_contains(AdminWords::healthCheck('php:' . $ext), $ext), "words for $ext"); }
+foreach (App\Services\Admin\BetaReadiness::parse((string)file_get_contents(ROOT_PATH . '/docs/BETA_READINESS_CHECKLIST.md')) as $line) {
+    $key = 'beta.req.' . App\Core\Lang::slug($line['requirement']);
+    ok_f(t($key) !== $key, 'a Thai line for checklist row ' . $line['id'] . ' (a changed requirement needs its words again)');
+}
 ok_f(AdminWords::healthDetail('newest is 3 h old, 4 kept') === t('health.d.backup', ['h' => 3, 'n' => 4]) && str_contains(AdminWords::healthDetail('SKIPPED_NO_BACKUP, 2 h ago'), t('health.code.skipped_no_backup')) && AdminWords::healthDetail('anything else') === 'anything else', 'Check details are said in the chosen language');
 
 $visible = static function (string $html): string {

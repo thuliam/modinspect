@@ -113,7 +113,7 @@ final class AdminDataTableService
             'provenance' => strtoupper((string)($input['provenance'] ?? '')),
             'run_id' => preg_replace('/[^A-Za-z0-9_.:-]/', '', (string)($input['run_id'] ?? '')) ?? '',
             'impact' => in_array($input['impact'] ?? '', ['price', 'first_price'], true) ? (string)$input['impact'] : '',
-            'signal' => in_array($input['signal'] ?? '', ['clean', 'old', 'duplicate'], true) ? (string)$input['signal'] : '',
+            'signal' => in_array($input['signal'] ?? '', ['clean', 'old', 'duplicate', 'mismatch'], true) ? (string)$input['signal'] : '',
             'import_run' => substr(preg_replace('/[^A-Za-z0-9_.:-]/', '', (string)($input['import_run'] ?? '')) ?? '', 0, 80),
             'sort' => $this->reviewSort($req, $pick ? 1 : 0),
             'product_id' => ($input['product_id'] ?? '') !== '' ? (int)$input['product_id'] : null,
@@ -435,8 +435,8 @@ final class AdminDataTableService
     {
         $out = '';
         foreach ($row['warning_items'] ?? [] as $item) {
-            if (in_array($item['code'], ['BRAND_NEW_CLAIM', 'SOLD_OR_RESERVED', 'FIELD_DEFECTIVE', 'FIELD_BUNDLE', 'OLD_POST', 'DOUBTFUL_PRICE', 'PROBABLE_DUPLICATE', 'rule_approved', 'rule_withdrawn'], true)) {
-                $out .= '<span class="badge badge-warning mr-1">' . $this->h($item['label']) . '</span>';
+            if (in_array($item['code'], ['BRAND_NEW_CLAIM', 'SOLD_OR_RESERVED', 'FIELD_DEFECTIVE', 'FIELD_BUNDLE', 'OLD_POST', 'DOUBTFUL_PRICE', 'PROBABLE_DUPLICATE', 'MODEL_MISMATCH', 'rule_approved', 'rule_withdrawn'], true)) {
+                $out .= '<span class="badge ' . ($item['code'] === 'MODEL_MISMATCH' ? 'badge-danger' : 'badge-warning') . ' mi-badge-wrap mr-1">' . $this->h($item['label']) . '</span>';
             }
         }
         return $out;
@@ -469,13 +469,14 @@ final class AdminDataTableService
         $controls = '<button class="btn btn-sm btn-outline-secondary disabled-control" type="button" disabled>' . $this->x('tbl.controls_unavailable') . '</button>';
         if ($canControl) {
             $primary = (int)$row['is_active'] === 0 ? '<button class="btn btn-sm btn-success" name="action" value="enable">' . $this->x('tbl.enable') . '</button>' : ((int)$row['is_paused'] === 1 ? '<button class="btn btn-sm btn-primary" name="action" value="resume">' . $this->x('tbl.resume') . '</button>' : '<button class="btn btn-sm btn-outline-secondary" name="action" value="pause">' . $this->x('tbl.pause') . '</button>');
-            $controls = '<form method="post" action="' . $base . '/admin/sources/action" class="source-actions"><input type="hidden" name="_token" value="' . $this->csrf() . '"><input type="hidden" name="source_id" value="' . (int)$row['id'] . '"><input name="reason" maxlength="255" placeholder="' . $this->h($this->x('tbl.reason_ph')) . '" value="Admin UI action">' . $primary . ' <button class="btn btn-sm btn-danger" name="action" value="disable">' . $this->x('tbl.disable') . '</button> <button class="btn btn-sm btn-outline-secondary" name="action" value="incident">' . $this->x('tbl.incident') . '</button></form>';
+            $controls = '<form method="post" action="' . $base . '/admin/sources/action" class="source-actions"><input type="hidden" name="_token" value="' . $this->csrf() . '"><input type="hidden" name="source_id" value="' . (int)$row['id'] . '"><input name="reason" maxlength="255" placeholder="' . $this->h($this->x('tbl.reason_ph')) . '" value="' . $this->h($this->x('tbl.reason_default')) . '">' . $primary . ' <button class="btn btn-sm btn-danger" name="action" value="disable">' . $this->x('tbl.disable') . '</button> <button class="btn btn-sm btn-outline-secondary" name="action" value="incident">' . $this->x('tbl.incident') . '</button></form>';
         }
         return [
             $this->rowTitle($row['name'], $row['domain'] ?: $this->x('tbl.user_supplied')),
-            $this->h($row['source_key']),
+            // LS-95: the kind of data in words; the stored source key shows when the pointer rests on it
+            '<span title="' . $this->h($row['source_key']) . '">' . $this->h(\App\Core\Lang::status(\App\Services\Review\DatasetLabel::of((string)$row['source_key'], (string)$row['name']))) . '</span>',
             '<span class="badge ' . ($enabled ? 'badge-success' : 'badge-secondary') . '">' . ($enabled ? $this->x('tbl.enabled') : $this->x('tbl.paused_disabled')) . '</span>',
-            $this->h($row['allowed_collection_method'] ?? $row['access_method'] ?? '-'),
+            $this->h(\App\Core\Lang::status((string)($row['allowed_collection_method'] ?? $row['access_method'] ?? '-'))),
             '<span class="badge badge-light">' . $this->h(\App\Core\Lang::status((string)$row['health_status'])) . '</span>',
             '<small>' . $this->h($this->x('tbl.success_at', ['t' => (string)($row['last_success'] ?? $this->x('tbl.never'))])) . '</small><small>' . $this->h($this->x('tbl.failure_at', ['t' => (string)($row['last_failure'] ?? $this->x('tbl.never'))])) . '</small>',
             (int)$row['unresolved_incidents'],

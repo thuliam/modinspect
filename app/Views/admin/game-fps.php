@@ -3,7 +3,7 @@
 <?= mi_page_header($base, ['Content'], $dxT, $dxD, $dxA) ?>
 
 <?php if (!$has_table): ?>
-<div class="alert alert-warning"><?= htmlspecialchars(t('misc.gf_table_pre')) ?> <code>game_fps_results</code> <?= htmlspecialchars(t('misc.gf_table_post')) ?></div>
+<?= mi_not_ready('php cli/migrate.php database/migrations/031_game_fps_results.sql') ?>
 <?php else: ?>
 <?= mi_modal_open('game-fps-modal', htmlspecialchars(t('v.add_or_update_a_result')), 'action="' . $base . '/admin/game-fps/save"') ?>
     <input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>">
@@ -27,7 +27,7 @@
             <div class="form-group col-md-5"><label for="gf-su"><?= htmlspecialchars(t('v.source_url')) ?><?= mi_req() ?></label><input<?= mi_eg('https://review.example.com/test') ?> class="form-control" id="gf-su" type="url" name="source_url" maxlength="500" required></div>
             <div class="form-group col-md-3"><label for="gf-ln"><?= htmlspecialchars(t('v.licence_permission')) ?><?= mi_req() ?></label><input<?= mi_eg('CC BY 4.0') ?> class="form-control" id="gf-ln" name="license_note" maxlength="80" required></div>
         </div>
-        <small class="form-text text-muted"><?= htmlspecialchars(t('misc.gf_bulk_pre')) ?> <code>php cli/game_fps_import.php --file=results.csv</code> <?= htmlspecialchars(t('misc.gf_bulk_mid')) ?> <code>--apply</code> <?= htmlspecialchars(t('misc.gf_bulk_post')) ?></small>
+        <small class="form-text text-muted"><?= htmlspecialchars(t('misc.gf_bulk')) ?></small><?= mi_admin_command('php cli/game_fps_import.php --file=results.csv', 'php cli/game_fps_import.php --file=results.csv --apply') ?>
 <?= mi_modal_close('<button class="btn btn-primary" type="submit">' . htmlspecialchars(t('v.save_result')) . '</button>') ?>
 
 <div class="card mi-table-card">

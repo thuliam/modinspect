@@ -19,7 +19,9 @@ final class RuleBasedListingExtractor
             || ((bool)preg_match('/\b(rtx|gtx|rx)\s*\d/u', $text) && (bool)preg_match('/\b(ryzen|core\s*i[3579]|i[3579]\s*-?\s*\d)/u', $text) && (bool)preg_match('/\b(ram|ssd|hdd)\b|แรม/u', $text));
         $isDeposit = (bool)preg_match('/deposit|มัดจำ|ดาวน์|ผ่อน|ต่อเดือน|monthly|เริ่มต้น|จอง/u', $text);
         $isDefective = (bool)preg_match('/เสีย|ซ่อม|อะไหล่|เปิดไม่ติด|มีตำหนิหนัก|defective|broken|repair|for\s*parts|dead|artifact/u', $text);
-        $isBundle = (bool)preg_match('/\+|พร้อม\s*(บอร์ด|แรม|psu|power|เมนบอร์ด)|คู่กับ|bundle|combo|cpu\s*\+\s*(mb|mobo|board|ram)|gpu\s*\+\s*(psu|power)|แถม/u', $text) && !$isWholePc;
+        // LS-95: a surcharge, 80 PLUS, a shared warranty, the own cooler or box given along and a set offered beside this item's own price are not a bundle
+        $ownOffer = PlusSign::strip((string)preg_replace('/[^.;]*alternativ[^.;]*/u', ' ', $text));
+        $isBundle = (bool)preg_match('/\+|พร้อม\s*(บอร์ด|แรม|psu|power|เมนบอร์ด)|คู่กับ|bundle|combo|\b(partial|complete)\s+(pc|desktop|system)\b|\blot\s+of\b|ยกล็อต|แถม(?!\s*(ซิงค์|ซิ้ง|พัดลม|กล่อง))/u', $ownOffer) && !$isWholePc;
         $isMobileGpu = (bool)preg_match('/\b(laptop|notebook|mobile|laptop\s*gpu)\b|โน้ตบุ๊ก|โน๊ตบุ๊ค/u', $text);
         $hasMultiplePrices = count(array_unique(array_map('strval', $priceCandidates))) > 1;
 

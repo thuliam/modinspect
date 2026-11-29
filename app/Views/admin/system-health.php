@@ -21,13 +21,13 @@ $tone = ['ok' => 'badge-success', 'warn' => 'badge-warning', 'fail' => 'badge-da
 <div class="card mi-admin-card mi-table-card">
     <div class="card-header"><h2><?= htmlspecialchars(t('health.runs')) ?></h2></div>
     <?php if (!$jobsTable): ?>
-        <div class="card-body"><div class="alert alert-warning mb-0"><?= htmlspecialchars(t('health.no_job_table')) ?> <code>php cli/migrate_pending.php</code></div></div>
+        <div class="card-body"><?= mi_not_ready('php cli/migrate_pending.php') ?></div>
     <?php else: ?>
     <div class="table-responsive">
         <table class="table table-hover mi-admin-table mb-0">
             <thead><tr><th><?= htmlspecialchars(t('health.col.job')) ?></th><th><?= htmlspecialchars(t('health.col.state')) ?></th><th><?= htmlspecialchars(t('health.col.started')) ?></th><th><?= htmlspecialchars(t('health.col.finished')) ?></th><th><?= htmlspecialchars(t('health.col.detail')) ?></th></tr></thead>
             <tbody>
-            <?php if (!$runs): ?><tr><td colspan="5" class="text-muted"><?= htmlspecialchars(t('health.no_runs')) ?> <details class="mt-1"><summary><?= htmlspecialchars(t('misc.admin_command')) ?></summary><code>php cli/daily_jobs.php</code></details></td></tr><?php endif; ?>
+            <?php if (!$runs): ?><tr><td colspan="5" class="text-muted"><?= htmlspecialchars(t('health.no_runs')) ?> <?= mi_admin_command('php cli/daily_jobs.php') ?></td></tr><?php endif; ?>
             <?php foreach ($runs as $run): ?>
                 <tr>
                     <td><?= htmlspecialchars(\App\Services\Admin\AdminWords::jobName((string)$run['job_name'])) ?></td>

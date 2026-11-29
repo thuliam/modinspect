@@ -42,6 +42,7 @@ final class AdminWords
         [$kind, $name] = array_pad(explode(':', $code, 2), 2, '');
         if ($name === '') { return self::word('health.check.' . $kind) ?? $kind; }
         if ($kind === 'job') { return Lang::t('health.check.job', ['name' => self::word('health.job.' . $name) ?? $name]); }
+        $name = self::word('health.' . $kind . '.' . Lang::slug($name)) ?? $name;
         return self::word('health.check.' . $kind) !== null ? Lang::t('health.check.' . $kind, ['name' => $name]) : $code;
     }
 

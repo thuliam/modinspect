@@ -29,10 +29,11 @@ $v = $panel['verdict'];
             <?php foreach ($rows as $r): [$cls, $label] = $badge[$r['status']] ?? $badge['unknown']; ?>
                 <tr>
                     <td class="text-nowrap"><?= htmlspecialchars($r['id']) ?></td>
-                    <td><?= htmlspecialchars($r['level']) ?></td>
-                    <td><?= htmlspecialchars($r['requirement']) ?></td>
-                    <td><span class="badge <?= $cls ?>"><?= $label ?></span><?= $r['owner'] ? ' <span class="badge badge-light">owner</span>' : '' ?><?= $r['live'] ? ' <span class="badge badge-info">live</span>' : '' ?></td>
-                    <td class="text-muted"><?= htmlspecialchars($r['evidence']) ?></td>
+                    <td><?= htmlspecialchars(t($r['level'] === 'MUST' ? 'beta.must' : 'beta.should')) ?></td>
+                    <?php $reqKey = 'beta.req.' . \App\Core\Lang::slug($r['requirement']); $req = t($reqKey); ?>
+                    <td><?= htmlspecialchars($req === $reqKey ? $r['requirement'] : $req) ?></td>
+                    <td><span class="badge <?= $cls ?>"><?= $label ?></span><?= $r['owner'] && $r['status'] !== 'owner' ? ' <span class="badge badge-light">' . htmlspecialchars(t('beta.owner')) . '</span>' : '' ?><?= $r['live'] ? ' <span class="badge badge-info">' . htmlspecialchars(t('beta.live')) . '</span>' : '' ?></td>
+                    <td class="text-muted"><?php if ($r['evidence'] !== ''): ?><details><summary><?= htmlspecialchars(t('beta.evidence')) ?></summary><small><?= htmlspecialchars($r['evidence']) ?></small></details><?php else: ?>-<?php endif; ?></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>

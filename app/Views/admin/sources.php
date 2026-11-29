@@ -33,7 +33,7 @@
     <div class="table-responsive">
         <table id="sources-table" class="table table-hover mi-admin-table mb-0 js-server-data-table" data-source-url="<?= $base ?>/admin/sources/data" data-filters="#sources-filters" data-page-length="25">
             <thead>
-                <tr><th><?= htmlspecialchars(t('v.source')) ?></th><th><?= htmlspecialchars(t('v.provider')) ?></th><th><?= htmlspecialchars(t('v.enabled')) ?></th><th><?= htmlspecialchars(t('v.policy')) ?></th><th><?= htmlspecialchars(t('v.health')) ?></th><th><?= htmlspecialchars(t('v.last_activity')) ?></th><th><?= htmlspecialchars(t('v.incidents_2')) ?></th><th data-orderable="false"><?= htmlspecialchars(t('v.controls')) ?></th></tr>
+                <tr><th><?= htmlspecialchars(t('v.source')) ?></th><th><?= htmlspecialchars(t('v.data_kind')) ?></th><th><?= htmlspecialchars(t('v.enabled')) ?></th><th><?= htmlspecialchars(t('v.policy')) ?></th><th><?= htmlspecialchars(t('v.health')) ?></th><th><?= htmlspecialchars(t('v.last_activity')) ?></th><th><?= htmlspecialchars(t('v.incidents_2')) ?></th><th data-orderable="false"><?= htmlspecialchars(t('v.controls')) ?></th></tr>
             </thead>
             <tbody></tbody>
         </table>

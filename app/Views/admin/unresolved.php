@@ -8,7 +8,7 @@ $here = $base . '/admin/unresolved-listings?status=' . rawurlencode($status) . (
 <?= mi_page_header($base, ['Catalog', 'Unresolved listings'], htmlspecialchars(t('v.unresolved_listings')), htmlspecialchars(t('v.listings_the_resolver_could_not_matc')), '') ?>
 
 <?php if (!$actionsAvailable): ?>
-    <div class="alert alert-warning"><?= htmlspecialchars(t('misc.unres_pre')) ?> <code>php cli/migrate.php</code> <?= htmlspecialchars(t('misc.unres_post')) ?></div>
+    <?= mi_not_ready('php cli/migrate.php') ?>
 <?php elseif (!$canManage): ?>
     <div class="alert alert-info"><?= htmlspecialchars(t('v.you_can_view_this_queue_adding_alias')) ?></div>
 <?php endif; ?>

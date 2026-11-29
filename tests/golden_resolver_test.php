@@ -32,6 +32,9 @@ $catalog = [
     $p(17, 'AMD Radeon RX 6600 XT', ['RX 6600 XT', '6600XT', 'Radeon 6600 XT', '6600 XT 8GB']),
     $p(18, 'NVIDIA GeForce GTX 1660 Super', ['GTX 1660 Super', '1660 Super', 'GTX1660S', '1660S']),
     $p(19, 'RAM DDR5-5600 32GB', []),
+    // LS-95: models whose bare number is also a common asking price
+    $p(21, 'NVIDIA GeForce RTX 5090', ['RTX 5090', '5090', 'GeForce RTX 5090']),
+    $p(22, 'NVIDIA GeForce GTX 1650', ['GTX 1650', '1650', 'GeForce GTX 1650']),
     $p(20, 'RAM DDR4-3600 16GB', []),
 ];
 $resolver = new ProductResolver($catalog);
@@ -65,6 +68,26 @@ $cases = [
     'ซีพียู ryzen 5600 ราคาถูก' => 8,          // a Ryzen title must never land on a RAM product that shares the number 5600
     '5600 6core 12thread ซีพียู' => 8,       // no family word and no DDR: the CPU, never the RAM kit that shares 5600
     'RAM DDR5 5600 32GB kit' => 19,
+    // LS-95: letters written onto the number name another model
+    'Ryzen 5 5600GT CPU with cooler; asking 2500 THB' => null,
+    'Ryzen 5 5600T' => null,
+    'GTX 1650S 4GB' => null,
+    'RTX 3060M 6GB' => null,
+    'RTX 4070S ครบกล่อง' => 5,                // a trailing S is Super
+    'RTX3060OC 12G' => 2,                    // OC is a card edition, not a model variant
+    // LS-95: an asking price is never read as a model number
+    'Dahua DHI-LM27 monitor Seller states warranty 07/2029, shipping 180 THB. Asking 5090 THB.' => null,
+    'ASRock B450 Steel Legend motherboard offered separately at 1650 THB.' => null,
+    'จอ LG 34WK650 ราคา 5,090 บาท' => null,
+    'ขายจอคอม 1650.-' => null,
+    'Keyboard ฿1650' => null,
+    'RTX 3060 12GB ราคา 1650' => 2,
+    'การ์ดจอ RTX 3060 3050 บาท' => 2,
+    'การ์ดจอ rtx 3060 1650' => 2,            // no currency written: a bare number never beats the family the title names
+    'ซีพียู ryzen 5600 ราคา 2,500 บาท' => 8,
+    '5090 มือสอง ประกันเหลือ' => 21,          // a bare model number still works
+    'RTX 5090 ราคา 89,000 บาท' => 21,
+    'GTX 1650 4GB asking 1650 THB' => 22,     // the model is named even when the price is the same number
     'ryzen 3600 มือสอง' => null,              // Ryzen 5 3600 not in catalog; DDR4-3600 RAM must not match
 ];
 

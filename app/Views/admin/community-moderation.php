@@ -9,7 +9,7 @@ $reasonTh = \App\Services\Community\Forum::REASONS;
 ?>
 <?= mi_page_header($base, ['Market data', 'Community moderation'], htmlspecialchars(t('v.x8a845048')), htmlspecialchars(t('v.x3a926b56')), '') ?>
 <?php if (!$ready): ?>
-    <div class="alert alert-warning"><?= htmlspecialchars(t('misc.mig_community_pre')) ?> <code>php cli/migrate.php database/migrations/027_community_forum.sql</code> <?= htmlspecialchars(t('misc.mig_community_post')) ?></div>
+    <?= mi_not_ready('php cli/migrate.php database/migrations/027_community_forum.sql') ?>
 <?php else: ?>
     <?php if (!$featureOn): ?><div class="alert alert-info"><?= htmlspecialchars(t('misc.forum_off')) ?></div><?php endif; ?>
     <div class="card mi-admin-card mb-3"><div class="card-body">

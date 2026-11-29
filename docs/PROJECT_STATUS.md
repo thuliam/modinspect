@@ -1,20 +1,41 @@
 # ModInspect Project Status
 
-## Current state (2026-11-29)
+## Current state (2026-11-30)
 
 | Item | State |
 |---|---|
-| Live site | https://modinspect.thuliamdev.com runs `fd5b824` (PR 36), released 2026-11-29. `RAM_SERIES_PRICING_ENABLED` is not set on the host yet (owner item A13) |
-| Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 045 applied and recorded (045 on 2026-11-29) |
-| Prices | 45 public used-asking prices (RAM 7, GPU 21, CPU 12, storage 3, motherboard 2), all from one platform. RAM is priced per model and stick count since 2026-11-29. 498 real listings wait for review (2026-11-29 night) |
+| Live site | https://modinspect.thuliamdev.com runs `0ac732a` (PR 39), released 2026-11-29 night. `RAM_SERIES_PRICING_ENABLED` still has no effect on the host (owner item A13) |
+| Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 045 applied and recorded (045 on 2026-11-29; none waiting at the release) |
+| Prices | 45 public used-asking prices (RAM 7, GPU 21, CPU 12, storage 3, motherboard 2), all from one platform. RAM is priced per model and stick count since 2026-11-29. 509 listings wait for review (2026-11-30, read-only count). 6 approved rows that feed public prices name another model than they are matched to (LS-95 below, owner item C8) |
 | Optional modules | Seller listings and marketplace pages, seller check, community reports, forum, push, two-step sign-in, legal pages, seller price helper: off. Member sign-in has no OAuth keys (opening steps: `docs/MARKET_OPENING_GUIDE_TH.md`) |
 | Open owner items | `docs/OWNER_TODO_TH.md` |
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
 
+## LS-95 wrong matches, false bundle flags, words on Admin pages (2026-11-30, studio only)
+
+Owner ordered "fix what is not finished". Committed and pushed on `studio`; not merged, not released. No shared-database write, no migration, no download. The local site runs this code against the shared database.
+
+- Cause of the wrong matches: any four-digit number was read as a model, so an asking price (5090, 3500, 1650) could name one. The matcher now blanks amounts written as money (`PriceText`), requires a number-only alias to agree with the family and suffix, refuses a number with other variant letters on it (5500GT is not 5500) and reads "RTX 4070S" as Super. Read-only comparison on 2,099 stored titles: 10 results differ, each a correction.
+- New warning (`ModelMismatch`): a processor or graphics card row whose title does not name the matched model. Shown in the queue and on the row page, left out of the "clean" list, and listable with the filter. On the shared data: 7 pending rows (#2354, #2754, #2755, #2967, #3030, #3069, #3117), 6 approved (#2161, #2193, #2347, #2353, #2620, #2764) and 17 already excluded. First computation about 7 s against the shared database, then kept (0.12 s) until a row, product or alias changes. Memory, storage and power supplies are not checked.
+- The 6 approved rows are counted in 4 public prices. Median of the counted rows without them (estimate, not an engine run): RTX 4060 Ti 10,999 to 11,494, RTX 5060 Ti 16,645 to 17,090, RTX 3070 7,999 to 8,050, Ryzen 5 5500 2,525 to 2,500. Not changed: the owner decides.
+- False bundle flags: a plus sign for a surcharge, 80 PLUS or a warranty shared by two distributors, the original cooler or box given along and an "alternative" set offer no longer mark a listing as a bundle; complete or partial PCs and lots are now marked. On the stored titles the flag goes from 214 to 111 rows (108 lost it, 5 complete or partial PCs gained it). Applies to new imports and pasted listings; stored rows keep their old flags. A shop post listing several items left (2 stored rows) is no longer marked bundle.
+- Admin pages in words: sources (data kind and method), system status (folders, PHP extensions), beta readiness (Thai requirement lines and levels; the English evidence is folded), notices for missing tables (command folded).
+- Tests: `tests/model_mismatch_test.php`, `tests/bundle_flag_test.php`, new cases in `golden_resolver_test.php` and `admin_friendly_test.php`.
+- Full suite passed on a fresh test database. Not checked: these screens with real data signed in, use by a person, the live site.
+
+## Release 2026-11-29 night (LS-93, LS-94, admin windows)
+
+- PR 38 merged after CI passed; the plan run was refused by the package builder (Dropify and Lightbox2 licence files not listed), fixed in PR 39 with `tests/deploy_package_assets_test.php`, CI 4/4.
+- FTPS deploy of `0ac732a`: 100 files (28 new, 72 changed), switched in 50 s, nothing deleted. Rollback: run the deploy workflow with `ref` = `fd5b824`.
+- The workflow's own smoke job failed 13 checks because the host answers the GitHub runner with a bot page; the same check from the studio machine passed 48/48, including the private files not being served.
+- Checked live: price index 246 models on 11 pages (5 screens on desktop), all models linked from those pages; no overflow at 375 px on 14 public pages and 2 model pages; Thai wording on the listings card; named model actions; new admin library files answer 200.
+- Not checked: the Admin pages on the live site (no sign-in), use by a person.
+- Still open: A13 RAM switch; the uploaded Ryzen 5 7500F picture answers 404 on the live site; pending rows #2754, #2755, #2967, #3069 matched to the wrong model.
+
 ## LS-94 local part (2026-11-29)
 
-Owner chose option 3 of `docs/LS94_PRICES_LONG_SPRINT_PLAN_TH.md` and later approved items 1-3: shared-database writes, push and merge. Deploy waits for the owner's own trial; the uploaded Ryzen 5 7500F picture was not approved and is not committed.
+Owner chose option 3 of `docs/LS94_PRICES_LONG_SPRINT_PLAN_TH.md` and later approved items 1-3: shared-database writes, push and merge. The owner approved the deploy later the same night; the uploaded Ryzen 5 7500F picture was not approved and is not committed.
 
 Shared database, 2026-11-29 night (backup `storage/backups/thuliam_modinspect-20261129-220432.sql`, details in plan section 9): added Intel Core i5-14500 (specs read on Intel's page); Hyper 212 Halo socket set to AM4/AM5/LGA1700; 83 pending listings created by re-matching; 59 unmatched listings dismissed after reading them (not 113: many carried the bundle flag wrongly). Public prices (45) unchanged. Found 4 pending rows matched to the wrong model because a price was read as a model number (#2754, #2755, #2967, #3069); not touched, the owner should reject them.
 
@@ -26,7 +47,7 @@ Shared database, 2026-11-29 night (backup `storage/backups/thuliam_modinspect-20
 
 ## LS-93 easier to use (2026-11-29)
 
-Owner chose option 3 (groups A, B, C of `docs/LS93_UX_LONG_SPRINT_PLAN_TH.md`). In the studio folder; not released. No database change, no download.
+Owner chose option 3 (groups A, B, C of `docs/LS93_UX_LONG_SPRINT_PLAN_TH.md`). Released 2026-11-29 night. No database change, no download.
 
 Public pages
 - The price index shows 24 models a page, keeping the filters; headlines and the summary count the whole result. On the local site: about 5 screens on desktop (was 23) and 13 on a 375 px phone (was 68).
@@ -51,7 +72,7 @@ Tests: `tests/public_pages_wording_test.php`, `tests/review_next_row_test.php`, 
 
 ## Product window by category (2026-11-29)
 
-Owner chose to build in one go (`docs/PRODUCT_FORM_UX_PLAN_TH.md`, option B). In the studio folder; not released to the live site.
+Owner chose to build in one go (`docs/PRODUCT_FORM_UX_PLAN_TH.md`, option B). Released 2026-11-29 night.
 
 - The product window has three tabs: basics, specs, picture. The spec fields follow the category (`ProductFields`); lists replace typing where the values are known; required fields are those used for prices or fit checks.
 - The save now stores the spec columns (before this, a model added in Admin had none). Names, slug and summary are made when left empty; a live check shows broken combinations and models that look the same; a refused save reopens the window with what was typed.
@@ -65,7 +86,7 @@ Owner chose to build in one go (`docs/PRODUCT_FORM_UX_PLAN_TH.md`, option B). In
 
 ## Admin windows and product pictures (2026-11-29)
 
-Owner standard for every Admin add / edit window (test: `tests/admin_window_standard_test.php`). In the studio folder; not released to the live site.
+Owner standard for every Admin add / edit window (test: `tests/admin_window_standard_test.php`). Released 2026-11-29 night.
 
 - Each window is a Bootstrap modal that is the form (`mi_modal_open`, `mi_modal_close`, `mi_modal_button` in the admin header): products, aliases and their bulk import, articles, categories and brands, users (add, role, password), new-price references, specs, pictures, game FPS, legal drafts, member capabilities.
 - Editing shows the stored values, lists included (one shared function in `admin.js`; a saved value that a list no longer offers is added to it). Fixed: the product window showed "choose" for category and brand.

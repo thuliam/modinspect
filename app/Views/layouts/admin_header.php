@@ -78,6 +78,19 @@ $menuHidden = \App\Services\Admin\AdminMenu::hidden($config, $menuWaiting, $requ
 
 require_once ROOT_PATH . '/app/Views/admin/_windows.php';
 
+if (!function_exists('mi_admin_command')) {
+    /** LS-95: a command for whoever runs the server, folded away under words */
+    function mi_admin_command(string ...$commands): string {
+        $html = '<details class="mt-1"><summary>' . htmlspecialchars(t('misc.admin_command')) . '</summary>';
+        foreach ($commands as $command) { $html .= '<code class="d-block text-break">' . htmlspecialchars($command) . '</code>'; }
+        return $html . '</details>';
+    }
+    /** the notice of a page whose database tables are not there yet */
+    function mi_not_ready(string ...$commands): string {
+        return '<div class="alert alert-warning">' . htmlspecialchars(t('misc.not_ready')) . mi_admin_command(...$commands) . '</div>';
+    }
+}
+
 if (!function_exists('mi_page_header')) {
     /** DropX-style page header: breadcrumb (home icon + chevrons), title, description, right-aligned actions. */
     function mi_page_header(string $base, array $crumbs, string $title, string $description = '', string $actions = ''): string {
