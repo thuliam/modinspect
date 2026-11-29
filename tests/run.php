@@ -186,6 +186,7 @@ $commands = [
     ['label' => 'tests/production_error_page_test.php', 'args' => ['tests/production_error_page_test.php']],
     ['label' => 'tests/private_storage_ignore_test.php', 'args' => ['tests/private_storage_ignore_test.php']],
     ['label' => 'tests/ftps_workflow_guard_test.php', 'args' => ['tests/ftps_workflow_guard_test.php']],
+    ['label' => 'tests/deploy_package_assets_test.php', 'args' => ['tests/deploy_package_assets_test.php']],
     ['label' => 'tests/build_preview_test.php', 'args' => ['tests/build_preview_test.php']],
     ['label' => 'tests/build_preview_http_test.php', 'args' => ['tests/build_preview_http_test.php']],
     ['label' => 'tests/build_page_wiring_test.php', 'args' => ['tests/build_page_wiring_test.php']],
