@@ -135,7 +135,8 @@ try {
         [$verb, $path] = explode(' ', $rt);
         ok_am(preg_match("#router->$verb\\('" . preg_quote($path, '#') . "'#", $index) === 1, "Route $rt exists");
     }
-    $as($admin, 'GET'); $r = am_call(fn() => $c->privacyRequests());
+    // LS-93: with the member system off the group is in the menu while one of its pages is open
+    $as($admin, 'GET'); $_SERVER['REQUEST_URI'] = '/admin/privacy-requests'; $r = am_call(fn() => $c->privacyRequests());
     ok_am(str_contains($r['body'], '/admin/legal-documents') && str_contains($r['body'], '/admin/member-capabilities'), 'The admin menu lists the three pages');
     $as($reviewer, 'GET'); $r = am_call(fn() => (new AdminCommunityController())->communityReports());
     ok_am(!str_contains($r['body'], '/admin/privacy-requests') && !str_contains($r['body'], '/admin/legal-documents'), 'A reviewer does not see the member pages in the menu');

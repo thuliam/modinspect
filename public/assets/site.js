@@ -145,8 +145,8 @@ jQuery(function ($) {
     var $pnav = $('#product-nav');
     if ($pnav.length) {
         $('main [data-nav][id]').each(function () {
-            var t = $(this).attr('data-nav');   // LS-35: icon dock; the label is the tooltip and the accessible name
-            $('<a class="nav-link">').attr({ href: '#' + this.id, 'data-title': t, 'aria-label': t }).append($('<span class="mi-dock-ico">').append($('<i class="fas" aria-hidden="true">').addClass($(this).attr('data-icon') || 'fa-circle'))).appendTo($pnav);
+            var t = $(this).attr('data-nav');   // LS-35: icon dock; LS-93 A4: the name is written under the icon
+            $('<a class="nav-link">').attr('href', '#' + this.id).append($('<span class="mi-dock-ico">').append($('<i class="fas" aria-hidden="true">').addClass($(this).attr('data-icon') || 'fa-circle')), $('<span class="mi-dock-lbl">').text(t)).appendTo($pnav);
         });
         if ($pnav.children().length > 2) {
             $pnav.prop('hidden', false);

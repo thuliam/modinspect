@@ -130,7 +130,7 @@
                 <label for="products-filter-active"><?= htmlspecialchars(t('v.status')) ?></label>
                 <select id="products-filter-active" class="form-control" name="active">
                     <option value=""><?= htmlspecialchars(t('v.all')) ?></option>
-                    <option value="1"><?= htmlspecialchars(t('v.active')) ?></option>
+                    <option value="1"<?= ($_GET['active'] ?? '') === '1' ? ' selected' : '' ?>><?= htmlspecialchars(t('v.active')) ?></option>
                     <option value="0"><?= htmlspecialchars(t('v.inactive')) ?></option>
                 </select>
             </div>
@@ -138,7 +138,7 @@
                 <label for="products-filter-complete"><?= htmlspecialchars(t('pf.completeness')) ?></label>
                 <select id="products-filter-complete" class="form-control" name="complete">
                     <option value=""><?= htmlspecialchars(t('v.all')) ?></option>
-                    <option value="no"><?= htmlspecialchars(t('pf.complete.no')) ?></option>
+                    <option value="no"<?= ($_GET['complete'] ?? '') === 'no' ? ' selected' : '' ?>><?= htmlspecialchars(t('pf.complete.no')) ?></option>
                     <option value="yes"><?= htmlspecialchars(t('pf.complete.yes')) ?></option>
                 </select>
             </div>

@@ -1,6 +1,24 @@
 <?php ob_start(); ?><?= htmlspecialchars(t('v.operations_dashboard')) ?><?php $dxT = ob_get_clean(); ob_start(); ?><?= htmlspecialchars(t('v.live_uat_view_of_catalog_review_back')) ?><?php $dxD = ob_get_clean(); ob_start(); ?><a class="btn btn-primary" href="<?= $base ?>/admin/review-queue"><i class="fas fa-clipboard-check mr-2"></i><?= htmlspecialchars(t('v.open_review_queue')) ?></a><?php $dxA = ob_get_clean(); ?>
 <?= mi_page_header($base, array (  0 => 'Dashboard',), $dxT, $dxD, $dxA) ?>
 
+<?php // LS-93 C3: first the work waiting today, each card opening the page where it is done; the system's numbers fold below ?>
+<h2 class="h5 mb-3"><?= htmlspecialchars(t('today.title')) ?></h2>
+<div class="row">
+<?php foreach (($today ?? []) as $job): $label = in_array($job['key'], ['review', 'unresolved', 'incomplete', 'old_prices'], true) ? t('today.' . $job['key']) : t('mod.q.' . $job['key']); ?>
+    <div class="col-xl-3 col-md-6 mb-3">
+        <a class="card h-100 text-reset" href="<?= $base . htmlspecialchars($job['url']) ?>">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start"><span class="font-weight-bold"><?= htmlspecialchars($label) ?></span><i class="fas <?= $job['icon'] ?> text-muted" aria-hidden="true"></i></div>
+                <div class="display-4 <?= $job['count'] > 0 ? '' : 'text-muted' ?>"><?= number_format($job['count']) ?></div>
+                <small class="<?= $job['count'] > 0 ? 'text-primary' : 'text-muted' ?>"><?= htmlspecialchars(t($job['count'] > 0 ? 'today.open' : 'today.none')) ?></small>
+            </div>
+        </a>
+    </div>
+<?php endforeach; ?>
+</div>
+
+<p><button class="btn btn-outline-secondary" type="button" data-toggle="collapse" data-target="#system-numbers" aria-expanded="false" aria-controls="system-numbers"><i class="fas fa-chart-bar mr-2" aria-hidden="true"></i><?= htmlspecialchars(t('today.system')) ?></button></p>
+<div class="collapse" id="system-numbers">
 <div class="row mi-metric-row">
     <div class="col-xl-3 col-lg-4 col-md-6">
         <a class="card mi-metric-card gradient-primary" href="<?= $base ?>/admin/products">
@@ -91,10 +109,10 @@
                         <tbody>
                         <?php foreach($recent_imports as $run): ?>
                             <tr>
-                                <td><strong><?= htmlspecialchars($run['provider']) ?></strong><small><?= htmlspecialchars($run['run_id']) ?></small></td>
-                                <td><?= htmlspecialchars($run['source_name']) ?><small><?= htmlspecialchars($run['source_key']) ?></small></td>
+                                <td title="<?= htmlspecialchars($run['run_id']) ?>"><strong><?= htmlspecialchars(\App\Core\Lang::status((string)$run['provider'])) ?></strong></td>
+                                <td><?= htmlspecialchars($run['source_name']) ?></td>
                                 <td><?= (int)$run['candidates_created'] ?><small><?= htmlspecialchars(t('v.evidence')) ?> <?= (int)$run['evidence_created'] ?> <?= htmlspecialchars(t('v.reviews')) ?> <?= (int)$run['reviews_created'] ?></small></td>
-                                <td><span class="badge badge-success"><?= (int)$run['green_count'] ?> G</span> <span class="badge badge-warning"><?= (int)$run['amber_count'] ?> A</span> <span class="badge badge-danger"><?= (int)$run['red_count'] ?> R</span></td>
+                                <td><span class="badge badge-success"><?= htmlspecialchars(\App\Core\Lang::status('green')) ?> <?= (int)$run['green_count'] ?></span> <span class="badge badge-warning"><?= htmlspecialchars(\App\Core\Lang::status('amber')) ?> <?= (int)$run['amber_count'] ?></span> <span class="badge badge-danger"><?= htmlspecialchars(\App\Core\Lang::status('red')) ?> <?= (int)$run['red_count'] ?></span></td>
                                 <td><a href="<?= $base ?>/admin/collector-jobs?run_id=<?= urlencode((string)$run['run_id']) ?>"><?= htmlspecialchars($run['finished_at']) ?></a></td>
                             </tr>
                         <?php endforeach; ?>
@@ -137,4 +155,5 @@
             </div>
         </div>
     </div>
+</div>
 </div>

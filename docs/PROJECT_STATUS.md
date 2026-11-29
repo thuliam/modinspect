@@ -12,6 +12,31 @@
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
 
+## LS-93 easier to use (2026-11-29)
+
+Owner chose option 3 (groups A, B, C of `docs/LS93_UX_LONG_SPRINT_PLAN_TH.md`). In the studio folder; not released. No database change, no download.
+
+Public pages
+- The price index shows 24 models a page, keeping the filters; headlines and the summary count the whole result. On the local site: about 5 screens on desktop (was 23) and 13 on a 375 px phone (was 68).
+- Drawn pictures and checkboxes no longer pass the phone screen; no overflow found on the public pages checked at 375 px.
+- Every price-engine reason has Thai words in one place (`PublicReasons`); a code without words is never shown.
+- The model page has named buttons (one primary) instead of coloured icon tiles; the section jump bar names its sections. A card without a picture shows the category icon, not the name twice.
+
+Review queue
+- Counts are one line and three filters stay open (the rest fold), so the first row is on a 1366x768 screen.
+- The detail page keeps previous / next, the place in the queue and the decision at the foot of the screen; a decision opens the next row of the same queue. Keys: A approve, R reject, E exclude, arrows to move (physical keys, so a Thai layout works; a held key counts once).
+
+Back office
+- The menu is grouped by task, 21 entries with the optional parts off (was 31). Entries of switched-off parts are hidden unless something is waiting there; the system status page links to them. Review analytics and beta readiness open from buttons on the review queue and data health.
+- Look-alike names changed (คำนวณราคา, ราคาที่คำนวณแล้ว, ความครบของข้อมูล, สถานะระบบ, คิวประกาศและรายงาน, นำเข้าสินค้าและรูป, นำเข้าประกาศราคา, ตรวจไฟล์เจ้าของ).
+- Datasets, lanes, statuses, provenance, review warnings, audit actions and system checks are shown as words; stored codes stay in "technical details". Left as they are: source keys on the sources page, folder and extension names on the system status page, the beta readiness document (English), and set-up commands that show only when a table is missing.
+- The first page shows the work of the day (listings to review, unmatched listings, products with missing specs, prices without a listing in 30 days), each card opening the filtered page; the earlier numbers fold below.
+- No list scrolls sideways at 1366 px on the test database.
+- Counting the unmatched listings took about 5.5 s against the shared database, so the number is kept until listings, products or aliases change (about 0.2 s after that; read-only timing). The menu adds about 0.1 s a page for the waiting counts.
+
+Checked on: local site (public pages, shared data, read only) and an isolated test database (Admin; small data). Not checked: Admin screens with real data, use by a person, the live site.
+Tests: `tests/public_pages_wording_test.php`, `tests/review_next_row_test.php`, `tests/admin_friendly_test.php`.
+
 ## Product window by category (2026-11-29)
 
 Owner chose to build in one go (`docs/PRODUCT_FORM_UX_PLAN_TH.md`, option B). In the studio folder; not released to the live site.

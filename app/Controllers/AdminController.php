@@ -51,7 +51,7 @@ final class AdminController extends AdminBaseController {
         $id=(int)$this->user()['id'];
         $this->render('account-security','Account security',['featureOn'=>$mfa->featureOn(),'canEnrol'=>$mfa->canEnrol(),'enrolled'=>$mfa->isEnrolled($id),'pending'=>$mfa->pending($id,(string)$this->user()['email']),'recoveryCodes'=>$recoveryCodes]);
     }
-    public function index(): void { if(!$this->requirePermission('admin.dashboard.view')) return; $d=new Dashboard();$this->render('dashboard','Admin Data Quality',$d->adminStats()+['products'=>$d->products(),'sources'=>$d->sources(),'recent_imports'=>$d->recentImportRuns()]); }
+    public function index(): void { if(!$this->requirePermission('admin.dashboard.view')) return; $d=new Dashboard();$this->render('dashboard','Admin Data Quality',$d->adminStats()+['products'=>$d->products(),'sources'=>$d->sources(),'recent_imports'=>$d->recentImportRuns(),'today'=>(new \App\Services\Admin\TodayWork(Database::connection($GLOBALS['config']['db'])))->items($this->user())]); }
     public function snapshotEvidence(string $id): void {
         if(!$this->requirePermission('snapshots.view')) return;
         $report=ctype_digit($id) ? (new \App\Services\Admin\SnapshotEvidenceReport())->forSnapshot((int)$id) : null;

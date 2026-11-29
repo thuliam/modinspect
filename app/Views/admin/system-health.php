@@ -11,7 +11,7 @@ $tone = ['ok' => 'badge-success', 'warn' => 'badge-warning', 'fail' => 'badge-da
             <thead><tr><th><?= htmlspecialchars(t('health.col.check')) ?></th><th><?= htmlspecialchars(t('health.col.state')) ?></th><th><?= htmlspecialchars(t('health.col.detail')) ?></th></tr></thead>
             <tbody>
             <?php foreach ($checks as $check): ?>
-                <tr><td><code><?= htmlspecialchars($check['code']) ?></code></td><td><span class="badge <?= $tone[$check['status']] ?? 'badge-secondary' ?>"><?= htmlspecialchars(strtoupper($check['status'])) ?></span></td><td><?= htmlspecialchars($check['detail']) ?></td></tr>
+                <tr><td title="<?= htmlspecialchars($check['code']) ?>"><?= htmlspecialchars(\App\Services\Admin\AdminWords::healthCheck($check['code'])) ?></td><td><span class="badge <?= $tone[$check['status']] ?? 'badge-secondary' ?>"><?= htmlspecialchars(\App\Core\Lang::status($check['status'])) ?></span></td><td><?= htmlspecialchars(\App\Services\Admin\AdminWords::healthDetail($check['detail'])) ?></td></tr>
             <?php endforeach; ?>
             </tbody>
         </table>
@@ -27,14 +27,14 @@ $tone = ['ok' => 'badge-success', 'warn' => 'badge-warning', 'fail' => 'badge-da
         <table class="table table-hover mi-admin-table mb-0">
             <thead><tr><th><?= htmlspecialchars(t('health.col.job')) ?></th><th><?= htmlspecialchars(t('health.col.state')) ?></th><th><?= htmlspecialchars(t('health.col.started')) ?></th><th><?= htmlspecialchars(t('health.col.finished')) ?></th><th><?= htmlspecialchars(t('health.col.detail')) ?></th></tr></thead>
             <tbody>
-            <?php if (!$runs): ?><tr><td colspan="5" class="text-muted"><?= htmlspecialchars(t('health.no_runs')) ?> <code>php cli/daily_jobs.php</code></td></tr><?php endif; ?>
+            <?php if (!$runs): ?><tr><td colspan="5" class="text-muted"><?= htmlspecialchars(t('health.no_runs')) ?> <details class="mt-1"><summary><?= htmlspecialchars(t('misc.admin_command')) ?></summary><code>php cli/daily_jobs.php</code></details></td></tr><?php endif; ?>
             <?php foreach ($runs as $run): ?>
                 <tr>
-                    <td><?= htmlspecialchars((string)$run['job_name']) ?></td>
-                    <td><span class="badge <?= $tone[$run['status']] ?? 'badge-secondary' ?>"><?= htmlspecialchars(strtoupper((string)$run['status'])) ?></span></td>
+                    <td><?= htmlspecialchars(\App\Services\Admin\AdminWords::jobName((string)$run['job_name'])) ?></td>
+                    <td><span class="badge <?= $tone[$run['status']] ?? 'badge-secondary' ?>"><?= htmlspecialchars(\App\Core\Lang::status((string)$run['status'])) ?></span></td>
                     <td><?= htmlspecialchars((string)$run['started_at']) ?></td>
                     <td><?= htmlspecialchars((string)($run['finished_at'] ?? '-')) ?></td>
-                    <td class="text-break"><small><?= htmlspecialchars(trim((string)($run['error_code'] ?? '') . ' ' . (string)($run['summary'] ?? ''))) ?></small></td>
+                    <td class="text-break"><?php $note = trim((string)($run['error_code'] ?? '') . ' ' . (string)($run['summary'] ?? '')); if ($note !== ''): ?><details><summary><?= htmlspecialchars(t('tbl.open')) ?></summary><small><?= htmlspecialchars($note) ?></small></details><?php else: ?>-<?php endif; ?></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>
@@ -42,3 +42,16 @@ $tone = ['ok' => 'badge-success', 'warn' => 'badge-warning', 'fail' => 'badge-da
     </div>
     <?php endif; ?>
 </div>
+
+<?php // LS-93 C1: pages of the parts of the site that are switched off (left out of the menu)
+global $config; $off = \App\Services\Admin\AdminMenu::switchedOff($config);
+$offLabels = ['/admin/moderation' => 'nav.moderation_queue', '/admin/seller-listings' => 'nav.seller_listings', '/admin/seller-reports' => 'nav.seller_reports', '/admin/community-moderation' => 'nav.community_moderation', '/admin/community-reports' => 'nav.community_reports', '/admin/privacy-requests' => 'nav.privacy_requests', '/admin/legal-documents' => 'nav.legal_documents', '/admin/member-capabilities' => 'nav.member_capabilities'];
+if ($off): ?>
+<div class="card mi-admin-card mt-3">
+    <div class="card-header"><h2><?= htmlspecialchars(t('health.off_h')) ?></h2></div>
+    <div class="card-body">
+        <p class="text-muted"><?= htmlspecialchars(t('health.off_note')) ?></p>
+        <?php foreach ($off as $href): ?><a class="btn btn-sm btn-outline-secondary mr-2 mb-2" href="<?= $base . $href ?>"><?= htmlspecialchars(t($offLabels[$href])) ?></a><?php endforeach; ?>
+    </div>
+</div>
+<?php endif; ?>

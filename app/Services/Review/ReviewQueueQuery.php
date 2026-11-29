@@ -67,6 +67,14 @@ final class ReviewQueueQuery {
             'to'=>min($total,$offset+$perPage),
         ];
     }
+    /** LS-93 B2: every id of a queue in its own order (no paging), so the detail page can step through it @return list<int> */
+    public function reviewQueueIds(array $filters): array {
+        $params=[];
+        $where=$this->reviewWhere($filters,$params);
+        $stmt=$this->db->prepare("SELECT o.id FROM price_observations o JOIN products p ON p.id=o.product_id JOIN product_categories c ON c.id=p.category_id LEFT JOIN raw_price_observations r ON r.id=o.raw_observation_id LEFT JOIN data_sources s ON s.id=r.source_id LEFT JOIN market_evidence e ON e.raw_observation_id=r.id LEFT JOIN observation_review_decisions d ON d.id=(SELECT id FROM observation_review_decisions WHERE price_observation_id=o.id ORDER BY id DESC LIMIT 1) WHERE $where ORDER BY ".$this->reviewOrderSql($filters));
+        $stmt->execute($params);
+        return array_values(array_unique(array_map('intval',$stmt->fetchAll(PDO::FETCH_COLUMN))));
+    }
     public function reviewObservations(array $filters=[]): array {
         $filters=$filters ?: ['dataset'=>'ALL','status'=>'pending','lane'=>'','sort'=>'attention','page'=>1,'per_page'=>100,'q'=>'','product_id'=>null,'source_id'=>null];
         return $this->reviewQueue($filters)['items'];
@@ -259,9 +267,9 @@ final class ReviewQueueQuery {
         if($code === 'LOW_CONFIDENCE'){
             $resolution=$row['resolution_diagnostic'] ?? null;
             if(is_array($resolution) && isset($resolution['confidence']) && (float)$resolution['confidence'] < 0.95){
-                return 'Original imported title product-resolution confidence is below the Green threshold; verify the resolved Product Master before approval.';
+                return \App\Core\Lang::message('Original imported title product-resolution confidence is below the Green threshold; verify the resolved Product Master before approval.');
             }
-            return 'A validation confidence sub-check did not meet the Green threshold; verify the resolved product and listing evidence before approval.';
+            return \App\Core\Lang::message('A validation confidence sub-check did not meet the Green threshold; verify the resolved product and listing evidence before approval.');
         }
         if(in_array($code,['rule_approved','rule_withdrawn','BRAND_NEW_CLAIM','SOLD_OR_RESERVED','FIELD_DEFECTIVE','FIELD_BUNDLE',RowWarnings::OLD_POST,RowWarnings::DOUBTFUL_PRICE,RowWarnings::PROBABLE_DUPLICATE],true)) return \App\Core\Lang::t('review.warn.'.$code);
         $labels=[
@@ -279,7 +287,8 @@ final class ReviewQueueQuery {
             'WEAK_EVIDENCE'=>'Evidence is weak; inspect the source before approval.',
             'MOCK_SOURCE'=>'Fixture/mock source; do not mix with REAL calibration decisions.',
         ];
-        return $labels[$code] ?? ucwords(strtolower(str_replace('_',' ',$code)));
+        $labels+=['UNSUPPORTED_CURRENCY'=>'The price is in a currency the site does not use.','UNRESOLVED_PRODUCT'=>'The listing does not match a product yet.','WRONG_PRODUCT'=>'The listing may be about another model.','MOBILE_GPU'=>'The listing is for a laptop graphics chip.'];
+        return \App\Core\Lang::message($labels[$code] ?? 'Check this listing before deciding.');
     }
     private function reviewResolutionDiagnostic(array $row): ?array {
         $title=trim((string)($row['raw_title'] ?? ''));

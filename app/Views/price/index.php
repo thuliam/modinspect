@@ -111,13 +111,17 @@ $categories = ['cpu' => 'CPU', 'gpu' => 'GPU', 'motherboard' => 'Motherboard', '
     </aside>
     <div class="col-lg-9 mi-main">
 
-    <div class="mi-result-summary" role="status" aria-live="polite">
-        <strong>พบ <?= count($products) ?> รุ่น<?php $pricedCount = count(array_filter($products, static fn(array $p): bool => !empty($p['median']) && (int) ($p['valid_sample_size'] ?? 0) > 0 && (int) ($p['accepted_observation_count'] ?? 0) > 0)); ?><?= $products ? ' · มีช่วงราคา ' . $pricedCount . ' รุ่น' : '' ?></strong>
+    <?php $paged = $paged ?? \App\Services\Catalog\PriceList::paginate($products, 1, max(1, count($products))); ?>
+    <div class="mi-result-summary" id="mi-results" role="status" aria-live="polite">
+        <strong>พบ <?= $paged['total'] ?> รุ่น<?= $paged['total'] ? ' · มีช่วงราคา ' . $paged['priced'] . ' รุ่น' : '' ?><?= $paged['pages'] > 1 ? ' · หน้า ' . $paged['page'] . ' จาก ' . $paged['pages'] : '' ?></strong>
         <span>ช่วงราคาคือราคาประกาศที่ผ่านการคัดกรอง ไม่ใช่ราคาปิดดีล</span>
     </div>
 
     <?php if ($products): ?>
-        <?php $mi_list_heading = 'รุ่นที่มีราคาตลาดแล้ว'; $mi_group_by_category = true; require ROOT_PATH . '/app/Views/components/product-list.php'; ?>
+        <?php $mi_list_heading = 'รุ่นที่มีราคาตลาดแล้ว'; $mi_group_by_category = true; $mi_group_totals = $paged['groups']; require ROOT_PATH . '/app/Views/components/product-list.php'; ?>
+        <?php $pageParams = array_filter(['q' => $q, 'category' => $category] + ($specFilters ?? []) + $keep, static fn($v): bool => $v !== null && $v !== '');
+        $miPage = $paged['page']; $miPages = $paged['pages']; $miPageUrl = static fn(int $n): string => $base . '/price' . (($p = $pageParams + ($n > 1 ? ['page' => $n] : [])) ? '?' . http_build_query($p) : '') . '#mi-results';
+        require ROOT_PATH . '/app/Views/components/pagination.php'; ?>
     <?php else: ?>
         <div class="mi-empty-state">
             <h2>ไม่พบสินค้าที่ค้นหา</h2>

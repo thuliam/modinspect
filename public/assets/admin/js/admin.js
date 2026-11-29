@@ -122,6 +122,23 @@
         });
     }
 
+    // LS-93 B3: on the review detail page a physical key presses the button marked with it (the key code, so a Thai keyboard layout works too); one decision per page load
+    var $reviewKeys = $('[data-review-key]');
+    if ($reviewKeys.length) {
+        $(document).on('keydown', function (event) {
+            var e = event.originalEvent;
+            if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || $('.modal.show').length || $(event.target).closest('input,textarea,select,[contenteditable],.select2-container').length) return;
+            var $hit = $reviewKeys.filter('[data-review-key="' + e.code + '"]');
+            if (!$hit.length) return;
+            event.preventDefault();
+            $hit[0].click();
+        });
+        $('.js-review-decision').on('submit', function (event) {
+            if ($(this).data('sent')) { event.preventDefault(); return; }
+            $(this).data('sent', true);
+        });
+    }
+
     // Picture fields: the Dropify library draws the drop area. A field with data-needs makes the fields marked data-needed there required once a file is in.
     if ($.fn.dropify) {
         $('.dropify').dropify(i18n.drop || {})

@@ -13,9 +13,12 @@ $hasSourceLink = preg_match('#^https?://#i', $sourceUrl) === 1;
 $priceLabel = (string)($o['price_type'] ?? 'asking') === 'sold' ? t('v.sold_final_price') : t('v.listing_asking_price');
 $backPath = $back_path ?? '/admin/review-queue';
 $currentPath = '/admin/review/' . (int)$o['id'] . '?return_to=' . rawurlencode($backPath);
+$cursor = $cursor ?? null;
+$rowUrl = static fn(int $id): string => $base . '/admin/review/' . $id . '?return_to=' . rawurlencode($backPath);
+$showDecide = $isPending && $canDecide;
 $renderValue = function (mixed $value): string {
-    if ($value === null || $value === '') return 'unknown';
-    return (string)$value;
+    if ($value === null || $value === '') return \App\Core\Lang::status('unknown');
+    return \App\Core\Lang::status((string)$value);
 };
 $evidenceMetadata = function (string $excerpt): array {
     $fields = [];
@@ -71,10 +74,10 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
         <small><?= htmlspecialchars(t('v.product_master_image')) ?></small>
     </div>
     <div>
-        <span class="dataset-badge dataset-<?= strtolower((string)$o['dataset_label']) ?>"><?= htmlspecialchars((string)$o['dataset_label']) ?></span>
-        <span class="lane-badge lane-<?= htmlspecialchars($lane) ?> mt-2"><?= htmlspecialchars(strtoupper($lane)) ?></span>
-        <span class="mi-status-badge mi-status-<?= htmlspecialchars((string)$o['verified_status']) ?> mt-2"><?= htmlspecialchars((string)$o['verified_status']) ?></span>
-        <?php if (!empty($o['review_purpose'])): ?><small><?= htmlspecialchars((string)$o['review_purpose']) ?></small><?php endif; ?>
+        <span class="dataset-badge dataset-<?= strtolower((string)$o['dataset_label']) ?>"><?= htmlspecialchars(\App\Core\Lang::status((string)$o['dataset_label'])) ?></span>
+        <span class="lane-badge lane-<?= htmlspecialchars($lane) ?> mt-2"><?= htmlspecialchars(\App\Core\Lang::status($lane)) ?></span>
+        <span class="mi-status-badge mi-status-<?= htmlspecialchars((string)$o['verified_status']) ?> mt-2"><?= htmlspecialchars(\App\Core\Lang::status((string)$o['verified_status'])) ?></span>
+        <?php if (!empty($o['review_purpose'])): ?><small><?= htmlspecialchars(\App\Core\Lang::status((string)$o['review_purpose'])) ?></small><?php endif; ?>
         <?php if (!empty($o['review_run_id'])): ?><small><?= htmlspecialchars((string)$o['review_run_id']) ?></small><?php endif; ?>
     </div>
     <div>
@@ -128,11 +131,11 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
                 </div>
             </div>
             <div class="<?= ($provenanceQuality['quality'] ?? '') === 'LISTING_LEVEL' ? 'review-green-note' : 'review-decision-alert' ?>">
-                <strong><?= htmlspecialchars(t('v.provenance_2')) ?> <?= htmlspecialchars((string)($provenanceQuality['label'] ?? 'GENERIC SOURCE')) ?></strong>
+                <strong><?= htmlspecialchars(t('v.provenance_2')) ?> <?= htmlspecialchars(\App\Core\Lang::status((string)($provenanceQuality['quality'] ?? 'GENERIC_SOURCE'))) ?></strong>
                 <?php if (($provenanceQuality['quality'] ?? '') === 'SEARCH_RESULT_LEVEL'): ?>
                     <p><?= htmlspecialchars(t('v.x72e0f748')) ?></p>
                 <?php else: ?>
-                    <p><?= htmlspecialchars((string)($provenanceQuality['reason'] ?? '')) ?></p>
+                    <p><?= htmlspecialchars(\App\Core\Lang::message((string)($provenanceQuality['reason'] ?? ''))) ?></p>
                 <?php endif; ?>
                 <?php if (!empty($provenanceFields['source_item_id']) || !empty($provenanceFields['merchant'])): ?>
                     <small><?= htmlspecialchars(trim(implode(' / ', array_filter([
@@ -142,7 +145,7 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
                 <?php endif; ?>
                 <?php if (!empty($o['review_purpose']) || !empty($o['review_run_id'])): ?>
                     <small><?= htmlspecialchars(trim(implode(' / ', array_filter([
-                        !empty($o['review_purpose']) ? (string)$o['review_purpose'] : null,
+                        !empty($o['review_purpose']) ? \App\Core\Lang::status((string)$o['review_purpose']) : null,
                         !empty($o['review_run_id']) ? 'run ' . (string)$o['review_run_id'] : null,
                     ])))) ?></small>
                 <?php endif; ?>
@@ -165,7 +168,7 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
                 <div><dt><?= htmlspecialchars(t('v.extraction_confidence')) ?></dt><dd><?= number_format((float)($o['extraction_confidence'] ?? 0) * 100, 1) ?>%</dd></div>
                 <div><dt><?= htmlspecialchars(t('v.stored_observation_confidence')) ?></dt><dd><?= number_format((float)($o['classification_confidence'] ?? 0), 1) ?>%</dd></div>
                 <div><dt><?= htmlspecialchars(t('v.product_resolution_diagnostic')) ?></dt><dd><?= htmlspecialchars($resolutionConfidenceLabel) ?><?= is_array($resolutionDiagnostic) && !empty($resolutionDiagnostic['method']) ? ' / ' . htmlspecialchars((string)$resolutionDiagnostic['method']) : '' ?></dd></div>
-                <div><dt><?= htmlspecialchars(t('v.validation_lane')) ?></dt><dd><span class="lane-badge lane-<?= htmlspecialchars($lane) ?>"><?= htmlspecialchars(strtoupper($lane)) ?></span></dd></div>
+                <div><dt><?= htmlspecialchars(t('v.validation_lane')) ?></dt><dd><span class="lane-badge lane-<?= htmlspecialchars($lane) ?>"><?= htmlspecialchars(\App\Core\Lang::status($lane)) ?></span></dd></div>
             </dl>
             <?php if (!empty($ram_facts)): require ROOT_PATH . '/app/Views/components/ram-facts.php'; endif; ?>
             <?php if (!empty($o['warning_items'])): ?>
@@ -173,7 +176,6 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
                     <?php foreach ($o['warning_items'] as $warning): ?>
                         <div>
                             <b><?= htmlspecialchars((string)$warning['label']) ?></b>
-                            <small><?= htmlspecialchars((string)$warning['code']) ?></small>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -210,14 +212,14 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
             <span class="eyebrow"><?= htmlspecialchars(t('v.e_review_decision')) ?></span>
             <?php if (!empty($o['warning_items'])): ?>
                 <div class="review-decision-alert">
-                    <strong><?= htmlspecialchars(strtoupper($lane)) ?> <?= htmlspecialchars(t('v.attention')) ?></strong>
+                    <strong><?= htmlspecialchars(\App\Core\Lang::status($lane)) ?> · <?= htmlspecialchars(t('v.attention')) ?></strong>
                     <?php foreach ($o['warning_items'] as $warning): ?>
                         <p><?= htmlspecialchars((string)$warning['label']) ?></p>
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
             <?php if (!$isPending): ?>
-                <div class="notice"><?= htmlspecialchars(t('v.decision_already_recorded')) ?> <?= htmlspecialchars((string)$o['verified_status']) ?></div>
+                <div class="notice"><?= htmlspecialchars(t('v.decision_already_recorded')) ?> <?= htmlspecialchars(\App\Core\Lang::status((string)$o['verified_status'])) ?></div>
                 <?php if ($canDecide && (string)$o['verified_status'] === 'approved'): ?>
                 <form method="post" action="<?= $base ?>/admin/review-queue/withdraw" class="review-detail-form">
                     <input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>">
@@ -236,19 +238,7 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
                 </form>
                 <?php endif; ?>
             <?php elseif ($canDecide): ?>
-                <form method="post" action="<?= $base ?>/admin/review-queue/decision" class="review-detail-form">
-                    <input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>">
-                    <input type="hidden" name="observation_id" value="<?= (int)$o['id'] ?>">
-                    <input type="hidden" name="return_to" value="<?= htmlspecialchars($currentPath) ?>">
-                    <label><?= htmlspecialchars(t('v.audit_note')) ?>
-                        <textarea name="notes" placeholder="<?= htmlspecialchars(t('v.optional_for_approval_use_for_reject')) ?>"></textarea>
-                    </label>
-                    <div class="review-decision-actions">
-                        <button class="btn btn-success" type="submit" name="decision" value="approved"><i class="fas fa-check mr-2"></i><?= htmlspecialchars(t('v.approve')) ?></button>
-                        <button class="btn btn-danger" type="submit" name="decision" value="rejected"><i class="fas fa-times mr-2"></i><?= htmlspecialchars(t('v.reject')) ?></button>
-                        <button class="btn btn-outline-secondary" type="submit" name="decision" value="excluded"><i class="fas fa-ban mr-2"></i><?= htmlspecialchars(t('v.exclude')) ?></button>
-                    </div>
-                </form>
+                <p class="mb-0"><?= htmlspecialchars(t('review.nav.decide_below')) ?></p>
             <?php else: ?>
                 <button class="btn btn-outline-secondary disabled-control" type="button" disabled><?= htmlspecialchars(t('v.decision_unavailable')) ?></button>
             <?php endif; ?>
@@ -280,7 +270,7 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
                             <select name="corrected_value" required data-combo data-placeholder="<?= htmlspecialchars(t('v.pick_a_value_or_type_one')) ?>">
                                 <option value=""></option>
                                 <?php foreach ($products as $product): ?><option value="<?= (int)$product['id'] ?>"><?= htmlspecialchars((string)$product['full_name']) ?> (#<?= (int)$product['id'] ?>)</option><?php endforeach; ?>
-                                <?php foreach (['asking', 'sold', 'trade_in', 'new', 'single_item', 'bundle', 'whole_pc', 'wanted', 'unknown', 'like_new', 'good', 'fair', 'poor'] as $v): ?><option value="<?= $v ?>"><?= $v ?></option><?php endforeach; ?>
+                                <?php foreach (['asking', 'sold', 'trade_in', 'new', 'single_item', 'bundle', 'whole_pc', 'wanted', 'unknown', 'like_new', 'good', 'fair', 'poor'] as $v): ?><option value="<?= $v ?>"><?= htmlspecialchars(\App\Core\Lang::status($v)) ?></option><?php endforeach; ?>
                             </select>
                         </label>
                         <label><?= htmlspecialchars(t('v.reason')) ?>
@@ -303,3 +293,31 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
         </section>
     </aside>
 </div>
+
+<?php if ($showDecide || $cursor): // LS-93 B: the row's place in the queue and the decision stay at the foot of the screen ?>
+<div class="card mi-review-bar">
+    <div class="card-body d-flex flex-wrap align-items-center py-2">
+        <?php if ($cursor): ?>
+            <div class="btn-group mr-3" role="group" aria-label="<?= htmlspecialchars(t('review.nav.group')) ?>">
+                <?php if ($cursor['prev']): ?><a class="btn btn-outline-secondary" href="<?= htmlspecialchars($rowUrl($cursor['prev'])) ?>" data-review-key="ArrowLeft" title="←"><i class="fas fa-chevron-left mr-1" aria-hidden="true"></i><?= htmlspecialchars(t('review.nav.prev')) ?></a>
+                <?php else: ?><span class="btn btn-outline-secondary disabled" aria-disabled="true"><i class="fas fa-chevron-left mr-1" aria-hidden="true"></i><?= htmlspecialchars(t('review.nav.prev')) ?></span><?php endif; ?>
+                <?php if ($cursor['next']): ?><a class="btn btn-outline-secondary" href="<?= htmlspecialchars($rowUrl($cursor['next'])) ?>" data-review-key="ArrowRight" title="→"><?= htmlspecialchars(t('review.nav.next')) ?><i class="fas fa-chevron-right ml-1" aria-hidden="true"></i></a>
+                <?php else: ?><span class="btn btn-outline-secondary disabled" aria-disabled="true"><?= htmlspecialchars(t('review.nav.next')) ?><i class="fas fa-chevron-right ml-1" aria-hidden="true"></i></span><?php endif; ?>
+            </div>
+            <span class="mr-3 text-muted"><?= htmlspecialchars($cursor['position'] ? t('review.nav.position', ['n' => $cursor['position'], 'total' => $cursor['total']]) : t('review.nav.left', ['total' => $cursor['total']])) ?></span>
+        <?php endif; ?>
+        <?php if ($showDecide): ?>
+            <form method="post" action="<?= $base ?>/admin/review-queue/decision" class="form-inline ml-auto js-review-decision">
+                <input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>">
+                <input type="hidden" name="observation_id" value="<?= (int)$o['id'] ?>">
+                <input type="hidden" name="return_to" value="<?= htmlspecialchars($currentPath) ?>">
+                <?php if ($cursor): ?><input type="hidden" name="queue_path" value="<?= htmlspecialchars($backPath) ?>"><?php endif; ?>
+                <input type="text" class="form-control mr-2" name="notes" maxlength="500" aria-label="<?= htmlspecialchars(t('v.audit_note')) ?>" placeholder="<?= htmlspecialchars(t('review.nav.note')) ?>">
+                <button class="btn btn-success mr-1" type="submit" name="decision" value="approved" data-review-key="KeyA"><i class="fas fa-check mr-1" aria-hidden="true"></i><?= htmlspecialchars(t('v.approve')) ?> <kbd>A</kbd></button>
+                <button class="btn btn-danger mr-1" type="submit" name="decision" value="rejected" data-review-key="KeyR"><i class="fas fa-times mr-1" aria-hidden="true"></i><?= htmlspecialchars(t('v.reject')) ?> <kbd>R</kbd></button>
+                <button class="btn btn-outline-secondary" type="submit" name="decision" value="excluded" data-review-key="KeyE"><i class="fas fa-ban mr-1" aria-hidden="true"></i><?= htmlspecialchars(t('v.exclude')) ?> <kbd>E</kbd></button>
+            </form>
+        <?php endif; ?>
+    </div>
+</div>
+<?php endif; ?>

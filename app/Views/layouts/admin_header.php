@@ -20,53 +20,61 @@ $isActive = function (array $paths) use ($requestPath): string {
     }
     return '';
 };
+// LS-93 C1: grouped by what the owner does; entries of switched-off parts are left out (AdminMenu). Review analytics opens from the review queue, beta readiness from data health.
 $groups = [
     'DASHBOARD' => [
         ['label' => 'Dashboard', 'icon' => 'fa-tachometer-alt', 'href' => '/admin', 'permission' => 'admin.dashboard.view', 'paths' => ['/admin']],
+    ],
+    'DAILY WORK' => [
+        ['label' => 'Review Queue', 'icon' => 'fa-clipboard-check', 'href' => '/admin/review-queue', 'permission' => 'review.view', 'paths' => ['/admin/review-queue', '/admin/review', '/admin/review-analytics']],
+        ['label' => 'Observations', 'icon' => 'fa-list-ul', 'href' => '/admin/price-observations', 'permission' => 'review.view', 'paths' => ['/admin/price-observations']],
+        ['label' => 'Unresolved', 'icon' => 'fa-question-circle', 'href' => '/admin/unresolved-listings', 'permission' => 'products.view', 'paths' => ['/admin/unresolved-listings']],
     ],
     'CATALOG' => [
         ['label' => 'Products', 'icon' => 'fa-microchip', 'href' => '/admin/products', 'permission' => 'products.view', 'paths' => ['/admin/products']],
         ['label' => 'Aliases', 'icon' => 'fa-random', 'href' => '/admin/product-aliases', 'permission' => 'products.view', 'paths' => ['/admin/product-aliases']],
         ['label' => 'Brands and categories', 'icon' => 'fa-list', 'href' => '/admin/catalog-lists', 'permission' => 'products.view', 'paths' => ['/admin/catalog-lists']],
-        ['label' => 'Unresolved', 'icon' => 'fa-question-circle', 'href' => '/admin/unresolved-listings', 'permission' => 'products.view', 'paths' => ['/admin/unresolved-listings']],
+        ['label' => 'New-price refs', 'icon' => 'fa-tag', 'href' => '/admin/new-prices', 'permission' => 'products.manage', 'paths' => ['/admin/new-prices']],
     ],
-    'MARKET DATA' => [
-        ['label' => 'Observations', 'icon' => 'fa-list-ul', 'href' => '/admin/price-observations', 'permission' => 'review.view', 'paths' => ['/admin/price-observations']],
-        ['label' => 'Review Queue', 'icon' => 'fa-clipboard-check', 'href' => '/admin/review-queue', 'permission' => 'review.view', 'paths' => ['/admin/review-queue', '/admin/review']],
-        ['label' => 'Review Analytics', 'icon' => 'fa-chart-bar', 'href' => '/admin/review-analytics', 'permission' => 'review.analytics.view', 'paths' => ['/admin/review-analytics']],
-        ['label' => 'Trends & Locations', 'icon' => 'fa-map-marker-alt', 'href' => '/admin/market-trends', 'permission' => 'snapshots.view', 'paths' => ['/admin/market-trends']],
-        ['label' => 'Beta readiness', 'icon' => 'fa-clipboard-list', 'href' => '/admin/beta-readiness', 'permission' => 'products.manage', 'paths' => ['/admin/beta-readiness']],
-        ['label' => 'Data health', 'icon' => 'fa-heartbeat', 'href' => '/admin/data-health', 'permission' => 'snapshots.view', 'paths' => ['/admin/data-health']],
+    'PRICES' => [
         ['label' => 'Price status', 'icon' => 'fa-sync-alt', 'href' => '/admin/price-status', 'permission' => 'snapshots.view', 'paths' => ['/admin/price-status']],
         ['label' => 'Price Index', 'icon' => 'fa-tags', 'href' => '/admin/price-indices', 'permission' => 'snapshots.view', 'paths' => ['/admin/price-indices']],
+        ['label' => 'Trends & Locations', 'icon' => 'fa-map-marker-alt', 'href' => '/admin/market-trends', 'permission' => 'snapshots.view', 'paths' => ['/admin/market-trends']],
+    ],
+    'COLLECTION' => [
+        ['label' => 'Import centre', 'icon' => 'fa-file-import', 'href' => '/admin/import', 'permission' => 'products.view', 'paths' => ['/admin/import']],
+        ['label' => 'Imports', 'icon' => 'fa-download', 'href' => '/admin/collector-jobs', 'permission' => 'collection.jobs.view', 'paths' => ['/admin/collector-jobs']],
+        ['label' => 'Owner intake', 'icon' => 'fa-upload', 'href' => '/admin/intake', 'permission' => 'products.manage', 'paths' => ['/admin/intake']],
+        ['label' => 'Sources', 'icon' => 'fa-rss', 'href' => '/admin/sources', 'permission' => 'sources.view', 'paths' => ['/admin/sources']],
+    ],
+    'COMMUNITY' => [
         ['label' => 'Moderation queue', 'icon' => 'fa-inbox', 'href' => '/admin/moderation', 'permission' => 'listings.moderate', 'paths' => ['/admin/moderation']],
+        ['label' => 'Seller listings', 'icon' => 'fa-shopping-bag', 'href' => '/admin/seller-listings', 'permission' => 'listings.moderate', 'paths' => ['/admin/seller-listings']],
         ['label' => 'Seller reports', 'icon' => 'fa-flag', 'href' => '/admin/seller-reports', 'permission' => 'reports.moderate', 'paths' => ['/admin/seller-reports']],
         ['label' => 'Community moderation', 'icon' => 'fa-gavel', 'href' => '/admin/community-moderation', 'permission' => 'reports.moderate', 'paths' => ['/admin/community-moderation']],
         ['label' => 'Community reports', 'icon' => 'fa-comments', 'href' => '/admin/community-reports', 'permission' => 'reports.moderate', 'paths' => ['/admin/community-reports']],
-        ['label' => 'Seller listings', 'icon' => 'fa-shopping-bag', 'href' => '/admin/seller-listings', 'permission' => 'listings.moderate', 'paths' => ['/admin/seller-listings']],
-        ['label' => 'New-price refs', 'icon' => 'fa-tag', 'href' => '/admin/new-prices', 'permission' => 'products.manage', 'paths' => ['/admin/new-prices']],
     ],
     'MEMBERS' => [
         ['label' => 'Privacy requests', 'icon' => 'fa-user-shield', 'href' => '/admin/privacy-requests', 'permission' => 'privacy.handle', 'paths' => ['/admin/privacy-requests']],
         ['label' => 'Legal documents', 'icon' => 'fa-file-signature', 'href' => '/admin/legal-documents', 'permission' => 'legal.manage', 'paths' => ['/admin/legal-documents']],
         ['label' => 'Member capabilities', 'icon' => 'fa-id-badge', 'href' => '/admin/member-capabilities', 'permission' => 'members.manage', 'paths' => ['/admin/member-capabilities']],
     ],
-    'COLLECTION' => [
-        ['label' => 'Sources', 'icon' => 'fa-rss', 'href' => '/admin/sources', 'permission' => 'sources.view', 'paths' => ['/admin/sources']],
-        ['label' => 'Owner intake', 'icon' => 'fa-upload', 'href' => '/admin/intake', 'permission' => 'products.manage', 'paths' => ['/admin/intake']],
-        ['label' => 'Import centre', 'icon' => 'fa-file-import', 'href' => '/admin/import', 'permission' => 'products.view', 'paths' => ['/admin/import']],
-        ['label' => 'Imports', 'icon' => 'fa-download', 'href' => '/admin/collector-jobs', 'permission' => 'collection.jobs.view', 'paths' => ['/admin/collector-jobs']],
-    ],
     'CONTENT' => [
         ['label' => 'Articles', 'icon' => 'fa-newspaper', 'href' => '/admin/articles', 'permission' => 'products.view', 'paths' => ['/admin/articles']],
     ],
     'SYSTEM' => [
+        ['label' => 'Data health', 'icon' => 'fa-heartbeat', 'href' => '/admin/data-health', 'permission' => 'snapshots.view', 'paths' => ['/admin/data-health', '/admin/beta-readiness']],
+        ['label' => 'System health', 'icon' => 'fa-heartbeat', 'href' => '/admin/system-health', 'permission' => 'audit.view', 'paths' => ['/admin/system-health']],
         ['label' => 'Users', 'icon' => 'fa-users', 'href' => '/admin/users', 'permission' => 'users.manage', 'paths' => ['/admin/users']],
         ['label' => 'Audit', 'icon' => 'fa-history', 'href' => '/admin/audit-logs', 'permission' => 'audit.view', 'paths' => ['/admin/audit-logs']],
-        ['label' => 'System health', 'icon' => 'fa-heartbeat', 'href' => '/admin/system-health', 'permission' => 'audit.view', 'paths' => ['/admin/system-health']],
         ['label' => 'Account security', 'icon' => 'fa-shield-alt', 'href' => '/admin/account-security', 'permission' => 'admin.dashboard.view', 'paths' => ['/admin/account-security']],
     ],
 ];
+
+try {
+    $menuWaiting = \App\Services\Admin\AdminMenu::waitingByPage((new \App\Services\Admin\ModerationQueue(Database::connection($config['db'])))->summary($authUser));
+} catch (\Throwable $e) { $menuWaiting = []; }
+$menuHidden = \App\Services\Admin\AdminMenu::hidden($config, $menuWaiting, $requestPath);
 
 require_once ROOT_PATH . '/app/Views/admin/_windows.php';
 
@@ -130,7 +138,7 @@ $langBack = $requestPath . ($backQuery !== '' ? '?' . $backQuery : '');
         </div>
         <nav class="dx-nav flex-grow-1" aria-label="<?= htmlspecialchars(t('header.main_nav')) ?>">
             <?php foreach($groups as $group => $links): ?>
-                <?php $visibleLinks=array_values(array_filter($links, fn($link) => $authz->can($authUser, $link['permission']))); ?>
+                <?php $visibleLinks=array_values(array_filter($links, fn($link) => $authz->can($authUser, $link['permission']) && !in_array($link['href'], $menuHidden, true))); ?>
                 <?php if(!$visibleLinks) continue; ?>
                 <div class="dx-group">
                     <p class="dx-group-label"><?= htmlspecialchars(t('navg.' . \App\Core\Lang::slug($group))) ?></p>

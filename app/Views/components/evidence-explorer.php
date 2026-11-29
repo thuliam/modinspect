@@ -3,10 +3,6 @@
 if (empty($evidence) || empty($evidence['included'])) { return; }
 $n = count($evidence['included']);
 $skipped = array_sum($evidence['excluded']);
-$reasonLabels = [
-    'NOT_ACCEPTED' => 'ยังไม่ผ่านการตรวจ', 'OUTSIDE_COHORT' => 'ราคาอยู่นอกช่วงเปรียบเทียบ', 'DEFECTIVE' => 'สินค้าชำรุด/อะไหล่', 'DEPOSIT' => 'ราคามัดจำ',
-    'WRONG_PRICE_TYPE' => 'ไม่ใช่ราคาเสนอขาย', 'INVALID_PRICE' => 'ราคาไม่ถูกต้อง', 'OTHER_DETERMINISTIC_RULE' => 'ตามกฎการคัดกรอง', 'NEW_PRICE_REFERENCE_SOURCE' => 'ราคาอ้างอิงของใหม่ (ไม่นับรวมราคามือสอง)', 'RAM_KIT_NOT_STATED' => 'ประกาศไม่บอกจำนวนแท่ง', 'RAM_REFERENCE_ONLY' => 'ใช้คิดราคาอ้างอิงเท่านั้น',
-];
 $gradeLabels = ['owner_text' => 'ทีมงานรวบรวม (ไม่มีลิงก์)', 'other' => 'แหล่งข้อมูลอื่น'];
 $thDate = static fn (string $d): string => date('d/m/', strtotime($d)) . ((int) date('Y', strtotime($d)) + 543);
 $rows = $evidence['included'];
@@ -24,7 +20,7 @@ $gone = array_filter($evidence['excluded_rows'] ?? [], static fn ($r) => $r['cal
         <?php if ((int) $evidence['sources'] <= 1): ?>ตัวอย่างทั้งหมดมาจากแหล่งเดียว จึงไม่ใช่การยืนยันจากผู้ขายอิสระหลายราย<?php endif; ?></p>
     <?php if ($skipped > 0): ?>
         <p class="mi-trend-note">ที่ไม่นับ:
-            <?php $parts = []; foreach ($evidence['excluded'] as $reason => $count) { $parts[] = ($reasonLabels[$reason] ?? htmlspecialchars((string) $reason)) . ' ' . (int) $count; } echo implode(' · ', $parts); ?></p>
+            <?php $parts = []; foreach (\App\Services\Pricing\PublicReasons::exclusionCounts($evidence['excluded']) as $label => $count) { $parts[] = htmlspecialchars($label) . ' ' . $count; } echo implode(' · ', $parts); ?></p>
     <?php endif; ?>
     <div class="table-responsive mi-evidence-scroll">
         <table class="table table-sm mb-0">
@@ -40,8 +36,8 @@ $gone = array_filter($evidence['excluded_rows'] ?? [], static fn ($r) => $r['cal
             <?php foreach ($gone as $r): ?>
                 <tr class="mi-ev-out">
                     <td><?= htmlspecialchars($thDate((string) $r['observed_at'])) ?></td>
-                    <td class="text-right">฿<?= number_format((float) $r['calculation_price']) ?><small class="d-md-none d-block">ไม่นับ: <?= htmlspecialchars($reasonLabels[$r['reason']] ?? 'ตามกฎการคัดกรอง') ?></small></td>
-                    <td class="d-none d-md-table-cell">ไม่นับ: <?= htmlspecialchars($reasonLabels[$r['reason']] ?? 'ตามกฎการคัดกรอง') ?></td>
+                    <td class="text-right">฿<?= number_format((float) $r['calculation_price']) ?><small class="d-md-none d-block">ไม่นับ: <?= htmlspecialchars(\App\Services\Pricing\PublicReasons::exclusion((string) $r['reason'])) ?></small></td>
+                    <td class="d-none d-md-table-cell">ไม่นับ: <?= htmlspecialchars(\App\Services\Pricing\PublicReasons::exclusion((string) $r['reason'])) ?></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>
