@@ -6,7 +6,7 @@
 |---|---|
 | Live site | https://modinspect.thuliamdev.com runs `fd5b824` (PR 36), released 2026-11-29. `RAM_SERIES_PRICING_ENABLED` is not set on the host yet (owner item A13) |
 | Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 045 applied and recorded (045 on 2026-11-29) |
-| Prices | 45 public used-asking prices (RAM 7, GPU 21, CPU 12, storage 3, motherboard 2), all from one platform. RAM is priced per model and stick count since 2026-11-29. 426 listings wait for review |
+| Prices | 45 public used-asking prices (RAM 7, GPU 21, CPU 12, storage 3, motherboard 2), all from one platform. RAM is priced per model and stick count since 2026-11-29. 498 real listings wait for review (2026-11-29 night) |
 | Optional modules | Seller listings and marketplace pages, seller check, community reports, forum, push, two-step sign-in, legal pages, seller price helper: off. Member sign-in has no OAuth keys (opening steps: `docs/MARKET_OPENING_GUIDE_TH.md`) |
 | Open owner items | `docs/OWNER_TODO_TH.md` |
 
@@ -14,7 +14,9 @@ Older sections below are history, newest at the end. Research staging notes are 
 
 ## LS-94 local part (2026-11-29)
 
-Owner chose option 3 of `docs/LS94_PRICES_LONG_SPRINT_PLAN_TH.md`. Only the part that stays on this machine was done; shared-database writes, push and deploy wait for the owner's approval.
+Owner chose option 3 of `docs/LS94_PRICES_LONG_SPRINT_PLAN_TH.md` and later approved items 1-3: shared-database writes, push and merge. Deploy waits for the owner's own trial; the uploaded Ryzen 5 7500F picture was not approved and is not committed.
+
+Shared database, 2026-11-29 night (backup `storage/backups/thuliam_modinspect-20261129-220432.sql`, details in plan section 9): added Intel Core i5-14500 (specs read on Intel's page); Hyper 212 Halo socket set to AM4/AM5/LGA1700; 83 pending listings created by re-matching; 59 unmatched listings dismissed after reading them (not 113: many carried the bundle flag wrongly). Public prices (45) unchanged. Found 4 pending rows matched to the wrong model because a price was read as a model number (#2754, #2755, #2967, #3069); not touched, the owner should reject them.
 
 - Unmatched listings: rows that cannot give a price are listed by reason (already has a price row; bundle, wanted or deposit), can be dismissed up to 50 at once (only rows of that reason, one audit line each), and a dismissed row can be put back. The page now matches the queue once per view instead of twice.
 - First page: a button opens the review queue filtered to rows that give a model its first price and carry no age or duplicate warning.
