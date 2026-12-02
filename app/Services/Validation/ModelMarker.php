@@ -10,7 +10,7 @@ final class ModelMarker
      */
     public static function all(string $text): array
     {
-        $text = mb_strtolower($text, 'UTF-8');
+        $text = self::withoutDates(mb_strtolower($text, 'UTF-8'));
         $markers = [];
 
         if (preg_match_all('/\b(?:nvidia\s*|geforce\s*)?(rtx|gtx)\s*([0-9]{3,4})\s*(ti\s*super|ti|super|s)?\b/u', $text, $matches, PREG_SET_ORDER)) {
@@ -69,6 +69,22 @@ final class ModelMarker
             return 'cpu';
         }
         return null;
+    }
+
+    /**
+     * A warranty or posting date is not a model number: "ถึง 2/10/2028 , 2571" would otherwise read as processors 2028 and 2571,
+     * and those two would veto the model the title really names. Blanks written dates, then a year standing alone
+     * (2020-2039, Buddhist 2560-2579) unless a model family stands right before it. Expects lower-case text.
+     */
+    private static function withoutDates(string $text): string
+    {
+        return (string)preg_replace([
+            // day/month/year, year-month-day, month/year
+            '~(?<!\d)\d{1,2}([/.\-])\d{1,2}\1(?:\d{4}|\d{2})(?!\d)~u',
+            '~(?<!\d)(?:20|25)\d\d([/\-])\d{1,2}\1\d{1,2}(?!\d)~u',
+            '~(?<![\d/])(?:0?[1-9]|1[0-2])\s*/\s*(?:20[23]\d|25[67]\d)(?!\d)~u',
+            '~(?:rtx|gtx|rx|ryzen(?:\s*[3579])?|(?<![a-z])r[3579]|(?<![a-z])i[3579])[\s\-]*\d{4}(*SKIP)(*FAIL)|(?<![a-z\d])(?:20[23]\d|25[67]\d)(?![a-z\d])~u',
+        ], ' ', $text);
     }
 
     private static function cpuSuffix(string $suffix): string

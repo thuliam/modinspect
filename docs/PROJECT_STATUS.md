@@ -12,6 +12,15 @@
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
 
+## Dates in titles and "item + box" (2026-12-02, committed on studio, not released)
+
+Two defects found by the collector round `storage/import/facebook_20261202/`. No shared-database write, no migration, no catalog change.
+
+- A warranty date or year ("ถึง 2/10/2028 , 2571") was read as processor models 2028 and 2571, which vetoed the model the title names. `ModelMarker` now blanks written dates, month/year, and a year standing alone (2020-2039, Buddhist 2560-2579) unless a model family stands before it. The Zotac 5060 Ti example went from no product to RTX 5060 Ti (0.85). Read-only comparison on 5,310 stored and collected titles: 2 went from no product to the right one, none changed to another product, 34 changed confidence only.
+- "มีตัว+กล่อง" no longer marks a bundle (`PlusSign`). A second plus sign, set words, "แถม" with a part, and "+กล่องคอม" / "+กล่องเคส" still do. Stored rows keep their old flags.
+- Found, not fixed (older behaviour): a title naming two different models can still resolve to one ("RTX 5060 Ti หรือ RTX 3060" gives 5060 Ti). A pattern count (rough) finds 103 of 1,338 resolved non-memory titles naming two or more models. "5060ti ... กับ 3070" resolves to RTX 3070 Ti.
+- Tests: new cases in `golden_resolver_test.php`, `row_signals_test.php`, `bundle_flag_test.php`.
+
 ## LS-95 wrong matches, false bundle flags, words on Admin pages (2026-11-30, studio only)
 
 Owner ordered "fix what is not finished". Committed and pushed on `studio`; not merged, not released. No shared-database write, no migration, no download. The local site runs this code against the shared database.

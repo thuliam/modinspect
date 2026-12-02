@@ -23,6 +23,8 @@ foreach ([
     'RTX 4070 12GB asking 26900 THB; shipping +300, COD +3%.',
     'Ryzen 5 5600 ใช้งานปกติ แถมซิงค์เดิม 2500',
     'ASUS B760-A motherboard. Asking 1500 THB. Alternative bundle of both items 2200 THB.',
+    'Zotac Gaming 5060ti 16gb มือสอง ใช้งานได้ปกติ มีตัว+กล่อง ประกัน Advice ราคา 13500',
+    'RTX 3060 12GB การ์ด + กล่อง ราคา 7500',
 ] as $title) { ok_bf($type($title) === 'single_item', "not a bundle: $title => " . $type($title)); }
 
 foreach ([
@@ -39,6 +41,8 @@ foreach ([
     'Used CPU, motherboard and RAM sold as one bundle',
     'Desktop i5-14400F RTX 5060 8GB Complete PC: asking 26900 THB; shipping +300',
     'H610 and B760 DDR5 motherboard lot of six; asking 4000 THB. Shipping +50 THB',
+    'Ryzen 5 5600 + B450 มีตัว+กล่อง 4500',
+    'Ryzen 5 5600 ตัว+กล่อง แถมเมนบอร์ด 3500',
 ] as $title) { ok_bf($type($title) !== 'single_item', "a bundle: $title"); }
 
 ok_bf(!RowSignals::bundle('RTX 3060 ส่ง +50', '', '') && !RowSignals::bundle('PSU 750W 80+ Gold', '', ''), 'the review signal follows the same plus signs');

@@ -44,6 +44,9 @@ foreach (['CPU and motherboard sold together.', 'Bundle asking price; not separa
 foreach (['Both may alternatively be purchased as a 6800 THB shipped bundle.', 'Whole-lot 9000 THB offer overlaps and is not counted separately.', 'RAM kit price is for whole kit;', 'DDR4 RAM 16GB sold per pair'] as $s) { $check(S::BUNDLE, false, 'i5-12400F', $s); }
 $check(S::BUNDLE, false, 'Corsair RM750 80+ Gold');
 $check(S::BUNDLE, false, 'ASUS TUF GAMING B550-PLUS');
+// "item + its box" is one item; a second plus, a set word or a case is still a set
+foreach (['Zotac Gaming 5060ti 16gb มือสอง ใช้งานได้ปกติ มีตัว+กล่อง ประกัน Advice ถึง 2/10/2028 , 2571 หรือ SVOA', 'RTX 3060 การ์ด + กล่อง', 'i5 12400F ตัว+กล่อง'] as $t) { $check(S::BUNDLE, false, $t); }
+foreach (['i5-12400F + B660M มีตัว+กล่อง', 'RTX 3060 ตัว+กล่อง+เมนบอร์ด B450', 'i5 12400F + กล่องคอม', 'i5 12400F+กล่องเคส', 'ชุด i5 12400F ตัว+กล่อง'] as $t) { $check(S::BUNDLE, true, $t); }
 
 foreach (['Seller describes as new with two-year warranty;', 'Seller offers it, stated new', 'new old stock', 'ของใหม่ยังไม่แกะ', 'Seller says not yet powered on'] as $s) { $check(S::NEW_ITEM, true, 'RTX 5070', $s); }
 foreach (['Seller claims near-new condition.', 'never opened, tests passed', 'สภาพเหมือนมือ 1'] as $s) { $check(S::NEW_ITEM, false, 'RTX 5070', $s); }

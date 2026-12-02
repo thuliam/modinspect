@@ -5,8 +5,8 @@ namespace App\Services\Extraction;
 
 /**
  * LS-95: a "+" in a listing is read as "sold together with". Many plus signs say something else: the 80 PLUS rating of a power supply,
- * a delivery surcharge ("ส่ง +50", "COD +3%", "(+1)") and a warranty shared by two distributors ("Ingram + Advice"). strip() removes
- * those, so only a plus sign that may join two things for sale is left. Pure.
+ * a delivery surcharge ("ส่ง +50", "COD +3%", "(+1)"), a warranty shared by two distributors ("Ingram + Advice") and the item's own
+ * box ("มีตัว+กล่อง"). strip() removes those, so only a plus sign that may join two things for sale is left. Pure.
  */
 final class PlusSign
 {
@@ -20,6 +20,8 @@ final class PlusSign
             '/\+\s*\d{1,3}(?!\d)(?![a-z])(?!\s*(?:gb|tb|x\s*\d))/iu',
             '/\+\s*(?=(?:' . self::WARRANTY_HOLDERS . ')(?![a-z]))/iu',
             '/\+\s*(?=intel\s*\d{1,2}\s*(?:ปี|years?|yrs?))/iu',
-        ], ['80 PLUS ', ' ', ' ', ' '], $text);
+            // the item comes with its box; "กล่องคอม" or "กล่องเคส" would be a computer case, which is another item
+            '/\+\s*(?=กล่อง(?!\s*(?:คอม|เคส)))/u',
+        ], ['80 PLUS ', ' ', ' ', ' ', ' '], $text);
     }
 }

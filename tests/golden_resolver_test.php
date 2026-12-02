@@ -89,6 +89,14 @@ $cases = [
     'RTX 5090 ราคา 89,000 บาท' => 21,
     'GTX 1650 4GB asking 1650 THB' => 22,     // the model is named even when the price is the same number
     'ryzen 3600 มือสอง' => null,              // Ryzen 5 3600 not in catalog; DDR4-3600 RAM must not match
+    // a date or a year behind the model is not a model number and must not veto the real one
+    'Zotac Gaming 5060ti 16gb มือสอง สภาพสวย ใช้งานได้ปกติ มีตัว+กล่อง ประกัน Advice ถึง 2/10/2028 , 2571 หรือ SVOA' => 15,
+    '5060ti 16gb ประกันถึง 2571' => 15,
+    '5060ti 16gb ประกัน synnex 11/2027' => 15,
+    '5060ti 16gb โพสต์ 2026-12-01' => 15,
+    'RTX 3060 12GB ประกัน 30.12.28 หมด 2028' => 2,
+    'ryzen 3600 ประกันถึง 2/10/2028 , 2571' => null,   // blanking dates must not rescue a model the catalog lacks
+    'การ์ดจอ ประกันถึง 2/10/2028 , 2571' => null,
 ];
 
 $failures = [];
@@ -103,4 +111,15 @@ if ($failures) {
     fwrite(STDERR, "Golden resolver failures:\n  " . implode("\n  ", $failures) . "\n");
     throw new RuntimeException(count($failures) . ' golden resolver case(s) failed');
 }
+// dates leave no marker; a year-shaped number written right after a model family is still that model
+foreach ([
+    'ประกันถึง 2/10/2028 , 2571 หรือ SVOA' => [],
+    'warranty 07/2029, posted 2026-12-01' => [],
+    'RTX 2060 ประกัน 2570' => ['rtx2060'],
+    'RTX 5060 Ti / RTX 3060 2/10/2028' => ['rtx5060ti', 'rtx3060'],
+] as $text => $want) {
+    $have = \App\Services\Validation\ModelMarker::all($text);
+    if ($have !== $want) { throw new RuntimeException("markers of \"$text\": " . implode(',', $have)); }
+}
+if (!in_array('2570', \App\Services\Validation\ModelMarker::all('Ryzen 5 2570'), true)) { throw new RuntimeException('a number after a family word is kept'); }
 echo 'golden_resolver_test: PASS (' . count($cases) . " cases)\n";
