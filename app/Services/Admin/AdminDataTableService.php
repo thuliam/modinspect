@@ -435,8 +435,8 @@ final class AdminDataTableService
     {
         $out = '';
         foreach ($row['warning_items'] ?? [] as $item) {
-            if (in_array($item['code'], ['BRAND_NEW_CLAIM', 'SOLD_OR_RESERVED', 'FIELD_DEFECTIVE', 'FIELD_BUNDLE', 'OLD_POST', 'DOUBTFUL_PRICE', 'PROBABLE_DUPLICATE', 'MODEL_MISMATCH', 'rule_approved', 'rule_withdrawn'], true)) {
-                $out .= '<span class="badge ' . ($item['code'] === 'MODEL_MISMATCH' ? 'badge-danger' : 'badge-warning') . ' mi-badge-wrap mr-1">' . $this->h($item['label']) . '</span>';
+            if (in_array($item['code'], ['BRAND_NEW_CLAIM', 'SOLD_OR_RESERVED', 'FIELD_DEFECTIVE', 'FIELD_BUNDLE', 'OLD_POST', 'DOUBTFUL_PRICE', 'PROBABLE_DUPLICATE', 'MODEL_MISMATCH', 'MULTI_MODEL', 'rule_approved', 'rule_withdrawn'], true)) {
+                $out .= '<span class="badge ' . (in_array($item['code'], ['MODEL_MISMATCH', 'MULTI_MODEL'], true) ? 'badge-danger' : 'badge-warning') . ' mi-badge-wrap mr-1">' . $this->h($item['label']) . '</span>';
             }
         }
         return $out;

@@ -12,7 +12,7 @@ $moreOpen = ($filters['import_run'] ?? '') !== '' || ($filters['dataset'] ?? 'RE
 $activeBatch=null;
 foreach($batchOptions as $batchOption){ if((string)($filters['run_id'] ?? '') === (string)($batchOption['value'] ?? '')) $activeBatch=$batchOption; }
 ?>
-<?php ob_start(); ?><?= htmlspecialchars(t('v.review_queue')) ?><?php $dxT = ob_get_clean(); ob_start(); ?><?= htmlspecialchars(t('v.human_review_console_defaults_to_rea')) ?><?php $dxD = ob_get_clean(); ob_start(); ?><a class="btn btn-outline-primary" href="<?= $base ?>/admin/review-analytics"><i class="fas fa-chart-bar mr-2"></i><?= htmlspecialchars(t('v.review_analytics')) ?></a><a class="btn btn-outline-secondary ml-2" href="<?= $base ?>/admin/review-queue/export"><i class="fas fa-file-csv mr-2"></i><?= htmlspecialchars(t('review.export')) ?></a><?php $dxA = ob_get_clean(); ?>
+<?php ob_start(); ?><?= htmlspecialchars(t('v.review_queue')) ?><?php $dxT = ob_get_clean(); ob_start(); ?><?= htmlspecialchars(t('v.human_review_console_defaults_to_rea')) ?><?php $dxD = ob_get_clean(); ob_start(); ?><a class="btn btn-outline-primary" href="<?= $base ?>/admin/review-by-model"><i class="fas fa-layer-group mr-2"></i><?= htmlspecialchars(t('review.bymodel.title')) ?></a><a class="btn btn-outline-primary ml-2" href="<?= $base ?>/admin/review-analytics"><i class="fas fa-chart-bar mr-2"></i><?= htmlspecialchars(t('v.review_analytics')) ?></a><a class="btn btn-outline-secondary ml-2" href="<?= $base ?>/admin/review-queue/export"><i class="fas fa-file-csv mr-2"></i><?= htmlspecialchars(t('review.export')) ?></a><?php $dxA = ob_get_clean(); ?>
 <?= mi_page_header($base, array (  0 => 'Market Data',), $dxT, $dxD, $dxA) ?>
 
 <?php // LS-93 B1: the counts as one line of small buttons, so the list starts on the first screen
@@ -34,7 +34,7 @@ if ($otherPending > 0) { $chips[] = ['UNKNOWN', t('review.pending_other'), $othe
     <label><?= htmlspecialchars(t('review.signal')) ?>
         <select name="signal">
             <option value="" <?= $selected('signal','') ?>><?= htmlspecialchars(t('review.signal.all')) ?></option>
-            <?php foreach(['clean','mismatch','old','duplicate'] as $value): ?><option value="<?= $value ?>" <?= $selected('signal',$value) ?>><?= htmlspecialchars(t('review.signal.'.$value)) ?></option><?php endforeach; ?>
+            <?php foreach(['clean','mismatch','multi_model','old','duplicate'] as $value): ?><option value="<?= $value ?>" <?= $selected('signal',$value) ?>><?= htmlspecialchars(t('review.signal.'.$value)) ?></option><?php endforeach; ?>
         </select>
     </label>
     <label><?= htmlspecialchars(t('v.product')) ?>

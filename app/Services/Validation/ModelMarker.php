@@ -76,7 +76,7 @@ final class ModelMarker
      * and those two would veto the model the title really names. Blanks written dates, then a year standing alone
      * (2020-2039, Buddhist 2560-2579) unless a model family stands right before it. Expects lower-case text.
      */
-    private static function withoutDates(string $text): string
+    public static function withoutDates(string $text): string
     {
         return (string)preg_replace([
             // day/month/year, year-month-day, month/year

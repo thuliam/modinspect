@@ -19,6 +19,7 @@ final class RowWarnings
     public const DOUBTFUL_PRICE = RowSignals::DOUBTFUL_PRICE;
     public const PROBABLE_DUPLICATE = 'PROBABLE_DUPLICATE';
     public const MODEL_MISMATCH = 'MODEL_MISMATCH';
+    public const MULTI_MODEL = 'MULTI_MODEL';
 
     private ?array $cache = null;
 
@@ -51,12 +52,16 @@ final class RowWarnings
         $duplicates = DuplicateFinder::find(array_values($rows));
         $out = [];
         $mismatch = (new ModelMismatch($this->db))->ids();
+        $multiModel = (new MultiModelFlag($this->db))->ids();
         foreach ($own as $id => $flags) {
             $codes = array_values(array_intersect($flags, [self::OLD_POST, self::DOUBTFUL_PRICE]));
             if (isset($duplicates[$id]) || in_array(RowSignals::POSSIBLE_REPEAT, $flags, true)) {
                 $codes[] = self::PROBABLE_DUPLICATE;
             }
-            if (isset($mismatch[$id])) {
+            // LS-96: a title that names several models shows the more specific MULTI_MODEL instead of the generic mismatch
+            if (isset($multiModel[$id])) {
+                array_unshift($codes, self::MULTI_MODEL);
+            } elseif (isset($mismatch[$id])) {
                 array_unshift($codes, self::MODEL_MISMATCH);
             }
             if ($codes !== []) {

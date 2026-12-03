@@ -90,6 +90,8 @@ $commands = [
     ['label' => 'tests/public_pages_wording_test.php', 'args' => ['tests/public_pages_wording_test.php']],
     ['label' => 'tests/review_next_row_test.php', 'args' => ['tests/review_next_row_test.php']],
     ['label' => 'tests/model_mismatch_test.php', 'args' => ['tests/model_mismatch_test.php']],
+    ['label' => 'tests/multi_model_test.php', 'args' => ['tests/multi_model_test.php']],
+    ['label' => 'tests/review_model_summary_test.php', 'args' => ['tests/review_model_summary_test.php']],
     ['label' => 'tests/bundle_flag_test.php', 'args' => ['tests/bundle_flag_test.php']],
     ['label' => 'tests/admin_friendly_test.php', 'args' => ['tests/admin_friendly_test.php']],
     ['label' => 'tests/owner_transcription_test.php', 'args' => ['tests/owner_transcription_test.php']],

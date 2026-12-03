@@ -86,7 +86,23 @@ final class ProductResolver
             }
         }
 
+        // a title that names two processor or graphics card models is not given to one of them
+        if ($best[0] !== null && $this->isProcessorOrCard($best[0], (string)$best[1]) && count(ModelMentions::distinct($title)) > 1) {
+            return new ProductResolution(null, null, 0.0, 'two_models');
+        }
+
         return new ProductResolution($best[0], $best[1], round($best[2], 4), $best[3]);
+    }
+
+    /** A board or a cooler title may list the processors it supports, so only a processor or graphics card match is refused for naming two. */
+    private function isProcessorOrCard(int $id, string $name): bool
+    {
+        foreach ($this->catalog as $product) {
+            if ((int)$product['id'] === $id && !empty($product['category'])) {
+                return in_array(strtolower((string)$product['category']), ['cpu', 'gpu'], true);
+            }
+        }
+        return ModelMarker::category(ModelMarker::primary($name)) !== null;
     }
 
     private function resolveRam(string $title, array $given): ProductResolution

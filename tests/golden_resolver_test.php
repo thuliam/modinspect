@@ -97,6 +97,24 @@ $cases = [
     'RTX 3060 12GB ประกัน 30.12.28 หมด 2028' => 2,
     'ryzen 3600 ประกันถึง 2/10/2028 , 2571' => null,   // blanking dates must not rescue a model the catalog lacks
     'การ์ดจอ ประกันถึง 2/10/2028 , 2571' => null,
+    // two different processor or card models: neither is chosen
+    'RTX 3060 หรือ RTX 3060 Ti' => null,
+    'RTX 3060 / 4070 เลือกได้' => null,
+    '5060ti 16gb กับ 3070 8gb' => null,
+    '5060ti 16gb กับ 3070 ประกันถึง 2/10/2028' => null,
+    '3070 หรือ 5060ti' => null,
+    'Ryzen 5 5600 และ Ryzen 5 3600' => null,
+    'Ryzen 5 5600 และ 3600' => null,
+    'i5 12400F RTX 3060' => null,
+    'RTX 4070 SUPER แรงเทียบ 4070Ti' => null,
+    // one model written twice or in two ways is still one model; a bare number or a price is not a second one
+    'RTX 3060 Ti MSI 3060ti 8GB' => 3,
+    'RTX 4070S 4070 Super 12GB' => 5,
+    'Ryzen 7 5700 X3D R7 5700X3D' => 12,
+    'RTX 3060 12GB / 192bit ประกันถึง 11/2027' => 2,
+    'Ryzen 5 5600 ใช้กับ AM4 series 5000 ได้' => 8,
+    'Ryzen 5 5600 Ryzen 5000 series' => 8,
+    'RTX 3060 จอ 2560x1440 ลื่น' => 2,
 ];
 
 $failures = [];

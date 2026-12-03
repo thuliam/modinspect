@@ -12,14 +12,28 @@
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
 
-## Dates in titles and "item + box" (2026-12-02, committed on studio, not released)
+## Dates in titles and "item + box", two-model titles (2026-12-02, studio, not released)
 
 Two defects found by the collector round `storage/import/facebook_20261202/`. No shared-database write, no migration, no catalog change.
 
 - A warranty date or year ("ถึง 2/10/2028 , 2571") was read as processor models 2028 and 2571, which vetoed the model the title names. `ModelMarker` now blanks written dates, month/year, and a year standing alone (2020-2039, Buddhist 2560-2579) unless a model family stands before it. The Zotac 5060 Ti example went from no product to RTX 5060 Ti (0.85). Read-only comparison on 5,310 stored and collected titles: 2 went from no product to the right one, none changed to another product, 34 changed confidence only.
 - "มีตัว+กล่อง" no longer marks a bundle (`PlusSign`). A second plus sign, set words, "แถม" with a part, and "+กล่องคอม" / "+กล่องเคส" still do. Stored rows keep their old flags.
-- Found, not fixed (older behaviour): a title naming two different models can still resolve to one ("RTX 5060 Ti หรือ RTX 3060" gives 5060 Ti). A pattern count (rough) finds 103 of 1,338 resolved non-memory titles naming two or more models. "5060ti ... กับ 3070" resolves to RTX 3070 Ti.
-- Tests: new cases in `golden_resolver_test.php`, `row_signals_test.php`, `bundle_flag_test.php`.
+- Owner-approved follow-up: a title naming two different processor or graphics card models now resolves to no product (method `two_models`, new `ModelMentions`). A number counts with a family before it, a model suffix, or a joining word to such a model; a bare number or price does not. Other categories are not affected (a board may list the processors it supports). Before this, "5060ti ... กับ 3070" resolved to RTX 3070 Ti.
+- Read-only comparison on 5,705 titles and listing texts: 170 of 2,675 resolved ones are now refused, none switched product; 148 of them read as a PC, set or bundle by their words, the other 22 are laptops, shop lists, comparisons ("แรงเทียบ RTX 3070") and trade mentions.
+- Offline import reads title plus listing text: when only the text brings in a second model, the title alone decides.
+- Behaviour change in a test: "RTX 4070 ... หรือแลก RTX 3070 ..." was amber with a product, now red `UNRESOLVED_PRODUCT` (`category_validation_test.php`).
+- `storage/import/facebook_20261202/tools/gate.php` retries shorter prefixes after a miss, which can undo a `two_models` refusal; not changed here (collector's file).
+- Tests: new cases in `golden_resolver_test.php`, `row_signals_test.php`, `bundle_flag_test.php`, `offline_import_test.php`. Full suite passed on a fresh local test database.
+
+## LS-96 multi-model flag and per-model review page (2026-12-02, studio, not released, not committed by this session)
+
+Builds on the two-model refusal above (both are uncommitted on `studio`; LS-96 imports the new `ModelMentions`, so the two-model change must be committed first or with it). No shared-database write, no migration, no download, no catalog change. Soft-guard approach (owner's choice); no hard block was added to the price engine.
+
+- Scope A: a title that names two or more processor or graphics card models now carries its own warning `MULTI_MODEL` (service `MultiModelFlag`, from `ModelMentions::distinct`), shown instead of the generic `MODEL_MISMATCH` (never both), in the queue list, the row page, and a new `signal=multi_model` filter. These rows are kept out of the "clean" list and are refused by the auto-approval rule, so a pending one never feeds a price; a person who approves one by hand sees the flag first.
+- Scope B: a read-only page `/admin/review-by-model` (service `ReviewModelSummary`, permission `review.view`) summarises the queue per model — pending, needs-a-decision (mismatch/multi-model), clean-eligible, current median, and an "if approved" median computed by the same rule the price engine uses (`CohortRules` + `PriceSnapshotService::percentile`), counting only the clean eligible pending rows, with an "enough samples" flag (>= 3). It writes nothing and links back into the existing queue filtered by model and signal for the existing bulk action. The table uses the bundled DataTables via a small `js-client-data-table` init.
+- Read-only measurement on the shared database (SELECT only): 680 REAL pending; of 49 CPU/GPU model-mismatches, 20 name two or more models (all a subset of the mismatches), split 13 pending / 4 approved / 3 excluded. The 4 approved (#2193, #2244, #2259, #2300) feed the wrong model's price now — owner items C10/C11, an extension of C8. The per-model summary finds 157 models with pending rows, 29 that would get a first price from clean rows.
+- Tests: new `multi_model_test.php` and `review_model_summary_test.php`, wired into `tests/run.php`. The full suite (228 scripts) passed on a fresh local test database. Found (not fixed, out of scope): `daily_flow_rehearsal_test.php` is flaky — its random 6-digit item id can contain `081`, the phone fragment it forbids in output; `OwnerRowPreparer` uses no resolver, so this is unrelated to the resolver and LS-96 work. For the Collection session to fix.
+- Not committed by this session: the shared `studio` tree holds another session's uncommitted two-model change that LS-96 depends on, and the collector session is making one combined commit; this session held its own commit to avoid a double or broken commit.
 
 ## LS-95 wrong matches, false bundle flags, words on Admin pages (2026-11-30, studio only)
 

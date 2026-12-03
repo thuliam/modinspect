@@ -30,6 +30,17 @@ final class AdminReviewController extends AdminBaseController {
             'can_decide'=>$this->can('review.decide'),
         ]);
     }
+    /** LS-96 B: a read-only per-model summary of the queue with an "if approved" price preview. Writes nothing. */
+    public function reviewByModel(): void {
+        if(!$this->requirePermission('review.view')) return;
+        $dataset=strtoupper(trim((string)($_GET['dataset'] ?? 'REAL')));
+        if(!in_array($dataset,['REAL','MOCK_TEST','UNKNOWN'],true)) $dataset='REAL';
+        $this->render('review-by-model','Review by model',[
+            'rows'=>(new \App\Services\Review\ReviewModelSummary())->summary($dataset),
+            'dataset'=>$dataset,
+            'min_sample'=>\App\Services\Review\ReviewModelSummary::MIN_SAMPLE,
+        ]);
+    }
     /** LS-90 T8: step 1 of a bulk decision, showing the chosen rows and their warnings. Writes nothing. */
     public function reviewBulk(): void {
         if(!$this->requirePermission('review.decide')) return;
@@ -226,7 +237,7 @@ final class AdminReviewController extends AdminBaseController {
         $sourceId=filter_var($input['source_id'] ?? null,FILTER_VALIDATE_INT) ?: null;
         $page=filter_var($input['page'] ?? null,FILTER_VALIDATE_INT) ?: 1;
         $impact=in_array($input['impact'] ?? '',['price','first_price'],true) ? (string)$input['impact'] : '';
-        $signal=in_array($input['signal'] ?? '',['clean','old','duplicate','mismatch'],true) ? (string)$input['signal'] : '';
+        $signal=in_array($input['signal'] ?? '',['clean','old','duplicate','mismatch','multi_model'],true) ? (string)$input['signal'] : '';
         $importRun=preg_replace('/[^A-Za-z0-9_.:-]/','',(string)($input['import_run'] ?? '')) ?? '';
         return [
             'impact'=>$impact,

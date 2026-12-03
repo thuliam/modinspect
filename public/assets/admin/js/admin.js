@@ -58,6 +58,20 @@
     }
 
     if ($.fn.DataTable) {
+        // LS-96: a plain server-rendered table (e.g. the per-model review summary) gets DataTables sorting/search/paging
+        $('.js-client-data-table').each(function () {
+            if ($.fn.DataTable.isDataTable(this)) return;
+            // an empty table shows DataTables' own emptyTable row (correct column count), not a hand-written colspan row
+            var emptyText = $(this).data('empty-text');
+            var language = emptyText ? $.extend(true, {}, dtLanguage || {}, { emptyTable: String(emptyText) }) : dtLanguage;
+            $(this).DataTable({
+                pageLength: parseInt($(this).data('page-length') || 25, 10),
+                lengthMenu: [10, 25, 50, 100],
+                language: language,
+                autoWidth: false,
+                order: []
+            });
+        });
         $('.js-server-data-table').each(function () {
             var $table = $(this);
             if ($.fn.DataTable.isDataTable(this)) return;

@@ -162,6 +162,13 @@ try {
     $mockReal = $service->import($mockRealPath, 'real', true, 10);
     assert_import($mockReal['invalid_rows'] === 1 && in_array('REAL_DATASET_CANNOT_USE_MOCK_TEST_SOURCE', $mockReal['row_errors'][0]['errors'], true), 'Mock/test source cannot be REAL accidentally');
 
+    // a second model mentioned only in the listing text leaves the title's product; a title naming two gets none
+    $resolutionFor = new ReflectionMethod($service, 'resolutionFor');
+    $twoResolver = new \App\Services\ProductResolver\ProductResolver((new \App\Models\CollectionPipeline())->catalog());
+    $resolveRow = static fn(string $title, string $text) => $resolutionFor->invoke($service, new \App\Data\SearchCandidate('t', $title . ' ' . $text, null, null, '2026-12-02 00:00:00', rawMetadata: ['listing_title' => $title]), $twoResolver);
+    assert_import($resolveRow('AMD Ryzen 7 5700X3D', 'Seller also offers a trade for Ryzen 5 5600 plus cash.')->productId === $productId, 'A model mentioned in the text must not unmatch the title');
+    assert_import($resolveRow('Ryzen 7 5700X3D หรือ Ryzen 5 5600', 'เลือกได้')->productId === null, 'A title naming two models must stay unmatched');
+
     $dashboard = new Dashboard();
     $obsIds = $db->query("SELECT o.id FROM price_observations o JOIN raw_price_observations r ON r.id=o.raw_observation_id WHERE r.source_id={$sourceId} ORDER BY o.id LIMIT 3")->fetchAll(PDO::FETCH_COLUMN);
     assert_import(count($obsIds) === 3, 'Imported observations missing before review');

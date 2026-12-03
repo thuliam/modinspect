@@ -129,7 +129,9 @@ try {
         'รับซื้อ RX 6600 XT งบ 4200' => ['red', 'WANTED'],
         'จอง RTX 3070 มัดจำก่อน 500' => ['red', 'DEPOSIT'],
         'RX6700XT เสีย เปิดไม่ติด ขายซ่อม' => ['red', 'DEFECTIVE'],
-        'RTX 4070 ราคา 16000 หรือแลก RTX 3070 เพิ่มเงิน 5000' => ['amber', 'MULTIPLE_PRICES'],
+        'RTX 4070 ราคา 16000 หรือแลกเครื่องเกมเพิ่มเงิน 5000' => ['amber', 'MULTIPLE_PRICES'],
+        // a title naming two models is given to neither, even when the second one is only wanted in trade
+        'RTX 4070 ราคา 16000 หรือแลก RTX 3070 เพิ่มเงิน 5000' => ['red', 'UNRESOLVED_PRODUCT'],
         'ASUS ROG STRIX RTX 4070 Ti ประกันยาว' => ['green', 'BOARD_PARTNER_CONTEXT'],
     ];
     foreach ($ruleCases as $title => [$lane, $flag]) {

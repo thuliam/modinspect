@@ -192,6 +192,10 @@ final class OfflineEvidenceImportService
         if ($class === null) {
             $all = $resolver->resolve($candidate->title, $ram);
             $title = (string)($candidate->rawMetadata['listing_title'] ?? '');
+            // the text may mention a second model ("will trade for an RTX 2060"): the title then says which item is for sale
+            if ($all->method === 'two_models' && $title !== '') {
+                return $resolver->resolve($title, $ram);
+            }
             if ($title === '' || !RamListing::isRamListing($title)) {
                 return $all;
             }
