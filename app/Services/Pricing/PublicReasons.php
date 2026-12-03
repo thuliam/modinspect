@@ -15,7 +15,8 @@ final class PublicReasons
         'DEPOSIT' => 'ราคามัดจำ', 'DEFECTIVE' => 'สินค้าชำรุด/อะไหล่', 'DUPLICATE' => 'ประกาศซ้ำ', 'WRONG_PRODUCT' => 'ไม่ใช่รุ่นนี้', 'MOBILE_GPU' => 'เป็นการ์ดจอโน้ตบุ๊ก',
         'WANTED' => 'ประกาศรับซื้อ', 'WHOLE_PC' => 'ขายเป็นคอมทั้งเครื่อง', 'BUNDLE' => 'ขายรวมกับของอื่น', 'MOCK_SOURCE' => 'ข้อมูลทดสอบระบบ',
         'NEW_PRICE_REFERENCE_SOURCE' => 'ราคาอ้างอิงของใหม่ (ไม่นับรวมราคามือสอง)', 'INSUFFICIENT_PROVENANCE' => 'ไม่มีข้อมูลที่มาของประกาศพอ', 'BRAND_NEW_CLAIM' => 'ประกาศระบุว่าเป็นของใหม่',
-        'RAM_KIT_NOT_STATED' => 'ประกาศไม่บอกจำนวนแท่ง', 'RAM_REFERENCE_ONLY' => 'ใช้คิดราคาอ้างอิงเท่านั้น', 'OTHER_DETERMINISTIC_RULE' => 'ตามกฎการคัดกรอง',
+        'RAM_KIT_NOT_STATED' => 'ประกาศไม่บอกจำนวนแท่ง', 'RAM_REFERENCE_ONLY' => 'ใช้คิดราคาอ้างอิงเท่านั้น',
+        'MODEL_FLAG_UNCONFIRMED' => 'ข้อความประกาศไม่ตรงรุ่นหรือระบุหลายรุ่น รอคนตรวจ', 'OTHER_DETERMINISTIC_RULE' => 'ตามกฎการคัดกรอง',
     ];
 
     public const CONFIDENCE = [

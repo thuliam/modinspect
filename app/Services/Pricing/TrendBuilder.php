@@ -30,11 +30,12 @@ final class TrendBuilder
         $stmt = $this->db->prepare($sql . ' ORDER BY o.product_id, o.id');
         $stmt->execute($params);
 
+        $hold = (new ModelFlagHold($this->db))->ids();   // LS-97: same hold as the price snapshot
         $prices = [];
         $seen = [];
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             $id = (int)$row['observation_id'];
-            if (isset($seen[$id]) || CohortRules::exclusionReason($row, 'asking') !== null) {
+            if (isset($seen[$id]) || CohortRules::exclusionReason($row, 'asking', false, $hold) !== null) {
                 continue;
             }
             $seen[$id] = true;

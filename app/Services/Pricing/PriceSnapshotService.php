@@ -229,10 +229,21 @@ final class PriceSnapshotService
         return ['considered' => $considered, 'included' => $included, 'excluded' => $excluded];
     }
 
+    private ?array $holdIds = null;
+    /** LS-97: observations held out of pricing until a person approves them, computed once per service instance.
+     * Returns nothing when there is no database connection (the rule is also unit-tested by reflection without one). */
+    private function holdIds(): array
+    {
+        if (!isset($this->db)) {
+            return [];
+        }
+        return $this->holdIds ??= (new ModelFlagHold($this->db))->ids();
+    }
+
     /** why a listing is left out of a calculation (null = it counts); the rule itself is shared with the trend, see CohortRules */
     private function exclusionReason(array $row, string $priceType): ?string
     {
-        return CohortRules::exclusionReason($row, $priceType);
+        return CohortRules::exclusionReason($row, $priceType, false, $this->holdIds());
     }
 
     private function calculateSnapshot(int $productId, string $priceType, array $rows, array $cohort): array

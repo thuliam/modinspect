@@ -384,8 +384,9 @@ final class OfflineEvidenceImportService
 
     private function candidateFromRecord(array $record, string $dataset, string $runId, string $sourceName): SearchCandidate
     {
-        $title = $this->titleNormalizer->normalize($this->firstValue($record, ['listing_title', 'title']));
-        $text = $this->titleNormalizer->normalize((string)($record['listing_text'] ?? ''));
+        // LS-97: remove any seller phone number before the text is stored (new imports only; obfuscated numbers too)
+        $title = PhoneScrub::scrub($this->titleNormalizer->normalize($this->firstValue($record, ['listing_title', 'title'])));
+        $text = PhoneScrub::scrub($this->titleNormalizer->normalize((string)($record['listing_text'] ?? '')));
         $combined = trim($title . ' ' . $text);
         if (mb_strlen($combined, 'UTF-8') > 490) {
             $combined = mb_substr($combined, 0, 490, 'UTF-8');

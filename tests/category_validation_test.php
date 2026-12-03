@@ -58,7 +58,8 @@ function insert_snapshot_observation(PDO $db, int $productId, int $sourceId, str
     $raw->execute([
         'source_id' => $sourceId,
         'hash' => hash('sha256', 'category-validation-' . $suffix),
-        'title' => 'Category validation ' . $suffix,
+        // LS-97: the title must name the matched model, or the model-flag hold (MODEL_MISMATCH) would keep the row out of pricing
+        'title' => 'NVIDIA GeForce RTX 3070 8GB ' . $suffix,
         'price' => (string)$price,
         'url' => 'https://example.test/category/' . $suffix,
     ]);

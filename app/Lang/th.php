@@ -701,6 +701,7 @@ return [
     'review.warn.FIELD_DEFECTIVE' => 'ผู้เก็บข้อมูลระบุว่าชำรุด',
     'review.warn.FIELD_BUNDLE' => 'ผู้เก็บข้อมูลระบุว่าเป็นราคาชุดรวม',
     'review.warn.MODEL_MISMATCH' => 'ข้อความในประกาศไม่ตรงกับรุ่นที่จับคู่',
+    'review.full_listing_text' => 'ข้อความเต็มจากประกาศ',
     'review.warn.MULTI_MODEL' => 'ข้อความในประกาศระบุหลายรุ่น',
     'review.warn.OLD_POST' => 'โพสต์เก่า',
     'review.warn.DOUBTFUL_PRICE' => 'ราคาอาจเป็นตัวเลขสมมติ',

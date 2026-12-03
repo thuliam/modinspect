@@ -52,6 +52,7 @@ final class ReviewModelSummary
             $public[(int)$r['id']] = (float)$r['median'];
         }
 
+        $hold = (new \App\Services\Pricing\ModelFlagHold($this->db))->ids();   // LS-97: a held flagged row never counts in the preview either
         $stmt = $this->db->query(CohortRules::selectSql() . " WHERE o.price_type='asking' AND o.verified_status IN ('approved','pending') ORDER BY o.id");
         /** @var array<int,array{pending:int,eligible:int,needs_decision:int,mismatch:int,multi_model:int,approved_counted:int,approved_prices:list<float>,eligible_prices:list<float>}> $models */
         $models = [];
@@ -71,7 +72,7 @@ final class ReviewModelSummary
             // CohortRules judges a row as if approved, so a pending row is scored by the same rule the calculation uses
             $asApproved = $row;
             $asApproved['verified_status'] = 'approved';
-            $counts = CohortRules::exclusionReason($asApproved, 'asking') === null;
+            $counts = CohortRules::exclusionReason($asApproved, 'asking', false, $hold) === null;
             $price = (float)$row['calculation_price'];
             if ($status === 'approved') {
                 if ($counts) {

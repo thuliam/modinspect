@@ -12,6 +12,15 @@
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
 
+## LS-97 price guard for flagged rows, full listing text, phone scrub on import (2026-12-03, studio, not released; committed, not pushed)
+
+Builds on LS-96. No shared-database write, no migration, no download. Soft guard kept; a conditional hard guard added.
+
+- Piece 1 (price guard): new `ModelFlagHold` (read-only) = flagged rows (`MODEL_MISMATCH` ∪ `MULTI_MODEL`) that no person has approved. A person's approval releases the hold; the auto-rule's does not — told apart by the reason code `rule_approved`, NOT by a reviewer id (some older human approvals have no reviewer id but are still a person's decision). `CohortRules::exclusionReason()` gained an optional `$holdIds` param returning `MODEL_FLAG_UNCONFIRMED`, appended last (manifest order unchanged) and default null (backward compatible). The snapshot, the monthly trend, the impact preview and the review-by-model summary all pass the set, so a held row is left out everywhere. Owner chose "human approval counts" (not a blunt flag=exclude, which would drop rows a reviewer resolved). Read-only on the shared DB: 40 of 49 flagged observations are held; 9 human-approved (incl. the 4 C8/C10 rows #2193/#2244/#2259/#2300) stay and are still the owner's to withdraw.
+- Piece 2: a flagged row's detail page shows the full listing text (labelled), with the importer's doubling collapsed via the existing `OwnerIntakeDeduper::undouble()`.
+- Piece 3: new `PhoneScrub` removes a Thai phone number (including letter-obfuscated, e.g. "083-46o-7645") from listing text at import (`OfflineEvidenceImportService::candidateFromRecord`), new imports only, after the existing phone-reject check, leaving models/prices/years untouched.
+- Tests: new `model_flag_hold_test.php`, `review_full_text_test.php`, `phone_scrub_test.php` (wired into `tests/run.php`). The guard required realistic fixture titles in `category_validation_test.php`, `public_snapshot_validity_test.php`, `operations_jobs_test.php` (placeholder titles on real models were correctly held), a Thai word for `MODEL_FLAG_UNCONFIRMED` in `PublicReasons`, and a guard in `PriceSnapshotService::holdIds()` for the reflection unit test that calls the rule without a DB. Full suite: 231 scripts, exit 0, on a fresh local test database.
+
 ## Dates in titles and "item + box", two-model titles (2026-12-02, studio, not released)
 
 Two defects found by the collector round `storage/import/facebook_20261202/`. No shared-database write, no migration, no catalog change.

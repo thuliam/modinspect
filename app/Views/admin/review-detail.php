@@ -50,6 +50,10 @@ $resolutionConfidenceLabel = is_array($resolutionDiagnostic) && isset($resolutio
     : 'unknown';
 $displayTitle = (string)($o['display_title'] ?? $o['raw_title'] ?? '-');
 $extractedDisplayTitle = (string)($o['extracted_display_title'] ?? $o['extracted_data_map']['product_name'] ?? $o['extracted_data_map']['product'] ?? $displayTitle);
+// LS-97: on a flagged row (names the wrong model or two or more models), show the full listing text as stored, with the importer's doubling collapsed
+$warningCodes = array_column($o['warning_items'] ?? [], 'code');
+$isFlaggedRow = array_intersect($warningCodes, [\App\Services\Review\RowWarnings::MULTI_MODEL, \App\Services\Review\RowWarnings::MODEL_MISMATCH]) !== [];
+$fullListingText = \App\Services\Research\OwnerIntakeDeduper::undouble((string)($o['raw_title'] ?? ''));
 $provenanceQuality = is_array($o['provenance_quality'] ?? null) ? $o['provenance_quality'] : [
     'label' => 'GENERIC SOURCE',
     'quality' => 'GENERIC_SOURCE',
@@ -102,6 +106,12 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
             <p class="review-evidence-title"><?= htmlspecialchars($displayTitle) ?></p>
             <?php if (!empty($o['title_was_normalized'])): ?>
                 <div class="review-green-note"><?= htmlspecialchars(t('v.display_title_excludes_known_modinsp')) ?></div>
+            <?php endif; ?>
+            <?php if ($isFlaggedRow && $fullListingText !== '' && $fullListingText !== $displayTitle): ?>
+                <div class="review-decision-alert">
+                    <strong><?= htmlspecialchars(t('review.full_listing_text')) ?></strong>
+                    <p class="mb-0"><?= htmlspecialchars($fullListingText) ?></p>
+                </div>
             <?php endif; ?>
             <div class="review-evidence-meta">
                 <div>

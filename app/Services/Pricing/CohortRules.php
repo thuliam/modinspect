@@ -30,7 +30,8 @@ final class CohortRules
      * null when the row counts, otherwise the stored reason code (the order of the checks is part of the recorded manifest).
      * $forReference asks whether the row counts in a RAM reference price, which also takes the listings of the all-makers classes.
      */
-    public static function exclusionReason(array $row, string $priceType, bool $forReference = false): ?string
+    /** @param array<int,true>|null $holdIds LS-97: observation ids held out of pricing until a person approves them (ModelFlagHold); null skips the check */
+    public static function exclusionReason(array $row, string $priceType, bool $forReference = false, ?array $holdIds = null): ?string
     {
         if (($row['verified_status'] ?? '') !== 'approved') {
             return 'NOT_ACCEPTED';
@@ -85,6 +86,11 @@ final class CohortRules
             if (!$forReference && strcasecmp((string)($row['ram_brand'] ?? ''), 'Generic') === 0) {
                 return 'RAM_REFERENCE_ONLY';
             }
+        }
+        // LS-97: last, so the earlier reason codes are unchanged. A title that names the wrong model or two or more models is held
+        // out of pricing until a person approves it; a human approval releases the hold (ModelFlagHold builds the set).
+        if ($holdIds !== null && isset($holdIds[(int)($row['observation_id'] ?? 0)])) {
+            return 'MODEL_FLAG_UNCONFIRMED';
         }
         return null;
     }

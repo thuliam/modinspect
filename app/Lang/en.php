@@ -690,6 +690,7 @@ return [
     'review.warn.FIELD_DEFECTIVE' => 'Collector states defective',
     'review.warn.FIELD_BUNDLE' => 'Collector states a set price',
     'review.warn.MODEL_MISMATCH' => 'The listing text does not name the matched model',
+    'review.full_listing_text' => 'Full listing text (as posted)',
     'review.warn.MULTI_MODEL' => 'The listing text names two or more models',
     'review.warn.OLD_POST' => 'Old post',
     'review.warn.DOUBTFUL_PRICE' => 'Price may be a placeholder',

@@ -28,6 +28,7 @@ final class PriceImpact
         }
         $public = array_flip($this->db->query('SELECT p.id FROM products p WHERE ' . PublicSnapshot::idSql('p.id') . ' IS NOT NULL')->fetchAll(PDO::FETCH_COLUMN));
         $stmt = $this->db->query(CohortRules::selectSql() . " WHERE o.verified_status IN ('approved','pending') AND o.price_type='asking' ORDER BY o.id");
+        $hold = (new \App\Services\Pricing\ModelFlagHold($this->db))->ids();   // LS-97: same hold the price snapshot uses
         $seen = [];
         $approved = [];
         $pending = [];
@@ -39,7 +40,7 @@ final class PriceImpact
             $seen[$id] = true;
             $status = (string)$row['verified_status'];
             $row['verified_status'] = 'approved';
-            if (CohortRules::exclusionReason($row, 'asking') !== null) {
+            if (CohortRules::exclusionReason($row, 'asking', false, $hold) !== null) {
                 continue;
             }
             $product = (int)$row['product_id'];

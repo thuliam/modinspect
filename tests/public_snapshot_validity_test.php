@@ -27,14 +27,16 @@ $db->beginTransaction();
 try {
     [$productId, $otherId] = array_map('intval', $db->query('SELECT id FROM products WHERE is_active=1 ORDER BY id LIMIT 2')->fetchAll(PDO::FETCH_COLUMN));
     $slug = (string)$db->query("SELECT slug FROM products WHERE id=$productId")->fetchColumn();
+    // LS-97: title must name the matched model, or the model-flag hold (MODEL_MISMATCH) keeps these rows out of the snapshot
+    $fullName = (string)$db->query("SELECT full_name FROM products WHERE id=$productId")->fetchColumn();
     $db->exec("UPDATE price_observations SET verified_status='excluded' WHERE product_id=$productId AND verified_status='approved'");
     $db->exec("INSERT INTO data_sources (source_key,name,domain,source_type,access_method,risk_level,is_active,last_success_at) VALUES ('validity_sample_ls88','Validity sample','validity.example','research','manual','low',1,NOW())");
     $sourceId = (int)$db->lastInsertId();
 
-    $add = static function (int $price) use ($db, $productId, $sourceId): int {
+    $add = static function (int $price) use ($db, $productId, $sourceId, $fullName): int {
         static $n = 0; $n++;
         $db->prepare("INSERT INTO raw_price_observations (source_id,external_reference_hash,raw_title,raw_price_text,captured_at,processing_status) VALUES ($sourceId,:h,:t,:p,NOW(),'processed')")
-            ->execute(['h' => hash('sha256', 'validity-' . $n), 't' => 'Validity sample ' . $n, 'p' => (string)$price]);
+            ->execute(['h' => hash('sha256', 'validity-' . $n), 't' => $fullName . ' sample ' . $n, 'p' => (string)$price]);
         $db->prepare("INSERT INTO price_observations (raw_observation_id,product_id,price_type,asking_price,currency,condition_level,listing_type,is_deposit,is_defective,is_duplicate,evidence_level,classification_confidence,verified_status,observed_at) VALUES (:r,:pid,'asking',:p,'THB','good','single_item',0,0,0,3,95,'approved',NOW())")
             ->execute(['r' => (int)$db->lastInsertId(), 'pid' => $productId, 'p' => $price]);
         return (int)$db->lastInsertId();

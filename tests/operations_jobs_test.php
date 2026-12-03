@@ -62,10 +62,12 @@ try {
     // make at least one model eligible for a new price
     $db->exec("UPDATE price_observations SET verified_status='excluded' WHERE verified_status='approved'");
     $pid = (int)$db->query('SELECT id FROM products WHERE is_active=1 ORDER BY id LIMIT 1')->fetchColumn();
+    // LS-97: title must name the matched model, or the model-flag hold (MODEL_MISMATCH) keeps these rows out of pricing
+    $pidName = (string)$db->query("SELECT full_name FROM products WHERE id=$pid")->fetchColumn();
     $db->exec("INSERT INTO data_sources (source_key,name,domain,source_type,access_method,risk_level,is_active) VALUES ('jobs_sample_ls89','Jobs sample','jobs.example','research','manual','low',1)");
     $source = (int)$db->lastInsertId();
     foreach ([500, 600, 700] as $i => $price) {
-        $db->prepare("INSERT INTO raw_price_observations (source_id,external_reference_hash,raw_title,raw_price_text,captured_at,processing_status) VALUES (?,?,?,?,NOW(),'processed')")->execute([$source, hash('sha256', "jobs-$i"), "Jobs $i", (string)$price]);
+        $db->prepare("INSERT INTO raw_price_observations (source_id,external_reference_hash,raw_title,raw_price_text,captured_at,processing_status) VALUES (?,?,?,?,NOW(),'processed')")->execute([$source, hash('sha256', "jobs-$i"), "$pidName Jobs $i", (string)$price]);
         $db->prepare("INSERT INTO price_observations (raw_observation_id,product_id,price_type,asking_price,currency,condition_level,listing_type,is_deposit,is_defective,is_duplicate,evidence_level,classification_confidence,verified_status,observed_at) VALUES (?,?,'asking',?,'THB','good','single_item',0,0,0,3,95,'approved',NOW())")->execute([(int)$db->lastInsertId(), $pid, $price]);
     }
     $goodBackup = static fn(): array => ['ok' => true, 'bytes' => 123, 'error' => null];
