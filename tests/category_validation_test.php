@@ -131,8 +131,10 @@ try {
         'จอง RTX 3070 มัดจำก่อน 500' => ['red', 'DEPOSIT'],
         'RX6700XT เสีย เปิดไม่ติด ขายซ่อม' => ['red', 'DEFECTIVE'],
         'RTX 4070 ราคา 16000 หรือแลกเครื่องเกมเพิ่มเงิน 5000' => ['amber', 'MULTIPLE_PRICES'],
-        // a title naming two models is given to neither, even when the second one is only wanted in trade
-        'RTX 4070 ราคา 16000 หรือแลก RTX 3070 เพิ่มเงิน 5000' => ['red', 'UNRESOLVED_PRODUCT'],
+        // LS-99: "หรือแลก RTX 3070 เพิ่มเงิน" names the RTX 3070 only as a trade-in, so the listing resolves to the
+        // RTX 4070 it sells (TradeReference strips the trade model); with two amounts it lands in the same
+        // amber/MULTIPLE_PRICES lane as the "แลกเครื่องเกม" trade case above, instead of the old two-model refusal
+        'RTX 4070 ราคา 16000 หรือแลก RTX 3070 เพิ่มเงิน 5000' => ['amber', 'MULTIPLE_PRICES'],
         'ASUS ROG STRIX RTX 4070 Ti ประกันยาว' => ['green', 'BOARD_PARTNER_CONTEXT'],
     ];
     foreach ($ruleCases as $title => [$lane, $flag]) {

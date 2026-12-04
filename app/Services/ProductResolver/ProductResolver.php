@@ -28,6 +28,8 @@ final class ProductResolver
         $title = PriceText::strip($title);
         // LS-98: a model named only to compare the item against ("แรงเทียบ RTX 3070", "ใกล้เคียง RTX 3060") is not the model for sale
         $title = ComparisonReference::strip($title);
+        // LS-99: a model named in a trade ("รับเทิร์น RTX 3050", "trade for RTX 2060") is the trade-in, not the model for sale
+        $title = TradeReference::strip($title);
         $normalizedTitle = $this->normalize($title);
         $titleMarkers = ModelMarker::all($title);
         $best = [null, null, 0.0, 'none', 0];

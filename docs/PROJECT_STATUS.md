@@ -12,6 +12,15 @@
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
 
+## LS-99 resolver/flagger accuracy round 3: trade references (2026-12-04, studio, committed, not pushed)
+
+Builds on LS-98. No shared-database write, no migration, no download, no new library; pricing/confidence logic untouched. All measurement on the shared DB was SELECT-only (1,055 cpu/gpu rows with a raw title).
+
+- A model named in a trade ("รับเทิร์น RTX 3050", "trade for RTX 2060", "RTX 3050 เทิร์น + เงิน") is the trade-in, not the item for sale — the same class of false flag as LS-98's comparison references, a different mechanism. New read-only `ProductResolver\TradeReference::strip` removes a model in two positions: after a trade word (รับเทิร์น/รับแลก/เทิร์น/แลก/trade for), and before an explicit trade-up phrase (มาเทิร์น/มาแลก, or เทิร์น/แลก + บวก/+ เงิน). It never fires on "เทิร์นได้" (a sale listing that merely accepts trades, where the model is for sale), so the sold model is kept. Called in `ProductResolver::resolve` and `ModelMentions::distinct` right after `ComparisonReference::strip`; `ModelMismatch`/`MultiModelFlag` caches bumped to `ls99-1`.
+- Real data: exactly 1 row fixed — #3002 "Colorful RTX 3070 Ti … Seller also offers trade for RTX 2060 plus cash" was counted as two models (3070ti, 2060) → `two_models` → null and wrongly flagged MULTI_MODEL; it now resolves to NVIDIA GeForce RTX 3070 Ti (its matched product), distinct = 1. MultiModelFlag 18→17, ModelMismatch 49→48 (both −1, from #3002). over-strip = 0 of 1,055 (no sold model lost). The before-position (มาเทิร์น / เทิร์น + cash) has 0 current rows — preventive for new imports, like LS-98's shipping "+". The three "`<model>` … เทิร์นได้" sale rows (#3580/#3662/#3665) are untouched. Wanted-to-buy (รับซื้อ/หาซื้อ) rows in cpu/gpu: 0.
+- Behaviour change in a test (an improvement): `category_validation_test.php` case "RTX 4070 ราคา 16000 หรือแลก RTX 3070 เพิ่มเงิน 5000" was red/UNRESOLVED_PRODUCT under LS-98 (refused for naming two models); LS-99 reads "แลก RTX 3070" as a trade-in and resolves to the RTX 4070 for sale → amber/MULTIPLE_PRICES, the same lane as the "แลกเครื่องเกม" trade case beside it. The golden dataset already expected amber/rtx4070 for this title.
+- Tests: new `trade_reference_test.php` (after-word, before-word, keeps the sold model incl. "เทิร์นได้", resolver → the sold model, genuine two-model still counts two) and the one updated `category_validation_test.php` expectation, wired into `tests/run.php`. Full suite: 235 scripts, exit 0 ("Sequential regression suite passed"), on a fresh local test database (PHP 8.3 with pdo_mysql).
+
 ## LS-98 resolver/flagger accuracy round 2: shipping "+", comparison references, whole-PC (2026-12-04, studio, released to live 2026-12-04 in `fb2547b`)
 
 Builds on LS-97. No shared-database write, no migration, no download, no new library. Three deterministic-PHP accuracy fixes; all measurement on the shared DB was SELECT-only (1,026 cpu/gpu rows with a raw title).

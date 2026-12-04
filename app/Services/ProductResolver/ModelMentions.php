@@ -22,6 +22,8 @@ final class ModelMentions
     {
         // LS-98: a model named only as a comparison reference ("แรงเทียบ RTX 3070") is not a second model for sale
         $title = ComparisonReference::strip($title);
+        // LS-99: a model named in a trade ("trade for RTX 2060", "รับเทิร์น RTX 3050") is not a second model for sale
+        $title = TradeReference::strip($title);
         $text = ModelMarker::withoutDates(mb_strtolower($title, 'UTF-8'));
         $suffix = '(?:' . self::GPU_SUFFIX . '|' . self::CPU_SUFFIX . '|\s+[kf](?![a-z\d]))';
         $patterns = [

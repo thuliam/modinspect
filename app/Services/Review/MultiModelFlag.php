@@ -18,8 +18,8 @@ use PDO;
  */
 final class MultiModelFlag
 {
-    /** raise when ModelMentions changes, so a kept answer is not reused (LS-98: comparison references no longer count) */
-    private const VERSION = 'ls98-1';
+    /** raise when ModelMentions changes, so a kept answer is not reused (LS-99: trade references no longer count) */
+    private const VERSION = 'ls99-1';
 
     /** @var array<int,true>|null */
     private ?array $cache = null;

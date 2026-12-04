@@ -98,6 +98,7 @@ $commands = [
     ['label' => 'tests/shipping_plus_test.php', 'args' => ['tests/shipping_plus_test.php']],
     ['label' => 'tests/comparison_reference_test.php', 'args' => ['tests/comparison_reference_test.php']],
     ['label' => 'tests/whole_pc_flag_test.php', 'args' => ['tests/whole_pc_flag_test.php']],
+    ['label' => 'tests/trade_reference_test.php', 'args' => ['tests/trade_reference_test.php']],
     ['label' => 'tests/bundle_flag_test.php', 'args' => ['tests/bundle_flag_test.php']],
     ['label' => 'tests/admin_friendly_test.php', 'args' => ['tests/admin_friendly_test.php']],
     ['label' => 'tests/owner_transcription_test.php', 'args' => ['tests/owner_transcription_test.php']],
