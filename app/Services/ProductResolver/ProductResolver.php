@@ -26,6 +26,8 @@ final class ProductResolver
         }
         // LS-95: amounts written as money are blanked first, so a price is never read as a model number
         $title = PriceText::strip($title);
+        // LS-98: a model named only to compare the item against ("แรงเทียบ RTX 3070", "ใกล้เคียง RTX 3060") is not the model for sale
+        $title = ComparisonReference::strip($title);
         $normalizedTitle = $this->normalize($title);
         $titleMarkers = ModelMarker::all($title);
         $best = [null, null, 0.0, 'none', 0];

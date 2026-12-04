@@ -20,6 +20,8 @@ final class ModelMentions
     /** @return list<string> number plus suffix, for example ["5060ti", "3070"] */
     public static function distinct(string $title): array
     {
+        // LS-98: a model named only as a comparison reference ("แรงเทียบ RTX 3070") is not a second model for sale
+        $title = ComparisonReference::strip($title);
         $text = ModelMarker::withoutDates(mb_strtolower($title, 'UTF-8'));
         $suffix = '(?:' . self::GPU_SUFFIX . '|' . self::CPU_SUFFIX . '|\s+[kf](?![a-z\d]))';
         $patterns = [

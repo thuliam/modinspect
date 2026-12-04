@@ -18,11 +18,14 @@ final class ReviewQueueQuery {
     private ?RowWarnings $warnings=null;
     private ?ModelMismatch $mismatch=null;
     private ?MultiModelFlag $multiModel=null;
+    private ?WholePcFlag $wholePc=null;
     /** LS-91 T3: old post, doubtful price and probable duplicate warnings of pending rows */
     private function rowWarnings(): RowWarnings { return $this->warnings ??= new RowWarnings($this->db); }
     private function mismatch(): ModelMismatch { return $this->mismatch ??= new ModelMismatch($this->db); }
     /** LS-96: observation ids whose title names two or more models */
     private function multiModel(): MultiModelFlag { return $this->multiModel ??= new MultiModelFlag($this->db); }
+    /** LS-98: observation ids whose listing sells a whole PC, not the matched part */
+    private function wholePc(): WholePcFlag { return $this->wholePc ??= new WholePcFlag($this->db); }
     /** LS-91 T3: the import runs that still have pending rows, newest first */
     public function importRunOptions(): array {
         $counts=[];
@@ -177,6 +180,10 @@ final class ReviewQueueQuery {
             // LS-96: any status, a title that names two or more models
             $ids=array_keys($this->multiModel()->ids());
             $where[]=$ids===[] ? '1=0' : 'o.id IN ('.implode(',',$ids).')';
+        } elseif($signal==='whole_pc'){
+            // LS-98: any status, a listing that sells a whole PC rather than the matched part
+            $ids=array_keys($this->wholePc()->ids());
+            $where[]=$ids===[] ? '1=0' : 'o.id IN ('.implode(',',$ids).')';
         } elseif($signal==='clean'){
             $ids=array_keys($this->rowWarnings()->pending());
             $where[]="o.verified_status='pending'".($ids===[] ? '' : ' AND o.id NOT IN ('.implode(',',array_map('intval',$ids)).')');
@@ -258,8 +265,9 @@ final class ReviewQueueQuery {
         if(($row['verified_status'] ?? '')==='pending') array_push($codes,...($this->rowWarnings()->pending()[(int)($row['id'] ?? 0)] ?? []));
         elseif(($row['verified_status'] ?? '')==='approved'){
             $rid=(int)($row['id'] ?? 0);
-            // LS-96: a title that names several models shows the more specific MULTI_MODEL instead of the generic mismatch
-            if(isset($this->multiModel()->ids()[$rid])) $codes[]=RowWarnings::MULTI_MODEL;
+            // LS-98/96: the most specific reason leads — a whole-PC build, then a title naming several models, then the generic mismatch
+            if(isset($this->wholePc()->ids()[$rid])) $codes[]=RowWarnings::WHOLE_PC;
+            elseif(isset($this->multiModel()->ids()[$rid])) $codes[]=RowWarnings::MULTI_MODEL;
             elseif(isset($this->mismatch()->ids()[$rid])) $codes[]=RowWarnings::MODEL_MISMATCH;
         }
         $codes=array_values(array_unique($codes));
@@ -291,7 +299,7 @@ final class ReviewQueueQuery {
             }
             return \App\Core\Lang::message('A validation confidence sub-check did not meet the Green threshold; verify the resolved product and listing evidence before approval.');
         }
-        if(in_array($code,['rule_approved','rule_withdrawn','BRAND_NEW_CLAIM','SOLD_OR_RESERVED','FIELD_DEFECTIVE','FIELD_BUNDLE',RowWarnings::OLD_POST,RowWarnings::DOUBTFUL_PRICE,RowWarnings::PROBABLE_DUPLICATE,RowWarnings::MODEL_MISMATCH,RowWarnings::MULTI_MODEL],true)) return \App\Core\Lang::t('review.warn.'.$code);
+        if(in_array($code,['rule_approved','rule_withdrawn','BRAND_NEW_CLAIM','SOLD_OR_RESERVED','FIELD_DEFECTIVE','FIELD_BUNDLE',RowWarnings::OLD_POST,RowWarnings::DOUBTFUL_PRICE,RowWarnings::PROBABLE_DUPLICATE,RowWarnings::MODEL_MISMATCH,RowWarnings::MULTI_MODEL,RowWarnings::WHOLE_PC],true)) return \App\Core\Lang::t('review.warn.'.$code);
         $labels=[
             'BOARD_PARTNER_CONTEXT'=>'Board partner wording is present; confirm the title still matches the resolved GPU model.',
             'VARIANT_AMBIGUOUS'=>'Variant or suffix may be ambiguous; confirm the exact Product Master match.',

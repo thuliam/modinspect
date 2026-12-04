@@ -5,11 +5,13 @@ namespace App\Services\Pricing;
 
 use App\Services\Review\ModelMismatch;
 use App\Services\Review\MultiModelFlag;
+use App\Services\Review\WholePcFlag;
 use PDO;
 
 /**
  * LS-97 piece 1: observations that must NOT feed a public price until a person has decided them. A row is held when its listing
- * title does not name the matched model (MODEL_MISMATCH) or names two or more models (MULTI_MODEL), UNLESS a human reviewer has
+ * title does not name the matched model (MODEL_MISMATCH), names two or more models (MULTI_MODEL), or sells a whole PC rather than
+ * the matched part (WHOLE_PC, added LS-98), UNLESS a human reviewer has
  * approved it — the flags are title-based and live, so this is the explicit "a person looked and decided" signal (an auto-rule
  * approval does not count; the person must have approved). Read-only. The price snapshot, the trend and the review previews pass
  * this set to CohortRules so a held row is left out everywhere the same way. A held row that a person later approves counts again.
@@ -29,7 +31,7 @@ final class ModelFlagHold
         if ($this->cache !== null) {
             return $this->cache;
         }
-        $flagged = (new ModelMismatch($this->db))->ids() + (new MultiModelFlag($this->db))->ids();
+        $flagged = (new ModelMismatch($this->db))->ids() + (new MultiModelFlag($this->db))->ids() + (new WholePcFlag($this->db))->ids();
         if ($flagged === []) {
             return $this->cache = [];
         }

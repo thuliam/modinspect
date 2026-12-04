@@ -20,6 +20,7 @@ final class RowWarnings
     public const PROBABLE_DUPLICATE = 'PROBABLE_DUPLICATE';
     public const MODEL_MISMATCH = 'MODEL_MISMATCH';
     public const MULTI_MODEL = 'MULTI_MODEL';
+    public const WHOLE_PC = 'WHOLE_PC';
 
     private ?array $cache = null;
 
@@ -53,13 +54,16 @@ final class RowWarnings
         $out = [];
         $mismatch = (new ModelMismatch($this->db))->ids();
         $multiModel = (new MultiModelFlag($this->db))->ids();
+        $wholePc = (new WholePcFlag($this->db))->ids();
         foreach ($own as $id => $flags) {
             $codes = array_values(array_intersect($flags, [self::OLD_POST, self::DOUBTFUL_PRICE]));
             if (isset($duplicates[$id]) || in_array(RowSignals::POSSIBLE_REPEAT, $flags, true)) {
                 $codes[] = self::PROBABLE_DUPLICATE;
             }
-            // LS-96: a title that names several models shows the more specific MULTI_MODEL instead of the generic mismatch
-            if (isset($multiModel[$id])) {
+            // LS-98/96: the most specific reason leads — a whole-PC build, then a title naming several models, then the generic mismatch
+            if (isset($wholePc[$id])) {
+                array_unshift($codes, self::WHOLE_PC);
+            } elseif (isset($multiModel[$id])) {
                 array_unshift($codes, self::MULTI_MODEL);
             } elseif (isset($mismatch[$id])) {
                 array_unshift($codes, self::MODEL_MISMATCH);

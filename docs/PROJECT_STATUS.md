@@ -12,6 +12,16 @@
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
 
+## LS-98 resolver/flagger accuracy round 2: shipping "+", comparison references, whole-PC (2026-12-04, studio, not released; committed, not pushed)
+
+Builds on LS-97. No shared-database write, no migration, no download, no new library. Three deterministic-PHP accuracy fixes; all measurement on the shared DB was SELECT-only (1,026 cpu/gpu rows with a raw title).
+
+- Pattern 1 (shipping "+"): `PlusSign::strip` now also drops a shipping charge joined with "+" and no amount of its own (`+ค่าส่ง`, `+ส่ง`, `+จัดส่ง`, `+EMS`, `+Kerry`, `+Flash`, `+COD`, `+ลงทะเบียน`, `+พัสดุ`), so a single-item listing is not read as a bundle. Both the curated intake (`RowSignals::bundle`) and the pipeline extractor use `PlusSign`, so both benefit. Real data: 0 current rows (preventive for future imports); a genuine `+บอร์ด`/`+card`/`combo` still reads as a bundle.
+- Pattern 2 (comparison reference): new read-only `ComparisonReference::strip` removes a model named only after a comparison word (`แรงเทียบ`/`เทียบเท่า`/`เทียบ`/`ใกล้เคียง`/`พอๆกับ`/`เหมือน`/`คล้าย`/`ประมาณ` + English), used in `ProductResolver::resolve` (so the matcher never picks the reference) and `ModelMentions::distinct` (so it is not counted as a second model). Only the model after the comparison word is removed; the item's own model (before it) is kept. `ModelMismatch`/`MultiModelFlag` caches bumped to `ls98-1`. Real data: 2 rows fixed — #2193 "RX6700XT … แรงเทียบ RTX 3070" now resolves to RX 6700 XT (was RTX 3070); #3268 "RX5700XT … ใกล้เคียง RTX 3060" no longer resolves to RTX 3060. MultiModelFlag 20→18; genuine two-model posts (#2244/#2259/#2300/#2918/#3293) untouched.
+- Pattern 3 (whole PC): new read-only `WholePcListing` detector + `WholePcFlag`, surfaced as a new `WHOLE_PC` review warning that leads over the generic `MULTI_MODEL`/`MODEL_MISMATCH`, with a `whole_pc` queue filter and a red badge; `ModelFlagHold` now includes whole-PC rows (held out of single-part pricing unless a person approved, same LS-97 policy). The detector blanks the price first (so an amount is never read as a Ryzen model), fires on an explicit whole-PC phrase + a component or on a CPU+GPU build with ≥2 component categories, and ignores "สำหรับคอมพิวเตอร์", "ถอดแยกเครื่อง" and a lone PSU note. Real data: 11 genuine builds get the more specific WHOLE_PC label (all already held via MULTI_MODEL, so no pricing change); the silent-resolution gap is 0 and all 8 price-as-CPU false positives are rejected; ModelFlagHold stays at 40.
+- Scope note: a "trade for / เทิร์น" reference (e.g. #3002 "trade for RTX 2060") is a different mechanism from a comparison and was left out of this round (possible follow-up).
+- Tests: new `shipping_plus_test.php`, `comparison_reference_test.php`, `whole_pc_flag_test.php`, wired into `tests/run.php`. Full suite: 228 scripts, exit 0 ("Sequential regression suite passed"), on a fresh local test database (PHP 8.3 with pdo_mysql). No existing test needed changing.
+
 ## LS-97 price guard for flagged rows, full listing text, phone scrub on import (2026-12-03, studio, not released; committed, not pushed)
 
 Builds on LS-96. No shared-database write, no migration, no download. Soft guard kept; a conditional hard guard added.

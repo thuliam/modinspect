@@ -52,7 +52,7 @@ $displayTitle = (string)($o['display_title'] ?? $o['raw_title'] ?? '-');
 $extractedDisplayTitle = (string)($o['extracted_display_title'] ?? $o['extracted_data_map']['product_name'] ?? $o['extracted_data_map']['product'] ?? $displayTitle);
 // LS-97: on a flagged row (names the wrong model or two or more models), show the full listing text as stored, with the importer's doubling collapsed
 $warningCodes = array_column($o['warning_items'] ?? [], 'code');
-$isFlaggedRow = array_intersect($warningCodes, [\App\Services\Review\RowWarnings::MULTI_MODEL, \App\Services\Review\RowWarnings::MODEL_MISMATCH]) !== [];
+$isFlaggedRow = array_intersect($warningCodes, [\App\Services\Review\RowWarnings::WHOLE_PC, \App\Services\Review\RowWarnings::MULTI_MODEL, \App\Services\Review\RowWarnings::MODEL_MISMATCH]) !== [];
 $fullListingText = \App\Services\Research\OwnerIntakeDeduper::undouble((string)($o['raw_title'] ?? ''));
 $provenanceQuality = is_array($o['provenance_quality'] ?? null) ? $o['provenance_quality'] : [
     'label' => 'GENERIC SOURCE',

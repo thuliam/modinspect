@@ -237,7 +237,7 @@ final class AdminReviewController extends AdminBaseController {
         $sourceId=filter_var($input['source_id'] ?? null,FILTER_VALIDATE_INT) ?: null;
         $page=filter_var($input['page'] ?? null,FILTER_VALIDATE_INT) ?: 1;
         $impact=in_array($input['impact'] ?? '',['price','first_price'],true) ? (string)$input['impact'] : '';
-        $signal=in_array($input['signal'] ?? '',['clean','old','duplicate','mismatch','multi_model'],true) ? (string)$input['signal'] : '';
+        $signal=in_array($input['signal'] ?? '',['clean','old','duplicate','mismatch','multi_model','whole_pc'],true) ? (string)$input['signal'] : '';
         $importRun=preg_replace('/[^A-Za-z0-9_.:-]/','',(string)($input['import_run'] ?? '')) ?? '';
         return [
             'impact'=>$impact,

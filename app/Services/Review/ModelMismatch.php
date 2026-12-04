@@ -17,8 +17,8 @@ use PDO;
  */
 final class ModelMismatch
 {
-    /** raise when the matcher's rules change, so a kept answer is not reused */
-    private const VERSION = 'ls95-1';
+    /** raise when the matcher's rules change, so a kept answer is not reused (LS-98: comparison references no longer resolve) */
+    private const VERSION = 'ls98-1';
 
     /** @var array<int,true>|null */
     private ?array $cache = null;
