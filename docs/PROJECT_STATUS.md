@@ -1,18 +1,18 @@
 # ModInspect Project Status
 
-## Current state (2026-11-30)
+## Current state (2026-12-04)
 
 | Item | State |
 |---|---|
-| Live site | https://modinspect.thuliamdev.com runs `0ac732a` (PR 39), released 2026-11-29 night. `RAM_SERIES_PRICING_ENABLED` still has no effect on the host (owner item A13) |
-| Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 045 applied and recorded (045 on 2026-11-29; none waiting at the release) |
-| Prices | 45 public used-asking prices (RAM 7, GPU 21, CPU 12, storage 3, motherboard 2), all from one platform. RAM is priced per model and stick count since 2026-11-29. 509 listings wait for review (2026-11-30, read-only count). 6 approved rows that feed public prices name another model than they are matched to (LS-95 below, owner item C8) |
+| Live site | https://modinspect.thuliamdev.com runs `fb2547b`, released 2026-12-04 (LS-95→LS-98 together, FTPS deploy, 50 files uploaded of 606, no remote deletes, `.env`/`storage`/database untouched). Previous release `0ac732a`; rollback ref `fd5b824`. Runner smoke PASS (47 checks) and local `smoke_check.php --links` PASS (48 checks, 124 internal links). `RAM_SERIES_PRICING_ENABLED` still has no effect on the host (owner item A13) |
+| Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 045 applied and recorded (045 on 2026-11-29; none waiting at the release). LS-95→98 added no migration — the 2026-12-04 release is code only |
+| Prices | 45 public used-asking prices (RAM 7, GPU 21, CPU 12, storage 3, motherboard 2), all from one platform. RAM is priced per model and stick count since 2026-11-29. LS-97's price hold is now **active on live**: a row flagged `MODEL_MISMATCH`/`MULTI_MODEL`/`WHOLE_PC` is kept out of public prices unless a person approved it. The approved wrong-model rows still feed public prices because the deploy did not touch data — the owner must withdraw them by hand (owner items C8/C10) |
 | Optional modules | Seller listings and marketplace pages, seller check, community reports, forum, push, two-step sign-in, legal pages, seller price helper: off. Member sign-in has no OAuth keys (opening steps: `docs/MARKET_OPENING_GUIDE_TH.md`) |
 | Open owner items | `docs/OWNER_TODO_TH.md` |
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
 
-## LS-98 resolver/flagger accuracy round 2: shipping "+", comparison references, whole-PC (2026-12-04, studio, not released; committed, not pushed)
+## LS-98 resolver/flagger accuracy round 2: shipping "+", comparison references, whole-PC (2026-12-04, studio, released to live 2026-12-04 in `fb2547b`)
 
 Builds on LS-97. No shared-database write, no migration, no download, no new library. Three deterministic-PHP accuracy fixes; all measurement on the shared DB was SELECT-only (1,026 cpu/gpu rows with a raw title).
 
@@ -22,7 +22,7 @@ Builds on LS-97. No shared-database write, no migration, no download, no new lib
 - Scope note: a "trade for / เทิร์น" reference (e.g. #3002 "trade for RTX 2060") is a different mechanism from a comparison and was left out of this round (possible follow-up).
 - Tests: new `shipping_plus_test.php`, `comparison_reference_test.php`, `whole_pc_flag_test.php`, wired into `tests/run.php`. Full suite: 228 scripts, exit 0 ("Sequential regression suite passed"), on a fresh local test database (PHP 8.3 with pdo_mysql). No existing test needed changing.
 
-## LS-97 price guard for flagged rows, full listing text, phone scrub on import (2026-12-03, studio, not released; committed, not pushed)
+## LS-97 price guard for flagged rows, full listing text, phone scrub on import (2026-12-03, studio, released to live 2026-12-04 in `fb2547b`)
 
 Builds on LS-96. No shared-database write, no migration, no download. Soft guard kept; a conditional hard guard added.
 
@@ -31,7 +31,7 @@ Builds on LS-96. No shared-database write, no migration, no download. Soft guard
 - Piece 3: new `PhoneScrub` removes a Thai phone number (including letter-obfuscated, e.g. "083-46o-7645") from listing text at import (`OfflineEvidenceImportService::candidateFromRecord`), new imports only, after the existing phone-reject check, leaving models/prices/years untouched.
 - Tests: new `model_flag_hold_test.php`, `review_full_text_test.php`, `phone_scrub_test.php` (wired into `tests/run.php`). The guard required realistic fixture titles in `category_validation_test.php`, `public_snapshot_validity_test.php`, `operations_jobs_test.php` (placeholder titles on real models were correctly held), a Thai word for `MODEL_FLAG_UNCONFIRMED` in `PublicReasons`, and a guard in `PriceSnapshotService::holdIds()` for the reflection unit test that calls the rule without a DB. Full suite: 231 scripts, exit 0, on a fresh local test database.
 
-## Dates in titles and "item + box", two-model titles (2026-12-02, studio, not released)
+## Dates in titles and "item + box", two-model titles (2026-12-02, studio, released to live 2026-12-04 in `fb2547b`)
 
 Two defects found by the collector round `storage/import/facebook_20261202/`. No shared-database write, no migration, no catalog change.
 
@@ -44,7 +44,7 @@ Two defects found by the collector round `storage/import/facebook_20261202/`. No
 - `storage/import/facebook_20261202/tools/gate.php` retries shorter prefixes after a miss, which can undo a `two_models` refusal; not changed here (collector's file).
 - Tests: new cases in `golden_resolver_test.php`, `row_signals_test.php`, `bundle_flag_test.php`, `offline_import_test.php`. Full suite passed on a fresh local test database.
 
-## LS-96 multi-model flag and per-model review page (2026-12-02, studio, not released, not committed by this session)
+## LS-96 multi-model flag and per-model review page (2026-12-02, studio, released to live 2026-12-04 in `fb2547b`)
 
 Builds on the two-model refusal above (both are uncommitted on `studio`; LS-96 imports the new `ModelMentions`, so the two-model change must be committed first or with it). No shared-database write, no migration, no download, no catalog change. Soft-guard approach (owner's choice); no hard block was added to the price engine.
 
@@ -54,9 +54,9 @@ Builds on the two-model refusal above (both are uncommitted on `studio`; LS-96 i
 - Tests: new `multi_model_test.php` and `review_model_summary_test.php`, wired into `tests/run.php`. The full suite (228 scripts) passed on a fresh local test database. Found (not fixed, out of scope): `daily_flow_rehearsal_test.php` is flaky — its random 6-digit item id can contain `081`, the phone fragment it forbids in output; `OwnerRowPreparer` uses no resolver, so this is unrelated to the resolver and LS-96 work. For the Collection session to fix.
 - Not committed by this session: the shared `studio` tree holds another session's uncommitted two-model change that LS-96 depends on, and the collector session is making one combined commit; this session held its own commit to avoid a double or broken commit.
 
-## LS-95 wrong matches, false bundle flags, words on Admin pages (2026-11-30, studio only)
+## LS-95 wrong matches, false bundle flags, words on Admin pages (2026-11-30, studio, released to live 2026-12-04 in `fb2547b`)
 
-Owner ordered "fix what is not finished". Committed and pushed on `studio`; not merged, not released. No shared-database write, no migration, no download. The local site runs this code against the shared database.
+Owner ordered "fix what is not finished". Committed and pushed on `studio`; released to live 2026-12-04 in `fb2547b` (with LS-96/97/98). No shared-database write, no migration, no download. The local site runs this code against the shared database.
 
 - Cause of the wrong matches: any four-digit number was read as a model, so an asking price (5090, 3500, 1650) could name one. The matcher now blanks amounts written as money (`PriceText`), requires a number-only alias to agree with the family and suffix, refuses a number with other variant letters on it (5500GT is not 5500) and reads "RTX 4070S" as Super. Read-only comparison on 2,099 stored titles: 10 results differ, each a correction.
 - New warning (`ModelMismatch`): a processor or graphics card row whose title does not name the matched model. Shown in the queue and on the row page, left out of the "clean" list, and listable with the filter. On the shared data: 7 pending rows (#2354, #2754, #2755, #2967, #3030, #3069, #3117), 6 approved (#2161, #2193, #2347, #2353, #2620, #2764) and 17 already excluded. First computation about 7 s against the shared database, then kept (0.12 s) until a row, product or alias changes. Memory, storage and power supplies are not checked.
