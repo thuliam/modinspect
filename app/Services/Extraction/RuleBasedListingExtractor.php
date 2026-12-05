@@ -11,7 +11,8 @@ final class RuleBasedListingExtractor
     public function extract(SearchCandidate $candidate): ExtractedObservation
     {
         $text = mb_strtolower($candidate->title . ' ' . (string)$candidate->priceText, 'UTF-8');
-        $priceCandidates = $this->extractPrices((string)$candidate->priceText) ?: $this->extractPrices($candidate->title);
+        $rawCandidates = $this->extractPrices((string)$candidate->priceText) ?: $this->extractPrices($candidate->title);
+        $priceCandidates = $this->rejectSpecNumbers($rawCandidates, $candidate->title, (string)$candidate->priceText);
         $price = $priceCandidates[0] ?? null;
 
         $isWanted = (bool)preg_match('/\b(wtb|wanted|buying|looking\s*for)\b|รับซื้อ|ตามหา|หาอยู่|รับ\s*(rtx|gtx|rx|ryzen|i[3579])/u', $text);
@@ -80,6 +81,42 @@ final class RuleBasedListingExtractor
                 'variant_context' => $variantContext,
             ]
         );
+    }
+
+    /**
+     * LS-100: a BUS/socket/memory/model figure is never a price. Observations 3656/3728 showed a DDR5 "BUS 6000"
+     * captured as a 6000 THB price. Drop any candidate that appears in a hardware-spec context and does not sit next
+     * to a currency cue; if that empties the list, the price is better left missing (the row goes to review) than set
+     * to a wrong value.
+     * @param array<int,float> $candidates
+     * @return array<int,float>
+     */
+    private function rejectSpecNumbers(array $candidates, string $title, string $priceText): array
+    {
+        if ($candidates === []) {
+            return [];
+        }
+        $ctx = str_replace(',', '', mb_strtolower($title . ' ' . $priceText, 'UTF-8'));
+        // a number after a bus/socket/memory/model token, or before a spec unit, describes the hardware, not the price
+        $spec = [];
+        if (preg_match_all('/(?:bus|socket|lga|ddr[2345]?|rtx|gtx|rx|gt|i[3579]|r[3579]|ryzen\s*[3579]?)\s*[-\x{2013} ]?\s*(\d{3,7})/u', $ctx, $m)) {
+            foreach ($m[1] as $n) { $spec[(string)(float)$n] = true; }
+        }
+        if (preg_match_all('/(\d{3,7})\s*(?:mhz|ghz|bit|gb|tb|w|watt|hz|nm|rpm|fps|cl)\b/u', $ctx, $m)) {
+            foreach ($m[1] as $n) { $spec[(string)(float)$n] = true; }
+        }
+        // a number next to a price cue (฿, บาท, thb, ราคา, price, .-, /-, k) is a stated price even if it looks like a spec
+        $cue = [];
+        if (preg_match_all('/(?:ราคา|price|฿)\s*[:\-]?\s*(\d{3,7})/u', $ctx, $m)) {
+            foreach ($m[1] as $n) { $cue[(string)(float)$n] = true; }
+        }
+        if (preg_match_all('~(\d{3,7})\s*(?:บาท|thb|฿|บ\.|\.\-|/\-|k\b)~u', $ctx, $m)) {
+            foreach ($m[1] as $n) { $cue[(string)(float)$n] = true; }
+        }
+        return array_values(array_filter(
+            $candidates,
+            static fn(float $v): bool => isset($cue[(string)$v]) || !isset($spec[(string)$v])
+        ));
     }
 
     /**

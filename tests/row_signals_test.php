@@ -67,5 +67,8 @@ $check(S::DOUBTFUL_PRICE, false, 'RTX 5060', '', 'Asking price not confirmed sol
 foreach (['Likely same physical stock as an earlier post;', 'Same account repeats offer in another post;'] as $s) { $check(S::POSSIBLE_REPEAT, true, 'RTX 5060', '', $s); }
 $check(S::POSSIBLE_REPEAT, false, 'RTX 5060', '', 'Verify condition, availability and cross-posts.');
 $check(S::DEFECTIVE, true, 'RX 580', 'seller reports some rust behind fan');
+// LS-100: a negated rust claim is not a defect; a stated rust spot still is
+foreach (['ไม่มีสนิม ไม่มีเกลือ', 'ไม่เกลือ ไม่สนิม', 'ไร้สนิม เหมือนใหม่', 'ไม่มีสนิมเกลือ ป', 'no rust, tested ok', 'without rust'] as $s) { $check(S::DEFECTIVE, false, 'RTX 3070', $s); }
+foreach (['มีสนิมที่ซิงค์ ใต้พัดลม', 'มีสนิมหลังพัดลมนิดหน่อย'] as $s) { $check(S::DEFECTIVE, true, 'RTX 3070', $s); }
 
 echo "row_signals_test passed\n";

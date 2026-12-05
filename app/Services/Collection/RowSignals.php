@@ -91,7 +91,8 @@ final class RowSignals
 
     public static function defective(string $s): bool
     {
-        $s = (string)preg_replace('/\bno\s+(?:visible\s+|screen\s+)*(?:defects?|dead\s+pixels?|repairs?|damage)\b|\bwithout\s+(?:any\s+)?defects?\b|\blists\s+any\s+defects\b|ไม่เคย(?:ผ่านการ)?(?:แกะ)?ซ่อม|ไม่มีตำหนิ|ไม่มีเสีย|ไม่เสีย|เสียง|เสียค่า|เสียบ/iu', ' ', $s);
+        // LS-100: a negated defect ("no rust", "ไม่มีสนิม", "ไร้สนิม") must not be read as the defect itself
+        $s = (string)preg_replace('/\bno\s+(?:visible\s+|screen\s+)*(?:defects?|dead\s+pixels?|repairs?|damage|rust)\b|\bwithout\s+(?:any\s+)?(?:defects?|rust)\b|\blists\s+any\s+defects\b|ไม่เคย(?:ผ่านการ)?(?:แกะ)?ซ่อม|ไม่มีตำหนิ|ไม่มีสนิม|ไม่สนิม|ไร้สนิม|ปราศจากสนิม|ไม่มีเสีย|ไม่เสีย|เสียง|เสียค่า|เสียบ/iu', ' ', $s);
         return preg_match('/\bdefects?\b|defective|faulty|\bfault\b|broken|\bfor\s+(?:parts|repair)\b|\brepair[\s-](?:project|item|stock|bundle)\b|\brepaired\b|\bdamaged\b|not\s+working|untested|\bmounting\s+damage\b|\bcracks?\b|\brust\b|สนิม|\bas[\s-]is\b|sold\s+as\s+parts|\bbent\b[^.;]{0,30}\bpins?\b|\bmissing\s+(?:pins?|expansion\s+slot)\b|เสีย|ซ่อม|ตำหนิ|ใช้งานไม่ได้|เปิดไม่ติด/iu', $s) === 1;
     }
 

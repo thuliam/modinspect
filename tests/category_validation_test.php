@@ -135,7 +135,10 @@ try {
         // RTX 4070 it sells (TradeReference strips the trade model); with two amounts it lands in the same
         // amber/MULTIPLE_PRICES lane as the "แลกเครื่องเกม" trade case above, instead of the old two-model refusal
         'RTX 4070 ราคา 16000 หรือแลก RTX 3070 เพิ่มเงิน 5000' => ['amber', 'MULTIPLE_PRICES'],
-        'ASUS ROG STRIX RTX 4070 Ti ประกันยาว' => ['green', 'BOARD_PARTNER_CONTEXT'],
+        // LS-100: this needs a stated price. The rule loop passes the title as its own price text, and before the
+        // spec-number price fix the model number "4070" was (wrongly) read as a 4070 THB price, which is what put the
+        // row in the green lane. With a real price the board-partner context still validates green, honestly.
+        'ASUS ROG STRIX RTX 4070 Ti ประกันยาว ราคา 16000 บาท' => ['green', 'BOARD_PARTNER_CONTEXT'],
     ];
     foreach ($ruleCases as $title => [$lane, $flag]) {
         [, , $validation] = validate_title($resolver, $title, $title);
