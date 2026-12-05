@@ -100,6 +100,7 @@ $commands = [
     ['label' => 'tests/whole_pc_flag_test.php', 'args' => ['tests/whole_pc_flag_test.php']],
     ['label' => 'tests/trade_reference_test.php', 'args' => ['tests/trade_reference_test.php']],
     ['label' => 'tests/listing_signals_test.php', 'args' => ['tests/listing_signals_test.php']],
+    ['label' => 'tests/listing_attr_mismatch_test.php', 'args' => ['tests/listing_attr_mismatch_test.php']],
     ['label' => 'tests/bundle_flag_test.php', 'args' => ['tests/bundle_flag_test.php']],
     ['label' => 'tests/admin_friendly_test.php', 'args' => ['tests/admin_friendly_test.php']],
     ['label' => 'tests/owner_transcription_test.php', 'args' => ['tests/owner_transcription_test.php']],
