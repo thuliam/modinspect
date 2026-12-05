@@ -43,7 +43,8 @@ $money = static fn($v): string => $v === null ? '—' : '฿' . number_format((f
                     <td>
                         <?php if ((int)$r['multi_model'] > 0): ?><a class="badge badge-danger mi-badge-wrap mr-1" href="<?= htmlspecialchars($queue((int)$r['product_id'], 'multi_model')) ?>"><?= htmlspecialchars(t('review.bymodel.multi')) ?> <?= (int)$r['multi_model'] ?></a><?php endif; ?>
                         <?php if ((int)$r['mismatch'] > 0): ?><a class="badge badge-danger mi-badge-wrap mr-1" href="<?= htmlspecialchars($queue((int)$r['product_id'], 'mismatch')) ?>"><?= htmlspecialchars(t('review.bymodel.mismatches')) ?> <?= (int)$r['mismatch'] ?></a><?php endif; ?>
-                        <?php if ((int)$r['needs_decision'] === 0): ?><span class="text-muted">—</span><?php endif; ?>
+                        <?php if ((int)$r['attr_mismatch'] > 0): ?><a class="badge badge-warning mi-badge-wrap mr-1" href="<?= htmlspecialchars($queue((int)$r['product_id'], 'attr')) ?>"><?= htmlspecialchars(t('review.bymodel.attr')) ?> <?= (int)$r['attr_mismatch'] ?></a><?php endif; ?>
+                        <?php if ((int)$r['needs_decision'] === 0 && (int)$r['attr_mismatch'] === 0): ?><span class="text-muted">—</span><?php endif; ?>
                     </td>
                     <td><?= (int)$r['eligible'] ?></td>
                     <td><?= htmlspecialchars($money($r['current_median'])) ?></td>

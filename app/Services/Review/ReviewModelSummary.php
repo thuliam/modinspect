@@ -42,6 +42,7 @@ final class ReviewModelSummary
     {
         $mismatch = (new ModelMismatch($this->db))->ids();
         $multiModel = (new MultiModelFlag($this->db))->ids();
+        $attr = (new ListingAttrMismatch($this->db))->ids();   // LS-100: text states warranty/condition the stored row misses
 
         $names = [];
         foreach ($this->db->query('SELECT p.id,p.full_name,c.name category FROM products p JOIN product_categories c ON c.id=p.category_id')->fetchAll(PDO::FETCH_ASSOC) as $p) {
@@ -67,7 +68,7 @@ final class ReviewModelSummary
                 continue;
             }
             $product = (int)$row['product_id'];
-            $models[$product] ??= ['pending' => 0, 'eligible' => 0, 'needs_decision' => 0, 'mismatch' => 0, 'multi_model' => 0, 'approved_counted' => 0, 'approved_prices' => [], 'eligible_prices' => []];
+            $models[$product] ??= ['pending' => 0, 'eligible' => 0, 'needs_decision' => 0, 'mismatch' => 0, 'multi_model' => 0, 'attr_mismatch' => 0, 'approved_counted' => 0, 'approved_prices' => [], 'eligible_prices' => []];
             $status = (string)$row['verified_status'];
             // CohortRules judges a row as if approved, so a pending row is scored by the same rule the calculation uses
             $asApproved = $row;
@@ -83,6 +84,7 @@ final class ReviewModelSummary
             }
             // pending
             $models[$product]['pending']++;
+            if (isset($attr[$id])) { $models[$product]['attr_mismatch']++; }
             $isMulti = isset($multiModel[$id]);
             $isMismatch = isset($mismatch[$id]);
             if ($isMulti) {
@@ -116,6 +118,7 @@ final class ReviewModelSummary
                 'needs_decision' => $m['needs_decision'],
                 'mismatch' => $m['mismatch'],
                 'multi_model' => $m['multi_model'],
+                'attr_mismatch' => $m['attr_mismatch'],
                 'approved_counted' => $m['approved_counted'],
                 'current_median' => isset($public[$product]) ? round($public[$product], 2) : null,
                 'predicted_median' => $sample > 0 ? round(PriceSnapshotService::percentile($predictedPrices, 0.50), 2) : null,

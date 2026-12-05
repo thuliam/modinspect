@@ -184,6 +184,10 @@ final class ReviewQueueQuery {
             // LS-98: any status, a listing that sells a whole PC rather than the matched part
             $ids=array_keys($this->wholePc()->ids());
             $where[]=$ids===[] ? '1=0' : 'o.id IN ('.implode(',',$ids).')';
+        } elseif($signal==='attr'){
+            // LS-100: any status, the listing text states a warranty/condition the stored row does not record
+            $ids=array_keys((new ListingAttrMismatch($this->db))->ids());
+            $where[]=$ids===[] ? '1=0' : 'o.id IN ('.implode(',',$ids).')';
         } elseif($signal==='clean'){
             $ids=array_keys($this->rowWarnings()->pending());
             $where[]="o.verified_status='pending'".($ids===[] ? '' : ' AND o.id NOT IN ('.implode(',',array_map('intval',$ids)).')');

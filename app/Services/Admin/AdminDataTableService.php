@@ -113,7 +113,7 @@ final class AdminDataTableService
             'provenance' => strtoupper((string)($input['provenance'] ?? '')),
             'run_id' => preg_replace('/[^A-Za-z0-9_.:-]/', '', (string)($input['run_id'] ?? '')) ?? '',
             'impact' => in_array($input['impact'] ?? '', ['price', 'first_price'], true) ? (string)$input['impact'] : '',
-            'signal' => in_array($input['signal'] ?? '', ['clean', 'old', 'duplicate', 'mismatch'], true) ? (string)$input['signal'] : '',
+            'signal' => in_array($input['signal'] ?? '', ['clean', 'old', 'duplicate', 'mismatch', 'attr'], true) ? (string)$input['signal'] : '',
             'import_run' => substr(preg_replace('/[^A-Za-z0-9_.:-]/', '', (string)($input['import_run'] ?? '')) ?? '', 0, 80),
             'sort' => $this->reviewSort($req, $pick ? 1 : 0),
             'product_id' => ($input['product_id'] ?? '') !== '' ? (int)$input['product_id'] : null,
@@ -127,8 +127,10 @@ final class AdminDataTableService
         $baseFilters = $filters;
         $baseFilters['q'] = '';
         $baseQueue = $dashboard->reviewQueue($baseFilters);
+        $attrIds = (new \App\Services\Review\ListingAttrMismatch($this->db))->ids();   // LS-100: rows whose text states an attribute the stored row misses
         $data = [];
         foreach ($queue['items'] as $item) {
+            $item['attr_mismatch'] = isset($attrIds[(int)$item['id']]);
             $data[] = array_merge($pick ? [$this->pickCell($item)] : [], $this->reviewRow($item, $base, $this->reviewReturnPath($filters)));
         }
         return $this->response($req, (int)$baseQueue['total'], (int)$queue['total'], $data);
@@ -422,7 +424,7 @@ final class AdminDataTableService
         $detail = $base . '/admin/review/' . (int)$row['id'] . '?return_to=' . rawurlencode($returnPath);
         return [
             '#' . (int)$row['id'] . '<small class="d-block"><span class="dataset-badge dataset-' . strtolower((string)$row['dataset_label']) . '">' . $this->h(\App\Core\Lang::status((string)$row['dataset_label'])) . '</span></small><small class="d-block text-nowrap">' . $this->h(\App\Core\Lang::status((string)$row['verified_status'])) . '</small>',
-            $this->rowTitle($row['full_name'], $this->short($row['display_title'] ?? $row['raw_title'] ?? '-', 110)) . $this->textWarnings($row) . '<small class="d-block text-muted">' . $this->h($this->x('tbl.source_label')) . $this->h($row['source_name'] ?? $this->x('v.unknown_source')) . '</small>',
+            $this->rowTitle($row['full_name'], $this->short($row['display_title'] ?? $row['raw_title'] ?? '-', 110)) . $this->textWarnings($row) . (!empty($row['attr_mismatch']) ? '<span class="badge badge-warning mi-badge-wrap mr-1"><i class="fas fa-exclamation-triangle mr-1" aria-hidden="true"></i>' . $this->h($this->x('review.signal.attr_badge')) . '</span>' : '') . '<small class="d-block text-muted">' . $this->h($this->x('tbl.source_label')) . $this->h($row['source_name'] ?? $this->x('v.unknown_source')) . '</small>',
             '<strong>&#3647;' . number_format((float)$row['display_price']) . '</strong><small class="d-block">' . $this->h($priceType) . '</small>',
             '<span class="lane-badge lane-' . $this->h($lane) . '">' . $this->h(\App\Core\Lang::status($lane)) . '</span><small class="d-block">' . $this->h(\App\Core\Lang::status($quality)) . '</small><small class="d-block text-muted">' . $this->h(\App\Core\Lang::status((string)($row['review_purpose'] ?? ''))) . '</small>',
             $this->h($row['observed_at'] ?? '-'),

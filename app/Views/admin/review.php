@@ -34,7 +34,7 @@ if ($otherPending > 0) { $chips[] = ['UNKNOWN', t('review.pending_other'), $othe
     <label><?= htmlspecialchars(t('review.signal')) ?>
         <select name="signal">
             <option value="" <?= $selected('signal','') ?>><?= htmlspecialchars(t('review.signal.all')) ?></option>
-            <?php foreach(['clean','mismatch','multi_model','whole_pc','old','duplicate'] as $value): ?><option value="<?= $value ?>" <?= $selected('signal',$value) ?>><?= htmlspecialchars(t('review.signal.'.$value)) ?></option><?php endforeach; ?>
+            <?php foreach(['clean','mismatch','multi_model','whole_pc','attr','old','duplicate'] as $value): ?><option value="<?= $value ?>" <?= $selected('signal',$value) ?>><?= htmlspecialchars(t('review.signal.'.$value)) ?></option><?php endforeach; ?>
         </select>
     </label>
     <label><?= htmlspecialchars(t('v.product')) ?>

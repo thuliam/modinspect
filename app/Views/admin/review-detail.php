@@ -151,7 +151,7 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
                             <span class="text-muted">— <?= htmlspecialchars($statusText) ?></span>
                             <?php if (!empty($sig['evidence'])): ?><div><small>&ldquo;<?= htmlspecialchars($sig['evidence']) ?>&rdquo;</small></div><?php endif; ?>
                             <?php if ($sig['mismatch']): ?>
-                                <span class="badge badge-warning mi-badge-wrap mt-1"><i class="fas fa-exclamation-triangle mr-1" aria-hidden="true"></i><?= htmlspecialchars(t('review.signal.mismatch')) ?> (<?= htmlspecialchars(t('review.signal.recorded')) ?>: <?= ($sig['stored'] !== null && $sig['stored'] !== '') ? htmlspecialchars(\App\Core\Lang::status((string)$sig['stored'])) : htmlspecialchars(t('review.signal.recorded_empty')) ?>)</span>
+                                <span class="badge badge-warning mi-badge-wrap mt-1"><i class="fas fa-exclamation-triangle mr-1" aria-hidden="true"></i><?= htmlspecialchars(t('review.signal.map_mismatch')) ?> (<?= htmlspecialchars(t('review.signal.recorded')) ?>: <?= ($sig['stored'] !== null && $sig['stored'] !== '') ? htmlspecialchars(\App\Core\Lang::status((string)$sig['stored'])) : htmlspecialchars(t('review.signal.recorded_empty')) ?>)</span>
                             <?php endif; ?>
                         </div>
                         <?php if ($sig['mismatch'] && $isPending && $canCorrect && $sig['field']): ?>
