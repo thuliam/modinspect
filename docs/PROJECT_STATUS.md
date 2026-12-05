@@ -1,6 +1,6 @@
 # ModInspect Project Status
 
-## Current state (2026-12-04)
+## Current state (2026-12-05)
 
 | Item | State |
 |---|---|
@@ -12,7 +12,16 @@
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
 
-## LS-99 resolver/flagger accuracy round 3: trade references (2026-12-04, studio, committed, not pushed)
+## Admin UI Phase G (CI dark) + review inspection checklist (2026-12-05, studio, pushed in `e58738a`, not released to live)
+
+Phase G of `docs/MASTER_PROMPT_UI_CI_ALIGNMENT.md`, started on the owner's request. No shared-database write, no migration, no new library; pricing/confidence logic untouched. CSS/JS + one read-only service + the review-detail view. Independent QA accepted; `php -l` clean on all changed PHP.
+
+- Admin theme: the admin dark palette is re-pointed to the CI "Cybernetic Trust" tokens (canvas `#0a0d14`, electric lime `#bbf246`) in `mi-dropx.css`, and `mi-dropx.js` makes dark the default (the `#dxThemeToggle` still switches to light, kept per viewer in localStorage). `.dx-page` capped at 1440px and centred so pages do not sprawl on wide screens (DESIGN.md §Layout).
+- Layout fix: the `review-detail` workspace is a single column at every width (base rule and the ≤1199px media query) and `position: sticky` was removed from the decision sidebar — the decision box no longer floats beside an empty right column.
+- Review inspection checklist: new pure, read-only `App\Services\Review\ListingSignals::detect` reads the full listing text and reports warranty / complete box / condition / receipt / first-second hand as honest signals (found / explicitly-denied / not-mentioned; a concrete value only when the text states one — never guessed; evidence shown in original case). The review-detail page renders these as a checklist (Font Awesome icons + Bootstrap utilities, no hand-written CSS) with a mapping-mismatch warning when the text shows something the stored observation does not, and a one-click "fix to match" that posts to the existing `/admin/review-queue/correction` (condition_level / warranty_months, audited, actor preserved; a warranty with no stated months gets a number input instead of a guess). This replaces the old condition/warranty "unknown" cards and fixes "ประกัน: ไม่ทราบ" on listings that say "ครบกล่องประกัน".
+- Tests: new `tests/listing_signals_test.php` wired into `tests/run.php`. Full suite: 236 scripts, exit 0 ("Sequential regression suite passed"), fresh local test database (PHP 8.3 with pdo_mysql).
+
+## LS-99 resolver/flagger accuracy round 3: trade references (2026-12-04, studio, pushed in `ba35db9`, not released to live)
 
 Builds on LS-98. No shared-database write, no migration, no download, no new library; pricing/confidence logic untouched. All measurement on the shared DB was SELECT-only (1,055 cpu/gpu rows with a raw title).
 
