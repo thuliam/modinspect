@@ -54,6 +54,8 @@ $extractedDisplayTitle = (string)($o['extracted_display_title'] ?? $o['extracted
 $warningCodes = array_column($o['warning_items'] ?? [], 'code');
 $isFlaggedRow = array_intersect($warningCodes, [\App\Services\Review\RowWarnings::WHOLE_PC, \App\Services\Review\RowWarnings::MULTI_MODEL, \App\Services\Review\RowWarnings::MODEL_MISMATCH]) !== [];
 $fullListingText = \App\Services\Research\OwnerIntakeDeduper::undouble((string)($o['raw_title'] ?? ''));
+// LS-100: deterministic inspection signals read from the full listing text (warranty / box / condition / receipt / hand)
+$signals = \App\Services\Review\ListingSignals::detect($fullListingText, $o);
 $provenanceQuality = is_array($o['provenance_quality'] ?? null) ? $o['provenance_quality'] : [
     'label' => 'GENERIC SOURCE',
     'quality' => 'GENERIC_SOURCE',
@@ -131,14 +133,53 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
                     <span><?= htmlspecialchars(t('v.price_text')) ?></span>
                     <b><?= htmlspecialchars($renderValue($o['raw_price_text'] ?? null)) ?></b>
                 </div>
-                <div>
-                    <span><?= htmlspecialchars(t('v.condition')) ?></span>
-                    <b><?= htmlspecialchars($renderValue($o['raw_condition_text'] ?? $o['condition_level'] ?? null)) ?></b>
-                </div>
-                <div>
-                    <span><?= htmlspecialchars(t('v.warranty')) ?></span>
-                    <b><?= htmlspecialchars($renderValue($o['raw_warranty_text'] ?? null)) ?></b>
-                </div>
+            </div>
+            <?php // LS-100: inspection checklist — signals read from the full listing text, with evidence and one-click fix-to-match (v2) ?>
+            <div class="review-inspection-check mt-3">
+                <strong><?= htmlspecialchars(t('review.signal.heading')) ?></strong>
+                <small class="d-block text-muted mb-2"><?= htmlspecialchars(t('review.signal.subhead')) ?></small>
+                <ul class="list-unstyled mb-0">
+                    <?php foreach ($signals as $sig):
+                        $present = $sig['present'];
+                        $icon = $present === true ? 'fa-check-circle text-success' : ($present === false ? 'fa-times-circle text-muted' : 'fa-minus text-muted');
+                        $statusText = $present === true ? t('review.signal.found') : ($present === false ? t('review.signal.denied') : t('review.signal.not_mentioned'));
+                    ?>
+                    <li class="d-flex align-items-start py-2 border-top">
+                        <i class="fas <?= $icon ?> mt-1 mr-2" aria-hidden="true"></i>
+                        <div class="flex-grow-1">
+                            <b><?= htmlspecialchars(t('review.signal.' . $sig['key'])) ?></b>
+                            <span class="text-muted">— <?= htmlspecialchars($statusText) ?></span>
+                            <?php if (!empty($sig['evidence'])): ?><div><small>&ldquo;<?= htmlspecialchars($sig['evidence']) ?>&rdquo;</small></div><?php endif; ?>
+                            <?php if ($sig['mismatch']): ?>
+                                <span class="badge badge-warning mi-badge-wrap mt-1"><i class="fas fa-exclamation-triangle mr-1" aria-hidden="true"></i><?= htmlspecialchars(t('review.signal.mismatch')) ?> (<?= htmlspecialchars(t('review.signal.recorded')) ?>: <?= ($sig['stored'] !== null && $sig['stored'] !== '') ? htmlspecialchars(\App\Core\Lang::status((string)$sig['stored'])) : htmlspecialchars(t('review.signal.recorded_empty')) ?>)</span>
+                            <?php endif; ?>
+                        </div>
+                        <?php if ($sig['mismatch'] && $isPending && $canCorrect && $sig['field']): ?>
+                            <?php if ($sig['applicable']): ?>
+                                <form method="post" action="<?= $base ?>/admin/review-queue/correction" class="ml-2 mb-0 flex-shrink-0">
+                                    <input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>">
+                                    <input type="hidden" name="observation_id" value="<?= (int)$o['id'] ?>">
+                                    <input type="hidden" name="return_to" value="<?= htmlspecialchars($currentPath) ?>">
+                                    <input type="hidden" name="field_name" value="<?= htmlspecialchars((string)$sig['field']) ?>">
+                                    <input type="hidden" name="corrected_value" value="<?= htmlspecialchars((string)$sig['value']) ?>">
+                                    <input type="hidden" name="reason" value="<?= htmlspecialchars(t('review.signal.reason') . ': ' . (string)$sig['evidence']) ?>">
+                                    <button type="submit" class="btn btn-sm btn-success"><i class="fas fa-check mr-1" aria-hidden="true"></i><?= htmlspecialchars(t('review.signal.apply')) ?> &middot; <?= $sig['key'] === 'warranty' ? (int)$sig['value'] . ' ' . htmlspecialchars(t('v.warranty_months')) : htmlspecialchars(\App\Core\Lang::status((string)$sig['value'])) ?></button>
+                                </form>
+                            <?php elseif ($sig['field'] === 'warranty_months'): ?>
+                                <form method="post" action="<?= $base ?>/admin/review-queue/correction" class="form-inline ml-2 mb-0 flex-shrink-0">
+                                    <input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>">
+                                    <input type="hidden" name="observation_id" value="<?= (int)$o['id'] ?>">
+                                    <input type="hidden" name="return_to" value="<?= htmlspecialchars($currentPath) ?>">
+                                    <input type="hidden" name="field_name" value="warranty_months">
+                                    <input type="hidden" name="reason" value="<?= htmlspecialchars(t('review.signal.reason') . ': ' . (string)$sig['evidence']) ?>">
+                                    <input type="number" name="corrected_value" class="form-control form-control-sm mr-1" min="0" max="120" placeholder="<?= htmlspecialchars(t('review.signal.warranty_input')) ?>" aria-label="<?= htmlspecialchars(t('review.signal.warranty_input')) ?>" required>
+                                    <button type="submit" class="btn btn-sm btn-outline-primary"><?= htmlspecialchars(t('review.signal.save')) ?></button>
+                                </form>
+                            <?php endif; ?>
+                        <?php endif; ?>
+                    </li>
+                    <?php endforeach; ?>
+                </ul>
             </div>
             <div class="<?= ($provenanceQuality['quality'] ?? '') === 'LISTING_LEVEL' ? 'review-green-note' : 'review-decision-alert' ?>">
                 <strong><?= htmlspecialchars(t('v.provenance_2')) ?> <?= htmlspecialchars(\App\Core\Lang::status((string)($provenanceQuality['quality'] ?? 'GENERIC_SOURCE'))) ?></strong>

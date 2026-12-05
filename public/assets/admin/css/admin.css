@@ -734,7 +734,7 @@ body.mi-admin-body {
     align-items: start;
     display: grid;
     gap: 18px;
-    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .review-detail-main {
@@ -746,8 +746,6 @@ body.mi-admin-body {
 .review-decision-sidebar {
     display: grid;
     gap: 14px;
-    position: sticky;
-    top: 86px;
 }
 
 .review-panel {
@@ -1029,7 +1027,7 @@ summary:focus-visible {
     }
 
     .review-detail-workspace {
-        grid-template-columns: minmax(0, 1fr) 320px;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .review-evidence-meta {

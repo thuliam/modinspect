@@ -12,7 +12,7 @@
     }
     var saved = null;
     try { saved = window.localStorage.getItem('mi-admin-theme'); } catch (e) { saved = null; }
-    apply(saved === 'dark' ? 'dark' : 'light');
+    apply(saved === 'light' ? 'light' : 'dark');
     document.addEventListener('DOMContentLoaded', function () { apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'); });
     document.addEventListener('click', function (event) {
         var t = event.target.closest ? event.target : null;
