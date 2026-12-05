@@ -12,6 +12,15 @@
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
 
+## Review inspection checklist extended to the queue and per-model pages (2026-12-05, studio, pushed in `4f45395`, not released to live)
+
+Builds on the LS-100 checklist (`e58738a`). No shared-database write, no migration; pricing/confidence untouched; `CohortRules::selectSql` not touched. New read-only `App\Services\Review\ListingAttrMismatch` (cached, deterministic, mirrors `ModelMismatch`) is the single set of observation ids whose listing text states a warranty/condition the stored row does not record.
+
+- review-queue: a compact "text ≠ data" badge per row, and a new signal filter value `attr` to list only those rows (`ReviewQueueQuery` adds `o.id IN (attr ids)`, `1=0` when the set is empty).
+- review-by-model: a per-model "data mismatch N" badge linking to the queue filtered to that model + `attr`; count added to `ReviewModelSummary`.
+- Bugfix carried from `e58738a`: the checklist message key collided with the queue filter's `review.signal.mismatch` label (PHP's later duplicate won, so the detail badge showed the filter's text); the checklist message is now `review.signal.map_mismatch`.
+- Independent QA accepted (full suite exit 0, "Sequential regression suite passed"); `php -l` clean. Follow-up noted: a DB-backed test for `ListingAttrMismatch`.
+
 ## Admin UI Phase G (CI dark) + review inspection checklist (2026-12-05, studio, pushed in `e58738a`, not released to live)
 
 Phase G of `docs/MASTER_PROMPT_UI_CI_ALIGNMENT.md`, started on the owner's request. No shared-database write, no migration, no new library; pricing/confidence logic untouched. CSS/JS + one read-only service + the review-detail view. Independent QA accepted; `php -l` clean on all changed PHP.
