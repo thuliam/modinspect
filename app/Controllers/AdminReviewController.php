@@ -35,8 +35,11 @@ final class AdminReviewController extends AdminBaseController {
         if(!$this->requirePermission('review.view')) return;
         $dataset=strtoupper(trim((string)($_GET['dataset'] ?? 'REAL')));
         if(!in_array($dataset,['REAL','MOCK_TEST','UNKNOWN'],true)) $dataset='REAL';
+        // LS-102 A: the same read-only per-model summary, re-ordered by leverage with a headline of the waiting value
+        $worklist=(new \App\Services\Review\ReviewWorklist())->build($dataset);
         $this->render('review-by-model','Review by model',[
-            'rows'=>(new \App\Services\Review\ReviewModelSummary())->summary($dataset),
+            'rows'=>$worklist['rows'],
+            'headline'=>$worklist['headline'],
             'dataset'=>$dataset,
             'min_sample'=>\App\Services\Review\ReviewModelSummary::MIN_SAMPLE,
         ]);
@@ -46,10 +49,14 @@ final class AdminReviewController extends AdminBaseController {
         if(!$this->requirePermission('review.decide')) return;
         if (!Csrf::verify($_POST['_token']??null)) { http_response_code(419); $this->view('errors/419',['title'=>'แบบฟอร์มหมดอายุ']); return; }
         $decision=(string)($_POST['decision']??'');
-        $rows=in_array($decision,ReviewDecisionService::DECISIONS,true) ? (new BulkReview())->preview(BulkReview::ids($_POST['ids']??'')) : [];
+        $ids=BulkReview::ids($_POST['ids']??'');
+        $bulk=new BulkReview();
+        $rows=in_array($decision,ReviewDecisionService::DECISIONS,true) ? $bulk->preview($ids) : [];
         $back=$this->safeReviewReturnPath((string)($_POST['return_to']??''),'/admin/review-queue');
         if($rows===[]){ $this->flash('danger',t('review.bulk.none')); $this->redirect($back); }
-        $this->render('review-bulk','Bulk review',['rows'=>$rows,'decision'=>$decision,'back_path'=>$back]);
+        // LS-102 B: only an approval changes a price, so the read-only impact preview is shown only then
+        $impact=$decision==='approved' ? $bulk->impact($ids) : [];
+        $this->render('review-bulk','Bulk review',['rows'=>$rows,'decision'=>$decision,'back_path'=>$back,'impact'=>$impact,'min_sample'=>\App\Services\Pricing\PublicSnapshot::MIN_SAMPLE]);
     }
     /** step 2: saves the ticked rows one by one, then recalculates the models whose price inputs changed */
     public function reviewBulkApply(): void {
@@ -104,6 +111,9 @@ final class AdminReviewController extends AdminBaseController {
             'back_path'=>$backPath,
             'cursor'=>$this->queueFiltersOf($backPath)===null ? null : ReviewCursor::around((new ReviewQueueQuery())->reviewQueueIds($this->queueFiltersOf($backPath)),(int)$observationId),
             'ram_facts'=>(new \App\Services\Review\RamReviewFacts(\App\Core\Database::connection($GLOBALS['config']['db'])))->forObservation((int)$observation['id']),
+            // LS-102 C: for an approved row, what withdrawing it would do to the model price (read-only; the C8/C10 case)
+            'withdraw_impact'=>(string)$observation['verified_status']==='approved' ? (new \App\Services\Review\WithdrawImpact())->forObservation((int)$observation['id']) : null,
+            'min_sample'=>\App\Services\Pricing\PublicSnapshot::MIN_SAMPLE,
         ]);
     }
     public function reviewAnalytics(): void { if(!$this->requirePermission('review.analytics.view')) return; $filters=['category'=>$_GET['category']??null,'source_id'=>$_GET['source_id']??null,'provider'=>$_GET['provider']??null,'from'=>$_GET['from']??null,'to'=>$_GET['to']??null,'lane'=>$_GET['lane']??null,'outcome'=>$_GET['outcome']??null]; $this->render('review-analytics','Review Analytics',['report'=>(new ReviewCalibrationService())->report($filters)]); }

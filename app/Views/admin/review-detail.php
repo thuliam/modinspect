@@ -272,6 +272,25 @@ $evidenceFields = $evidenceMetadata((string)($o['excerpt'] ?? ''));
             <?php if (!$isPending): ?>
                 <div class="notice"><?= htmlspecialchars(t('v.decision_already_recorded')) ?> <?= htmlspecialchars(\App\Core\Lang::status((string)$o['verified_status'])) ?></div>
                 <?php if ($canDecide && (string)$o['verified_status'] === 'approved'): ?>
+                <?php $wi = $withdraw_impact ?? null; $wiMin = (int)($min_sample ?? 3); $wiMoney = static fn($v): string => $v === null ? '—' : '฿' . number_format((float)$v); ?>
+                <?php if (is_array($wi)): ?>
+                <div class="alert <?= !empty($wi['drops_below_min']) ? 'alert-danger' : 'alert-secondary' ?>">
+                    <strong><?= htmlspecialchars(t('review.withdraw.impact.title')) ?></strong>
+                    <?php if (empty($wi['was_counting'])): ?>
+                        <div class="small mt-1"><?= htmlspecialchars(t('review.withdraw.impact.notcounting')) ?></div>
+                    <?php else: ?>
+                        <div class="mt-1">
+                            <?= htmlspecialchars(t('review.withdraw.impact.current')) ?>: <strong><?= htmlspecialchars($wiMoney($wi['current_median'])) ?></strong>
+                            &nbsp;&rarr;&nbsp;
+                            <?= htmlspecialchars(t('review.withdraw.impact.after')) ?>: <strong><?= htmlspecialchars($wiMoney($wi['after_median'])) ?></strong>
+                            &middot; <?= htmlspecialchars(t('review.withdraw.impact.samples')) ?>: <?= (int)$wi['current_sample'] ?> &rarr; <?= (int)$wi['after_sample'] ?>
+                        </div>
+                        <?php if (!empty($wi['drops_below_min'])): ?>
+                            <div class="small mt-1"><i class="fas fa-exclamation-triangle mr-1"></i><?= htmlspecialchars(t('review.withdraw.impact.dropsbelowmin', ['min' => $wiMin])) ?></div>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                </div>
+                <?php endif; ?>
                 <form method="post" action="<?= $base ?>/admin/review-queue/withdraw" class="review-detail-form">
                     <input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>">
                     <input type="hidden" name="observation_id" value="<?= (int)$o['id'] ?>">

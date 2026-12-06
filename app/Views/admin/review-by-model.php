@@ -5,6 +5,10 @@ $dataset = (string)($dataset ?? 'REAL');
 $minSample = (int)($min_sample ?? 3);
 $queue = static fn(int $productId, string $signal) => $base . '/admin/review-queue?dataset=' . rawurlencode($dataset) . '&status=pending&product_id=' . $productId . ($signal !== '' ? '&signal=' . $signal : '');
 $money = static fn($v): string => $v === null ? '—' : '฿' . number_format((float)$v);
+$headline = $headline ?? ['models' => count($rows), 'first_price_unlocks' => 0, 'first_price_eligible' => 0, 'eligible_total' => 0, 'needs_decision_total' => 0];
+$tierClass = static fn(string $p): string => ['A' => 'badge-success', 'B' => 'badge-info', 'C' => 'badge-danger', 'D' => 'badge-secondary'][$p] ?? 'badge-light';
+$tierLabel = static fn(string $p): string => t('review.worklist.tier.' . $p);
+$startHere = array_values(array_filter($rows, static fn(array $r): bool => in_array($r['priority'] ?? '', ['A', 'B'], true)));
 ?>
 <?php ob_start(); ?><?= htmlspecialchars(t('review.bymodel.title')) ?><?php $dxT = ob_get_clean(); ob_start(); ?><?= htmlspecialchars(t('review.bymodel.subtitle')) ?><?php $dxD = ob_get_clean(); ob_start(); ?><a class="btn btn-primary" href="<?= $base ?>/admin/review-queue"><i class="fas fa-clipboard-check mr-2"></i><?= htmlspecialchars(t('v.review_queue')) ?></a><?php $dxA = ob_get_clean(); ?>
 <?= mi_page_header($base, array (  0 => 'Market Data',), $dxT, $dxD, $dxA) ?>
@@ -17,6 +21,51 @@ $money = static fn($v): string => $v === null ? '—' : '฿' . number_format((f
 </div>
 
 <div class="notice mb-3"><?= htmlspecialchars(t('review.bymodel.note', ['min' => $minSample])) ?></div>
+
+<div class="alert alert-info">
+    <i class="fas fa-bolt mr-2"></i><?= htmlspecialchars(t('review.worklist.headline', [
+        'unlocks' => (int)$headline['first_price_unlocks'],
+        'elig' => (int)$headline['first_price_eligible'],
+        'need' => (int)$headline['needs_decision_total'],
+    ])) ?>
+</div>
+
+<div class="card mi-table-card mb-3">
+    <div class="card-header d-flex align-items-center">
+        <h2 class="h6 mb-0"><i class="fas fa-list-ol mr-2"></i><?= htmlspecialchars(t('review.worklist.heading')) ?></h2>
+    </div>
+    <?php if ($startHere === []): ?>
+        <div class="card-body text-muted"><?= htmlspecialchars(t('review.worklist.none')) ?></div>
+    <?php else: ?>
+    <div class="table-responsive">
+        <table class="table table-hover mi-admin-table mb-0">
+            <thead>
+                <tr>
+                    <th><?= htmlspecialchars(t('review.worklist.priority')) ?></th>
+                    <th><?= htmlspecialchars(t('v.product')) ?></th>
+                    <th><?= htmlspecialchars(t('review.bymodel.eligible')) ?></th>
+                    <th><?= htmlspecialchars(t('review.bymodel.predicted_median')) ?></th>
+                    <th data-orderable="false"><?= htmlspecialchars(t('v.action')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+            <?php foreach (array_slice($startHere, 0, 12) as $r): $p = (string)$r['priority']; ?>
+                <tr>
+                    <td><span class="badge <?= $tierClass($p) ?> mi-badge-wrap"><?= htmlspecialchars($tierLabel($p)) ?></span></td>
+                    <td><a href="<?= htmlspecialchars($queue((int)$r['product_id'], '')) ?>"><?= htmlspecialchars((string)$r['product']) ?></a></td>
+                    <td><span class="badge badge-primary"><?= (int)$r['eligible'] ?></span></td>
+                    <td>
+                        <?= htmlspecialchars($money($r['predicted_median'])) ?>
+                        <?php if (!empty($r['first_price'])): ?><span class="badge badge-info ml-1"><?= htmlspecialchars(t('review.bymodel.first_price')) ?></span><?php endif; ?>
+                    </td>
+                    <td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" href="<?= htmlspecialchars($queue((int)$r['product_id'], 'clean')) ?>"><?= htmlspecialchars(t('review.bymodel.open_queue')) ?></a></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+    <?php endif; ?>
+</div>
 
 <div class="card mi-table-card">
     <div class="table-responsive">
@@ -37,7 +86,10 @@ $money = static fn($v): string => $v === null ? '—' : '฿' . number_format((f
             <tbody>
             <?php foreach ($rows as $r): ?>
                 <tr>
-                    <td><a href="<?= htmlspecialchars($queue((int)$r['product_id'], '')) ?>"><?= htmlspecialchars((string)$r['product']) ?></a></td>
+                    <td>
+                        <a href="<?= htmlspecialchars($queue((int)$r['product_id'], '')) ?>"><?= htmlspecialchars((string)$r['product']) ?></a>
+                        <?php if (!empty($r['priority'])): ?><span class="badge <?= $tierClass((string)$r['priority']) ?> ml-1" title="<?= htmlspecialchars($tierLabel((string)$r['priority'])) ?>"><?= htmlspecialchars((string)$r['priority']) ?></span><?php endif; ?>
+                    </td>
                     <td><?= htmlspecialchars(\App\Core\Lang::status((string)$r['category'])) ?></td>
                     <td><span class="badge badge-warning"><?= (int)$r['pending'] ?></span></td>
                     <td>

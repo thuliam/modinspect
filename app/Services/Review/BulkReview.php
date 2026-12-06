@@ -5,6 +5,10 @@ namespace App\Services\Review;
 
 use App\Core\Database;
 use App\Services\Collection\ListingFields;
+use App\Services\Pricing\CohortRules;
+use App\Services\Pricing\ModelFlagHold;
+use App\Services\Pricing\PriceSnapshotService;
+use App\Services\Pricing\PublicSnapshot;
 use PDO;
 
 /**
@@ -61,6 +65,116 @@ final class BulkReview
             $rows[] = ['id' => (int)$r['id'], 'model' => (string)$r['full_name'], 'price' => (float)$r['price'], 'price_type' => (string)$r['price_type'], 'title' => $title, 'warnings' => $warnings];
         }
         return $rows;
+    }
+
+    /**
+     * LS-102 B: the price impact of approving the chosen rows, BEFORE anything is written, judged by the same rule the
+     * public price uses (CohortRules + PriceSnapshotService::percentile). Writes nothing. One row per affected model that
+     * has at least one chosen row that would count. Approving a flagged row releases its ModelFlagHold, so such a row DOES
+     * move the median here — that is shown on purpose, so a reviewer sees a wrong-model approval change the price.
+     * @param list<int> $ids
+     * @return list<array{product_id:int,model:string,counted:int,current_sample:int,current_median:?float,predicted_sample:int,predicted_median:float,first_price:bool,reaches_min:bool}>
+     */
+    public function impact(array $ids): array
+    {
+        if ($ids === []) {
+            return [];
+        }
+        $hold = (new ModelFlagHold($this->db))->ids();
+        // approving a chosen row releases ITS hold, so it is scored as if no longer held
+        $holdAfter = $hold;
+        foreach ($ids as $id) {
+            unset($holdAfter[(int)$id]);
+        }
+        $placeholders = implode(',', array_fill(0, count($ids), '?'));
+        $chosen = $this->db->prepare(CohortRules::selectSql() . " WHERE o.verified_status='pending' AND o.id IN ($placeholders)");
+        $chosen->execute($ids);
+        $counted = [];      // product_id => list<float> chosen prices that would count
+        $products = [];
+        foreach ($chosen->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $asApproved = $row;
+            $asApproved['verified_status'] = 'approved';
+            if (CohortRules::exclusionReason($asApproved, 'asking', false, $holdAfter) !== null) {
+                continue;
+            }
+            $pid = (int)$row['product_id'];
+            $counted[$pid][] = (float)$row['calculation_price'];
+            $products[$pid] = true;
+        }
+        if ($products === []) {
+            return [];
+        }
+        $current = $this->approvedPrices(array_keys($products), $hold);
+        $public = $this->publicMedians(array_keys($products));
+        $names = $this->modelNames(array_keys($products));
+        $out = [];
+        foreach ($counted as $pid => $chosenPrices) {
+            $base = $current[$pid] ?? [];
+            $predicted = array_merge($base, $chosenPrices);
+            $out[] = [
+                'product_id' => $pid,
+                'model' => $names[$pid] ?? ('#' . $pid),
+                'counted' => count($chosenPrices),
+                'current_sample' => count($base),
+                'current_median' => isset($public[$pid]) ? round($public[$pid], 2) : (count($base) > 0 ? round(PriceSnapshotService::percentile($base, 0.50), 2) : null),
+                'predicted_sample' => count($predicted),
+                'predicted_median' => round(PriceSnapshotService::percentile($predicted, 0.50), 2),
+                'first_price' => !isset($public[$pid]),
+                'reaches_min' => count($predicted) >= PublicSnapshot::MIN_SAMPLE,
+            ];
+        }
+        usort($out, static fn(array $a, array $b): int => [$b['counted'], $a['model']] <=> [$a['counted'], $b['model']]);
+        return $out;
+    }
+
+    /** the counting approved asking prices of each product, keyed by product id @param list<int> $productIds @param array<int,true> $hold @return array<int,list<float>> */
+    private function approvedPrices(array $productIds, array $hold): array
+    {
+        if ($productIds === []) {
+            return [];
+        }
+        $placeholders = implode(',', array_fill(0, count($productIds), '?'));
+        $stmt = $this->db->prepare(CohortRules::selectSql() . " WHERE o.verified_status='approved' AND o.price_type='asking' AND o.product_id IN ($placeholders)");
+        $stmt->execute($productIds);
+        $prices = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            if (CohortRules::exclusionReason($row, 'asking', false, $hold) === null) {
+                $prices[(int)$row['product_id']][] = (float)$row['calculation_price'];
+            }
+        }
+        return $prices;
+    }
+
+    /** the published public median of each product that has one @param list<int> $productIds @return array<int,float> */
+    private function publicMedians(array $productIds): array
+    {
+        if ($productIds === []) {
+            return [];
+        }
+        $placeholders = implode(',', array_fill(0, count($productIds), '?'));
+        $stmt = $this->db->prepare('SELECT p.id,pi.median FROM products p JOIN price_indices pi ON pi.id=' . PublicSnapshot::idSql('p.id') . " WHERE p.id IN ($placeholders)");
+        $stmt->execute($productIds);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $out[(int)$row['id']] = (float)$row['median'];
+        }
+        return $out;
+    }
+
+    /** @param list<int> $productIds @return array<int,string> */
+    private function modelNames(array $productIds): array
+    {
+        if ($productIds === []) {
+            return [];
+        }
+        $placeholders = implode(',', array_fill(0, count($productIds), '?'));
+        $stmt = $this->db->prepare("SELECT id,full_name FROM products WHERE id IN ($placeholders)");
+        $stmt->execute($productIds);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $out[(int)$row['id']] = (string)$row['full_name'];
+        }
+        return $out;
     }
 
     /**
