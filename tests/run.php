@@ -158,6 +158,8 @@ $commands = [
     ['label' => 'tests/upgrade_finder_test.php', 'args' => ['tests/upgrade_finder_test.php']],
     ['label' => 'tests/codex_review_fixes_test.php', 'args' => ['tests/codex_review_fixes_test.php']],
     ['label' => 'tests/alias_import_test.php', 'args' => ['tests/alias_import_test.php']],
+    ['label' => 'tests/candidate_import_test.php', 'args' => ['tests/candidate_import_test.php']],
+    ['label' => 'tests/golden_set_extraction_test.php', 'args' => ['tests/golden_set_extraction_test.php']],
     ['label' => 'tests/migration_status_test.php', 'args' => ['tests/migration_status_test.php']],
     ['label' => 'tests/watch_list_test.php', 'args' => ['tests/watch_list_test.php']],
     ['label' => 'tests/alias_audit_test.php', 'args' => ['tests/alias_audit_test.php']],
