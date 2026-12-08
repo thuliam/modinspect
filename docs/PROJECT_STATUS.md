@@ -1,18 +1,28 @@
 # ModInspect Project Status
 
-## Current state (2026-12-06)
+## Current state (2026-12-08)
 
 | Item | State |
 |---|---|
-| Live site | https://modinspect.thuliamdev.com runs `fb2547b`, released 2026-12-04 (LS-95→LS-98 together, FTPS deploy, 50 files uploaded of 606, no remote deletes, `.env`/`storage`/database untouched). Previous release `0ac732a`; rollback ref `fd5b824`. Runner smoke PASS (47 checks) and local `smoke_check.php --links` PASS (48 checks, 124 internal links). `RAM_SERIES_PRICING_ENABLED` still has no effect on the host (owner item A13) |
-| Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 045 applied and recorded (045 on 2026-11-29; none waiting at the release). LS-95→98 added no migration — the 2026-12-04 release is code only |
-| Prices | 45 public used-asking prices (RAM 7, GPU 21, CPU 12, storage 3, motherboard 2), all from one platform. RAM is priced per model and stick count since 2026-11-29. LS-97's price hold is now **active on live**: a row flagged `MODEL_MISMATCH`/`MULTI_MODEL`/`WHOLE_PC` is kept out of public prices unless a person approved it. The approved wrong-model rows still feed public prices because the deploy did not touch data — the owner must withdraw them by hand (owner items C8/C10). LS-102 (studio, not yet released) adds a read-only withdraw-impact panel on the review-detail page that shows the median before/after and warns when a model would drop below `MIN_SAMPLE`, so each manual withdrawal is made with its price consequence in view; measurement finds 12 such approved rows (9 mismatch + 3 multi-model) |
+| Live site | https://modinspect.thuliamdev.com runs `084f809`, released 2026-12-08 (LS-99→LS-102 together, FTPS deploy, 25 files uploaded of 611 [5 new + 20 changed], 586 unchanged, no remote deletes, `.env`/`storage`/database untouched). Previous release `fb2547b` (rollback ref); earlier `0ac732a`/`fd5b824`. Runner smoke PASS (47 checks) and local `smoke_check.php --links` PASS (48 checks, 124 internal links). `RAM_SERIES_PRICING_ENABLED` still has no effect on the host (owner item A13) |
+| Database | One shared MariaDB for the live site and DEV. Every `--apply` and migration affects the live site. Migrations through 045 applied and recorded (045 on 2026-11-29; none waiting at the release). LS-95→98 added no migration — the 2026-12-04 release is code only; LS-99→LS-102 added no migration either — the 2026-12-08 release is code only |
+| Prices | 45 public used-asking prices (RAM 7, GPU 21, CPU 12, storage 3, motherboard 2), all from one platform. RAM is priced per model and stick count since 2026-11-29. LS-97's price hold is now **active on live**: a row flagged `MODEL_MISMATCH`/`MULTI_MODEL`/`WHOLE_PC` is kept out of public prices unless a person approved it. The approved wrong-model rows still feed public prices because the deploy did not touch data — the owner must withdraw them by hand (owner items C8/C10). LS-102's read-only withdraw-impact panel on the review-detail page is now **live** (2026-12-08): it shows the median before/after and warns when a model would drop below `MIN_SAMPLE`, so each manual withdrawal is made with its price consequence in view; measurement finds 12 such approved rows (9 mismatch + 3 multi-model) |
 | Optional modules | Seller listings and marketplace pages, seller check, community reports, forum, push, two-step sign-in, legal pages, seller price helper: off. Member sign-in has no OAuth keys (opening steps: `docs/MARKET_OPENING_GUIDE_TH.md`) |
 | Open owner items | `docs/OWNER_TODO_TH.md` |
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
 
-## LS-102 review throughput: a prioritised worklist and price-impact previews (2026-12-06, studio, committed, not pushed/released)
+## Release 2026-12-08: LS-99→LS-102 bundle to live (`fb2547b` → `084f809`)
+
+On the owner's one-word go-ahead ("ปล่อยเลย", answering the standing question whether to release the bundle) the LS-99→LS-102 code bundle was released to live. `origin/main` was fast-forwarded `fb2547b` → `084f809` (clean, verified ancestor), then the FTPS deploy workflow was dispatched on `main` (`ftps-deploy.yml`, mode=deploy, ref=main, confirm=DEPLOY, run 47952881647).
+
+- **Contents** (all code-only, no DB write, no migration): LS-99 trade-reference resolver (`ba35db9`), Admin UI Phase G CI-dark + review inspection checklist (`e58738a`), checklist extended to queue/per-model (`4f45395`), LS-100 extraction accuracy (`5b73735`+`c6b436e`), LS-102 review-throughput tooling — worklist + bulk/withdraw price-impact previews (`084f809`).
+- **Upload**: 25 of 611 files uploaded (5 new + 20 changed), 586 unchanged, no remote deletes, `.env`/`storage`/database untouched (staging-then-rename, called code before caller).
+- **Verification**: runner smoke PASS (47 checks); local `cli/smoke_check.php --links` from this machine PASS (48 checks, 124 internal links all answer) — the deciding check per A7. Only 404 is the intentionally-off `/seller-check` (HG-14).
+- **Rollback**: re-run the deploy with `ref=fb2547b` (code overwritten file by file; the database is not involved).
+- **Not changed by this release**: the already-approved wrong-model rows still feed public prices (owner items C8/C10 — manual withdraw, now with the live withdraw-impact panel in view); C7 pending rejects; A13 RAM host switch; the uncommitted Ryzen 5 7500F image still 404s on live. The deploy is code only and touches no data.
+
+## LS-102 review throughput: a prioritised worklist and price-impact previews (2026-12-06, studio, committed, pushed `084f809`, released to live 2026-12-08)
 
 Owner brief "ทำเองเลย … ห้ามหยุดจนกว่าจะเสร็จ" (build LS-102 autonomously). No shared-database write, no migration, no download, no new library; pricing/confidence math untouched and `CohortRules::selectSql`/`exclusionReason` not touched. Every new number is judged by the SAME rule the public price uses (`CohortRules` to decide which rows count, `PriceSnapshotService::percentile` for the median), so the tooling can never disagree with the live calculation. All measurement on the shared DB was SELECT-only. Three new read-only services + minimal Bootstrap/jQuery UI on the existing pages; an independent QA subagent gates the fresh-DB full suite (exit 0) before any push.
 
