@@ -55,10 +55,13 @@ final class WithdrawImpact
             }
         }
         $wasCounting = isset($prices[$id]);
+        // percentile() indexes by position and expects an ascending array; the cohort query returns rows in id order, so sort first
         $current = array_values($prices);
+        sort($current);
         $after = $prices;
         unset($after[$id]);
         $after = array_values($after);
+        sort($after);
 
         $public = $this->publicMedian($product);
         $currentSample = count($current);

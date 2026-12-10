@@ -110,13 +110,17 @@ final class BulkReview
         $out = [];
         foreach ($counted as $pid => $chosenPrices) {
             $base = $current[$pid] ?? [];
+            // percentile() indexes by position and expects an ascending array; the cohort query returns rows in id order, so sort first
+            $baseSorted = $base;
+            sort($baseSorted);
             $predicted = array_merge($base, $chosenPrices);
+            sort($predicted);
             $out[] = [
                 'product_id' => $pid,
                 'model' => $names[$pid] ?? ('#' . $pid),
                 'counted' => count($chosenPrices),
                 'current_sample' => count($base),
-                'current_median' => isset($public[$pid]) ? round($public[$pid], 2) : (count($base) > 0 ? round(PriceSnapshotService::percentile($base, 0.50), 2) : null),
+                'current_median' => isset($public[$pid]) ? round($public[$pid], 2) : (count($base) > 0 ? round(PriceSnapshotService::percentile($baseSorted, 0.50), 2) : null),
                 'predicted_sample' => count($predicted),
                 'predicted_median' => round(PriceSnapshotService::percentile($predicted, 0.50), 2),
                 'first_price' => !isset($public[$pid]),

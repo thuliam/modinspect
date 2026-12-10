@@ -37,7 +37,26 @@ try {
     ok_wi($impact['drops_below_min'] === true, 'two samples is below MIN_SAMPLE, so the price would be withdrawn');
 
     ok_wi($svc->forObservation($pending) === null, 'a pending row has no withdraw impact');
-    echo "withdraw_impact_test: PASS\n";
 } finally {
     $fx->cleanup();
+}
+
+// LS-102 bugfix: percentile() indexes by position and needs an ascending array. With a cohort stored out of price
+// order, the median before and after a withdrawal must still be correct (the earlier fixtures happened to be sorted).
+$fx2 = new PriceFixture('withdrawimpact-unsorted');
+try {
+    $db = $fx2->db;
+    $mid = $fx2->observation(5000, 'approved');   // inserted deliberately NOT in ascending price order
+    $fx2->observation(9000, 'approved');
+    $fx2->observation(6000, 'approved');
+    $fx2->observation(7000, 'approved');
+    $fx2->observation(8000, 'approved');
+    $impact = (new WithdrawImpact($db))->forObservation($mid);
+    ok_wi($impact !== null && $impact['current_sample'] === 5 && $impact['after_sample'] === 4, 'unsorted cohort: 5 rows now, 4 after');
+    ok_wi(abs((float)$impact['current_median'] - 7000.0) < 0.01, 'current median over an unsorted cohort is 7000, not a positional artefact');
+    ok_wi(abs((float)$impact['after_median'] - median_wi([9000.0, 6000.0, 7000.0, 8000.0])) < 0.01, 'after-median over the unsorted remainder is 7500');
+    ok_wi($impact['drops_below_min'] === false, 'four samples still meets MIN_SAMPLE');
+    echo "withdraw_impact_test: PASS\n";
+} finally {
+    $fx2->cleanup();
 }

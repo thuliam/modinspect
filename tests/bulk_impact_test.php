@@ -38,7 +38,28 @@ try {
     ok_bi(abs((float)$mine['predicted_median'] - $expected) < 0.01, 'the predicted median counts approved + clean chosen rows only');
     ok_bi($mine['first_price'] === true, 'the model has no public price yet');
     ok_bi($mine['reaches_min'] === true, 'four samples reaches MIN_SAMPLE');
-    echo "bulk_impact_test: PASS\n";
 } finally {
     $fx->cleanup();
+}
+
+// LS-102 bugfix: percentile() indexes by position and needs an ascending array. A base cohort stored out of price
+// order (and the union with the chosen rows) must still give the right median (the earlier fixture happened to be sorted).
+$fx2 = new PriceFixture('bulkimpact-unsorted');
+try {
+    $db = $fx2->db;
+    $fx2->observation(8000, 'approved');   // base cohort inserted deliberately NOT in ascending price order
+    $fx2->observation(5000, 'approved');
+    $fx2->observation(9000, 'approved');
+    $c1 = $fx2->observation(6000, 'pending');
+    $c2 = $fx2->observation(7000, 'pending');
+    $impact = (new BulkReview($db))->impact([$c1, $c2]);
+    $mine = null;
+    foreach ($impact as $r) { if ((int)$r['product_id'] === $fx2->productId) { $mine = $r; break; } }
+    ok_bi($mine !== null, 'unsorted cohort: the affected model appears');
+    ok_bi($mine['current_sample'] === 3 && $mine['predicted_sample'] === 5, 'three approved now, five predicted');
+    ok_bi(abs((float)$mine['current_median'] - median_bi([8000.0, 5000.0, 9000.0])) < 0.01, 'current median over an unsorted base is 8000, not a positional artefact');
+    ok_bi(abs((float)$mine['predicted_median'] - median_bi([8000.0, 5000.0, 9000.0, 6000.0, 7000.0])) < 0.01, 'predicted median over the unsorted union is 7000');
+    echo "bulk_impact_test: PASS\n";
+} finally {
+    $fx2->cleanup();
 }

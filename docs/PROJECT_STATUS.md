@@ -12,6 +12,15 @@
 
 Older sections below are history, newest at the end. Research staging notes are in `docs/RESEARCH_LOG.md`.
 
+## LS-102 bugfix: the price-impact previews must sort the cohort before taking the median (2026-12-10, studio, code, not released to live)
+
+Found while verifying a read-only price audit for the owner. The LS-102 review-throughput previews took the median with `PriceSnapshotService::percentile()`, which indexes by position and requires an **ascending** array (the real snapshot calculation in `calculateSnapshot()` sorts first), but they passed the cohort in id order. So `WithdrawImpact::forObservation()` (the "median after withdraw") and `BulkReview::impact()` (the "current" first-price median and the "predicted" median) could show a wrong figure — sometimes in the wrong direction (e.g. a withdrawal that lowers the median was shown raising it) — whenever a model's rows were not already stored cheapest-first.
+
+- **Public prices were never affected**: they come from `calculateSnapshot()`, which sorts; and a real withdrawal/approval recomputes the model correctly through `PriceRefresh`. Only the on-screen *preview* numbers were wrong.
+- **Fix**: `sort()` the array immediately before each `percentile()` call in both services (3 call sites). `CohortRules`, `PriceSnapshotService::percentile`, and all pricing/confidence math are unchanged.
+- **Tests**: the earlier `withdraw_impact_test` / `bulk_impact_test` fixtures passed only because their prices were inserted in ascending order; each now adds an **unsorted-cohort** case (median 7000/7500 and 8000/7000 over rows stored out of price order) that fails on the old code and passes on the fix.
+- Measurement note: the real-data effect of the 8 C8/C10 wrong-model rows on their models' published medians is small (high-sample cohorts) — the first withdraw checklist's larger "after" numbers came from this bug and were corrected.
+
 ## LS-101 catalog import → coverage + extraction-accuracy golden set (2026-12-08, studio; importer code committed, catalog/re-resolve DATA applied to the shared DB)
 
 Owner brief "เริ่ม LS-101 … ทำเองยาวจนจบ" (run autonomously): studio folder, no branch/worktree, 0 THB, read-only on `storage/import/facebook_20261202/`, back the DB up before any write, independent QA before push, no merge/deploy/approve/withdraw/scheduled-task. It takes over the two live-DB steps LS-100 deferred. The importer, tests, and golden set are **code on `studio`**; the catalog import and re-resolve are **data writes to the shared DB** (which the live site reads), not a web deploy. Full regression suite gated by an independent QA subagent.
