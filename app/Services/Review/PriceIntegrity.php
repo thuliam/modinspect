@@ -66,17 +66,20 @@ final class PriceIntegrity
             $removeIds = array_map(static fn(array $r): int => (int)$r['observation_id'], $rows);
             $afterAll = $prices;
             foreach ($removeIds as $rid) { unset($afterAll[$rid]); }
+            // percentile() indexes by position and expects an ascending array; the cohort query returns rows in id order, so sort first
+            $currentValues = array_values($prices); sort($currentValues);
+            $afterValues = array_values($afterAll); sort($afterValues);
             $publicMedian = $this->publicMedian($productId);
-            $currentSample = count($prices);
-            $afterSample = count($afterAll);
+            $currentSample = count($currentValues);
+            $afterSample = count($afterValues);
             $loses = $publicMedian !== null && $currentSample >= self::MIN_SAMPLE && $afterSample < self::MIN_SAMPLE;
 
             $products[] = [
                 'product_id' => $productId,
                 'model' => $rows[0]['impact']['model'],
-                'current_median' => $publicMedian !== null ? round($publicMedian, 2) : ($currentSample > 0 ? round(PriceSnapshotService::percentile(array_values($prices), 0.50), 2) : null),
+                'current_median' => $publicMedian !== null ? round($publicMedian, 2) : ($currentSample > 0 ? round(PriceSnapshotService::percentile($currentValues, 0.50), 2) : null),
                 'current_sample' => $currentSample,
-                'after_all_median' => $afterSample > 0 ? round(PriceSnapshotService::percentile(array_values($afterAll), 0.50), 2) : null,
+                'after_all_median' => $afterSample > 0 ? round(PriceSnapshotService::percentile($afterValues, 0.50), 2) : null,
                 'after_all_sample' => $afterSample,
                 'loses_public_price_if_all_withdrawn' => $loses,
                 'rows' => $rows,

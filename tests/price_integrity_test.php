@@ -124,4 +124,38 @@ try {
     }
 }
 
+// --- Scenario C: medians over a cohort stored out of price order (percentile needs a sorted array) ----------------
+$fx3 = new PriceFixture('priceint-unsorted');
+try {
+    $db = $fx3->db;
+    $gpu = (int)$db->query("SELECT id FROM product_categories WHERE slug='gpu'")->fetchColumn();
+    $db->prepare('UPDATE products SET category_id=?, full_name=? WHERE id=?')->execute([$gpu, 'NVIDIA GeForce RTX 9877 Ti', $fx3->productId]);
+    $row3 = static function (string $title, string $status, int $price) use ($fx3, $db): int {
+        $id = $fx3->observation((float)$price, $status);
+        $db->prepare('UPDATE raw_price_observations r JOIN price_observations o ON o.raw_observation_id=r.id SET r.raw_title=? WHERE o.id=?')->execute([$title, $id]);
+        return $id;
+    };
+    $clean3 = 'NVIDIA GeForce RTX 9877 Ti 16GB มือสอง';
+    // inserted deliberately NOT ascending; no snapshot, so current_median comes from percentile over the cohort
+    $row3($clean3, 'approved', 5000);
+    $row3($clean3, 'approved', 9000);
+    $row3($clean3, 'approved', 6000);
+    $row3($clean3, 'approved', 8000);
+    $wrong3 = $row3('RTX 5060 Ti หรือ RTX 3070', 'approved', 7000);
+    $raw3 = (int)$db->query("SELECT raw_observation_id FROM price_observations WHERE id=$wrong3")->fetchColumn();
+    $db->prepare("INSERT INTO observation_review_decisions (price_observation_id,raw_observation_id,lane,decision,reason_codes,human_value,reviewer_id,notes) VALUES (?,?,?,?,?,?,?,?)")
+       ->execute([$wrong3, $raw3, 'green', 'approved', json_encode(['human_approved']), json_encode([]), $fx3->userId, 'test']);
+
+    $report3 = (new PriceIntegrity($db))->report();
+    $p3 = pi_product($report3, $fx3->productId);
+    ok_pi($p3 !== null && count($p3['rows']) === 1 && (int)$p3['rows'][0]['observation_id'] === $wrong3, 'one wrong-model row is listed');
+    // sorted cohort [5000,6000,7000,8000,9000] -> median 7000, not the positional artefact (6000) of the id-order array
+    ok_pi((int)$p3['current_sample'] === 5 && abs((float)$p3['current_median'] - 7000.0) < 0.01, 'current median over the unsorted cohort is 7000');
+    // after removing 7000: sorted [5000,6000,8000,9000] -> median 7000, not the positional artefact (7500)
+    ok_pi((int)$p3['after_all_sample'] === 4 && abs((float)$p3['after_all_median'] - 7000.0) < 0.01, 'after-all median over the unsorted remainder is 7000');
+    echo "price_integrity_test[unsorted]: PASS\n";
+} finally {
+    $fx3->cleanup();
+}
+
 echo "price_integrity_test: PASS\n";
