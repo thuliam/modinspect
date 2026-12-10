@@ -48,44 +48,24 @@ final class PriceIntegrity
      */
     public function report(): array
     {
-        $flagged = $this->flagged();                       // observation id => list<flag>
-        $byProduct = [];                                   // product id => rows feeding a price
-        foreach ($flagged as $id => $flags) {
-            $w = $this->withdraw->forObservation($id);     // LS-102: per-row impact, approved asking only
-            if ($w === null || !$w['was_counting']) {
-                continue;                                  // only rows that actually feed a public price now
-            }
-            $byProduct[$w['product_id']] ??= [];
-            $byProduct[$w['product_id']][] = ['observation_id' => $id, 'flags' => $flags, 'impact' => $w, 'title' => $this->rawTitle($id)];
-        }
-
+        $byProduct = $this->flaggedCountingByProduct();
         $products = [];
         $summary = ['rows' => 0, 'products' => 0, 'by_flag' => [self::FLAG_MISMATCH => 0, self::FLAG_MULTI => 0, self::FLAG_WHOLE_PC => 0, self::FLAG_SPEC_CLASS => 0], 'products_losing_public_price' => 0];
         foreach ($byProduct as $productId => $rows) {
-            $prices = $this->countingPrices($productId);           // id => price, every counting row of the product
             $removeIds = array_map(static fn(array $r): int => (int)$r['observation_id'], $rows);
-            $afterAll = $prices;
-            foreach ($removeIds as $rid) { unset($afterAll[$rid]); }
-            // percentile() indexes by position and expects an ascending array; the cohort query returns rows in id order, so sort first
-            $currentValues = array_values($prices); sort($currentValues);
-            $afterValues = array_values($afterAll); sort($afterValues);
-            $publicMedian = $this->publicMedian($productId);
-            $currentSample = count($currentValues);
-            $afterSample = count($afterValues);
-            $loses = $publicMedian !== null && $currentSample >= self::MIN_SAMPLE && $afterSample < self::MIN_SAMPLE;
-
+            $m = $this->productMedians($productId, $removeIds);    // removing ALL of the product's flagged rows
             $products[] = [
                 'product_id' => $productId,
                 'model' => $rows[0]['impact']['model'],
-                'current_median' => $publicMedian !== null ? round($publicMedian, 2) : ($currentSample > 0 ? round(PriceSnapshotService::percentile($currentValues, 0.50), 2) : null),
-                'current_sample' => $currentSample,
-                'after_all_median' => $afterSample > 0 ? round(PriceSnapshotService::percentile($afterValues, 0.50), 2) : null,
-                'after_all_sample' => $afterSample,
-                'loses_public_price_if_all_withdrawn' => $loses,
+                'current_median' => $m['current_median'],
+                'current_sample' => $m['current_sample'],
+                'after_all_median' => $m['after_median'],
+                'after_all_sample' => $m['after_sample'],
+                'loses_public_price_if_all_withdrawn' => $m['loses'],
                 'rows' => $rows,
             ];
             $summary['rows'] += count($rows);
-            if ($loses) { $summary['products_losing_public_price']++; }
+            if ($m['loses']) { $summary['products_losing_public_price']++; }
             foreach ($rows as $r) {
                 foreach ($r['flags'] as $flag) {
                     if (isset($summary['by_flag'][$flag])) { $summary['by_flag'][$flag]++; }
@@ -97,6 +77,89 @@ final class PriceIntegrity
         $summary['products'] = count($products);
 
         return ['products' => $products, 'summary' => $summary];
+    }
+
+    /** the observation ids this sweep flags AND that currently feed a public price — the only rows the bulk withdraw may touch
+     * @return list<int> */
+    public function countingFlaggedIds(): array
+    {
+        $ids = [];
+        foreach ($this->flaggedCountingByProduct() as $rows) {
+            foreach ($rows as $r) { $ids[] = (int)$r['observation_id']; }
+        }
+        return $ids;
+    }
+
+    /**
+     * LS-103 3: read-only preview of withdrawing EXACTLY the given observation ids — but only those in the flagged+counting
+     * set (anything else is reported back as ineligible and never previewed or withdrawn). Grouped by model with the combined
+     * price impact of removing just the chosen rows. Writes nothing.
+     * @param list<int> $ids
+     * @return array{products:list<array<string,mixed>>, eligible_ids:list<int>, ineligible_ids:list<int>}
+     */
+    public function previewWithdraw(array $ids): array
+    {
+        $want = array_fill_keys(array_map('intval', $ids), true);
+        $byProduct = $this->flaggedCountingByProduct();
+        $products = [];
+        $eligible = [];
+        foreach ($byProduct as $productId => $rows) {
+            $chosen = array_values(array_filter($rows, static fn(array $r): bool => isset($want[(int)$r['observation_id']])));
+            if ($chosen === []) { continue; }
+            $removeIds = array_map(static fn(array $r): int => (int)$r['observation_id'], $chosen);
+            foreach ($removeIds as $rid) { $eligible[] = $rid; }
+            $m = $this->productMedians($productId, $removeIds);
+            $products[] = [
+                'product_id' => $productId,
+                'model' => $chosen[0]['impact']['model'],
+                'current_median' => $m['current_median'],
+                'current_sample' => $m['current_sample'],
+                'after_median' => $m['after_median'],
+                'after_sample' => $m['after_sample'],
+                'loses_public_price' => $m['loses'],
+                'rows' => $chosen,
+            ];
+        }
+        usort($products, static fn(array $a, array $b): int => [$b['loses_public_price'], count($b['rows'])] <=> [$a['loses_public_price'], count($a['rows'])]);
+        $ineligible = array_values(array_diff(array_map('intval', $ids), $eligible));
+        return ['products' => $products, 'eligible_ids' => $eligible, 'ineligible_ids' => $ineligible];
+    }
+
+    /** product id => its flagged observations that currently feed a public price */
+    private function flaggedCountingByProduct(): array
+    {
+        $byProduct = [];
+        foreach ($this->flagged() as $id => $flags) {
+            $w = $this->withdraw->forObservation($id);     // LS-102: per-row impact, approved asking only
+            if ($w === null || !$w['was_counting']) {
+                continue;                                  // only rows that actually feed a public price now
+            }
+            $byProduct[$w['product_id']] ??= [];
+            $byProduct[$w['product_id']][] = ['observation_id' => $id, 'flags' => $flags, 'impact' => $w, 'title' => $this->rawTitle($id)];
+        }
+        return $byProduct;
+    }
+
+    /** median and sample of a product's counting cohort now and after removing $removeIds, judged by the public-price rule
+     * @param list<int> $removeIds @return array{current_median:?float,current_sample:int,after_median:?float,after_sample:int,loses:bool} */
+    private function productMedians(int $productId, array $removeIds): array
+    {
+        $prices = $this->countingPrices($productId);               // id => price, every counting row of the product
+        $after = $prices;
+        foreach ($removeIds as $rid) { unset($after[$rid]); }
+        // percentile() indexes by position and expects an ascending array; the cohort query returns rows in id order, so sort first
+        $currentValues = array_values($prices); sort($currentValues);
+        $afterValues = array_values($after); sort($afterValues);
+        $public = $this->publicMedian($productId);
+        $currentSample = count($currentValues);
+        $afterSample = count($afterValues);
+        return [
+            'current_median' => $public !== null ? round($public, 2) : ($currentSample > 0 ? round(PriceSnapshotService::percentile($currentValues, 0.50), 2) : null),
+            'current_sample' => $currentSample,
+            'after_median' => $afterSample > 0 ? round(PriceSnapshotService::percentile($afterValues, 0.50), 2) : null,
+            'after_sample' => $afterSample,
+            'loses' => $public !== null && $currentSample >= self::MIN_SAMPLE && $afterSample < self::MIN_SAMPLE,
+        ];
     }
 
     /** every flagged observation id => the list of reasons it is flagged */

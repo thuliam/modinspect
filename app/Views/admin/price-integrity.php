@@ -11,6 +11,7 @@ $flagClass = static fn(string $f): string => $f === 'spec_class' ? 'badge-warnin
 $signalOf = ['model_mismatch' => 'mismatch', 'multi_model' => 'multi_model', 'whole_pc' => 'whole_pc'];
 $queue = static fn(int $pid, string $signal = ''): string => $base . '/admin/review-queue?status=approved&product_id=' . $pid . ($signal !== '' ? '&signal=' . $signal : '');
 $detail = static fn(int $obsId): string => $base . '/admin/review/' . $obsId;
+$canDecide = (bool)($can_decide ?? false);
 ?>
 <?php ob_start(); ?><?= htmlspecialchars(t('price.integrity.title')) ?><?php $dxT = ob_get_clean(); ob_start(); ?><?= htmlspecialchars(t('price.integrity.subtitle')) ?><?php $dxD = ob_get_clean(); ob_start(); ?><a class="btn btn-outline-primary" href="<?= $base ?>/admin/review-by-model"><i class="fas fa-layer-group mr-2"></i><?= htmlspecialchars(t('review.bymodel.title')) ?></a><a class="btn btn-primary ml-2" href="<?= $base ?>/admin/review-queue"><i class="fas fa-clipboard-check mr-2"></i><?= htmlspecialchars(t('v.review_queue')) ?></a><?php $dxA = ob_get_clean(); ?>
 <?= mi_page_header($base, ['Market Data'], $dxT, $dxD, $dxA) ?>
@@ -34,6 +35,14 @@ $detail = static fn(int $obsId): string => $base . '/admin/review/' . $obsId;
 <?php if ($products === []): ?>
     <div class="card mi-table-card"><div class="card-body text-muted"><i class="fas fa-check-circle mr-2"></i><?= htmlspecialchars(t('price.integrity.empty')) ?></div></div>
 <?php else: ?>
+    <?php if ($canDecide): ?>
+    <form method="post" action="<?= $base ?>/admin/price-integrity/withdraw">
+        <input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>">
+        <div class="mb-3 d-flex flex-wrap align-items-center">
+            <button class="btn btn-danger" type="submit"><i class="fas fa-eraser mr-2"></i><?= htmlspecialchars(t('price.integrity.withdraw.preview_btn')) ?></button>
+            <span class="text-muted small ml-3"><?= htmlspecialchars(t('price.integrity.withdraw.preview_hint')) ?></span>
+        </div>
+    <?php endif; ?>
     <?php foreach ($products as $p): $pid = (int)$p['product_id']; ?>
     <div class="card mi-table-card mb-3">
         <div class="card-header d-flex flex-wrap align-items-center">
@@ -55,6 +64,7 @@ $detail = static fn(int $obsId): string => $base . '/admin/review/' . $obsId;
             <table class="table table-hover mi-admin-table mb-0">
                 <thead>
                     <tr>
+                        <?php if ($canDecide): ?><th data-orderable="false"></th><?php endif; ?>
                         <th><?= htmlspecialchars(t('price.integrity.listing')) ?></th>
                         <th><?= htmlspecialchars(t('price.integrity.title_col')) ?></th>
                         <th><?= htmlspecialchars(t('price.integrity.median_after')) ?></th>
@@ -64,6 +74,7 @@ $detail = static fn(int $obsId): string => $base . '/admin/review/' . $obsId;
                 <tbody>
                 <?php foreach ($p['rows'] as $r): $obs = (int)$r['observation_id']; $imp = $r['impact']; ?>
                     <tr>
+                        <?php if ($canDecide): ?><td><input type="checkbox" name="ids[]" value="<?= $obs ?>" aria-label="#<?= $obs ?>"></td><?php endif; ?>
                         <td class="text-nowrap">
                             <span class="text-muted">#<?= $obs ?></span><br>
                             <?php foreach ($r['flags'] as $flag): ?>
@@ -90,4 +101,5 @@ $detail = static fn(int $obsId): string => $base . '/admin/review/' . $obsId;
         </div>
     </div>
     <?php endforeach; ?>
+    <?php if ($canDecide): ?></form><?php endif; ?>
 <?php endif; ?>

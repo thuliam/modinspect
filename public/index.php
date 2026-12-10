@@ -142,6 +142,8 @@ $router->get('/admin/price-observations/data',[AdminReviewController::class,'obs
 $router->get('/admin/review-queue',[AdminReviewController::class,'review']);
 $router->get('/admin/review-by-model',[AdminReviewController::class,'reviewByModel']);
 $router->get('/admin/price-integrity',[AdminReviewController::class,'priceIntegrity']);
+$router->post('/admin/price-integrity/withdraw',[AdminReviewController::class,'priceIntegrityWithdraw']);
+$router->post('/admin/price-integrity/withdraw-apply',[AdminReviewController::class,'priceIntegrityWithdrawApply']);
 $router->get('/admin/review-queue/data',[AdminReviewController::class,'reviewData']);
 $router->get('/admin/review-queue/export',[AdminReviewController::class,'reviewExport']);
 $router->get('/admin/review/{id}',[AdminReviewController::class,'reviewDetail']);

@@ -53,7 +53,40 @@ final class AdminReviewController extends AdminBaseController {
             'products'=>$report['products'],
             'summary'=>$report['summary'],
             'min_sample'=>\App\Services\Review\PriceIntegrity::MIN_SAMPLE,
+            'can_decide'=>$this->can('review.decide'),
         ]);
+    }
+    /** LS-103 3: step 1 of a one-click withdraw of the flagged rows that feed a public price. Shows the chosen rows and
+     * the combined price impact before anything is written. Writes nothing. */
+    public function priceIntegrityWithdraw(): void {
+        if(!$this->requirePermission('review.decide')) return;
+        if (!Csrf::verify($_POST['_token']??null)) { http_response_code(419); $this->view('errors/419',['title'=>'แบบฟอร์มหมดอายุ']); return; }
+        $ids=BulkReview::ids($_POST['ids']??[]);
+        $preview=(new \App\Services\Review\PriceIntegrity())->previewWithdraw($ids);
+        if($preview['eligible_ids']===[]){ $this->flash('danger',t('price.integrity.withdraw.none')); $this->redirect('/admin/price-integrity'); }
+        $this->render('price-integrity-withdraw','Price integrity',[
+            'products'=>$preview['products'],
+            'eligible_ids'=>$preview['eligible_ids'],
+            'ineligible_ids'=>$preview['ineligible_ids'],
+            'min_sample'=>\App\Services\Review\PriceIntegrity::MIN_SAMPLE,
+        ]);
+    }
+    /** step 2: withdraw the confirmed rows one by one (each through ReviewDecisionService::withdraw, audited), then
+     * recalculate the affected models. Only rows the sweep flags are touched; a person confirms + supplies reason/destination. */
+    public function priceIntegrityWithdrawApply(): void {
+        if(!$this->requirePermission('review.decide')) return;
+        if (!Csrf::verify($_POST['_token']??null)) { http_response_code(419); $this->view('errors/419',['title'=>'แบบฟอร์มหมดอายุ']); return; }
+        $ids=BulkReview::ids($_POST['ids']??[]);
+        $to=(string)($_POST['to']??'');
+        $reason=trim((string)($_POST['reason']??''));
+        if($ids===[] || ($_POST['confirm']??'')!=='1' || !in_array($to,ReviewDecisionService::WITHDRAW_TO,true) || $reason===''){
+            $this->flash('danger',t('price.integrity.withdraw.badrequest')); $this->redirect('/admin/price-integrity');
+        }
+        $result=(new \App\Services\Review\BulkWithdraw())->apply($ids,$to,$reason,(int)$this->user()['id']);
+        $price=$this->priceResultMessage((new PriceRefresh())->refresh($result['product_ids']));
+        $msg=t('price.integrity.withdraw.done',['done'=>$result['done'],'failed'=>count($result['failed']),'skipped'=>count($result['ineligible'])]);
+        $this->flash($result['done']>0?$price['type']:'warning',$msg.($price['text']===''?'':' · '.$price['text']));
+        $this->redirect('/admin/price-integrity');
     }
     /** LS-90 T8: step 1 of a bulk decision, showing the chosen rows and their warnings. Writes nothing. */
     public function reviewBulk(): void {
