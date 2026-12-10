@@ -95,6 +95,7 @@ $commands = [
     ['label' => 'tests/review_worklist_test.php', 'args' => ['tests/review_worklist_test.php']],
     ['label' => 'tests/bulk_impact_test.php', 'args' => ['tests/bulk_impact_test.php']],
     ['label' => 'tests/withdraw_impact_test.php', 'args' => ['tests/withdraw_impact_test.php']],
+    ['label' => 'tests/price_integrity_test.php', 'args' => ['tests/price_integrity_test.php']],
     ['label' => 'tests/phone_scrub_test.php', 'args' => ['tests/phone_scrub_test.php']],
     ['label' => 'tests/review_full_text_test.php', 'args' => ['tests/review_full_text_test.php']],
     ['label' => 'tests/model_flag_hold_test.php', 'args' => ['tests/model_flag_hold_test.php']],

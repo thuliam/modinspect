@@ -10,7 +10,7 @@ $tierClass = static fn(string $p): string => ['A' => 'badge-success', 'B' => 'ba
 $tierLabel = static fn(string $p): string => t('review.worklist.tier.' . $p);
 $startHere = array_values(array_filter($rows, static fn(array $r): bool => in_array($r['priority'] ?? '', ['A', 'B'], true)));
 ?>
-<?php ob_start(); ?><?= htmlspecialchars(t('review.bymodel.title')) ?><?php $dxT = ob_get_clean(); ob_start(); ?><?= htmlspecialchars(t('review.bymodel.subtitle')) ?><?php $dxD = ob_get_clean(); ob_start(); ?><a class="btn btn-primary" href="<?= $base ?>/admin/review-queue"><i class="fas fa-clipboard-check mr-2"></i><?= htmlspecialchars(t('v.review_queue')) ?></a><?php $dxA = ob_get_clean(); ?>
+<?php ob_start(); ?><?= htmlspecialchars(t('review.bymodel.title')) ?><?php $dxT = ob_get_clean(); ob_start(); ?><?= htmlspecialchars(t('review.bymodel.subtitle')) ?><?php $dxD = ob_get_clean(); ob_start(); ?><a class="btn btn-primary" href="<?= $base ?>/admin/review-queue"><i class="fas fa-clipboard-check mr-2"></i><?= htmlspecialchars(t('v.review_queue')) ?></a><a class="btn btn-outline-danger ml-2" href="<?= $base ?>/admin/price-integrity"><i class="fas fa-shield-alt mr-2"></i><?= htmlspecialchars(t('price.integrity.title')) ?></a><?php $dxA = ob_get_clean(); ?>
 <?= mi_page_header($base, array (  0 => 'Market Data',), $dxT, $dxD, $dxA) ?>
 
 <div class="d-flex flex-wrap align-items-center mb-2">

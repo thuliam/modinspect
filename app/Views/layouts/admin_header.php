@@ -26,7 +26,7 @@ $groups = [
         ['label' => 'Dashboard', 'icon' => 'fa-tachometer-alt', 'href' => '/admin', 'permission' => 'admin.dashboard.view', 'paths' => ['/admin']],
     ],
     'DAILY WORK' => [
-        ['label' => 'Review Queue', 'icon' => 'fa-clipboard-check', 'href' => '/admin/review-queue', 'permission' => 'review.view', 'paths' => ['/admin/review-queue', '/admin/review', '/admin/review-analytics', '/admin/review-by-model']],
+        ['label' => 'Review Queue', 'icon' => 'fa-clipboard-check', 'href' => '/admin/review-queue', 'permission' => 'review.view', 'paths' => ['/admin/review-queue', '/admin/review', '/admin/review-analytics', '/admin/review-by-model', '/admin/price-integrity']],
         ['label' => 'Observations', 'icon' => 'fa-list-ul', 'href' => '/admin/price-observations', 'permission' => 'review.view', 'paths' => ['/admin/price-observations']],
         ['label' => 'Unresolved', 'icon' => 'fa-question-circle', 'href' => '/admin/unresolved-listings', 'permission' => 'products.view', 'paths' => ['/admin/unresolved-listings']],
     ],

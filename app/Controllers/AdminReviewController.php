@@ -44,6 +44,17 @@ final class AdminReviewController extends AdminBaseController {
             'min_sample'=>\App\Services\Review\ReviewModelSummary::MIN_SAMPLE,
         ]);
     }
+    /** LS-103 1/2: read-only sweep of rows that feed a public price but whose title does not name the matched model
+     * (the C8/C10 case). Lists them grouped by model with the withdraw impact. Writes nothing; a person decides each. */
+    public function priceIntegrity(): void {
+        if(!$this->requirePermission('review.view')) return;
+        $report=(new \App\Services\Review\PriceIntegrity())->report();
+        $this->render('price-integrity','Price integrity',[
+            'products'=>$report['products'],
+            'summary'=>$report['summary'],
+            'min_sample'=>\App\Services\Review\PriceIntegrity::MIN_SAMPLE,
+        ]);
+    }
     /** LS-90 T8: step 1 of a bulk decision, showing the chosen rows and their warnings. Writes nothing. */
     public function reviewBulk(): void {
         if(!$this->requirePermission('review.decide')) return;
