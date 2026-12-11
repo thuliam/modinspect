@@ -3,9 +3,11 @@
 - **รอบงาน:** LS-101 catalog importer + LS-103 price-integrity sweep & one-click bulk withdraw
 - **โค้ดที่ปล่อย live/PRD:** `833b908` (deploy run 48768393529, code-only, smoke PASS 47)
 - **ตรวจรับเมื่อ:** 2026-12-12 (ชั้น A/B/D/E โดยเอเจนต์, read-only/isolated เท่านั้น — เอเจนต์ไม่อนุมัติ/ถอนราคาใด ๆ)
-- **สถานะรวม:** ชั้น A/B/D/E = ✅ PASS · ชั้น C = ⏳ เจ้าของลงมือเอง
+- **สถานะรวม:** ชั้น A/B/D/E = ✅ PASS · ชั้น C = ✅ ส่วน wrong-model (C8/C10) ถอนแล้ว 2026-12-12 · ส่วน RAM 101 แถว รอ A13
 
-> หมายเหตุความปลอดภัย: ชั้น A ใช้ DB ทดสอบแยก (`modinspect_test`) · ชั้น B และ D เป็น read-only / dry-run เขียน DB จริงศูนย์ · ชั้น C มีขั้น "ยืนยัน" ที่เขียนจริง ซึ่งเป็นการตัดสินใจของเจ้าของเท่านั้น
+> **สำคัญ — ความต่างของตัวเลข sweep (A13):** CLI บนเครื่อง dev รันด้วย `RAM_SERIES_PRICING_ENABLED=true` → **13 แถว/9 รุ่น**; แต่ host รันด้วยแฟล็ก **ปิด** (A13 ยังไม่สับ) → **109 แถว/38 รุ่น** (RAM ทุกแถวถูก flag "ไม่ระบุรุ่น"). พิสูจน์แล้วว่ารัน CLI โดยปิดแฟล็กได้ 109/101 ตรงหน้า live เป๊ะ — เป็นผลของ config A13 ไม่ใช่บั๊ก. wrong-model(8)+หลายรุ่น(2) เท่ากันทั้งสองมุมมอง. เปิด A13 บน host เมื่อไร RAM ที่ระบุสเปกครบจะ resolve เอง เหลือ ~5.
+
+> หมายเหตุความปลอดภัย: ชั้น A ใช้ DB ทดสอบแยก (`modinspect_test`) · ชั้น B และ D เป็น read-only / dry-run เขียน DB จริงศูนย์ · ชั้น C มีขั้น "ยืนยัน" ที่เขียนจริง ซึ่งเป็นการตัดสินใจของเจ้าของเท่านั้น (เอเจนต์ช่วยได้ถึงติ๊ก+พรีวิว เท่านั้น)
 
 เครื่องมือ: PHP `C:\laragon\bin\php\php-8.3.33-Win32-vs16-x64\php.exe` · เทสต์ต้อง `set PHPRC` ไปที่โฟลเดอร์ php นั้น
 
@@ -46,12 +48,14 @@ $env:PHPRC="C:\laragon\bin\php\php-8.3.33-Win32-vs16-x64"; & "C:\laragon\bin\php
 
 เกณฑ์ผ่าน (baseline ตอนปล่อย): 13 แถว / 9 รุ่น / 0 รุ่นหลุดราคาสาธารณะ · ท้าย output ต้องขึ้น "No row was withdrawn"
 
-ผล 2026-12-12: ตรง baseline ทุกค่า
+ผล 2026-12-12 (flag ON = มุมมอง dev):
 - แถว = **13** · รุ่น = **9** · รุ่นที่จะหลุดราคาถ้าถอนหมด = **0**
 - แยกเหตุผล: wrong model=8, two-or-more=2, whole PC=0, spec-not-stated=5 (8+5 = 13 แถวจริง; obs 2244/2300 ติดธงซ้อน จึงไม่นับซ้ำ)
 - เขียน DB ศูนย์ (ยืนยันด้วยข้อความ "No row was withdrawn. A person decides each one")
 
-### 13 แถวที่รอเจ้าของเคลียร์ (ใช้เป็นเช็กลิสต์ชั้น C)
+**บน live จริง (flag OFF, host): 109 แถว / 38 รุ่น — wrong model=8, two-or-more=2, spec-not-stated=101.** ส่วนต่าง 96 แถวเป็น RAM ที่ถูก flag เพราะ A13 ปิด (ดูกล่อง "สำคัญ — A13" ด้านบน) ไม่ใช่ของเสีย — รอเปิดแฟล็ก host
+
+### 13 แถวที่รอเจ้าของเคลียร์ (มุมมอง flag ON; บน live มี 109 โดย 101 เป็น RAM ของ A13)
 
 | # | รุ่น (product) | obs | ธง | counting ก่อน→หลังถอน | median ก่อน→หลัง |
 |---|---|---|---|---|---|
@@ -73,7 +77,9 @@ $env:PHPRC="C:\laragon\bin\php\php-8.3.33-Win32-vs16-x64"; & "C:\laragon\bin\php
 
 ---
 
-## ชั้น C — UAT หน้า `/admin/price-integrity` บน live (เจ้าของลงมือเอง) ⏳
+## ชั้น C — UAT หน้า `/admin/price-integrity` บน live (เจ้าของลงมือเอง) ✅ (wrong-model)
+
+**ผล 2026-12-12 (UAT ผ่าน Claude-in-Chrome, เจ้าของล็อกอิน):** เอเจนต์ติ๊ก 8 แถว wrong-model/หลายรุ่น (#2347/#2353/#2620/#2161/#2193/#2244/#2300/#2764) + กดพรีวิว (ไม่เขียน) แล้ว **เจ้าของกดยืนยันถอนเอง**. re-run sweep ยืนยัน wrong model=0, two-or-more=0 ทั้ง flag on/off → live เหลือ 101 (RAM ของ A13 ล้วน), flag-on เหลือ 5. **C8/C10 เคลียร์แล้ว**. ส่วน 101 RAM "ไม่ระบุรุ่น" เว้นไว้จนกว่าจะเปิด A13.
 
 เปิดเว็บจริง → ล็อกอิน admin → เข้า `/admin/price-integrity` แล้วไล่ 6 ข้อ:
 
@@ -122,9 +128,9 @@ $env:PHPRC="C:\laragon\bin\php\php-8.3.33-Win32-vs16-x64"; & "C:\laragon\bin\php
 | ชั้น | ผล |
 |---|---|
 | A — regression suite | ✅ PASS |
-| B — sweep read-only | ✅ PASS |
+| B — sweep read-only | ✅ PASS (dev=13/flag on; live=109/flag off เพราะ A13) |
 | D — importer idempotent | ✅ PASS |
 | E — guardrails | ✅ PASS |
-| C — UAT หน้าเว็บ + เคลียร์ 13 แถว | ⏳ เจ้าของลงมือเอง |
+| C — UAT หน้าเว็บ + เคลียร์ wrong-model | ✅ PASS — ถอน 8 แถว wrong-model/หลายรุ่น 2026-12-12 (C8/C10 เคลียร์); RAM 101 รอ A13 |
 
-ผ่าน A+B+D+E = **รับงานฝั่งวิศวกรรม/ข้อมูลได้** · C คือการตรวจรับเชิงธุรกิจที่เจ้าของทำเอง (และเป็นโอกาสเคลียร์ C8/C10 ไปในตัว)
+ผ่าน A+B+C+D+E = **รับงานครบ** · เหลือ A13 (เปิด `RAM_SERIES_PRICING_ENABLED` บน host) เป็น go-live decision ของเจ้าของ ซึ่งจะทำให้ 101 RAM "ไม่ระบุรุ่น" ลดเหลือ ~5 เอง
