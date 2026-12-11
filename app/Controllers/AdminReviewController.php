@@ -61,13 +61,19 @@ final class AdminReviewController extends AdminBaseController {
     public function priceIntegrityWithdraw(): void {
         if(!$this->requirePermission('review.decide')) return;
         if (!Csrf::verify($_POST['_token']??null)) { http_response_code(419); $this->view('errors/419',['title'=>'แบบฟอร์มหมดอายุ']); return; }
-        $ids=BulkReview::ids($_POST['ids']??[]);
+        $posted=$_POST['ids']??[];
+        $ids=BulkReview::ids($posted);
+        // BulkReview::ids caps at MAX_ROWS; count the distinct positive ids the owner actually ticked so the confirm page
+        // can warn when the selection was truncated, rather than silently handling only the first MAX_ROWS of them.
+        $distinct=count(array_unique(array_filter(array_map('intval',is_array($posted)?$posted:explode(',',(string)$posted)),static fn(int $i):bool=>$i>0)));
         $preview=(new \App\Services\Review\PriceIntegrity())->previewWithdraw($ids);
         if($preview['eligible_ids']===[]){ $this->flash('danger',t('price.integrity.withdraw.none')); $this->redirect('/admin/price-integrity'); }
         $this->render('price-integrity-withdraw','Price integrity',[
             'products'=>$preview['products'],
             'eligible_ids'=>$preview['eligible_ids'],
             'ineligible_ids'=>$preview['ineligible_ids'],
+            'truncated'=>max(0,$distinct-count($ids)),
+            'cap'=>BulkReview::MAX_ROWS,
             'min_sample'=>\App\Services\Review\PriceIntegrity::MIN_SAMPLE,
         ]);
     }

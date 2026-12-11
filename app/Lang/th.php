@@ -800,6 +800,7 @@ return [
     'price.integrity.withdraw.rows_heading' => 'แถวที่จะถอน',
     'price.integrity.withdraw.impact_heading' => 'ผลต่อราคาต่อรุ่น',
     'price.integrity.withdraw.ineligible' => 'ข้าม {n} แถวที่เลือกมาแต่ไม่อยู่ในรายการติดธง',
+    'price.integrity.withdraw.truncated' => 'เลือกมาเกิน {max} แถว — แสดงและถอนได้ครั้งละ {max} แถว ส่วนที่เหลืออีก {n} แถวให้ทำซ้ำอีกรอบ',
     'price.integrity.withdraw.back' => 'ย้อนกลับ',
     'review.import_run' => 'ชุดนำเข้า',
     'review.import_run.all' => 'ทุกชุดนำเข้า',

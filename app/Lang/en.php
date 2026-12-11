@@ -789,6 +789,7 @@ return [
     'price.integrity.withdraw.rows_heading' => 'Rows to withdraw',
     'price.integrity.withdraw.impact_heading' => 'Price impact per model',
     'price.integrity.withdraw.ineligible' => '{n} selected rows are not in the flagged set and will be skipped.',
+    'price.integrity.withdraw.truncated' => 'More than {max} rows were selected — only {max} are shown and withdrawn at a time; repeat for the remaining {n}.',
     'price.integrity.withdraw.back' => 'Back',
     'review.import_run' => 'Import run',
     'review.import_run.all' => 'All import runs',

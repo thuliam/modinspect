@@ -4,6 +4,8 @@
 $products = $products ?? [];
 $eligibleIds = $eligible_ids ?? [];
 $ineligibleIds = $ineligible_ids ?? [];
+$truncated = (int)($truncated ?? 0);
+$cap = (int)($cap ?? 50);
 $minSample = (int)($min_sample ?? 3);
 $money = static fn($v): string => $v === null ? '—' : '฿' . number_format((float)$v);
 $flagLabel = static fn(string $f): string => t('price.integrity.flag.' . $f);
@@ -11,6 +13,9 @@ $flagClass = static fn(string $f): string => $f === 'spec_class' ? 'badge-warnin
 ?>
 <?= mi_page_header($base, ['Market Data', 'Price integrity'], htmlspecialchars(t('price.integrity.withdraw.title')), htmlspecialchars(t('price.integrity.withdraw.help')), '<a class="btn btn-outline-secondary" href="' . $base . '/admin/price-integrity">' . htmlspecialchars(t('price.integrity.withdraw.back')) . '</a>') ?>
 
+<?php if ($truncated > 0): ?>
+<div class="alert alert-warning"><i class="fas fa-exclamation-triangle mr-2"></i><?= htmlspecialchars(t('price.integrity.withdraw.truncated', ['max' => $cap, 'n' => $truncated])) ?></div>
+<?php endif; ?>
 <?php if ($ineligibleIds !== []): ?>
 <div class="alert alert-warning"><i class="fas fa-exclamation-triangle mr-2"></i><?= htmlspecialchars(t('price.integrity.withdraw.ineligible', ['n' => count($ineligibleIds)])) ?></div>
 <?php endif; ?>
