@@ -34,6 +34,8 @@ final class PriceIntegrity
     private WithdrawImpact $withdraw;
     /** @var array<int,true>|null */
     private ?array $hold = null;
+    /** @var array<int,list<array<string,mixed>>>|null the flagged-counting sweep, memoized per instance */
+    private ?array $byProductCache = null;
 
     public function __construct(?PDO $db = null)
     {
@@ -128,6 +130,7 @@ final class PriceIntegrity
     /** product id => its flagged observations that currently feed a public price */
     private function flaggedCountingByProduct(): array
     {
+        if ($this->byProductCache !== null) { return $this->byProductCache; }  // one sweep per instance (report/preview/ids reuse it)
         $byProduct = [];
         foreach ($this->flagged() as $id => $flags) {
             $w = $this->withdraw->forObservation($id);     // LS-102: per-row impact, approved asking only
@@ -137,7 +140,7 @@ final class PriceIntegrity
             $byProduct[$w['product_id']] ??= [];
             $byProduct[$w['product_id']][] = ['observation_id' => $id, 'flags' => $flags, 'impact' => $w, 'title' => $this->rawTitle($id)];
         }
-        return $byProduct;
+        return $this->byProductCache = $byProduct;
     }
 
     /** median and sample of a product's counting cohort now and after removing $removeIds, judged by the public-price rule
@@ -150,11 +153,13 @@ final class PriceIntegrity
         // percentile() indexes by position and expects an ascending array; the cohort query returns rows in id order, so sort first
         $currentValues = array_values($prices); sort($currentValues);
         $afterValues = array_values($after); sort($afterValues);
-        $public = $this->publicMedian($productId);
+        $public = $this->publicMedian($productId);                 // only to know a public price EXISTS (for 'loses')
         $currentSample = count($currentValues);
         $afterSample = count($afterValues);
+        // "now" and "after" are both the median of the live counting cohort, computed the same way, so the preview is
+        // internally consistent even if the stored snapshot is stale (it is a what-if over the rows that count right now).
         return [
-            'current_median' => $public !== null ? round($public, 2) : ($currentSample > 0 ? round(PriceSnapshotService::percentile($currentValues, 0.50), 2) : null),
+            'current_median' => $currentSample > 0 ? round(PriceSnapshotService::percentile($currentValues, 0.50), 2) : null,
             'current_sample' => $currentSample,
             'after_median' => $afterSample > 0 ? round(PriceSnapshotService::percentile($afterValues, 0.50), 2) : null,
             'after_sample' => $afterSample,

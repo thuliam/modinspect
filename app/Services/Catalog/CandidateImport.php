@@ -84,15 +84,22 @@ final class CandidateImport
     {
         $create = 0; $update = 0; $refused = 0; $refusals = []; $updates = [];
         foreach ($plan as $p) {
-            switch ($p['action']) {
+            $action = (string) ($p['action'] ?? '');
+            switch ($action) {
                 case 'create': $create++; break;
                 case 'update':
                     $update++;
                     $updates[] = ['line' => (int) $p['line'], 'slug' => (string) $p['slug'], 'name' => (string) $p['name']];
                     break;
-                default:
+                case 'refused':
                     $refused++;
                     $refusals[] = ['line' => (int) $p['line'], 'name' => (string) $p['name'], 'error' => (string) ($p['error'] ?? 'refused')];
+                    break;
+                default:
+                    // an action the import service was not expected to emit: fail closed (treat as a refusal so apply is
+                    // blocked), but name it so the cause is visible rather than hidden behind a generic "refused" count
+                    $refused++;
+                    $refusals[] = ['line' => (int) ($p['line'] ?? 0), 'name' => (string) ($p['name'] ?? ''), 'error' => 'unexpected plan action "' . $action . '"'];
             }
         }
         return ['create' => $create, 'update' => $update, 'refused' => $refused, 'refusals' => $refusals, 'updates' => $updates];
