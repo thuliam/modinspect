@@ -14,11 +14,14 @@ use App\Services\Review\ReviewQueueQuery;
 /** Numbers and lists for the admin pages; review reading is in Services/Review, review decisions in ReviewDecisionService. */
 final class Dashboard {
     private PDO $db;
+    private ?array $healthReportCache=null;
     public function __construct(){ global $config; $this->db=Database::connection($config['db']); }
+    /** Source-health report computed once per instance: the admin dashboard reads it from both adminStats() and sources(). */
+    private function healthReportAll(): array { return $this->healthReportCache ??= (new SourceHealthService())->report(); }
     public function scalar(string $sql): int|float { return (float)$this->db->query($sql)->fetchColumn(); }
     public function rows(string $sql,array $params=[]): array { $s=$this->db->prepare($sql);$s->execute($params);return $s->fetchAll(); }
     public function adminStats(): array {
-        $health=(new SourceHealthService())->report();
+        $health=$this->healthReportAll();
         $healthSummary=['healthy'=>0,'degraded'=>0,'paused'=>0,'unknown'=>0];
         foreach($health['items'] as $item) $healthSummary[$item['status']]=($healthSummary[$item['status']]??0)+1;
         return [
@@ -58,7 +61,7 @@ final class Dashboard {
         return $rows;
     }
     public function aliases(): array { return $this->rows("SELECT pa.*,p.full_name FROM product_aliases pa JOIN products p ON p.id=pa.product_id ORDER BY pa.id DESC"); }
-    public function sourceHealth(): array { return (new SourceHealthService())->report()['items']; }
+    public function sourceHealth(): array { return $this->healthReportAll()['items']; }
     public function sources(): array {
         $health=[]; foreach($this->sourceHealth() as $item) $health[(int)$item['source_id']]=$item;
         $sources=$this->rows("SELECT * FROM data_sources ORDER BY is_active DESC,is_paused,name");

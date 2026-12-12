@@ -19,9 +19,19 @@ final class SourceHealthService
     public function report(?int $sourceId = null): array
     {
         $sources = $this->sources($sourceId);
+        if ($sources === []) {
+            return ['generated_at' => date('Y-m-d H:i:s'), 'sources_scanned' => 0, 'items' => []];
+        }
+        // One grouped query per metric for the whole set of sources, instead of four queries per source,
+        // so the admin dashboard does not pay ~4×N remote round-trips (was the bulk of its load time).
+        $ids = array_map(static fn(array $s): int => (int)$s['id'], $sources);
+        $jobs = $this->jobMetricsBatch($ids);
+        $lanes = $this->laneMetricsBatch($ids);
+        $duplicates = $this->duplicateMetricsBatch($ids);
+        $consecutive = $this->consecutiveFailuresBatch($ids);
         $items = [];
         foreach ($sources as $source) {
-            $items[] = $this->sourceReport($source);
+            $items[] = $this->sourceReport($source, $jobs, $lanes, $duplicates, $consecutive);
         }
         return [
             'generated_at' => date('Y-m-d H:i:s'),
@@ -30,13 +40,13 @@ final class SourceHealthService
         ];
     }
 
-    private function sourceReport(array $source): array
+    private function sourceReport(array $source, array $jobs, array $lanes, array $duplicates, array $consecutive): array
     {
         $sourceId = (int)$source['id'];
-        $job = $this->jobMetrics($sourceId);
-        $lanes = $this->laneMetrics($sourceId);
-        $duplicate = $this->duplicateMetrics($sourceId);
-        $consecutiveFailures = $this->consecutiveFailures($sourceId);
+        $job = $jobs[$sourceId] ?? ['jobs_attempted' => 0, 'jobs_succeeded' => 0, 'jobs_failed' => 0, 'candidate_yield' => 0];
+        $lanesRow = $lanes[$sourceId] ?? ['green' => 0, 'amber' => 0, 'red' => 0];
+        $duplicate = $duplicates[$sourceId] ?? ['duplicate_count' => 0, 'duplicate_rate' => 0.0];
+        $consecutiveFailures = $consecutive[$sourceId] ?? 0;
         $enabled = (int)$source['is_active'] === 1;
         $paused = (int)($source['is_paused'] ?? 0) === 1;
 
@@ -55,9 +65,9 @@ final class SourceHealthService
             'jobs_succeeded' => (int)$job['jobs_succeeded'],
             'jobs_failed' => (int)$job['jobs_failed'],
             'candidate_yield' => (int)$job['candidate_yield'],
-            'green' => (int)$lanes['green'],
-            'amber' => (int)$lanes['amber'],
-            'red' => (int)$lanes['red'],
+            'green' => (int)$lanesRow['green'],
+            'amber' => (int)$lanesRow['amber'],
+            'red' => (int)$lanesRow['red'],
             'duplicate_count' => (int)$duplicate['duplicate_count'],
             'duplicate_rate' => (float)$duplicate['duplicate_rate'],
             'last_success' => $source['last_success_at'],
@@ -77,68 +87,106 @@ final class SourceHealthService
         return $this->db->query("SELECT * FROM data_sources ORDER BY id")->fetchAll();
     }
 
-    private function jobMetrics(int $sourceId): array
+    /** `IN (...)` placeholder list for a set of integer ids. */
+    private function inList(array $ids): string
+    {
+        return implode(',', array_fill(0, count($ids), '?'));
+    }
+
+    /** Job counts per source, keyed by source_id. Sources with no jobs are simply absent (callers default to zeros). */
+    private function jobMetricsBatch(array $ids): array
     {
         $stmt = $this->db->prepare(
-            "SELECT
+            "SELECT source_id,
                SUM(CASE WHEN status IN ('completed','partial','failed') THEN 1 ELSE 0 END) jobs_attempted,
                SUM(CASE WHEN status IN ('completed','partial') THEN 1 ELSE 0 END) jobs_succeeded,
                SUM(CASE WHEN status='failed' THEN 1 ELSE 0 END) jobs_failed,
                COALESCE(SUM(raw_count),0) candidate_yield
              FROM collector_jobs
-             WHERE source_id=:source_id"
+             WHERE source_id IN ({$this->inList($ids)})
+             GROUP BY source_id"
         );
-        $stmt->execute(['source_id' => $sourceId]);
-        return $stmt->fetch() ?: ['jobs_attempted' => 0, 'jobs_succeeded' => 0, 'jobs_failed' => 0, 'candidate_yield' => 0];
+        $stmt->execute($ids);
+        $out = [];
+        foreach ($stmt->fetchAll() as $row) {
+            $out[(int)$row['source_id']] = $row;
+        }
+        return $out;
     }
 
-    private function laneMetrics(int $sourceId): array
+    /** Review-lane counts per source, keyed by source_id → ['green'=>,'amber'=>,'red'=>]. */
+    private function laneMetricsBatch(array $ids): array
     {
         $stmt = $this->db->prepare(
-            "SELECT d.lane, COUNT(*) count
+            "SELECT r.source_id, d.lane, COUNT(*) count
              FROM observation_review_decisions d
              JOIN raw_price_observations r ON r.id=d.raw_observation_id
-             WHERE r.source_id=:source_id
-             GROUP BY d.lane"
+             WHERE r.source_id IN ({$this->inList($ids)})
+             GROUP BY r.source_id, d.lane"
         );
-        $stmt->execute(['source_id' => $sourceId]);
-        $lanes = ['green' => 0, 'amber' => 0, 'red' => 0];
+        $stmt->execute($ids);
+        $out = [];
         foreach ($stmt->fetchAll() as $row) {
-            $lanes[(string)$row['lane']] = (int)$row['count'];
+            $sid = (int)$row['source_id'];
+            $out[$sid] ??= ['green' => 0, 'amber' => 0, 'red' => 0];
+            $out[$sid][(string)$row['lane']] = (int)$row['count'];
         }
-        return $lanes;
+        return $out;
     }
 
-    private function duplicateMetrics(int $sourceId): array
+    /** Duplicate observation rate per source, keyed by source_id. */
+    private function duplicateMetricsBatch(array $ids): array
     {
         $stmt = $this->db->prepare(
-            "SELECT COUNT(*) total, SUM(CASE WHEN is_duplicate=1 THEN 1 ELSE 0 END) duplicate_count
+            "SELECT r.source_id, COUNT(*) total, SUM(CASE WHEN o.is_duplicate=1 THEN 1 ELSE 0 END) duplicate_count
              FROM price_observations o
              JOIN raw_price_observations r ON r.id=o.raw_observation_id
-             WHERE r.source_id=:source_id"
+             WHERE r.source_id IN ({$this->inList($ids)})
+             GROUP BY r.source_id"
         );
-        $stmt->execute(['source_id' => $sourceId]);
-        $row = $stmt->fetch() ?: ['total' => 0, 'duplicate_count' => 0];
-        $total = (int)$row['total'];
-        $duplicates = (int)$row['duplicate_count'];
-        return [
-            'duplicate_count' => $duplicates,
-            'duplicate_rate' => $total === 0 ? 0.0 : round($duplicates / $total, 4),
-        ];
+        $stmt->execute($ids);
+        $out = [];
+        foreach ($stmt->fetchAll() as $row) {
+            $total = (int)$row['total'];
+            $duplicates = (int)$row['duplicate_count'];
+            $out[(int)$row['source_id']] = [
+                'duplicate_count' => $duplicates,
+                'duplicate_rate' => $total === 0 ? 0.0 : round($duplicates / $total, 4),
+            ];
+        }
+        return $out;
     }
 
-    private function consecutiveFailures(int $sourceId): int
+    /**
+     * Leading run of failures in each source's 20 most recent attempted jobs, keyed by source_id.
+     * ROW_NUMBER windows the recent jobs per source (MariaDB 10.6); the leading-failure count is done in PHP,
+     * matching the previous per-source "ORDER BY completed_at DESC, id DESC LIMIT 20, count until first non-failure".
+     */
+    private function consecutiveFailuresBatch(array $ids): array
     {
-        $stmt = $this->db->prepare("SELECT status FROM collector_jobs WHERE source_id=:source_id AND status IN ('completed','partial','failed') ORDER BY completed_at DESC, id DESC LIMIT 20");
-        $stmt->execute(['source_id' => $sourceId]);
-        $count = 0;
+        $stmt = $this->db->prepare(
+            "SELECT source_id, status FROM (
+               SELECT source_id, status,
+                 ROW_NUMBER() OVER (PARTITION BY source_id ORDER BY completed_at DESC, id DESC) rn
+               FROM collector_jobs
+               WHERE status IN ('completed','partial','failed') AND source_id IN ({$this->inList($ids)})
+             ) t WHERE rn <= 20 ORDER BY source_id, rn"
+        );
+        $stmt->execute($ids);
+        $stopped = [];
+        $out = [];
         foreach ($stmt->fetchAll() as $row) {
-            if ($row['status'] !== 'failed') {
-                break;
+            $sid = (int)$row['source_id'];
+            if (($stopped[$sid] ?? false) === true) {
+                continue;
             }
-            $count++;
+            if ($row['status'] !== 'failed') {
+                $stopped[$sid] = true;
+                continue;
+            }
+            $out[$sid] = ($out[$sid] ?? 0) + 1;
         }
-        return $count;
+        return $out;
     }
 
     private function status(bool $enabled, bool $paused, int $attempted, int $failed, int $consecutiveFailures): string
