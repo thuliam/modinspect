@@ -156,6 +156,9 @@ $router->get('/admin/users',[AdminController::class,'users']);
 // LS-14 Module 7: visitor accounts (Google, Microsoft, Facebook)
 $router->get('/account/login',[\App\Controllers\AccountController::class,'login']);
 $router->post('/account/login',[\App\Controllers\AccountController::class,'start']);
+$router->post('/account/password-login',[\App\Controllers\AccountController::class,'passwordLogin']);
+$router->get('/account/register',[\App\Controllers\AccountController::class,'registerForm']);
+$router->post('/account/register',[\App\Controllers\AccountController::class,'register']);
 $router->get('/account/callback/{provider}',[\App\Controllers\AccountController::class,'callback']);
 $router->get('/account',[\App\Controllers\AccountController::class,'account']);
 $router->post('/account/logout',[\App\Controllers\AccountController::class,'logout']);

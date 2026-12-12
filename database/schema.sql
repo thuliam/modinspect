@@ -665,6 +665,7 @@ CREATE TABLE members (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   display_name VARCHAR(120) NULL,
   email VARCHAR(190) NULL,
+  password_hash VARCHAR(255) NULL,
   status ENUM('active','disabled') NOT NULL DEFAULT 'active',
   terms_accepted_at DATETIME NOT NULL,
   last_login_at DATETIME NULL,

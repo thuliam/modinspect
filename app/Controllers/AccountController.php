@@ -27,13 +27,49 @@ final class AccountController extends Controller
         'PROVIDER_REJECTED' => 'ยืนยันตัวตนกับผู้ให้บริการไม่สำเร็จ กรุณาลองใหม่',
         'MEMBER_DISABLED' => 'บัญชีนี้ถูกปิดการใช้งาน',
         'LEGAL_NOT_PUBLISHED' => 'ยังไม่เปิดรับสมาชิก',
+        'INVALID_EMAIL' => 'อีเมลไม่ถูกต้อง',
+        'INVALID_NAME' => 'กรุณากรอกชื่อที่แสดง (1-120 ตัวอักษร)',
+        'WEAK_PASSWORD' => 'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร',
+        'PASSWORD_MISMATCH' => 'รหัสผ่านทั้งสองช่องไม่ตรงกัน',
+        'EMAIL_TAKEN' => 'อีเมลนี้ถูกใช้สมัครแล้ว กรุณาเข้าสู่ระบบ',
+        'BAD_CREDENTIALS' => 'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
+        'PASSWORD_AUTH_OFF' => 'ยังไม่เปิดสมัครด้วยอีเมล',
     ];
 
     public function login(): void
     {
         if ($this->auth()->current()) { $this->redirect('/account'); }
         // LS-91 T9: without a published privacy notice and terms no provider is offered
-        $this->view('account/login', ['title' => 'เข้าสู่ระบบสมาชิก', 'providers' => $this->auth()->legalGate()->open() ? $this->providers() : [], 'error' => $this->takeFlash()]);
+        $open = $this->auth()->legalGate()->open();
+        $this->view('account/login', ['title' => 'เข้าสู่ระบบสมาชิก', 'providers' => $open ? $this->providers() : [], 'passwordAuth' => $open && $this->passwordAuthOn(), 'error' => $this->takeFlash()]);
+    }
+
+    /** the email/password sign-up form, shown only when the owner enabled it and the legal pages are published */
+    public function registerForm(): void
+    {
+        if ($this->auth()->current()) { $this->redirect('/account'); }
+        $on = $this->auth()->legalGate()->open() && $this->passwordAuthOn();
+        $this->view('account/register', ['title' => 'สมัครสมาชิก', 'enabled' => $on, 'error' => $this->takeFlash()]);
+    }
+
+    public function register(): void
+    {
+        if (!Csrf::verify($_POST['_token'] ?? null)) { $this->failTo('STATE_MISMATCH', '/account/register'); }
+        if (!$this->passwordAuthOn()) { $this->failTo('PASSWORD_AUTH_OFF', '/account/register'); }
+        if (!$this->limit('member-register', 10)) { return; }
+        $r = $this->auth()->register((string)($_POST['email'] ?? ''), (string)($_POST['password'] ?? ''), (string)($_POST['password_confirm'] ?? ''), (string)($_POST['display_name'] ?? ''), ($_POST['consent'] ?? '') === '1');
+        if (!$r['ok']) { $this->failTo($r['error'], '/account/register'); }
+        $this->redirect('/account');
+    }
+
+    public function passwordLogin(): void
+    {
+        if (!Csrf::verify($_POST['_token'] ?? null)) { $this->fail('STATE_MISMATCH'); }
+        if (!$this->passwordAuthOn()) { $this->fail('PASSWORD_AUTH_OFF'); }
+        if (!$this->limit('member-login', 20)) { return; }
+        $r = $this->auth()->loginWithPassword((string)($_POST['email'] ?? ''), (string)($_POST['password'] ?? ''));
+        if (!$r['ok']) { $this->fail($r['error']); }
+        $this->redirect('/account');
     }
 
     public function start(): void
@@ -159,10 +195,14 @@ final class AccountController extends Controller
         return false;
     }
 
-    private function fail(string $code): never
+    private function passwordAuthOn(): bool { global $config; return (bool)($config['member_password_auth'] ?? false); }
+
+    private function fail(string $code): never { $this->failTo($code, '/account/login'); }
+
+    private function failTo(string $code, string $path): never
     {
         $_SESSION['member_flash'] = self::MESSAGES[$code] ?? 'เข้าสู่ระบบไม่สำเร็จ';
-        $this->redirect('/account/login');
+        $this->redirect($path);
     }
 
     private function takeFlash(): ?string { $f = $_SESSION['member_flash'] ?? null; unset($_SESSION['member_flash']); return is_string($f) ? $f : null; }

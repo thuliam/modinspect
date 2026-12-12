@@ -192,6 +192,7 @@ $commands = [
     ['label' => 'tests/build_services_test.php', 'args' => ['tests/build_services_test.php']],
     ['label' => 'tests/new_price_reference_admin_test.php', 'args' => ['tests/new_price_reference_admin_test.php']],
     ['label' => 'tests/member_auth_test.php', 'args' => ['tests/member_auth_test.php']],
+    ['label' => 'tests/member_password_test.php', 'args' => ['tests/member_password_test.php']],
     ['label' => 'tests/member_http_test.php', 'args' => ['tests/member_http_test.php']],
     ['label' => 'tests/member_identity_trust_test.php', 'args' => ['tests/member_identity_trust_test.php']],
     ['label' => 'tests/admin_member_trust_test.php', 'args' => ['tests/admin_member_trust_test.php']],

@@ -78,6 +78,68 @@ final class MemberAuth
         return ['ok' => true, 'member_id' => $id, 'created' => $created];
     }
 
+    public const PASSWORD_MIN = 8;
+
+    /**
+     * Email/password sign-up (migration 046), alongside OAuth. A password account is a members row with a bcrypt password_hash and no
+     * member_identities row. Same legal gate and consent as OAuth. No email verification or reset yet (the app has no mailer).
+     * @return array{ok:bool,error?:string,member_id?:int}
+     */
+    public function register(string $email, string $password, string $passwordConfirm, string $displayName, bool $consent): array
+    {
+        if (!$this->legalGate()->open()) { return ['ok' => false, 'error' => 'LEGAL_NOT_PUBLISHED']; }
+        if (!$consent) { return ['ok' => false, 'error' => 'CONSENT_REQUIRED']; }
+        $email = strtolower(trim($email));
+        if (strlen($email) > 190 || !filter_var($email, FILTER_VALIDATE_EMAIL)) { return ['ok' => false, 'error' => 'INVALID_EMAIL']; }
+        $name = trim($displayName);
+        if ($name === '' || mb_strlen($name) > 120) { return ['ok' => false, 'error' => 'INVALID_NAME']; }
+        if (strlen($password) < self::PASSWORD_MIN || strlen($password) > 200) { return ['ok' => false, 'error' => 'WEAK_PASSWORD']; }
+        if (!hash_equals($password, $passwordConfirm)) { return ['ok' => false, 'error' => 'PASSWORD_MISMATCH']; }
+        // one password account per email; an email already used by an OAuth account also blocks it, so a login is never ambiguous
+        $taken = $this->db->prepare('SELECT 1 FROM members WHERE email = :e LIMIT 1');
+        $taken->execute(['e' => $email]);
+        if ($taken->fetchColumn()) { return ['ok' => false, 'error' => 'EMAIL_TAKEN']; }
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $own = !$this->db->inTransaction();
+        if ($own) { $this->db->beginTransaction(); }
+        try {
+            $this->db->prepare('INSERT INTO members (display_name, email, password_hash, terms_accepted_at, last_login_at) VALUES (:n, :e, :h, NOW(), NOW())')
+                ->execute(['n' => $name, 'e' => $email, 'h' => $hash]);
+            $id = (int)$this->db->lastInsertId();
+            if ($own) { $this->db->commit(); }
+        } catch (\Throwable $e) {
+            if ($own) { $this->db->rollBack(); }
+            throw $e;
+        }
+        $documents = new LegalDocuments($this->db, new MemberAudit($this->db));
+        foreach ($this->legalGate()->memberDocumentIds() as $documentId) { $documents->accept($id, (int)$documentId); }
+        if (session_status() === PHP_SESSION_ACTIVE) { session_regenerate_id(true); }
+        $_SESSION[self::SESSION_MEMBER_ID] = $id;
+        return ['ok' => true, 'member_id' => $id];
+    }
+
+    /** @return array{ok:bool,error?:string,member_id?:int} */
+    public function loginWithPassword(string $email, string $password): array
+    {
+        if (!$this->legalGate()->open()) { return ['ok' => false, 'error' => 'LEGAL_NOT_PUBLISHED']; }
+        $email = strtolower(trim($email));
+        $stmt = $this->db->prepare('SELECT id, status, password_hash FROM members WHERE email = :e AND password_hash IS NOT NULL ORDER BY id LIMIT 1');
+        $stmt->execute(['e' => $email]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        // run a verify even when no account matches, so the response time does not reveal whether the email exists
+        $hash = is_array($row) ? (string)$row['password_hash'] : '$2y$12$0000000000000000000000000000000000000000000000000000u';
+        $valid = password_verify($password, $hash);
+        if (!is_array($row) || !$valid) { return ['ok' => false, 'error' => 'BAD_CREDENTIALS']; }
+        if ($row['status'] !== 'active') { return ['ok' => false, 'error' => 'MEMBER_DISABLED']; }
+        if (password_needs_rehash($hash, PASSWORD_DEFAULT)) {
+            $this->db->prepare('UPDATE members SET password_hash = :h WHERE id = :id')->execute(['h' => password_hash($password, PASSWORD_DEFAULT), 'id' => (int)$row['id']]);
+        }
+        $this->db->prepare('UPDATE members SET last_login_at = NOW() WHERE id = :id')->execute(['id' => (int)$row['id']]);
+        if (session_status() === PHP_SESSION_ACTIVE) { session_regenerate_id(true); }
+        $_SESSION[self::SESSION_MEMBER_ID] = (int)$row['id'];
+        return ['ok' => true, 'member_id' => (int)$row['id']];
+    }
+
     public function current(): ?array
     {
         $id = (int)($_SESSION[self::SESSION_MEMBER_ID] ?? 0);
