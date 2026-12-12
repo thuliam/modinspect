@@ -89,6 +89,7 @@ return [
     'navg.content' => 'เนื้อหา',
     'navg.system' => 'ระบบ',
     'nav.dashboard' => 'ภาพรวม',
+    'nav.user_manual' => 'คู่มือการใช้งาน',
     'nav.products' => 'สินค้า',
     'nav.aliases' => 'ชื่อเรียกอื่น',
     'nav.unresolved' => 'ยังจับคู่ไม่ได้',

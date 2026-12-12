@@ -52,6 +52,8 @@ final class AdminController extends AdminBaseController {
         $this->render('account-security','Account security',['featureOn'=>$mfa->featureOn(),'canEnrol'=>$mfa->canEnrol(),'enrolled'=>$mfa->isEnrolled($id),'pending'=>$mfa->pending($id,(string)$this->user()['email']),'recoveryCodes'=>$recoveryCodes]);
     }
     public function index(): void { if(!$this->requirePermission('admin.dashboard.view')) return; $d=new Dashboard();$this->render('dashboard','Admin Data Quality',$d->adminStats()+['products'=>$d->products(),'sources'=>$d->sources(),'recent_imports'=>$d->recentImportRuns(),'today'=>(new \App\Services\Admin\TodayWork(Database::connection($GLOBALS['config']['db'])))->items($this->user())]); }
+    /** In-app Thai operations manual (screenshots + step-by-step). Any signed-in staff may read it. */
+    public function manual(): void { if(!$this->requirePermission('admin.dashboard.view')) return; $this->render('manual','User manual',[]); }
     public function snapshotEvidence(string $id): void {
         if(!$this->requirePermission('snapshots.view')) return;
         $report=ctype_digit($id) ? (new \App\Services\Admin\SnapshotEvidenceReport())->forSnapshot((int)$id) : null;

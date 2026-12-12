@@ -127,6 +127,7 @@ $router->get('/login',[AuthController::class,'loginForm']);
 $router->post('/login',[AuthController::class,'login']);
 $router->post('/logout',[AuthController::class,'logout']);
 $router->get('/admin',[AdminController::class,'index']);
+$router->get('/admin/manual',[AdminController::class,'manual']);
 $router->get('/admin/products',[AdminCatalogController::class,'products']);
 $router->get('/admin/products/data',[AdminCatalogController::class,'productsData']);
 $router->post('/admin/products/save',[AdminCatalogController::class,'productSave']);

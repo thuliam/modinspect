@@ -87,6 +87,7 @@ return [
     'navg.content' => 'Content',
     'navg.system' => 'System',
     'nav.dashboard' => 'Dashboard',
+    'nav.user_manual' => 'User manual',
     'nav.products' => 'Products',
     'nav.aliases' => 'Aliases',
     'nav.unresolved' => 'Unresolved',

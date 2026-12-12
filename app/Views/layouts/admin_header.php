@@ -24,6 +24,7 @@ $isActive = function (array $paths) use ($requestPath): string {
 $groups = [
     'DASHBOARD' => [
         ['label' => 'Dashboard', 'icon' => 'fa-tachometer-alt', 'href' => '/admin', 'permission' => 'admin.dashboard.view', 'paths' => ['/admin']],
+        ['label' => 'User manual', 'icon' => 'fa-book', 'href' => '/admin/manual', 'permission' => 'admin.dashboard.view', 'paths' => ['/admin/manual']],
     ],
     'DAILY WORK' => [
         ['label' => 'Review Queue', 'icon' => 'fa-clipboard-check', 'href' => '/admin/review-queue', 'permission' => 'review.view', 'paths' => ['/admin/review-queue', '/admin/review', '/admin/review-analytics', '/admin/review-by-model', '/admin/price-integrity']],
