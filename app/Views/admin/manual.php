@@ -10,6 +10,7 @@
         <a class="list-group-item list-group-item-action" href="#s-philosophy">0 · ปรัชญาระบบ</a>
         <a class="list-group-item list-group-item-action" href="#s-rules">1 · กติกาเหล็ก / ขอบเขต</a>
         <a class="list-group-item list-group-item-action" href="#s-start">2 · เริ่มต้น + เมนู</a>
+        <a class="list-group-item list-group-item-action" href="#s-reference">A · อ้างอิงทุกเมนู/หน้า/ปุ่ม</a>
         <a class="list-group-item list-group-item-action" href="#s-review">3 · ตรวจรับประกาศราคา</a>
         <a class="list-group-item list-group-item-action" href="#s-integrity">4 · ความถูกต้องของราคา</a>
         <a class="list-group-item list-group-item-action" href="#s-import">5 · นำเข้าแคตตาล็อก/ประกาศ</a>
@@ -73,6 +74,110 @@
         <h3 class="h6 mt-3">2.2 โครงเมนูหลังบ้าน</h3>
         <p class="text-muted mb-2">เมนูซ้ายจัดกลุ่มตามงาน: <strong>งานประจำ</strong> (คิวตรวจสอบ · ตรวจรายรุ่น · ความถูกต้องของราคา · ราคาที่เก็บได้ · ยังจับคู่ไม่ได้), <strong>แคตตาล็อก</strong>, <strong>ราคา</strong>, <strong>การเก็บข้อมูล</strong>, <strong>เนื้อหา</strong>, <strong>ระบบ</strong></p>
       </div>
+    </div>
+
+    <!-- A. อ้างอิงทุกเมนู/หน้า/ปุ่ม -->
+    <div class="card mi-admin-card mb-3" id="s-reference">
+      <div class="card-header"><h2 class="h5 mb-0">A · อ้างอิงทุกเมนู ทุกหน้า ทุกปุ่ม</h2></div>
+      <div class="card-body">
+        <p class="mb-2">คู่มือเจาะทุกหน้าในหลังบ้าน: ใช้ทำอะไร และปุ่ม/การทำงานแต่ละอย่างทำอะไร หัวข้อ 3–10 ด้านล่างเป็นลำดับงานจริง ส่วนนี้เป็นตารางอ้างอิงแบบรวดเร็ว</p>
+        <div class="alert alert-info"><i class="fas fa-info-circle mr-1"></i> <strong>แถบบนสุด (ทุกหน้า):</strong> ช่องค้นหา (Ctrl K) · ปุ่ม <strong>ไทย/EN</strong> · เต็มจอ · 🌙/☀️ ธีม · 🔔 กระดิ่ง (มีจุดแดงเมื่อมีประกาศรอตรวจ กดไปคิวตรวจ) · เมนูผู้ใช้ (เปิดเว็บสาธารณะ · ออกจากระบบ)</div>
+      </div>
+
+      <div class="card-body pt-0"><h3 class="h6 mb-2"><i class="fas fa-tachometer-alt mr-1"></i>ภาพรวม (Dashboard)</h3></div>
+      <div class="table-responsive">
+        <table class="table mi-admin-table mb-0">
+          <thead><tr><th class="mi-th-wide">หน้า</th><th>ใช้ทำอะไร + ปุ่ม/การทำงาน</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ภาพรวม</strong><br><a href="<?= $base ?>/admin" target="_blank" rel="noopener">/admin</a></td><td>หน้าแรก การ์ด "งานวันนี้" (รอตรวจ · ยังจับคู่ไม่ได้ · ข้อมูลไม่ครบ · ไม่มีประกาศใหม่ 30 วัน) กดการ์ด = เปิดหน้างานนั้น · ปุ่ม "ตัวเลขของระบบ" = ตัวนับทั้งหมด · ไม่มีปุ่มเขียนข้อมูล</td></tr>
+            <tr><td><strong>คู่มือการใช้งาน</strong><br><a href="<?= $base ?>/admin/manual" target="_blank" rel="noopener">/admin/manual</a></td><td>คู่มือในระบบ (หน้านี้)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-body pt-3"><h3 class="h6 mb-2"><i class="fas fa-clipboard-check mr-1"></i>งานประจำ (Daily work)</h3></div>
+      <div class="table-responsive">
+        <table class="table mi-admin-table mb-0">
+          <thead><tr><th class="mi-th-wide">หน้า</th><th>ใช้ทำอะไร + ปุ่ม/การทำงาน</th></tr></thead>
+          <tbody>
+            <tr><td><strong>คิวตรวจสอบ</strong><br><a href="<?= $base ?>/admin/review-queue" target="_blank" rel="noopener">/admin/review-queue</a></td><td>หัวใจงานตรวจ · ตัวกรอง: ชุดข้อมูล · สถานะ · lane · <strong>คำเตือน</strong> (clean/mismatch/multi/whole_pc/old/duplicate) · <strong>ผลต่อราคา</strong> (มีผล/ได้ราคาแรก) · รุ่น/แหล่ง/รอบ/เรียง · คลิกแถว = เปิดตรวจทีละรายการ · ติ๊กหลายแถว → <strong>อนุมัติ/ปฏิเสธ (หมู่)</strong> พาไปหน้าพรีวิว (ยังไม่เขียน) + พรีวิวราคาก่อน→หลัง → <strong>ยืนยัน</strong> จึงบันทึก + คำนวณราคาใหม่ · ปุ่ม <strong>Export CSV</strong></td></tr>
+            <tr><td><strong>ตรวจทีละรายการ</strong><br>/admin/review/{id}</td><td><strong>อนุมัติ/ปฏิเสธ</strong> (อนุมัติ=คำนวณราคาใหม่ · มาจากคิวจะเด้งแถวถัดไป) · <strong>แก้ไขค่า</strong> (สภาพ/ประกันให้ตรงข้อความ) · <strong>ถอนออกจากราคา</strong> (แถวที่อนุมัติแล้ว เลือกปลายทาง+เหตุผล มีพรีวิวราคา+เตือนถ้าหลุดต่ำกว่า 3)</td></tr>
+            <tr><td><strong>ตรวจรายรุ่น</strong><br><a href="<?= $base ?>/admin/review-by-model" target="_blank" rel="noopener">/admin/review-by-model</a></td><td>อ่านอย่างเดียว · สรุปคิวราย "รุ่น" เรียงตามมูลค่าที่รออยู่ + แผง "เริ่มตรงนี้" + พรีวิวราคาถ้าอนุมัติทั้งชุด · ปุ่ม "เปิดแถวสะอาด" ลิงก์เข้าคิวที่กรองรุ่นนั้น</td></tr>
+            <tr><td><strong>ความถูกต้องของราคา</strong><br><a href="<?= $base ?>/admin/price-integrity" target="_blank" rel="noopener">/admin/price-integrity</a></td><td>อ่านอย่างเดียว · กวาดแถวที่ feed ราคาอยู่แต่ชื่อไม่ตรงรุ่น (C8/C10) · ติ๊ก → <strong>พรีวิวการถอน</strong> → ใส่เหตุผล+ปลายทาง+ติ๊กยืนยัน → <strong>ถอนจริง</strong> + คำนวณใหม่ · ⚠️ RAM "ไม่ระบุสเปก" คือ A13 อย่าถอน</td></tr>
+            <tr><td><strong>วิเคราะห์การตรวจ</strong><br><a href="<?= $base ?>/admin/review-analytics" target="_blank" rel="noopener">/admin/review-analytics</a></td><td>อ่านอย่างเดียว · รายงาน calibration/คุณภาพการตรวจ (กรองหมวด/แหล่ง/ช่วงวัน)</td></tr>
+            <tr><td><strong>Observations</strong><br><a href="<?= $base ?>/admin/price-observations" target="_blank" rel="noopener">/admin/price-observations</a></td><td>ไล่ดูประกาศทั้งหมดตามสถานะ/คำค้น (รายการอ่าน)</td></tr>
+            <tr><td><strong>ยังจับคู่ไม่ได้</strong><br><a href="<?= $base ?>/admin/unresolved-listings" target="_blank" rel="noopener">/admin/unresolved-listings</a></td><td>ประกาศที่จับคู่รุ่นไม่ได้ (กรอง open/stale/decided + ประเภท) · ปุ่ม: <strong>เพิ่ม Alias</strong> (มีผลครั้งต่อไป ไม่แก้ย้อนหลัง) · <strong>ปัดทิ้ง</strong>/ปัดทิ้งหลายแถว · <strong>คืนค่า</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-body pt-3"><h3 class="h6 mb-2"><i class="fas fa-microchip mr-1"></i>แคตตาล็อก (Catalog)</h3></div>
+      <div class="table-responsive">
+        <table class="table mi-admin-table mb-0">
+          <thead><tr><th class="mi-th-wide">หน้า</th><th>ใช้ทำอะไร + ปุ่ม/การทำงาน</th></tr></thead>
+          <tbody>
+            <tr><td><strong>สินค้า</strong><br><a href="<?= $base ?>/admin/products" target="_blank" rel="noopener">/admin/products</a></td><td>ทะเบียนรุ่น · <strong>เพิ่ม/แก้ไข</strong> (บันทึก + อัปรูปหลัก · มีพรีวิวสดบอกชื่อ/กฎที่ผิด/รุ่นคล้าย) · <strong>เปิด/ปิดใช้งาน</strong> · เข้า สเปก/รูปภาพ ของรุ่นได้</td></tr>
+            <tr><td><strong>ชื่อเรียกอื่น (Aliases)</strong><br><a href="<?= $base ?>/admin/product-aliases" target="_blank" rel="noopener">/admin/product-aliases</a></td><td><strong>บันทึก</strong>/<strong>ลบ</strong> alias · <strong>นำเข้าหลายบรรทัด</strong>: "ตรวจ" (ไม่เขียน) → "ยืนยัน" เพิ่มเฉพาะบรรทัดใหม่</td></tr>
+            <tr><td><strong>ยี่ห้อและหมวด</strong><br><a href="<?= $base ?>/admin/catalog-lists" target="_blank" rel="noopener">/admin/catalog-lists</a></td><td>บันทึก/ลบ ยี่ห้อ · บันทึก/ลบ หมวด (slug+ลำดับ) · <strong>ลบต้องติ๊กยืนยัน</strong></td></tr>
+            <tr><td><strong>ราคาของใหม่อ้างอิง</strong><br><a href="<?= $base ?>/admin/new-prices" target="_blank" rel="noopener">/admin/new-prices</a></td><td>ราคาสินค้าใหม่สำหรับหน้า Build · เพิ่ม (รุ่น+ราคา+ลิงก์ร้าน+วันที่ตรวจ) · ลบ</td></tr>
+            <tr><td><strong>สเปก / รูปภาพ ของรุ่น</strong><br>/admin/products/{id}/specs · /pictures</td><td>สเปก: บันทึก/ลบ (คีย์/ค่า/หน่วย/แหล่ง) · รูป: อัปโหลด (slot+เครดิต) · ย้าย · ลบ · ล้างรูปหลัก (ลบ/ล้างต้องยืนยัน)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-body pt-3"><h3 class="h6 mb-2"><i class="fas fa-tags mr-1"></i>ราคา (Prices)</h3></div>
+      <div class="table-responsive">
+        <table class="table mi-admin-table mb-0">
+          <thead><tr><th class="mi-th-wide">หน้า</th><th>ใช้ทำอะไร + ปุ่ม/การทำงาน</th></tr></thead>
+          <tbody>
+            <tr><td><strong>คำนวณราคา / สถานะ</strong><br><a href="<?= $base ?>/admin/price-status" target="_blank" rel="noopener">/admin/price-status</a></td><td>รุ่นไหนโชว์ราคาอะไร + รุ่นไหนคำนวณใหม่แล้วจะต่าง · ปุ่ม <strong>คำนวณใหม่</strong> รายรุ่น หรือ <strong>ทั้งหมด</strong> (ต้องสิทธิ์ prices.recalculate) · ทุกครั้งบันทึก audit</td></tr>
+            <tr><td><strong>ดัชนีราคา</strong><br><a href="<?= $base ?>/admin/price-indices" target="_blank" rel="noopener">/admin/price-indices</a></td><td>ตารางดัชนีราคาที่คำนวณไว้ (อ่าน)</td></tr>
+            <tr><td><strong>แนวโน้ม &amp; พื้นที่</strong><br><a href="<?= $base ?>/admin/market-trends" target="_blank" rel="noopener">/admin/market-trends</a></td><td>รายงานแนวโน้มราคา + ประกาศซ้ำ (อ่าน)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-body pt-3"><h3 class="h6 mb-2"><i class="fas fa-download mr-1"></i>การเก็บข้อมูล (Collection)</h3></div>
+      <div class="table-responsive">
+        <table class="table mi-admin-table mb-0">
+          <thead><tr><th class="mi-th-wide">หน้า</th><th>ใช้ทำอะไร + ปุ่ม/การทำงาน</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Import centre</strong><br><a href="<?= $base ?>/admin/import" target="_blank" rel="noopener">/admin/import</a></td><td>นำเข้าสินค้า+รูป: เทมเพลต → <strong>Dry-run</strong> (ตรวจก่อน) → <strong>Apply</strong> (เขียนจริง)</td></tr>
+            <tr><td><strong>งานเก็บ (Imports)</strong><br><a href="<?= $base ?>/admin/collector-jobs" target="_blank" rel="noopener">/admin/collector-jobs</a></td><td>นำเข้าหลักฐาน: เทมเพลต CSV/JSON · <strong>Dry-run</strong> (test/real, limit) ต้องผ่านก่อน → <strong>Confirm</strong> (ตรวจ hash ไฟล์) · <strong>Requeue</strong> งานที่ล้ม</td></tr>
+            <tr><td><strong>ตรวจไฟล์เจ้าของ (Intake)</strong><br><a href="<?= $base ?>/admin/intake" target="_blank" rel="noopener">/admin/intake</a></td><td>อัปโหลด CSV ทำแผนอนุมัติเจ้าของ · <strong>Dry-run เท่านั้น</strong> (หมวด gpu/cpu/spec ≤ 5MB)</td></tr>
+            <tr><td><strong>แหล่งข้อมูล</strong><br><a href="<?= $base ?>/admin/sources" target="_blank" rel="noopener">/admin/sources</a></td><td>สุขภาพแหล่ง · ปุ่ม <strong>พัก/เปิดต่อ/ปิด/เปิด/บันทึก incident</strong> พร้อมเหตุผล (ต้องสิทธิ์ sources.control) · แหล่งบล็อก = พัก+บันทึก ห้าม bypass</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-body pt-3"><h3 class="h6 mb-2"><i class="fas fa-users mr-1"></i>ชุมชน · สมาชิก · เนื้อหา</h3>
+        <p class="text-muted mb-2"><small>กลุ่มชุมชน/สมาชิกจะซ่อนเมื่อฟีเจอร์ยังปิด · ข้อมูลชุมชนเป็น "สัญญาณ/หลักฐาน" ไม่เซ็ตราคาสาธารณะโดยตรง</small></p>
+      </div>
+      <div class="table-responsive">
+        <table class="table mi-admin-table mb-0">
+          <thead><tr><th class="mi-th-wide">หน้า</th><th>ใช้ทำอะไร + ปุ่ม/การทำงาน</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ชุมชน (Community)</strong><br>/admin/moderation · seller-listings · seller-reports · community-moderation · community-reports</td><td>คิวโมเดอเรชัน · ประกาศผู้ขาย · รายงานผู้ขาย (+ดูหลักฐาน) · จัดการกระทู้/รีวิว/โหวต/แฟล็ก · รายงานจากชุมชน — แต่ละหน้ามีปุ่มดำเนินการต่อรายการ</td></tr>
+            <tr><td><strong>สมาชิก (Members)</strong><br>/admin/privacy-requests · legal-documents · member-capabilities</td><td>ดำเนินการคำขอความเป็นส่วนตัว · สร้าง/เผยแพร่ เอกสารกฎหมาย · ให้/ถอนความสามารถสมาชิก</td></tr>
+            <tr><td><strong>บทความ (Content)</strong><br><a href="<?= $base ?>/admin/articles" target="_blank" rel="noopener">/admin/articles</a></td><td>บทความ SEO/guide · บันทึก (ร่าง/เผยแพร่/เก็บคลัง + ตั้งเวลาเผยแพร่) · เก็บเข้าคลัง</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-body pt-3"><h3 class="h6 mb-2"><i class="fas fa-shield-alt mr-1"></i>ระบบ (System)</h3></div>
+      <div class="table-responsive">
+        <table class="table mi-admin-table mb-0">
+          <thead><tr><th class="mi-th-wide">หน้า</th><th>ใช้ทำอะไร + ปุ่ม/การทำงาน</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ความครบของข้อมูล</strong><br><a href="<?= $base ?>/admin/data-health" target="_blank" rel="noopener">/admin/data-health</a></td><td>รายงานสุขภาพข้อมูล + รุ่นที่ชุมชนสนใจ + ผลลัพธ์ดีล · เข้า Beta readiness ต่อได้</td></tr>
+            <tr><td><strong>สถานะระบบ</strong><br><a href="<?= $base ?>/admin/system-health" target="_blank" rel="noopener">/admin/system-health</a></td><td>เช็กระบบ (admin) + ประวัติการรันงาน</td></tr>
+            <tr><td><strong>ผู้ใช้</strong><br><a href="<?= $base ?>/admin/users" target="_blank" rel="noopener">/admin/users</a></td><td>สร้าง · เปลี่ยน role · ปิด/เปิดบัญชี · ตั้งรหัสใหม่ · ให้/ถอน content moderator (ต้องสิทธิ์ users.manage) · กันพลาด: เปลี่ยน role/ปิดตัวเองไม่ได้ · admin คนสุดท้ายห้ามลด</td></tr>
+            <tr><td><strong>บันทึกตรวจสอบ (Audit)</strong><br><a href="<?= $base ?>/admin/audit-logs" target="_blank" rel="noopener">/admin/audit-logs</a></td><td>บันทึกทุกการกระทำ ใครทำอะไรเมื่อไร (อ่าน)</td></tr>
+            <tr><td><strong>ความปลอดภัยบัญชี</strong><br><a href="<?= $base ?>/admin/account-security" target="_blank" rel="noopener">/admin/account-security</a></td><td>จัดการ 2FA ของบัญชีตัวเอง · เริ่มตั้งค่า → ยืนยันโค้ด (โชว์ recovery codes ครั้งเดียว) → ปิด (ต้องกรอกโค้ด)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-body pt-2"><div class="alert alert-warning mb-0"><i class="fas fa-user-check mr-1"></i> <strong>คนตัดสินเท่านั้น:</strong> อนุมัติ/ปฏิเสธ · ถอนราคา · คำนวณราคาใหม่ · ลบ (ยี่ห้อ/หมวด/สเปก/รูป/alias) · เปิด/ปิด/พักแหล่ง · จัดการผู้ใช้/สิทธิ์ — การลบติ๊กยืนยันก่อน · RAM รอ A13 · ห้ามเปิดของเสียเงินก่อนเจ้าของอนุมัติ</div></div>
     </div>
 
     <!-- 3. ตรวจรับประกาศ -->
