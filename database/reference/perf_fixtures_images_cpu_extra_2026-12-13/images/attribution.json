@@ -1,0 +1,81 @@
+{
+  "retrieved_on": "2026-12-13",
+  "scope": "Private/admin CPU model-breadth business asset staging; approve=yes permits existing importer dry-run only, never apply/publication.",
+  "catalog_reference": "../catalog_snapshot.json",
+  "method": "Exactly six focused public Commons queries, one for each authorized existing model. One firm whole-processor candidate had a current primary CC0 grant and a published preview downloaded once as an owner-authorized business asset, followed by local visual inspection. No retries after a source block, protection bypass, paid service, API, login or local image editing.",
+  "date_basis": "Photography date, Commons footer update date and retrieval date remain separate. Empty dates in research exclusions are unknown, not inferred.",
+  "images": [
+    {
+      "slug": "amd-ryzen-5-2600",
+      "catalog_product_id": 245,
+      "file": "amd-ryzen-5-2600.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_5_2600_(39851733273).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/AMD_Ryzen_5_2600_%2839851733273%29.jpg/1280px-AMD_Ryzen_5_2600_%2839851733273%29.jpg",
+      "original_source_url": "https://www.flickr.com/photos/130561288@N04/39851733273/",
+      "author": "Fritzchens Fritz",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licence_evidence": "Current primary Commons Licensing section explicitly grants CC0 1.0 Universal. FlickreviewR 2 reviewed the source Flickr image on 2019-07-15 and confirmed cc-zero. Author retained for provenance even though CC0 does not require attribution.",
+      "source_date": "2019-01-19",
+      "source_updated_on": "2024-09-10",
+      "retrieved_on": "2026-12-13",
+      "depicts": "One complete AMD Ryzen 5 2600 physical processor in oblique top view with heat spreader, substrate and pins visible; no X suffix and not a silicon die photograph.",
+      "model_evidence": "The actual staged published preview clearly reads AMD Ryzen 5 2600 and part YD2600BBM6IAF. The current source caption/description independently identifies AMD Ryzen 5 2600 processor (Pinnacle Ridge). Existing catalog snapshot identifies the exact non-X model as id245.",
+      "visual_review": "PASS; worker and parent independently viewed the actual staged JPEG and confirmed AMD Ryzen 5 2600 and YD2600BBM6IAF; exact non-X variant directly legible",
+      "source_transformations": "Commons history records Veikk0.ma losslessly cropping the source on 2019-08-01, 38% horizontally and 31% vertically. The selected standard 1280px preview is publisher-resized from that current cropped Commons original.",
+      "changes": "Unmodified published Commons 1280px JPEG preview. Source-side crop/preview resize disclosed separately. Local descriptive filename only; no local cropping, image editing, metadata stripping or re-encoding.",
+      "mime": "image/jpeg",
+      "width": 1280,
+      "height": 959,
+      "bytes": 233640,
+      "sha256": "d353004dc84da90efdc3422d0f70c43bae73efab08211e3f8e857d0b3357d6b2",
+      "gps_tag_names": [],
+      "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT"
+    }
+  ],
+  "research_exclusions": [
+    {
+      "slug": "intel-core-i3-12100f",
+      "catalog_product_id": 24,
+      "source_url": "https://commons.wikimedia.org/wiki/Category:Intel_Core_i3-12100F",
+      "status": "PARKED_EXACT_VISUAL_IDENTITY_UNVERIFIED",
+      "checked_on": "2026-12-13",
+      "evidence": "Category contains comparison-video frames. Selected primary frame Intel Core i7-1280P as mutant in a desktop computer (Мой Компьютер) 17.png declares CC BY 3.0 and carries a pending Commons external-review tag; generic caption says two Intel CPUs. The collecting worker initially had not established the original-video grant. The parent subsequently directly verified GcSkC8cc3uQ's original Creative Commons reuse grant, documented in perf_fixtures_intel_research_2026-12-13/INTEL_RESEARCH.md. Rights are now verified by the parent; exact 12100F pixel identity still blocks this photo candidate. No download or stand-in."
+    },
+    {
+      "slug": "amd-ryzen-7-5700x3d",
+      "catalog_product_id": 1,
+      "source_url": "",
+      "status": "PARKED_NO_FIRM_EXACT_MODEL_PHOTO",
+      "checked_on": "2026-12-13",
+      "evidence": "One focused exact-model Commons query returned no firm primary whole-chip/box photograph with visible exact numeric model and verified rights. No 5700X or other X3D substitution."
+    },
+    {
+      "slug": "amd-ryzen-5-5600",
+      "catalog_product_id": 20,
+      "source_url": "https://commons.wikimedia.org/wiki/Category:AMD_Ryzen_5_5600",
+      "status": "PARKED_EXACT_VISUAL_IDENTITY_UNVERIFIED",
+      "checked_on": "2026-12-13",
+      "evidence": "Focused non-X query exposed comparison-video frames, not a firm individually labelled physical 5600 product photograph with a newly verified grant. The already-covered 5600X was not substituted. No download."
+    },
+    {
+      "slug": "intel-core-i7-12700",
+      "catalog_product_id": 242,
+      "source_url": "https://commons.wikimedia.org/wiki/File:14-ый_провал_Intel_Зачем_появились_14900K,_14700K_и_14600K-00.01.59.355_(Мой_Компьютер).png",
+      "status": "PARKED_RIGHTS_AND_EXACT_VISUAL_IDENTITY_UNVERIFIED",
+      "checked_on": "2026-12-13",
+      "source_date": "2023-10-23",
+      "source_updated_on": "2024-10-19",
+      "evidence": "Only category frame declares Мой Компьютер CC BY 3.0 but external licence review remains pending. Generic comparative-performance description does not establish actual legible 12700 non-F/non-K product identity, and original-video grant was not independently checked. No download or suffix substitution."
+    },
+    {
+      "slug": "intel-core-i5-9400f",
+      "catalog_product_id": 377,
+      "source_url": "",
+      "status": "PARKED_NO_FIRM_EXACT_MODEL_PHOTO",
+      "checked_on": "2026-12-13",
+      "evidence": "One focused exact-model Commons query returned no firm primary whole-chip/box photograph with visible 9400F and verified rights. No non-F 9400 substitution."
+    }
+  ],
+  "counts": { "focused_queries": 6, "targets": 6, "physical_files": 1, "existing_depicted_models": 1, "ready_image_rows": 1, "parked_image_rows": 0, "parked_research_targets": 5 }
+}

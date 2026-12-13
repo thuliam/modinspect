@@ -1,0 +1,69 @@
+{
+    "checked_on": "2026-12-13",
+    "mode": "DB-free actual-file/hash/MIME/GPS/provenance/fresh-catalog/CSV audit plus importer log and read-only snapshot comparison",
+    "scope": "Image-only package; no PRODUCT/FPS/BENCH records and no parser execution claimed",
+    "images": [
+        {
+            "file": "amd-ryzen-5-2600.jpg",
+            "mime": "image/jpeg",
+            "width": 1280,
+            "height": 959,
+            "bytes": 233640,
+            "technical_checks_passed": true,
+            "rights_metadata_complete": true,
+            "fresh_catalog_identity_matches": true,
+            "review_csv_metadata_matches": true,
+            "approved_for_dry_run": true,
+            "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+            "sha256": "d353004dc84da90efdc3422d0f70c43bae73efab08211e3f8e857d0b3357d6b2",
+            "gps_tag_names": [],
+            "worker_visual_review": "Actual staged JPEG clearly reads AMD Ryzen 5 2600 and YD2600BBM6IAF; complete chip, not die or X variant",
+            "parent_independent_visual_review": "Parent independently viewed the same actual staged JPEG and confirmed both exact markings; ready",
+            "passed": true
+        }
+    ],
+    "parked_research_targets": [
+        {
+            "slug": "intel-core-i3-12100f",
+            "existing_catalog_identity_matches": true,
+            "status": "PARKED_EXACT_VISUAL_IDENTITY_UNVERIFIED",
+            "downloaded_asset": false
+        },
+        {
+            "slug": "amd-ryzen-7-5700x3d",
+            "existing_catalog_identity_matches": true,
+            "status": "PARKED_NO_FIRM_EXACT_MODEL_PHOTO",
+            "downloaded_asset": false
+        },
+        {
+            "slug": "amd-ryzen-5-5600",
+            "existing_catalog_identity_matches": true,
+            "status": "PARKED_EXACT_VISUAL_IDENTITY_UNVERIFIED",
+            "downloaded_asset": false
+        },
+        {
+            "slug": "intel-core-i7-12700",
+            "existing_catalog_identity_matches": true,
+            "status": "PARKED_RIGHTS_AND_EXACT_VISUAL_IDENTITY_UNVERIFIED",
+            "downloaded_asset": false
+        },
+        {
+            "slug": "intel-core-i5-9400f",
+            "existing_catalog_identity_matches": true,
+            "status": "PARKED_NO_FIRM_EXACT_MODEL_PHOTO",
+            "downloaded_asset": false
+        }
+    ],
+    "counts": {
+        "physical_files": 1,
+        "ready_images": 1,
+        "parked_image_rows": 0,
+        "parked_research_targets": 5,
+        "focused_queries": 6
+    },
+    "i3_original_grant_parent_verification_preserved": true,
+    "seven_table_counts_and_max_ids_unchanged": true,
+    "real_importer_default_dry_run_passed": true,
+    "errors": [],
+    "passed": true
+}

@@ -1,0 +1,1670 @@
+{
+    "retrieved_on": "2026-12-13",
+    "origin": "live database, read-only transaction",
+    "products": [
+        {
+            "id": 1,
+            "slug": "amd-ryzen-7-5700x3d",
+            "full_name": "AMD Ryzen 7 5700X3D",
+            "category": "cpu"
+        },
+        {
+            "id": 2,
+            "slug": "nvidia-geforce-rtx-3070",
+            "full_name": "NVIDIA GeForce RTX 3070",
+            "category": "gpu"
+        },
+        {
+            "id": 3,
+            "slug": "intel-core-i5-12400f",
+            "full_name": "Intel Core i5-12400F",
+            "category": "cpu"
+        },
+        {
+            "id": 4,
+            "slug": "asus-tuf-b450-plus-ii",
+            "full_name": "ASUS TUF Gaming B450-PLUS II",
+            "category": "motherboard"
+        },
+        {
+            "id": 5,
+            "slug": "msi-mag-b550-tomahawk",
+            "full_name": "MSI MAG B550 Tomahawk",
+            "category": "motherboard"
+        },
+        {
+            "id": 6,
+            "slug": "gigabyte-x470-aorus-ultra",
+            "full_name": "Gigabyte X470 AORUS Ultra Gaming",
+            "category": "motherboard"
+        },
+        {
+            "id": 7,
+            "slug": "asrock-x570-steel-legend",
+            "full_name": "ASRock X570 Steel Legend",
+            "category": "motherboard"
+        },
+        {
+            "id": 8,
+            "slug": "asus-prime-h610m-k-d4",
+            "full_name": "ASUS Prime H610M-K D4",
+            "category": "motherboard"
+        },
+        {
+            "id": 9,
+            "slug": "msi-pro-b660m-a-ddr4",
+            "full_name": "MSI PRO B660M-A DDR4",
+            "category": "motherboard"
+        },
+        {
+            "id": 10,
+            "slug": "gigabyte-b760m-ds3h-ax-ddr4",
+            "full_name": "Gigabyte B760M DS3H AX DDR4",
+            "category": "motherboard"
+        },
+        {
+            "id": 11,
+            "slug": "asrock-z690-steel-legend",
+            "full_name": "ASRock Z690 Steel Legend",
+            "category": "motherboard"
+        },
+        {
+            "id": 12,
+            "slug": "kingston-fury-beast-16gb-ddr4",
+            "full_name": "Kingston FURY Beast 16GB DDR4-3200",
+            "category": "ram"
+        },
+        {
+            "id": 13,
+            "slug": "corsair-vengeance-lpx-32gb",
+            "full_name": "Corsair Vengeance LPX 32GB DDR4-3200",
+            "category": "ram"
+        },
+        {
+            "id": 14,
+            "slug": "samsung-970-evo-plus-1tb",
+            "full_name": "Samsung 970 EVO Plus 1TB",
+            "category": "storage"
+        },
+        {
+            "id": 15,
+            "slug": "wd-blue-sn570-1tb",
+            "full_name": "WD Blue SN570 1TB",
+            "category": "storage"
+        },
+        {
+            "id": 16,
+            "slug": "corsair-rm750x",
+            "full_name": "Corsair RM750x 750W 80+ Gold",
+            "category": "psu"
+        },
+        {
+            "id": 17,
+            "slug": "cooler-master-mwe-gold-650",
+            "full_name": "Cooler Master MWE Gold 650 V2",
+            "category": "psu"
+        },
+        {
+            "id": 18,
+            "slug": "corsair-4000d-airflow",
+            "full_name": "Corsair 4000D Airflow",
+            "category": "case"
+        },
+        {
+            "id": 19,
+            "slug": "cooler-master-hyper-212-halo",
+            "full_name": "Cooler Master Hyper 212 Halo",
+            "category": "cooling"
+        },
+        {
+            "id": 20,
+            "slug": "amd-ryzen-5-5600",
+            "full_name": "AMD Ryzen 5 5600",
+            "category": "cpu"
+        },
+        {
+            "id": 21,
+            "slug": "amd-ryzen-7-5800x",
+            "full_name": "AMD Ryzen 7 5800X",
+            "category": "cpu"
+        },
+        {
+            "id": 22,
+            "slug": "amd-ryzen-5-7600",
+            "full_name": "AMD Ryzen 5 7600",
+            "category": "cpu"
+        },
+        {
+            "id": 23,
+            "slug": "amd-ryzen-7-7800x3d",
+            "full_name": "AMD Ryzen 7 7800X3D",
+            "category": "cpu"
+        },
+        {
+            "id": 24,
+            "slug": "intel-core-i3-12100f",
+            "full_name": "Intel Core i3-12100F",
+            "category": "cpu"
+        },
+        {
+            "id": 25,
+            "slug": "intel-core-i5-13400f",
+            "full_name": "Intel Core i5-13400F",
+            "category": "cpu"
+        },
+        {
+            "id": 26,
+            "slug": "intel-core-i5-13600k",
+            "full_name": "Intel Core i5-13600K",
+            "category": "cpu"
+        },
+        {
+            "id": 27,
+            "slug": "asus-prime-a620m-k",
+            "full_name": "ASUS Prime A620M-K",
+            "category": "motherboard"
+        },
+        {
+            "id": 28,
+            "slug": "msi-mag-b650-tomahawk-wifi",
+            "full_name": "MSI MAG B650 Tomahawk WiFi",
+            "category": "motherboard"
+        },
+        {
+            "id": 29,
+            "slug": "gigabyte-x670-aorus-elite-ax",
+            "full_name": "Gigabyte X670 AORUS Elite AX",
+            "category": "motherboard"
+        },
+        {
+            "id": 30,
+            "slug": "asus-tuf-z790-plus-wifi-d4",
+            "full_name": "ASUS TUF Gaming Z790-PLUS WiFi D4",
+            "category": "motherboard"
+        },
+        {
+            "id": 69,
+            "slug": "nvidia-geforce-gtx-1660-super",
+            "full_name": "NVIDIA GeForce GTX 1660 Super",
+            "category": "gpu"
+        },
+        {
+            "id": 70,
+            "slug": "nvidia-geforce-rtx-2060",
+            "full_name": "NVIDIA GeForce RTX 2060",
+            "category": "gpu"
+        },
+        {
+            "id": 71,
+            "slug": "nvidia-geforce-rtx-3060-ti",
+            "full_name": "NVIDIA GeForce RTX 3060 Ti",
+            "category": "gpu"
+        },
+        {
+            "id": 72,
+            "slug": "nvidia-geforce-rtx-3080",
+            "full_name": "NVIDIA GeForce RTX 3080",
+            "category": "gpu"
+        },
+        {
+            "id": 73,
+            "slug": "nvidia-geforce-rtx-4060-ti",
+            "full_name": "NVIDIA GeForce RTX 4060 Ti",
+            "category": "gpu"
+        },
+        {
+            "id": 74,
+            "slug": "nvidia-geforce-rtx-4070",
+            "full_name": "NVIDIA GeForce RTX 4070",
+            "category": "gpu"
+        },
+        {
+            "id": 75,
+            "slug": "nvidia-geforce-rtx-4070-ti",
+            "full_name": "NVIDIA GeForce RTX 4070 Ti",
+            "category": "gpu"
+        },
+        {
+            "id": 76,
+            "slug": "amd-radeon-rx-6600-xt",
+            "full_name": "AMD Radeon RX 6600 XT",
+            "category": "gpu"
+        },
+        {
+            "id": 77,
+            "slug": "amd-radeon-rx-6700-xt",
+            "full_name": "AMD Radeon RX 6700 XT",
+            "category": "gpu"
+        },
+        {
+            "id": 78,
+            "slug": "amd-radeon-rx-7800-xt",
+            "full_name": "AMD Radeon RX 7800 XT",
+            "category": "gpu"
+        },
+        {
+            "id": 96,
+            "slug": "intel-core-i7-12700f",
+            "full_name": "Intel Core i7-12700F",
+            "category": "cpu"
+        },
+        {
+            "id": 172,
+            "slug": "nvidia-geforce-rtx-5090",
+            "full_name": "NVIDIA GeForce RTX 5090",
+            "category": "gpu"
+        },
+        {
+            "id": 173,
+            "slug": "nvidia-geforce-rtx-5080",
+            "full_name": "NVIDIA GeForce RTX 5080",
+            "category": "gpu"
+        },
+        {
+            "id": 174,
+            "slug": "nvidia-geforce-rtx-5070-ti",
+            "full_name": "NVIDIA GeForce RTX 5070 Ti",
+            "category": "gpu"
+        },
+        {
+            "id": 175,
+            "slug": "nvidia-geforce-rtx-5070",
+            "full_name": "NVIDIA GeForce RTX 5070",
+            "category": "gpu"
+        },
+        {
+            "id": 176,
+            "slug": "nvidia-geforce-rtx-5060-ti",
+            "full_name": "NVIDIA GeForce RTX 5060 Ti",
+            "category": "gpu"
+        },
+        {
+            "id": 177,
+            "slug": "nvidia-geforce-rtx-5060",
+            "full_name": "NVIDIA GeForce RTX 5060",
+            "category": "gpu"
+        },
+        {
+            "id": 178,
+            "slug": "nvidia-geforce-rtx-4090",
+            "full_name": "NVIDIA GeForce RTX 4090",
+            "category": "gpu"
+        },
+        {
+            "id": 179,
+            "slug": "nvidia-geforce-rtx-4070-super",
+            "full_name": "NVIDIA GeForce RTX 4070 SUPER",
+            "category": "gpu"
+        },
+        {
+            "id": 180,
+            "slug": "nvidia-geforce-rtx-4060",
+            "full_name": "NVIDIA GeForce RTX 4060",
+            "category": "gpu"
+        },
+        {
+            "id": 181,
+            "slug": "nvidia-geforce-rtx-3090",
+            "full_name": "NVIDIA GeForce RTX 3090",
+            "category": "gpu"
+        },
+        {
+            "id": 182,
+            "slug": "nvidia-geforce-rtx-3080-ti",
+            "full_name": "NVIDIA GeForce RTX 3080 Ti",
+            "category": "gpu"
+        },
+        {
+            "id": 183,
+            "slug": "nvidia-geforce-rtx-3070-ti",
+            "full_name": "NVIDIA GeForce RTX 3070 Ti",
+            "category": "gpu"
+        },
+        {
+            "id": 184,
+            "slug": "nvidia-geforce-rtx-3060",
+            "full_name": "NVIDIA GeForce RTX 3060",
+            "category": "gpu"
+        },
+        {
+            "id": 185,
+            "slug": "nvidia-geforce-rtx-3050",
+            "full_name": "NVIDIA GeForce RTX 3050",
+            "category": "gpu"
+        },
+        {
+            "id": 186,
+            "slug": "nvidia-geforce-gtx-1650",
+            "full_name": "NVIDIA GeForce GTX 1650",
+            "category": "gpu"
+        },
+        {
+            "id": 187,
+            "slug": "amd-radeon-rx-9070-xt",
+            "full_name": "AMD Radeon RX 9070 XT",
+            "category": "gpu"
+        },
+        {
+            "id": 188,
+            "slug": "amd-radeon-rx-9060-xt",
+            "full_name": "AMD Radeon RX 9060 XT",
+            "category": "gpu"
+        },
+        {
+            "id": 189,
+            "slug": "amd-radeon-rx-6500-xt",
+            "full_name": "AMD Radeon RX 6500 XT",
+            "category": "gpu"
+        },
+        {
+            "id": 190,
+            "slug": "intel-core-i9-13900k",
+            "full_name": "Intel Core i9-13900K",
+            "category": "cpu"
+        },
+        {
+            "id": 191,
+            "slug": "intel-core-i7-14700kf",
+            "full_name": "Intel Core i7-14700KF",
+            "category": "cpu"
+        },
+        {
+            "id": 192,
+            "slug": "intel-core-i5-14400f",
+            "full_name": "Intel Core i5-14400F",
+            "category": "cpu"
+        },
+        {
+            "id": 193,
+            "slug": "intel-core-i5-14400",
+            "full_name": "Intel Core i5-14400",
+            "category": "cpu"
+        },
+        {
+            "id": 194,
+            "slug": "intel-core-i5-13500",
+            "full_name": "Intel Core i5-13500",
+            "category": "cpu"
+        },
+        {
+            "id": 195,
+            "slug": "intel-core-i3-14100f",
+            "full_name": "Intel Core i3-14100F",
+            "category": "cpu"
+        },
+        {
+            "id": 196,
+            "slug": "intel-core-i3-13100f",
+            "full_name": "Intel Core i3-13100F",
+            "category": "cpu"
+        },
+        {
+            "id": 197,
+            "slug": "amd-ryzen-9-9800x3d",
+            "full_name": "AMD Ryzen 9 9800X3D",
+            "category": "cpu"
+        },
+        {
+            "id": 198,
+            "slug": "amd-ryzen-7-9700x",
+            "full_name": "AMD Ryzen 7 9700X",
+            "category": "cpu"
+        },
+        {
+            "id": 199,
+            "slug": "amd-ryzen-9-7900x",
+            "full_name": "AMD Ryzen 9 7900X",
+            "category": "cpu"
+        },
+        {
+            "id": 200,
+            "slug": "amd-ryzen-5-7500f",
+            "full_name": "AMD Ryzen 5 7500F",
+            "category": "cpu"
+        },
+        {
+            "id": 201,
+            "slug": "amd-ryzen-5-8500g",
+            "full_name": "AMD Ryzen 5 8500G",
+            "category": "cpu"
+        },
+        {
+            "id": 202,
+            "slug": "amd-ryzen-7-5700x",
+            "full_name": "AMD Ryzen 7 5700X",
+            "category": "cpu"
+        },
+        {
+            "id": 203,
+            "slug": "amd-ryzen-5-5600x",
+            "full_name": "AMD Ryzen 5 5600X",
+            "category": "cpu"
+        },
+        {
+            "id": 204,
+            "slug": "amd-ryzen-5-5500",
+            "full_name": "AMD Ryzen 5 5500",
+            "category": "cpu"
+        },
+        {
+            "id": 205,
+            "slug": "amd-ryzen-7-2700x",
+            "full_name": "AMD Ryzen 7 2700X",
+            "category": "cpu"
+        },
+        {
+            "id": 206,
+            "slug": "amd-ryzen-5-2600x",
+            "full_name": "AMD Ryzen 5 2600X",
+            "category": "cpu"
+        },
+        {
+            "id": 207,
+            "slug": "amd-ryzen-3-3400g",
+            "full_name": "AMD Ryzen 3 3400G",
+            "category": "cpu"
+        },
+        {
+            "id": 208,
+            "slug": "thermaltake-toughpower-gf3-750w",
+            "full_name": "Thermaltake Toughpower GF3 750W",
+            "category": "psu"
+        },
+        {
+            "id": 209,
+            "slug": "klevv-cras-x-rgb-ddr4",
+            "full_name": "Klevv CRAS X RGB DDR4",
+            "category": "ram"
+        },
+        {
+            "id": 210,
+            "slug": "ram-ddr4-3200-16gb",
+            "full_name": "RAM DDR4-3200 16GB",
+            "category": "ram"
+        },
+        {
+            "id": 211,
+            "slug": "ram-ddr4-3200-32gb",
+            "full_name": "RAM DDR4-3200 32GB",
+            "category": "ram"
+        },
+        {
+            "id": 212,
+            "slug": "ram-ddr5-5600-32gb",
+            "full_name": "RAM DDR5-5600 32GB",
+            "category": "ram"
+        },
+        {
+            "id": 213,
+            "slug": "ram-ddr4-3600-16gb",
+            "full_name": "RAM DDR4-3600 16GB",
+            "category": "ram"
+        },
+        {
+            "id": 214,
+            "slug": "ram-ddr5-6000-32gb",
+            "full_name": "RAM DDR5-6000 32GB",
+            "category": "ram"
+        },
+        {
+            "id": 215,
+            "slug": "ram-ddr5-5600-16gb",
+            "full_name": "RAM DDR5-5600 16GB",
+            "category": "ram"
+        },
+        {
+            "id": 216,
+            "slug": "ram-ddr4-2666-8gb",
+            "full_name": "RAM DDR4-2666 8GB",
+            "category": "ram"
+        },
+        {
+            "id": 217,
+            "slug": "ram-ddr4-3600-32gb",
+            "full_name": "RAM DDR4-3600 32GB",
+            "category": "ram"
+        },
+        {
+            "id": 218,
+            "slug": "ram-ddr5-5600-64gb",
+            "full_name": "RAM DDR5-5600 64GB",
+            "category": "ram"
+        },
+        {
+            "id": 219,
+            "slug": "storage-m2-nvme-1000gb",
+            "full_name": "NVMe M.2 SSD 1TB",
+            "category": "storage"
+        },
+        {
+            "id": 220,
+            "slug": "ram-ddr5-5200-32gb",
+            "full_name": "RAM DDR5-5200 32GB",
+            "category": "ram"
+        },
+        {
+            "id": 221,
+            "slug": "ram-ddr4-2666-32gb",
+            "full_name": "RAM DDR4-2666 32GB",
+            "category": "ram"
+        },
+        {
+            "id": 222,
+            "slug": "ram-ddr5-6400-32gb",
+            "full_name": "RAM DDR5-6400 32GB",
+            "category": "ram"
+        },
+        {
+            "id": 223,
+            "slug": "storage-m2-nvme-500gb",
+            "full_name": "NVMe M.2 SSD 500GB",
+            "category": "storage"
+        },
+        {
+            "id": 224,
+            "slug": "storage-m2-nvme-2000gb",
+            "full_name": "NVMe M.2 SSD 2TB",
+            "category": "storage"
+        },
+        {
+            "id": 225,
+            "slug": "ram-ddr4-2400-8gb",
+            "full_name": "RAM DDR4-2400 8GB",
+            "category": "ram"
+        },
+        {
+            "id": 226,
+            "slug": "ram-ddr4-2666-16gb",
+            "full_name": "RAM DDR4-2666 16GB",
+            "category": "ram"
+        },
+        {
+            "id": 227,
+            "slug": "ram-ddr4-3200-8gb",
+            "full_name": "RAM DDR4-3200 8GB",
+            "category": "ram"
+        },
+        {
+            "id": 228,
+            "slug": "psu-850w-gold",
+            "full_name": "PSU 850W 80 PLUS Gold",
+            "category": "psu"
+        },
+        {
+            "id": 229,
+            "slug": "storage-m2-nvme-512gb",
+            "full_name": "NVMe M.2 SSD 512GB",
+            "category": "storage"
+        },
+        {
+            "id": 230,
+            "slug": "msi-pro-b650m-a-wifi",
+            "full_name": "MSI PRO B650M-A WIFI",
+            "category": "motherboard"
+        },
+        {
+            "id": 231,
+            "slug": "kingston-fury-beast-ddr5-6000-32gb-expo",
+            "full_name": "Kingston FURY Beast DDR5-6000 32GB EXPO kit",
+            "category": "ram"
+        },
+        {
+            "id": 232,
+            "slug": "samsung-990-evo-plus-1tb",
+            "full_name": "Samsung 990 EVO Plus 1TB",
+            "category": "storage"
+        },
+        {
+            "id": 233,
+            "slug": "msi-mag-a750gl-pcie5",
+            "full_name": "MSI MAG A750GL PCIE5 750W",
+            "category": "psu"
+        },
+        {
+            "id": 234,
+            "slug": "deepcool-cc560",
+            "full_name": "DeepCool CC560",
+            "category": "case"
+        },
+        {
+            "id": 235,
+            "slug": "montech-air-903-max",
+            "full_name": "Montech AIR 903 MAX",
+            "category": "case"
+        },
+        {
+            "id": 236,
+            "slug": "deepcool-ak400-zero-dark",
+            "full_name": "DeepCool AK400 ZERO DARK",
+            "category": "cooling"
+        },
+        {
+            "id": 237,
+            "slug": "amd-radeon-rx-6600",
+            "full_name": "AMD Radeon RX 6600",
+            "category": "gpu"
+        },
+        {
+            "id": 238,
+            "slug": "amd-radeon-rx-580",
+            "full_name": "AMD Radeon RX 580",
+            "category": "gpu"
+        },
+        {
+            "id": 239,
+            "slug": "asrock-b450-steel-legend",
+            "full_name": "ASRock B450 Steel Legend",
+            "category": "motherboard"
+        },
+        {
+            "id": 240,
+            "slug": "nvidia-geforce-gtx-1060",
+            "full_name": "NVIDIA GeForce GTX 1060",
+            "category": "gpu"
+        },
+        {
+            "id": 241,
+            "slug": "msi-b760m-pro-p-ddr5",
+            "full_name": "MSI B760M PRO-P DDR5",
+            "category": "motherboard"
+        },
+        {
+            "id": 242,
+            "slug": "intel-core-i7-12700",
+            "full_name": "Intel Core i7-12700",
+            "category": "cpu"
+        },
+        {
+            "id": 243,
+            "slug": "amd-radeon-rx-5600-xt",
+            "full_name": "AMD Radeon RX 5600 XT",
+            "category": "gpu"
+        },
+        {
+            "id": 244,
+            "slug": "asrock-h81m-vg4",
+            "full_name": "ASRock H81M-VG4",
+            "category": "motherboard"
+        },
+        {
+            "id": 245,
+            "slug": "amd-ryzen-5-2600",
+            "full_name": "AMD Ryzen 5 2600",
+            "category": "cpu"
+        },
+        {
+            "id": 246,
+            "slug": "nvidia-geforce-gtx-1660-ti",
+            "full_name": "NVIDIA GeForce GTX 1660 Ti",
+            "category": "gpu"
+        },
+        {
+            "id": 247,
+            "slug": "nvidia-geforce-gtx-1070-ti",
+            "full_name": "NVIDIA GeForce GTX 1070 Ti",
+            "category": "gpu"
+        },
+        {
+            "id": 248,
+            "slug": "amd-radeon-rx-570",
+            "full_name": "AMD Radeon RX 570",
+            "category": "gpu"
+        },
+        {
+            "id": 249,
+            "slug": "asrock-b760-pro-rs-ddr5",
+            "full_name": "ASRock B760 Pro RS DDR5",
+            "category": "motherboard"
+        },
+        {
+            "id": 250,
+            "slug": "asus-prime-b760m-a-ddr5",
+            "full_name": "ASUS PRIME B760M-A DDR5",
+            "category": "motherboard"
+        },
+        {
+            "id": 251,
+            "slug": "amd-ryzen-5-1600",
+            "full_name": "AMD Ryzen 5 1600",
+            "category": "cpu"
+        },
+        {
+            "id": 252,
+            "slug": "intel-core-i5-8400",
+            "full_name": "Intel Core i5-8400",
+            "category": "cpu"
+        },
+        {
+            "id": 253,
+            "slug": "amd-radeon-rx-7600",
+            "full_name": "AMD Radeon RX 7600",
+            "category": "gpu"
+        },
+        {
+            "id": 254,
+            "slug": "msi-b760m-p-ddr5",
+            "full_name": "MSI B760M-P DDR5",
+            "category": "motherboard"
+        },
+        {
+            "id": 255,
+            "slug": "teamgroup-t-force-dark-z-ddr4-3200-32gb-2x16gb",
+            "full_name": "TeamGroup T-Force Dark Z DDR4-3200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 256,
+            "slug": "ram-ddr4-3200-32gb-2x16gb",
+            "full_name": "RAM DDR4-3200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 257,
+            "slug": "corsair-vengeance-rgb-pro-sl-ddr4-3200-16gb-2x8gb",
+            "full_name": "Corsair Vengeance RGB Pro SL DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 258,
+            "slug": "ram-ddr4-3200-16gb-1x16gb",
+            "full_name": "RAM DDR4-3200 16GB (1x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 259,
+            "slug": "apacer-panther-ddr4-3200-16gb-1x16gb",
+            "full_name": "Apacer Panther DDR4-3200 16GB (1x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 260,
+            "slug": "ram-ddr5-6000-32gb-2x16gb",
+            "full_name": "RAM DDR5-6000 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 261,
+            "slug": "kingston-fury-beast-ddr5-5600-32gb-2x16gb",
+            "full_name": "Kingston Fury Beast DDR5-5600 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 262,
+            "slug": "ram-ddr5-5600-32gb-2x16gb",
+            "full_name": "RAM DDR5-5600 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 263,
+            "slug": "corsair-vengeance-rgb-ddr5-5600-32gb-2x16gb",
+            "full_name": "Corsair Vengeance RGB DDR5-5600 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 264,
+            "slug": "ram-ddr4-3200-16gb-2x8gb",
+            "full_name": "RAM DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 265,
+            "slug": "corsair-vengeance-rgb-ddr4-3600-16gb-2x8gb",
+            "full_name": "Corsair Vengeance RGB DDR4-3600 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 266,
+            "slug": "kingston-fury-beast-rgb-ddr4-3600-16gb-2x8gb",
+            "full_name": "Kingston Fury Beast RGB DDR4-3600 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 267,
+            "slug": "kingston-fury-beast-rgb-ddr4-3600-16gb-1x16gb",
+            "full_name": "Kingston Fury Beast RGB DDR4-3600 16GB (1x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 268,
+            "slug": "ram-ddr4-3200-32gb-1x32gb",
+            "full_name": "RAM DDR4-3200 32GB (1x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 269,
+            "slug": "ram-ddr4-2666-32gb-1x32gb",
+            "full_name": "RAM DDR4-2666 32GB (1x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 270,
+            "slug": "ram-ddr4-2666-32gb-2x16gb",
+            "full_name": "RAM DDR4-2666 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 271,
+            "slug": "kingston-fury-beast-rgb-ddr4-3200-32gb-2x16gb",
+            "full_name": "Kingston Fury Beast RGB DDR4-3200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 272,
+            "slug": "ram-ddr5-5600-16gb-1x16gb",
+            "full_name": "RAM DDR5-5600 16GB (1x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 273,
+            "slug": "corsair-vengeance-ddr5-5600-16gb-1x16gb",
+            "full_name": "Corsair Vengeance DDR5-5600 16GB (1x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 274,
+            "slug": "teamgroup-t-force-vulcan-ddr5-5200-32gb-2x16gb",
+            "full_name": "TeamGroup T-Force Vulcan DDR5-5200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 275,
+            "slug": "ram-ddr5-5200-32gb-1x32gb",
+            "full_name": "RAM DDR5-5200 32GB (1x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 276,
+            "slug": "kingston-fury-beast-rgb-ddr5-5200-32gb-2x16gb",
+            "full_name": "Kingston Fury Beast RGB DDR5-5200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 277,
+            "slug": "ram-ddr5-5600-32gb-1x32gb",
+            "full_name": "RAM DDR5-5600 32GB (1x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 278,
+            "slug": "corsair-vengeance-ddr5-5600-32gb-1x32gb",
+            "full_name": "Corsair Vengeance DDR5-5600 32GB (1x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 279,
+            "slug": "corsair-vengeance-rgb-ddr5-5600-32gb-1x32gb",
+            "full_name": "Corsair Vengeance RGB DDR5-5600 32GB (1x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 280,
+            "slug": "ram-ddr5-6000-32gb-1x32gb",
+            "full_name": "RAM DDR5-6000 32GB (1x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 281,
+            "slug": "corsair-vengeance-ddr5-6000-32gb-1x32gb",
+            "full_name": "Corsair Vengeance DDR5-6000 32GB (1x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 282,
+            "slug": "ram-ddr5-6400-32gb-2x16gb",
+            "full_name": "RAM DDR5-6400 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 283,
+            "slug": "lexar-ares-rgb-ddr5-6400-32gb-2x16gb",
+            "full_name": "Lexar Ares RGB DDR5-6400 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 284,
+            "slug": "corsair-dominator-platinum-ddr5-5600-64gb-2x32gb",
+            "full_name": "Corsair Dominator Platinum DDR5-5600 64GB (2x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 285,
+            "slug": "kingston-fury-beast-ddr4-3200-32gb-1x32gb",
+            "full_name": "Kingston Fury Beast DDR4-3200 32GB (1x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 286,
+            "slug": "patriot-viper-steel-rgb-ddr4-3600-32gb-2x16gb",
+            "full_name": "Patriot Viper Steel RGB DDR4-3600 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 287,
+            "slug": "kingston-fury-beast-rgb-ddr5-6000-32gb-2x16gb",
+            "full_name": "Kingston Fury Beast RGB DDR5-6000 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 288,
+            "slug": "corsair-vengeance-ddr5-5600-32gb-2x16gb",
+            "full_name": "Corsair Vengeance DDR5-5600 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 289,
+            "slug": "patriot-viper-venom-rgb-ddr5-5600-32gb-2x16gb",
+            "full_name": "Patriot Viper Venom RGB DDR5-5600 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 290,
+            "slug": "corsair-vengeance-rgb-rs-ddr4-3200-32gb-2x16gb",
+            "full_name": "Corsair Vengeance RGB RS DDR4-3200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 291,
+            "slug": "pny-xlr8-rgb-ddr5-6000-32gb-2x16gb",
+            "full_name": "PNY XLR8 RGB DDR5-6000 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 292,
+            "slug": "kingston-hyperx-fury-ddr4-2666-8gb-1x8gb",
+            "full_name": "Kingston HyperX Fury DDR4-2666 8GB (1x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 293,
+            "slug": "kingston-hyperx-fury-rgb-ddr4-2666-16gb-2x8gb",
+            "full_name": "Kingston HyperX Fury RGB DDR4-2666 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 294,
+            "slug": "kingston-hyperx-predator-rgb-ddr4-3200-16gb-2x8gb",
+            "full_name": "Kingston HyperX Predator RGB DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 295,
+            "slug": "corsair-vengeance-rgb-rs-ddr4-3200-16gb-2x8gb",
+            "full_name": "Corsair Vengeance RGB RS DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 296,
+            "slug": "ram-ddr4-3600-16gb-2x8gb",
+            "full_name": "RAM DDR4-3600 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 297,
+            "slug": "kingston-fury-renegade-rgb-ddr4-3200-16gb-1x16gb",
+            "full_name": "Kingston Fury Renegade RGB DDR4-3200 16GB (1x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 298,
+            "slug": "klevv-cras-x-rgb-ddr4-3200-32gb-2x16gb",
+            "full_name": "Klevv Cras X RGB DDR4-3200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 299,
+            "slug": "corsair-vengeance-rgb-ddr4-3200-32gb-2x16gb",
+            "full_name": "Corsair Vengeance RGB DDR4-3200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 300,
+            "slug": "corsair-vengeance-ddr4-3200-32gb-2x16gb",
+            "full_name": "Corsair Vengeance DDR4-3200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 301,
+            "slug": "corsair-vengeance-rgb-pro-ddr4-3200-16gb-2x8gb",
+            "full_name": "Corsair Vengeance RGB Pro DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 302,
+            "slug": "corsair-dominator-platinum-ddr5-5600-32gb-1x32gb",
+            "full_name": "Corsair Dominator Platinum DDR5-5600 32GB (1x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 303,
+            "slug": "ram-ddr5-5600-64gb-2x32gb",
+            "full_name": "RAM DDR5-5600 64GB (2x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 304,
+            "slug": "ram-ddr4-3600-32gb-2x16gb",
+            "full_name": "RAM DDR4-3600 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 305,
+            "slug": "ram-ddr4-2400-8gb-1x8gb",
+            "full_name": "RAM DDR4-2400 8GB (1x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 306,
+            "slug": "corsair-vengeance-rgb-ddr5-5200-32gb-2x16gb",
+            "full_name": "Corsair Vengeance RGB DDR5-5200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 307,
+            "slug": "kingston-fury-beast-rgb-ddr5-5600-32gb-2x16gb",
+            "full_name": "Kingston Fury Beast RGB DDR5-5600 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 308,
+            "slug": "corsair-vengeance-lpx-ddr4-3200-16gb-2x8gb",
+            "full_name": "Corsair Vengeance LPX DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 309,
+            "slug": "ram-ddr4-3200-32gb-4x8gb",
+            "full_name": "RAM DDR4-3200 32GB (4x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 310,
+            "slug": "corsair-vengeance-rgb-ddr4-3200-16gb-2x8gb",
+            "full_name": "Corsair Vengeance RGB DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 311,
+            "slug": "apacer-nox-rgb-ddr4-3200-16gb-2x8gb",
+            "full_name": "Apacer NOX RGB DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 312,
+            "slug": "pny-xlr8-rgb-ddr4-3200-16gb-2x8gb",
+            "full_name": "PNY XLR8 RGB DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 313,
+            "slug": "apacer-nox-rgb-ddr4-3200-32gb-2x16gb",
+            "full_name": "Apacer NOX RGB DDR4-3200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 314,
+            "slug": "kingston-fury-beast-rgb-ddr5-5600-64gb-2x32gb",
+            "full_name": "Kingston Fury Beast RGB DDR5-5600 64GB (2x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 315,
+            "slug": "corsair-vengeance-rgb-pro-sl-ddr4-3200-32gb-2x16gb",
+            "full_name": "Corsair Vengeance RGB Pro SL DDR4-3200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 316,
+            "slug": "corsair-vengeance-rgb-pro-sl-ddr4-3600-32gb-2x16gb",
+            "full_name": "Corsair Vengeance RGB Pro SL DDR4-3600 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 317,
+            "slug": "thermaltake-toughram-rgb-ddr4-3600-32gb-2x16gb",
+            "full_name": "Thermaltake Toughram RGB DDR4-3600 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 318,
+            "slug": "teamgroup-elite-ddr4-3200-16gb-2x8gb",
+            "full_name": "TeamGroup Elite DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 319,
+            "slug": "ram-ddr4-3200-8gb-1x8gb",
+            "full_name": "RAM DDR4-3200 8GB (1x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 320,
+            "slug": "ram-ddr4-2666-16gb-2x8gb",
+            "full_name": "RAM DDR4-2666 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 321,
+            "slug": "corsair-vengeance-rgb-ddr5-5600-64gb-2x32gb",
+            "full_name": "Corsair Vengeance RGB DDR5-5600 64GB (2x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 322,
+            "slug": "silicon-power-xpower-rgb-ddr4-3200-32gb-2x16gb",
+            "full_name": "Silicon Power XPower RGB DDR4-3200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 323,
+            "slug": "teamgroup-t-force-vulcan-ddr4-2666-32gb-2x16gb",
+            "full_name": "TeamGroup T-Force Vulcan DDR4-2666 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 324,
+            "slug": "corsair-vengeance-rgb-rs-ddr4-3600-16gb-2x8gb",
+            "full_name": "Corsair Vengeance RGB RS DDR4-3600 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 325,
+            "slug": "xpg-gammix-d35-ddr4-3200-16gb-2x8gb",
+            "full_name": "XPG Gammix D35 DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 326,
+            "slug": "ram-ddr4-2666-8gb-1x8gb",
+            "full_name": "RAM DDR4-2666 8GB (1x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 327,
+            "slug": "kingston-fury-beast-ddr4-2666-8gb-1x8gb",
+            "full_name": "Kingston Fury Beast DDR4-2666 8GB (1x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 328,
+            "slug": "corsair-vengeance-lpx-ddr4-2666-8gb-1x8gb",
+            "full_name": "Corsair Vengeance LPX DDR4-2666 8GB (1x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 329,
+            "slug": "patriot-viper-ddr5-5600-32gb-2x16gb",
+            "full_name": "Patriot Viper DDR5-5600 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 330,
+            "slug": "xpg-spectrix-ddr4-3600-16gb-2x8gb",
+            "full_name": "XPG Spectrix DDR4-3600 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 331,
+            "slug": "kingston-fury-renegade-rgb-ddr4-3200-16gb-2x8gb",
+            "full_name": "Kingston Fury Renegade RGB DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 332,
+            "slug": "apacer-nox-ddr4-3200-16gb-2x8gb",
+            "full_name": "Apacer NOX DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 333,
+            "slug": "patriot-viper-steel-ddr4-3200-32gb-2x16gb",
+            "full_name": "Patriot Viper Steel DDR4-3200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 334,
+            "slug": "hiksemi-armor-ddr4-3200-32gb-2x16gb",
+            "full_name": "Hiksemi Armor DDR4-3200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 335,
+            "slug": "corsair-vengeance-ddr5-6000-32gb-2x16gb",
+            "full_name": "Corsair Vengeance DDR5-6000 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 336,
+            "slug": "ram-ddr4-2400-8gb-2x4gb",
+            "full_name": "RAM DDR4-2400 8GB (2x4GB)",
+            "category": "ram"
+        },
+        {
+            "id": 337,
+            "slug": "corsair-dominator-platinum-rgb-ddr5-5600-64gb-2x32gb",
+            "full_name": "Corsair Dominator Platinum RGB DDR5-5600 64GB (2x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 338,
+            "slug": "corsair-vengeance-rgb-ddr5-6000-32gb-2x16gb",
+            "full_name": "Corsair Vengeance RGB DDR5-6000 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 339,
+            "slug": "hiksemi-armor-ddr4-3200-16gb-2x8gb",
+            "full_name": "Hiksemi Armor DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 340,
+            "slug": "corsair-vengeance-lpx-ddr4-2400-8gb-2x4gb",
+            "full_name": "Corsair Vengeance LPX DDR4-2400 8GB (2x4GB)",
+            "category": "ram"
+        },
+        {
+            "id": 341,
+            "slug": "g-skill-trident-z-rgb-ddr4-3600-16gb-2x8gb",
+            "full_name": "G.Skill Trident Z RGB DDR4-3600 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 342,
+            "slug": "klevv-cras-x-rgb-ddr4-3200-16gb-2x8gb",
+            "full_name": "Klevv Cras X RGB DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 343,
+            "slug": "kingston-fury-beast-ddr5-5200-32gb-2x16gb",
+            "full_name": "Kingston Fury Beast DDR5-5200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 344,
+            "slug": "ram-ddr5-5200-16gb-2x8gb",
+            "full_name": "RAM DDR5-5200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 345,
+            "slug": "corsair-vengeance-lpx-ddr4-3200-16gb-1x16gb",
+            "full_name": "Corsair Vengeance LPX DDR4-3200 16GB (1x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 346,
+            "slug": "ram-ddr5-5200-16gb",
+            "full_name": "RAM DDR5-5200 16GB",
+            "category": "ram"
+        },
+        {
+            "id": 347,
+            "slug": "kingston-hyperx-fury-ddr4-2666-16gb-2x8gb",
+            "full_name": "Kingston HyperX Fury DDR4-2666 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 348,
+            "slug": "ram-ddr4-2400-16gb-2x8gb",
+            "full_name": "RAM DDR4-2400 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 349,
+            "slug": "kingston-fury-beast-ddr4-2666-16gb-2x8gb",
+            "full_name": "Kingston Fury Beast DDR4-2666 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 350,
+            "slug": "ram-ddr4-2400-4gb",
+            "full_name": "RAM DDR4-2400 4GB",
+            "category": "ram"
+        },
+        {
+            "id": 351,
+            "slug": "ram-ddr4-2400-16gb",
+            "full_name": "RAM DDR4-2400 16GB",
+            "category": "ram"
+        },
+        {
+            "id": 352,
+            "slug": "ram-ddr4-2666-16gb-1x16gb",
+            "full_name": "RAM DDR4-2666 16GB (1x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 353,
+            "slug": "g-skill-trident-z-royal-ddr4-3600-8gb-1x8gb",
+            "full_name": "G.Skill Trident Z Royal DDR4-3600 8GB (1x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 354,
+            "slug": "g-skill-aegis-ddr4-2666-32gb-2x16gb",
+            "full_name": "G.Skill Aegis DDR4-2666 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 355,
+            "slug": "corsair-vengeance-lpx-ddr4-2666-16gb-2x8gb",
+            "full_name": "Corsair Vengeance LPX DDR4-2666 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 356,
+            "slug": "apacer-panther-ddr4-2400-16gb-2x8gb",
+            "full_name": "Apacer Panther DDR4-2400 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 357,
+            "slug": "g-skill-trident-z-rgb-ddr4-3200-16gb-2x8gb",
+            "full_name": "G.Skill Trident Z RGB DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 358,
+            "slug": "kingston-hyperx-predator-ddr4-3200-16gb-2x8gb",
+            "full_name": "Kingston HyperX Predator DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 359,
+            "slug": "kingston-hyperx-fury-ddr4-3200-16gb-1x16gb",
+            "full_name": "Kingston HyperX Fury DDR4-3200 16GB (1x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 360,
+            "slug": "corsair-vengeance-rgb-rt-ddr4-3200-16gb-2x8gb",
+            "full_name": "Corsair Vengeance RGB RT DDR4-3200 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 361,
+            "slug": "g-skill-trident-z-rgb-ddr4-3200-64gb-4x16gb",
+            "full_name": "G.Skill Trident Z RGB DDR4-3200 64GB (4x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 362,
+            "slug": "corsair-vengeance-ddr5-5200-32gb-2x16gb",
+            "full_name": "Corsair Vengeance DDR5-5200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 363,
+            "slug": "ram-ddr5-5200-32gb-2x16gb",
+            "full_name": "RAM DDR5-5200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 364,
+            "slug": "kingston-fury-beast-ddr4-3200-32gb-2x16gb",
+            "full_name": "Kingston Fury Beast DDR4-3200 32GB (2x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 365,
+            "slug": "kingston-hyperx-fury-rgb-ddr4-2666-16gb-1x16gb",
+            "full_name": "Kingston HyperX Fury RGB DDR4-2666 16GB (1x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 366,
+            "slug": "kingston-fury-beast-ddr4-3200-64gb-2x32gb",
+            "full_name": "Kingston Fury Beast DDR4-3200 64GB (2x32GB)",
+            "category": "ram"
+        },
+        {
+            "id": 367,
+            "slug": "ram-ddr5-5600-16gb-2x8gb",
+            "full_name": "RAM DDR5-5600 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 368,
+            "slug": "ram-ddr5-6000-16gb-2x8gb",
+            "full_name": "RAM DDR5-6000 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 369,
+            "slug": "ram-ddr5-5600-8gb",
+            "full_name": "RAM DDR5-5600 8GB",
+            "category": "ram"
+        },
+        {
+            "id": 370,
+            "slug": "kingston-fury-beast-ddr5-5600-16gb-1x16gb",
+            "full_name": "Kingston Fury Beast DDR5-5600 16GB (1x16GB)",
+            "category": "ram"
+        },
+        {
+            "id": 371,
+            "slug": "kingston-valueram-ddr4-2666-4gb-1x4gb",
+            "full_name": "Kingston ValueRAM DDR4-2666 4GB (1x4GB)",
+            "category": "ram"
+        },
+        {
+            "id": 372,
+            "slug": "ram-ddr4-2666-4gb-1x4gb",
+            "full_name": "RAM DDR4-2666 4GB (1x4GB)",
+            "category": "ram"
+        },
+        {
+            "id": 373,
+            "slug": "corsair-vengeance-lpx-ddr4-2400-16gb-2x8gb",
+            "full_name": "Corsair Vengeance LPX DDR4-2400 16GB (2x8GB)",
+            "category": "ram"
+        },
+        {
+            "id": 374,
+            "slug": "corsair-vengeance-lpx-ddr4-2666-4gb-1x4gb",
+            "full_name": "Corsair Vengeance LPX DDR4-2666 4GB (1x4GB)",
+            "category": "ram"
+        },
+        {
+            "id": 375,
+            "slug": "kingston-valueram-ddr4-2400-4gb-1x4gb",
+            "full_name": "Kingston ValueRAM DDR4-2400 4GB (1x4GB)",
+            "category": "ram"
+        },
+        {
+            "id": 376,
+            "slug": "intel-core-i5-14500",
+            "full_name": "Intel Core i5-14500",
+            "category": "cpu"
+        },
+        {
+            "id": 377,
+            "slug": "intel-core-i5-9400f",
+            "full_name": "Intel Core i5-9400F",
+            "category": "cpu"
+        },
+        {
+            "id": 378,
+            "slug": "amd-ryzen-5-3500",
+            "full_name": "AMD Ryzen 5 3500",
+            "category": "cpu"
+        },
+        {
+            "id": 379,
+            "slug": "intel-core-i3-10105f",
+            "full_name": "Intel Core i3-10105F",
+            "category": "cpu"
+        },
+        {
+            "id": 380,
+            "slug": "intel-core-i3-10100",
+            "full_name": "Intel Core i3-10100",
+            "category": "cpu"
+        },
+        {
+            "id": 381,
+            "slug": "intel-core-i7-3770",
+            "full_name": "Intel Core i7-3770",
+            "category": "cpu"
+        },
+        {
+            "id": 382,
+            "slug": "intel-core-i7-10700kf",
+            "full_name": "Intel Core i7-10700KF",
+            "category": "cpu"
+        },
+        {
+            "id": 383,
+            "slug": "intel-core-i7-14700f",
+            "full_name": "Intel Core i7-14700F",
+            "category": "cpu"
+        },
+        {
+            "id": 384,
+            "slug": "intel-core-i7-14700",
+            "full_name": "Intel Core i7-14700",
+            "category": "cpu"
+        },
+        {
+            "id": 385,
+            "slug": "nvidia-geforce-gtx-1050-ti",
+            "full_name": "NVIDIA GeForce GTX 1050 Ti",
+            "category": "gpu"
+        },
+        {
+            "id": 386,
+            "slug": "nvidia-geforce-rtx-2060-super",
+            "full_name": "NVIDIA GeForce RTX 2060 SUPER",
+            "category": "gpu"
+        },
+        {
+            "id": 387,
+            "slug": "nvidia-geforce-gtx-1070",
+            "full_name": "NVIDIA GeForce GTX 1070",
+            "category": "gpu"
+        },
+        {
+            "id": 388,
+            "slug": "nvidia-geforce-gtx-1080-ti",
+            "full_name": "NVIDIA GeForce GTX 1080 Ti",
+            "category": "gpu"
+        },
+        {
+            "id": 389,
+            "slug": "nvidia-geforce-gtx-1050",
+            "full_name": "NVIDIA GeForce GTX 1050",
+            "category": "gpu"
+        },
+        {
+            "id": 390,
+            "slug": "nvidia-geforce-rtx-2080-ti",
+            "full_name": "NVIDIA GeForce RTX 2080 Ti",
+            "category": "gpu"
+        },
+        {
+            "id": 391,
+            "slug": "nvidia-geforce-gtx-1660",
+            "full_name": "NVIDIA GeForce GTX 1660",
+            "category": "gpu"
+        },
+        {
+            "id": 392,
+            "slug": "nvidia-geforce-rtx-5050",
+            "full_name": "NVIDIA GeForce RTX 5050",
+            "category": "gpu"
+        },
+        {
+            "id": 393,
+            "slug": "nvidia-geforce-gtx-1650-super",
+            "full_name": "NVIDIA GeForce GTX 1650 SUPER",
+            "category": "gpu"
+        },
+        {
+            "id": 394,
+            "slug": "ram-ddr5-4800-8gb",
+            "full_name": "RAM DDR5-4800 8GB",
+            "category": "ram"
+        },
+        {
+            "id": 395,
+            "slug": "ram-ddr3-1600-8gb",
+            "full_name": "RAM DDR3-1600 8GB",
+            "category": "ram"
+        },
+        {
+            "id": 396,
+            "slug": "ram-ddr5-4800-16gb",
+            "full_name": "RAM DDR5-4800 16GB",
+            "category": "ram"
+        },
+        {
+            "id": 397,
+            "slug": "ram-ddr5-6200-32gb",
+            "full_name": "RAM DDR5-6200 32GB",
+            "category": "ram"
+        },
+        {
+            "id": 398,
+            "slug": "storage-m2-nvme-256gb",
+            "full_name": "NVMe M.2 SSD 256GB",
+            "category": "storage"
+        },
+        {
+            "id": 399,
+            "slug": "storage-25-sata-1000gb",
+            "full_name": "SATA 2.5\" SSD 1TB",
+            "category": "storage"
+        },
+        {
+            "id": 400,
+            "slug": "storage-m2-nvme-250gb",
+            "full_name": "NVMe M.2 SSD 250GB",
+            "category": "storage"
+        },
+        {
+            "id": 401,
+            "slug": "storage-25-sata-480gb",
+            "full_name": "SATA 2.5\" SSD 480GB",
+            "category": "storage"
+        }
+    ],
+    "categories": {
+        "case": 7,
+        "cooling": 8,
+        "cpu": 1,
+        "gpu": 2,
+        "motherboard": 5,
+        "psu": 6,
+        "ram": 3,
+        "storage": 4
+    },
+    "brands": {
+        "amd": 1,
+        "apacer": 32,
+        "asrock": 7,
+        "asus": 4,
+        "cooler master": 12,
+        "corsair": 8,
+        "deepcool": 29,
+        "g.skill": 39,
+        "generic": 25,
+        "gigabyte": 6,
+        "hiksemi": 38,
+        "intel": 3,
+        "kingston": 9,
+        "klevv": 24,
+        "lexar": 33,
+        "montech": 30,
+        "msi": 5,
+        "nvidia": 2,
+        "patriot": 34,
+        "pny": 35,
+        "samsung": 10,
+        "silicon power": 36,
+        "teamgroup": 31,
+        "thermaltake": 13,
+        "western digital": 11,
+        "xpg": 37
+    }
+}

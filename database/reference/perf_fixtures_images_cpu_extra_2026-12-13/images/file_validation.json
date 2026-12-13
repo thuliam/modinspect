@@ -1,0 +1,26 @@
+{
+    "checked_on": "2026-12-13",
+    "php_version": "8.3.33",
+    "method": "Actual local finfo/getimagesize, 3MiB and 200..6000px bounds, SHA256 and manifest equality; EXIF GPS section keys and textual EXIF/XMP GPS tag-name scan, no coordinate values printed; exact CPU slug/id/category matches fresh preserved package catalog. Parent independent actual-file visual review recorded. DB-free audit.",
+    "images": [
+        {
+            "file": "amd-ryzen-5-2600.jpg",
+            "mime": "image/jpeg",
+            "width": 1280,
+            "height": 959,
+            "bytes": 233640,
+            "technical_checks_passed": true,
+            "rights_metadata_complete": true,
+            "fresh_catalog_identity_matches": true,
+            "review_csv_metadata_matches": true,
+            "approved_for_dry_run": true,
+            "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+            "sha256": "d353004dc84da90efdc3422d0f70c43bae73efab08211e3f8e857d0b3357d6b2",
+            "gps_tag_names": [],
+            "worker_visual_review": "Actual staged JPEG clearly reads AMD Ryzen 5 2600 and YD2600BBM6IAF; complete chip, not die or X variant",
+            "parent_independent_visual_review": "Parent independently viewed the same actual staged JPEG and confirmed both exact markings; ready",
+            "passed": true
+        }
+    ],
+    "passed": true
+}

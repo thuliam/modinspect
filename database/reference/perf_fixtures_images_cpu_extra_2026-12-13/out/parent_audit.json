@@ -1,0 +1,8 @@
+{
+    "passed": true,
+    "exact_existing_product": "amd-ryzen-5-2600",
+    "actual_sha256": "d353004dc84da90efdc3422d0f70c43bae73efab08211e3f8e857d0b3357d6b2",
+    "hash_mime_dimensions_privacy_match": true,
+    "parent_visual": "Actual staged photo clearly reads AMD Ryzen5 2600 and YD2600BBM6IAF; non-X exact identity",
+    "ready": 1
+}

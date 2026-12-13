@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "file": "amd-ryzen-5-2600.jpg",
+      "sha256": "d353004dc84da90efdc3422d0f70c43bae73efab08211e3f8e857d0b3357d6b2",
+      "matches": true
+    }
+  ],
+  "sources": [],
+  "method": "Raw Git index blobs SHA256 compared to parser source hashes and image attribution",
+  "passed": true
+}
