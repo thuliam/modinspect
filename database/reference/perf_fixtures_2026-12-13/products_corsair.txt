@@ -1,0 +1,71 @@
+# Unreviewed manufacturer facts. All rows PARKED pending rights, identity and image review.
+
+[PRODUCT]
+category: ram
+brand: Corsair
+model_name: Vengeance LPX 32GB DDR4-3200
+slug: corsair-vengeance-lpx-32gb
+full_name: Corsair Vengeance LPX 32GB DDR4-3200
+generation: DDR4
+release_year:
+spec_summary: 32GB(2x16GB); DDR4-3200; CL16; XMP profile
+specs: memory_type=DDR4; capacity_gb=32; memory_speed_mhz=3200; kit_modules=2; form_factor=DIMM; cas_latency=16
+aliases: vengeance lpx 32gb | แรม lpx 32gb 3200
+image_url:
+image_license:
+source_name: Corsair
+source_url: https://www.corsair.com/us/en/p/memory/cmk32gx4m2e3200c16/vengeance-lpx-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk32gx4m2e3200c16
+license_note: No explicit reuse license; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: Page heading and SKU CMK32GX4M2E3200C16:32GB(2x16GB),DDR4,3200MT/s CL16.
+load_target: PARKED
+park_reason: Rights, exact licensed image and release year unverified; exact SKU/rank not identified by catalog family.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.
+
+[PRODUCT]
+category: psu
+brand: Corsair
+model_name: RM750x 750W Gold
+slug: corsair-rm750x
+full_name: Corsair RM750x 750W 80+ Gold
+generation: RMx
+release_year:
+spec_summary: 750W; 80 PLUS Gold; fully modular; ATX; source SKU CP-9020199-AU
+specs: power_watt=750; efficiency_rating=80 PLUS Gold; modular_type=Full; form_factor=ATX
+aliases: rm750x | คอร์แซร์ rm750x
+image_url:
+image_license:
+source_name: Corsair
+source_url: https://www.corsair.com/ww/en/p/psu/CP-9020199-AU/rmx-series-rm750x-750-watt-80-plus-gold-fully-modular-atx-psu-au-cp-9020199-au
+license_note: No explicit reuse license; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: Heading RM750x 750W 80PLUS Gold Fully Modular ATX PSU; SKU CP-9020199-AU.
+load_target: PARKED
+park_reason: Rights, exact licensed image and release year unverified; catalog does not identify RM750x revision/region.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.
+
+[PRODUCT]
+category: case
+brand: Corsair
+model_name: 4000D Airflow
+slug: corsair-4000d-airflow
+full_name: Corsair 4000D Airflow
+generation: 4000D
+release_year:
+spec_summary: ATX mid tower; GPU maximum360mm; CPU cooler maximum170mm
+specs: form_factor=ATX Mid Tower; max_gpu_length_mm=360; max_cooler_height_mm=170
+aliases: 4000d airflow | เคสคอร์แซร์ 4000d
+image_url:
+image_license:
+source_name: Corsair
+source_url: https://assets.corsair.com/image/upload/v1684779868/corsairmedia/sys_master/productcontent/WW_4000D_4000D_Airflow_QSG_AB.pdf
+license_note: No explicit reuse license; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: 4000D/4000D AIRFLOW QSG p13 technical specs: GPU360mm,CPU170mm,PSU220mm.
+load_target: PARKED
+park_reason: Rights, exact licensed image and source/release dates unverified from undated manual.
+identity_note: Not 4000D RGB or QL variants; manual revision retained at source URL.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.

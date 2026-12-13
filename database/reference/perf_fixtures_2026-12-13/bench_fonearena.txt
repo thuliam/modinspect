@@ -1,0 +1,70 @@
+# Raw measurements, private research staging only; no redistribution grant established.
+# Dates below distinguish the publication date from the unknown actual test date.
+
+[BENCH]
+product: amd-ryzen-5-7600
+category: cpu
+metric_label: Cinebench R23 Multi-Core
+raw_value: 14243
+unit: pts (higher is better)
+load_target: PARKED
+source_name: FoneArena
+source_url: https://www.fonearena.com/blog/383165/amd-ryzen-5-7600-review.html
+license_note: Unclear reuse rights; no open data grant established
+source_updated_on: 2023-01-17
+tested_on:
+retrieved_on: 2026-12-13
+test_config: ASRock B650 PG Lightning; Wraith Stealth; 32GB DDR5-5200; RTX 3070; WD Black SN850 512GB; SilverStone ET750-HG 750W. OS, BIOS and benchmark loop duration not stated.
+evidence: "14243 points in multi-core" (Cinebench R23 paragraph); Our Test Bench lists the platform; footer publication date January 17, 2023.
+notes: ต้องมีตาราง raw-measurement แยก — รอเจ้าของอนุมัติ. A separate measurement schema was committed in e925f3f; this sprint follows the attached brief and does not use or apply it. No open redistribution licence verified. Publication date is not a measured test date.
+
+[BENCH]
+product: amd-ryzen-5-7600
+category: cpu
+metric_label: Cinebench R23 Single-Core
+raw_value: 1842
+unit: pts (higher is better)
+load_target: PARKED
+source_name: FoneArena
+source_url: https://www.fonearena.com/blog/383165/amd-ryzen-5-7600-review.html
+license_note: Unclear reuse rights; no open data grant established
+source_updated_on: 2023-01-17
+tested_on:
+retrieved_on: 2026-12-13
+test_config: ASRock B650 PG Lightning; Wraith Stealth; 32GB DDR5-5200; RTX 3070; WD Black SN850 512GB; SilverStone ET750-HG 750W. OS, BIOS and benchmark loop duration not stated.
+evidence: "1842 points in single-core" (Cinebench R23 paragraph); same Test Bench as multi-core; footer publication date January 17, 2023.
+notes: ต้องมีตาราง raw-measurement แยก — รอเจ้าของอนุมัติ. No open redistribution licence verified; do not convert this raw value to editorial scores. Publication date is not a measured test date.
+
+[BENCH]
+product: amd-ryzen-5-7600
+category: cpu
+metric_label: Geekbench 5 Multi-Core
+raw_value: 10497
+unit: pts (higher is better)
+load_target: PARKED
+source_name: FoneArena
+source_url: https://www.fonearena.com/blog/383165/amd-ryzen-5-7600-review.html
+license_note: Unclear reuse rights; no open data grant established
+source_updated_on: 2023-01-17
+tested_on:
+retrieved_on: 2026-12-13
+test_config: ASRock B650 PG Lightning; Wraith Stealth; 32GB DDR5-5200; RTX 3070; WD Black SN850 512GB; SilverStone ET750-HG 750W. OS, BIOS and Geekbench 5 minor version not stated.
+evidence: "10497 points in multicore" (GeekBench 5 paragraph); Test Bench above benchmark sections.
+notes: ต้องมีตาราง raw-measurement แยก — รอเจ้าของอนุมัติ. Keep Geekbench 5 separate from other versions and Cinebench; no reuse grant established.
+
+[BENCH]
+product: amd-ryzen-5-7600
+category: cpu
+metric_label: Geekbench 5 Single-Core
+raw_value: 1972
+unit: pts (higher is better)
+load_target: PARKED
+source_name: FoneArena
+source_url: https://www.fonearena.com/blog/383165/amd-ryzen-5-7600-review.html
+license_note: Unclear reuse rights; no open data grant established
+source_updated_on: 2023-01-17
+tested_on:
+retrieved_on: 2026-12-13
+test_config: ASRock B650 PG Lightning; Wraith Stealth; 32GB DDR5-5200; RTX 3070; WD Black SN850 512GB; SilverStone ET750-HG 750W. OS, BIOS and Geekbench 5 minor version not stated.
+evidence: "1972 points in single core" (GeekBench 5 paragraph); Test Bench above benchmark sections.
+notes: ต้องมีตาราง raw-measurement แยก — รอเจ้าของอนุมัติ. No reuse grant established. These four rows are four metrics from one reviewed platform, not four independent tested units.

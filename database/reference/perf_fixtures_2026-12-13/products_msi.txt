@@ -1,0 +1,49 @@
+# Unreviewed manufacturer facts. All rows PARKED pending rights, revision and image review.
+
+[PRODUCT]
+category: motherboard
+brand: MSI
+model_name: MAG B550 Tomahawk
+slug: msi-mag-b550-tomahawk
+full_name: MSI MAG B550 Tomahawk
+generation: AMD B550
+release_year:
+spec_summary: AM4; AMD B550; ATX;4 DDR4 slots;128GB maximum;2 M.2
+specs: socket=AM4; chipset=AMD B550; memory_type=DDR4; form_factor=ATX; ram_slots=4; max_memory_gb=128; m2_slots=2
+aliases: b550 tomahawk | โทมาฮอค b550
+image_url:
+image_license:
+source_name: MSI
+source_url: https://www.msi.com/Motherboard/MAG-B550-TOMAHAWK/Specification
+license_note: No explicit reuse license; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: Product Specifications labels/values:AM4,AMD B550,4DIMMs,128GB,2M.2,ATX; Memory paragraph4xDDR4.
+load_target: PARKED
+park_reason: Rights, exact licensed image and release date unverified.
+identity_note: Not B550 Tomahawk MAX WiFi; BIOS version controls actual CPU support.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.
+
+[PRODUCT]
+category: psu
+brand: MSI
+model_name: MAG A750GL PCIE5 750W
+slug: msi-mag-a750gl-pcie5
+full_name: MSI MAG A750GL PCIE5 750W
+generation: MAG A-GL
+release_year:
+spec_summary: 750W;80 PLUS Gold;fully modular;140x150x86mm
+specs: power_watt=750; efficiency_rating=80 PLUS Gold; modular_type=Full; form_factor=ATX
+aliases: a750gl | msi 750gl | เพาเวอร์ msi 750 gold
+image_url:
+image_license:
+source_name: MSI
+source_url: https://www.msi.com/Power-Supply/MAG-A750GL-PCIE5/Specification
+license_note: No explicit reuse license; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: Specifications:PowerWatt750W;Modular Yes(full modular);Efficiency80PLUS Gold;140x150x86mm.
+load_target: PARKED
+park_reason: Rights, exact licensed image and release date unverified; catalog unit revision unknown.
+identity_note: Current overview advertises ATX3.1 refresh; do not assign that connector standard to unidentified older units.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.

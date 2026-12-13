@@ -1,0 +1,14 @@
+{
+    "innoreviews-desktop-cpu.csv": {
+        "sha256": "1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1",
+        "archive_retrieved_on": "2026-11-22",
+        "archive_source_updated_on": "2026-11-20",
+        "date_basis": "Existing archive README; not an independently verified current publisher date"
+    },
+    "innoreviews-gpu.csv": {
+        "sha256": "224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741",
+        "archive_retrieved_on": "2026-11-22",
+        "archive_source_updated_on": "2026-11-20",
+        "date_basis": "Existing archive README; not an independently verified current publisher date"
+    }
+}

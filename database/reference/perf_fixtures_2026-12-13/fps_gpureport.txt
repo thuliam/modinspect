@@ -1,0 +1,63 @@
+# GPUreport manual factual extracts; unreviewed and PARKED, never prices.
+# Source uses comma decimal separators. avg_fps below transcribes those as decimal points.
+# Empty tested_on/source_updated_on means not stated, not the collection date.
+
+[FPS]
+product: nvidia-geforce-rtx-4070
+game: cyberpunk2077
+resolution: 1440p
+quality: Ultra TAA AF16
+avg_fps: 78.2
+low1_fps:
+paired_part: AMD Ryzen 7 7800X3D
+source_name: GPUreport.cz
+source_url: https://www.gpureport.cz/testy/gpu-test-scene-detail.aspx?idgpu=297&idsettings=200
+license_note: No redistribution grant found; PARKED pending permission
+sponsor_name:
+tested_on:
+source_updated_on:
+retrieved_on: 2026-12-13
+load_target: PARKED
+park_reason: Copyright InfoTrade; no explicit reuse license; measurement/update date unstated.
+evidence: "78,2" in performance table, MSI RTX 4070 GAMING X TRIO 12G row; CPU column names 7800X3D; page headings state 2560x1440 and Ultra/TAA/AF16.
+notes: Board variant MSI GAMING X TRIO 12G, not a stock reference-board measurement. Game version 1.63, driver 536.67, Windows 11 64-bit, Kabuki scene 48 seconds; RT off, upscaling off, frame generation off. 1%low not transcribed because no numerical low is shown in this table. Source date unknown.
+
+[FPS]
+product: nvidia-geforce-rtx-4060
+game: cyberpunk2077
+resolution: 1440p
+quality: Ultra TAA AF16
+avg_fps: 49.2
+low1_fps:
+paired_part: AMD Ryzen 7 7800X3D
+source_name: GPUreport.cz
+source_url: https://www.gpureport.cz/testy/gpu-test-scene-detail.aspx?idgpu=297&idsettings=200
+license_note: No redistribution grant found; PARKED pending permission
+sponsor_name:
+tested_on:
+source_updated_on:
+retrieved_on: 2026-12-13
+load_target: PARKED
+park_reason: Copyright InfoTrade; no explicit reuse license; measurement/update date unstated.
+evidence: "49,2" in performance table, Gigabyte RTX 4060 GAMING OC 8G row; CPU column names 7800X3D; page headings state 2560x1440 and Ultra/TAA/AF16.
+notes: Board variant Gigabyte GAMING OC 8G. Game version 1.63, driver 536.99, Windows 11 64-bit, Kabuki scene 48 seconds; RT off, upscaling off, frame generation off. Actual date unknown; do not compare against a different game version as though it were the same test.
+
+[FPS]
+product: amd-radeon-rx-6600
+game: cyberpunk2077
+resolution: 1440p
+quality: Ultra TAA AF16
+avg_fps: 33.9
+low1_fps:
+paired_part: AMD Ryzen 9 5900X
+source_name: GPUreport.cz
+source_url: https://www.gpureport.cz/testy/gpu-test-scene-detail.aspx?idgpu=297&idsettings=200
+license_note: No redistribution grant found; PARKED pending permission
+sponsor_name:
+tested_on:
+source_updated_on:
+retrieved_on: 2026-12-13
+load_target: PARKED
+park_reason: Copyright InfoTrade; no explicit reuse license; measurement/update date unstated.
+evidence: "33,9" in performance table, Asus DUAL RX 6600 8G row; CPU column names 5900X; page headings state 2560x1440 and Ultra/TAA/AF16.
+notes: Board variant Asus DUAL 8G. Game version 1.5, driver 22.2.2, Windows 10 64-bit, Kabuki scene 48 seconds; RT off, upscaling off, frame generation off. Different CPU/OS/game version from the two Nvidia rows. Source date unknown; relative ranking must not imply a controlled comparison.

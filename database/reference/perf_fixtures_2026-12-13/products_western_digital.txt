@@ -1,0 +1,25 @@
+# Unreviewed manufacturer specification, not independent benchmark measurement.
+
+[PRODUCT]
+category: storage
+brand: Western Digital
+model_name: WD Blue SN570 1TB
+slug: wd-blue-sn570-1tb
+full_name: WD Blue SN570 1TB
+generation: PCIe 3.0
+release_year:
+spec_summary: 1TB TLC NVMe; PCIe3x4; M.2 2280; rated up to 3500/3000 MB/s
+specs: capacity_gb=1000; interface_type=NVMe; media_type=SSD; form_factor=M.2 2280; pcie_gen=3; read_mbps=3500; write_mbps=3000
+aliases: sn570 1tb | wd blue 1tb | เอสดี sn570
+image_url:
+image_license:
+source_name: Western Digital
+source_url: https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-nvme-ssd/product-brief-wd-blue-sn570-nvme-ssd.pdf
+license_note: All rights reserved; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: Product brief p3 1TB column: M.2 2280; PCIe Gen3 4 lanes; TLC; read3500/write3000 MB/s; footer January2022 revision AA03.
+load_target: PARKED
+park_reason: Rights, exact licensed image and release year unverified; source date only precise to month.
+source_date_note: Revision January 2022, not an exact date; no day invented.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.

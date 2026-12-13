@@ -1,0 +1,26 @@
+# Unreviewed manufacturer facts. PARKED: reuse rights and exact image incomplete.
+
+[PRODUCT]
+category: ram
+brand: Kingston
+model_name: FURY Beast 16GB DDR4-3200
+slug: kingston-fury-beast-16gb-ddr4
+full_name: Kingston FURY Beast 16GB DDR4-3200
+generation: DDR4
+release_year:
+spec_summary: DDR4-3200 CL16; 16GB; 288-pin DIMM; 1.35V XMP
+specs: memory_type=DDR4; capacity_gb=16; memory_speed_mhz=3200; form_factor=DIMM; cas_latency=16; memory_voltage=1.35
+aliases: fury beast 16gb 3200 | แรมคิงส์ตัน fury 16gb
+image_url:
+image_license:
+source_name: Kingston
+source_url: https://www.kingston.com/dataSheets/KF432C16BB1_16.pdf
+license_note: No explicit reuse license; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: PDF page 1 DESCRIPTION: KF432C16BB1/16; 16GB; DDR4-3200 CL16; 288-pin DIMM; XMP 3200 at 1.35V.
+load_target: PARKED
+park_reason: Reuse rights and exact licensed image unverified; release year unknown; catalog name does not identify this exact SKU/rank.
+identity_note: KF432C16BB1/16 is a documented SKU candidate, not a claim that all FURY Beast 16GB variants share its rank or timing.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.
+source_date_note: Exact publication/update day not established; retrieval date is not source publication.

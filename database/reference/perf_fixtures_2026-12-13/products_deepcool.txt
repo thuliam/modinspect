@@ -1,0 +1,49 @@
+# Unreviewed manufacturer facts. Numeric facts only; no licensed marketing images copied.
+
+[PRODUCT]
+category: case
+brand: DeepCool
+model_name: CC560
+slug: deepcool-cc560
+full_name: DeepCool CC560
+generation: CC560
+release_year:
+spec_summary: ATX mid tower;GPU370mm;CPU cooler163mm;416x210x477mm
+specs: form_factor=ATX Mid Tower; max_gpu_length_mm=370; max_cooler_height_mm=163
+aliases: cc560 | เคสดีพคูล cc560
+image_url:
+image_license:
+source_name: DeepCool
+source_url: https://deepcool.com/products/Cases/CC560-Mid-Tower-ATX-PC-Case/2021/15216.shtml
+license_note: No explicit reuse license; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: Technical Spec:416x210x477mm;motherboard MiniITX/MicroATX/ATX;GPU370mm;CPU163mm.
+load_target: PARKED
+park_reason: Rights, exact licensed image and release/source dates unverified.
+identity_note: URL /2021/ is not treated as publication/release date;not V2/V3/ARGB models.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.
+
+[PRODUCT]
+category: cooling
+brand: DeepCool
+model_name: AK400 ZERO DARK
+slug: deepcool-ak400-zero-dark
+full_name: DeepCool AK400 ZERO DARK
+generation: AK400 ZERO DARK
+release_year:
+spec_summary: Black tower air cooler;4heatpipes;127x97x155mm
+specs: cooler_type=Air; cooler_height_mm=155; form_factor=Tower
+aliases: ak400 zero dark | ซิงก์ ak400 ดำ
+image_url:
+image_license:
+source_name: DeepCool
+source_url: https://www.deepcool.com/products/Cooling/cpuaircoolers/AK400-ZERO-DARK-Performance-CPU-Cooler-1851-1700-AM5/2022/16140.shtml
+license_note: No explicit reuse license; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: Description:all-black AK400 with four heatpipes;Technical Spec product dimensions127x97x155mm.
+load_target: PARKED
+park_reason: Rights, exact licensed image and release/source dates unverified.
+identity_note: URL /2022/ is not treated as exact date;not ZERO DARK PLUS dual-fan model.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.

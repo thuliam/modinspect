@@ -1,0 +1,32 @@
+# Unreviewed reference only; not price data.
+# Wikipedia contributors; CC BY-SA 4.0; linked article; reformatted factual rows.
+
+[PRODUCT]
+category: gpu
+brand: NVIDIA
+model_name: GeForce GTX 1660 Super
+slug: nvidia-geforce-gtx-1660-super
+full_name: NVIDIA GeForce GTX 1660 Super
+generation: Turing
+release_year: 2019
+spec_summary: 6GB GDDR6; Turing; reference board power 125 W
+specs: vram_gb=6; vram_type=GDDR6; tdp_watt=125
+aliases: 1660 super | gtx1660super | การ์ด 1660 ซูเปอร์
+evidence: GTX1660 Super desktop row:Oct29 2019,6GB GDDR6,125W; architecture in source infobox; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url:
+image_license:
+image_author:
+image_license_url:
+image_kind:
+image_retrieved_on:
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/GeForce_16_series
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-05-28
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: PARKED
+park_reason: No verified freely licensed exact-model photograph collected; owner image review required
+image_status: PARKED

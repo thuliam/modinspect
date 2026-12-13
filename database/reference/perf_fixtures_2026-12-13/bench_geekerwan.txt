@@ -1,0 +1,20 @@
+# Raw graphics score; PARKED under the user attachment. No editorial conversion.
+
+[BENCH]
+source_name: 极客湾Geekerwan
+source_url: https://www.youtube.com/watch?v=cvtgWc5UGQ8
+source_updated_on: 2024-01-17
+tested_on:
+retrieved_on: 2026-12-13
+license_note: CC BY 3.0
+license_url: https://creativecommons.org/licenses/by/3.0/
+attribution: 极客湾Geekerwan; RTX4070 SUPER review; published 2024-01-17
+license_evidence: Original YouTube expanded description explicitly shows Creative Commons Attribution license (reuse allowed); Commons related frame14/23 confirms pre-Aug2025 CC BY3.0 and licence review2026-06-07. Author 极客湾Geekerwan.
+date_note: source_updated_on is publication date, not the actual test date
+product: nvidia-geforce-rtx-4070
+metric_label: 3DMark Time Spy Graphics
+raw_value: 17890
+unit: pts (higher is better)
+load_target: PARKED
+evidence: Video02:40: title3DMark Time Spy图形分,DirectX12,单位:分,越高越好; RTX4070 row17890. This is graphics score, not overall Time Spy score.
+notes: Raw values remain parked per user attachment even though another process committed migration047. CPU/driver/OS not established.

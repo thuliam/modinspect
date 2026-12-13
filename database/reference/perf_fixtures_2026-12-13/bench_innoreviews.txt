@@ -1,0 +1,2303 @@
+# InnoReviews historical editorial score extracts
+# Source archive dates are inherited from the existing 2026-11-22 README, not invented new retrievals.
+# Licence rechecked 2026-12-13 at /data and /methodology; third-party raw benchmarks excluded.
+
+[BENCH]
+product: amd-ryzen-7-7800x3d
+category: cpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 67.2
+score_value: 67.2
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-7-7800x3d
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=67.2"; archived innoreviews-desktop-cpu.csv CSV physical line 63 (header line 1), model AMD Ryzen 7 7800X3D; exact row: 62,AMD Ryzen 7 7800X3D,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-7-7800x3d,67.2,65.3,55.5,90.6,2023-04-06,449
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-7-7800x3d
+category: cpu
+metric_label: คอร์เดี่ยว (score_singleCore)
+metric_key: score_singleCore
+raw_value: 65.3
+score_value: 65.3
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_singleCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-7-7800x3d
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_singleCore=65.3"; archived innoreviews-desktop-cpu.csv CSV physical line 63 (header line 1), model AMD Ryzen 7 7800X3D; exact row: 62,AMD Ryzen 7 7800X3D,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-7-7800x3d,67.2,65.3,55.5,90.6,2023-04-06,449
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-7-7800x3d
+category: cpu
+metric_label: หลายคอร์ (score_multiCore)
+metric_key: score_multiCore
+raw_value: 55.5
+score_value: 55.5
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_multiCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-7-7800x3d
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_multiCore=55.5"; archived innoreviews-desktop-cpu.csv CSV physical line 63 (header line 1), model AMD Ryzen 7 7800X3D; exact row: 62,AMD Ryzen 7 7800X3D,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-7-7800x3d,67.2,65.3,55.5,90.6,2023-04-06,449
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-7-7800x3d
+category: cpu
+metric_label: เล่นเกม (score_gaming)
+metric_key: score_gaming
+raw_value: 90.6
+score_value: 90.6
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_gaming
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-7-7800x3d
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_gaming=90.6"; archived innoreviews-desktop-cpu.csv CSV physical line 63 (header line 1), model AMD Ryzen 7 7800X3D; exact row: 62,AMD Ryzen 7 7800X3D,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-7-7800x3d,67.2,65.3,55.5,90.6,2023-04-06,449
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i5-13600k
+category: cpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 66.6
+score_value: 66.6
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i5-13600k
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=66.6"; archived innoreviews-desktop-cpu.csv CSV physical line 65 (header line 1), model Intel Core i5-13600K; exact row: 64,Intel Core i5-13600K,Intel,https://innoreviews.com/desktop-cpu/intel-core-i5-13600k,66.6,75.3,65.7,57.8,2022-10-20,319
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i5-13600k
+category: cpu
+metric_label: คอร์เดี่ยว (score_singleCore)
+metric_key: score_singleCore
+raw_value: 75.3
+score_value: 75.3
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_singleCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i5-13600k
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_singleCore=75.3"; archived innoreviews-desktop-cpu.csv CSV physical line 65 (header line 1), model Intel Core i5-13600K; exact row: 64,Intel Core i5-13600K,Intel,https://innoreviews.com/desktop-cpu/intel-core-i5-13600k,66.6,75.3,65.7,57.8,2022-10-20,319
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i5-13600k
+category: cpu
+metric_label: หลายคอร์ (score_multiCore)
+metric_key: score_multiCore
+raw_value: 65.7
+score_value: 65.7
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_multiCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i5-13600k
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_multiCore=65.7"; archived innoreviews-desktop-cpu.csv CSV physical line 65 (header line 1), model Intel Core i5-13600K; exact row: 64,Intel Core i5-13600K,Intel,https://innoreviews.com/desktop-cpu/intel-core-i5-13600k,66.6,75.3,65.7,57.8,2022-10-20,319
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i5-13600k
+category: cpu
+metric_label: เล่นเกม (score_gaming)
+metric_key: score_gaming
+raw_value: 57.8
+score_value: 57.8
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_gaming
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i5-13600k
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_gaming=57.8"; archived innoreviews-desktop-cpu.csv CSV physical line 65 (header line 1), model Intel Core i5-13600K; exact row: 64,Intel Core i5-13600K,Intel,https://innoreviews.com/desktop-cpu/intel-core-i5-13600k,66.6,75.3,65.7,57.8,2022-10-20,319
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-5-7500f
+category: cpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 57.5
+score_value: 57.5
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-5-7500f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=57.5"; archived innoreviews-desktop-cpu.csv CSV physical line 91 (header line 1), model AMD Ryzen 5 7500F; exact row: 90,AMD Ryzen 5 7500F,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-5-7500f,57.5,67.4,47.3,64.1,2023-07-04,179
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-5-7500f
+category: cpu
+metric_label: คอร์เดี่ยว (score_singleCore)
+metric_key: score_singleCore
+raw_value: 67.4
+score_value: 67.4
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_singleCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-5-7500f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_singleCore=67.4"; archived innoreviews-desktop-cpu.csv CSV physical line 91 (header line 1), model AMD Ryzen 5 7500F; exact row: 90,AMD Ryzen 5 7500F,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-5-7500f,57.5,67.4,47.3,64.1,2023-07-04,179
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-5-7500f
+category: cpu
+metric_label: หลายคอร์ (score_multiCore)
+metric_key: score_multiCore
+raw_value: 47.3
+score_value: 47.3
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_multiCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-5-7500f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_multiCore=47.3"; archived innoreviews-desktop-cpu.csv CSV physical line 91 (header line 1), model AMD Ryzen 5 7500F; exact row: 90,AMD Ryzen 5 7500F,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-5-7500f,57.5,67.4,47.3,64.1,2023-07-04,179
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-5-7500f
+category: cpu
+metric_label: เล่นเกม (score_gaming)
+metric_key: score_gaming
+raw_value: 64.1
+score_value: 64.1
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_gaming
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-5-7500f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_gaming=64.1"; archived innoreviews-desktop-cpu.csv CSV physical line 91 (header line 1), model AMD Ryzen 5 7500F; exact row: 90,AMD Ryzen 5 7500F,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-5-7500f,57.5,67.4,47.3,64.1,2023-07-04,179
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-5-7600
+category: cpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 57.5
+score_value: 57.5
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-5-7600
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=57.5"; archived innoreviews-desktop-cpu.csv CSV physical line 92 (header line 1), model AMD Ryzen 5 7600; exact row: 91,AMD Ryzen 5 7600,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-5-7600,57.5,66.5,47.6,64.7,2023-01-10,229
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-5-7600
+category: cpu
+metric_label: คอร์เดี่ยว (score_singleCore)
+metric_key: score_singleCore
+raw_value: 66.5
+score_value: 66.5
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_singleCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-5-7600
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_singleCore=66.5"; archived innoreviews-desktop-cpu.csv CSV physical line 92 (header line 1), model AMD Ryzen 5 7600; exact row: 91,AMD Ryzen 5 7600,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-5-7600,57.5,66.5,47.6,64.7,2023-01-10,229
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-5-7600
+category: cpu
+metric_label: หลายคอร์ (score_multiCore)
+metric_key: score_multiCore
+raw_value: 47.6
+score_value: 47.6
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_multiCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-5-7600
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_multiCore=47.6"; archived innoreviews-desktop-cpu.csv CSV physical line 92 (header line 1), model AMD Ryzen 5 7600; exact row: 91,AMD Ryzen 5 7600,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-5-7600,57.5,66.5,47.6,64.7,2023-01-10,229
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-5-7600
+category: cpu
+metric_label: เล่นเกม (score_gaming)
+metric_key: score_gaming
+raw_value: 64.7
+score_value: 64.7
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_gaming
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-5-7600
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_gaming=64.7"; archived innoreviews-desktop-cpu.csv CSV physical line 92 (header line 1), model AMD Ryzen 5 7600; exact row: 91,AMD Ryzen 5 7600,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-5-7600,57.5,66.5,47.6,64.7,2023-01-10,229
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-7-5700x3d
+category: cpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 54.2
+score_value: 54.2
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-7-5700x3d
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=54.2"; archived innoreviews-desktop-cpu.csv CSV physical line 103 (header line 1), model AMD Ryzen 7 5700X3D; exact row: 102,AMD Ryzen 7 5700X3D,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-7-5700x3d,54.2,41.1,45.8,85,2024-01-31,249
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-7-5700x3d
+category: cpu
+metric_label: คอร์เดี่ยว (score_singleCore)
+metric_key: score_singleCore
+raw_value: 41.1
+score_value: 41.1
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_singleCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-7-5700x3d
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_singleCore=41.1"; archived innoreviews-desktop-cpu.csv CSV physical line 103 (header line 1), model AMD Ryzen 7 5700X3D; exact row: 102,AMD Ryzen 7 5700X3D,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-7-5700x3d,54.2,41.1,45.8,85,2024-01-31,249
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-7-5700x3d
+category: cpu
+metric_label: หลายคอร์ (score_multiCore)
+metric_key: score_multiCore
+raw_value: 45.8
+score_value: 45.8
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_multiCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-7-5700x3d
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_multiCore=45.8"; archived innoreviews-desktop-cpu.csv CSV physical line 103 (header line 1), model AMD Ryzen 7 5700X3D; exact row: 102,AMD Ryzen 7 5700X3D,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-7-5700x3d,54.2,41.1,45.8,85,2024-01-31,249
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-7-5700x3d
+category: cpu
+metric_label: เล่นเกม (score_gaming)
+metric_key: score_gaming
+raw_value: 85
+score_value: 85
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_gaming
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-7-5700x3d
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_gaming=85"; archived innoreviews-desktop-cpu.csv CSV physical line 103 (header line 1), model AMD Ryzen 7 5700X3D; exact row: 102,AMD Ryzen 7 5700X3D,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-7-5700x3d,54.2,41.1,45.8,85,2024-01-31,249
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-7-5800x
+category: cpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 53.6
+score_value: 53.6
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-7-5800x
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=53.6"; archived innoreviews-desktop-cpu.csv CSV physical line 105 (header line 1), model AMD Ryzen 7 5800X; exact row: 104,AMD Ryzen 7 5800X,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-7-5800x,53.6,53.2,49,62.2,2020-11-05,449
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-7-5800x
+category: cpu
+metric_label: คอร์เดี่ยว (score_singleCore)
+metric_key: score_singleCore
+raw_value: 53.2
+score_value: 53.2
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_singleCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-7-5800x
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_singleCore=53.2"; archived innoreviews-desktop-cpu.csv CSV physical line 105 (header line 1), model AMD Ryzen 7 5800X; exact row: 104,AMD Ryzen 7 5800X,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-7-5800x,53.6,53.2,49,62.2,2020-11-05,449
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-7-5800x
+category: cpu
+metric_label: หลายคอร์ (score_multiCore)
+metric_key: score_multiCore
+raw_value: 49
+score_value: 49
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_multiCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-7-5800x
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_multiCore=49"; archived innoreviews-desktop-cpu.csv CSV physical line 105 (header line 1), model AMD Ryzen 7 5800X; exact row: 104,AMD Ryzen 7 5800X,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-7-5800x,53.6,53.2,49,62.2,2020-11-05,449
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-7-5800x
+category: cpu
+metric_label: เล่นเกม (score_gaming)
+metric_key: score_gaming
+raw_value: 62.2
+score_value: 62.2
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_gaming
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-7-5800x
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_gaming=62.2"; archived innoreviews-desktop-cpu.csv CSV physical line 105 (header line 1), model AMD Ryzen 7 5800X; exact row: 104,AMD Ryzen 7 5800X,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-7-5800x,53.6,53.2,49,62.2,2020-11-05,449
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i5-13400f
+category: cpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 52.8
+score_value: 52.8
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i5-13400f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=52.8"; archived innoreviews-desktop-cpu.csv CSV physical line 112 (header line 1), model Intel Core i5-13400F; exact row: 111,Intel Core i5-13400F,Intel,https://innoreviews.com/desktop-cpu/intel-core-i5-13400f,52.8,61.8,48.3,50.2,2023-01-03,196
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i5-13400f
+category: cpu
+metric_label: คอร์เดี่ยว (score_singleCore)
+metric_key: score_singleCore
+raw_value: 61.8
+score_value: 61.8
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_singleCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i5-13400f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_singleCore=61.8"; archived innoreviews-desktop-cpu.csv CSV physical line 112 (header line 1), model Intel Core i5-13400F; exact row: 111,Intel Core i5-13400F,Intel,https://innoreviews.com/desktop-cpu/intel-core-i5-13400f,52.8,61.8,48.3,50.2,2023-01-03,196
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i5-13400f
+category: cpu
+metric_label: หลายคอร์ (score_multiCore)
+metric_key: score_multiCore
+raw_value: 48.3
+score_value: 48.3
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_multiCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i5-13400f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_multiCore=48.3"; archived innoreviews-desktop-cpu.csv CSV physical line 112 (header line 1), model Intel Core i5-13400F; exact row: 111,Intel Core i5-13400F,Intel,https://innoreviews.com/desktop-cpu/intel-core-i5-13400f,52.8,61.8,48.3,50.2,2023-01-03,196
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i5-13400f
+category: cpu
+metric_label: เล่นเกม (score_gaming)
+metric_key: score_gaming
+raw_value: 50.2
+score_value: 50.2
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_gaming
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i5-13400f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_gaming=50.2"; archived innoreviews-desktop-cpu.csv CSV physical line 112 (header line 1), model Intel Core i5-13400F; exact row: 111,Intel Core i5-13400F,Intel,https://innoreviews.com/desktop-cpu/intel-core-i5-13400f,52.8,61.8,48.3,50.2,2023-01-03,196
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-5-5600
+category: cpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 47.9
+score_value: 47.9
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-5-5600
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=47.9"; archived innoreviews-desktop-cpu.csv CSV physical line 127 (header line 1), model AMD Ryzen 5 5600; exact row: 126,AMD Ryzen 5 5600,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-5-5600,47.9,48.4,40.6,60.3,2022-04-04,199
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-5-5600
+category: cpu
+metric_label: คอร์เดี่ยว (score_singleCore)
+metric_key: score_singleCore
+raw_value: 48.4
+score_value: 48.4
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_singleCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-5-5600
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_singleCore=48.4"; archived innoreviews-desktop-cpu.csv CSV physical line 127 (header line 1), model AMD Ryzen 5 5600; exact row: 126,AMD Ryzen 5 5600,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-5-5600,47.9,48.4,40.6,60.3,2022-04-04,199
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-5-5600
+category: cpu
+metric_label: หลายคอร์ (score_multiCore)
+metric_key: score_multiCore
+raw_value: 40.6
+score_value: 40.6
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_multiCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-5-5600
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_multiCore=40.6"; archived innoreviews-desktop-cpu.csv CSV physical line 127 (header line 1), model AMD Ryzen 5 5600; exact row: 126,AMD Ryzen 5 5600,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-5-5600,47.9,48.4,40.6,60.3,2022-04-04,199
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-ryzen-5-5600
+category: cpu
+metric_label: เล่นเกม (score_gaming)
+metric_key: score_gaming
+raw_value: 60.3
+score_value: 60.3
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_gaming
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/amd-ryzen-5-5600
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_gaming=60.3"; archived innoreviews-desktop-cpu.csv CSV physical line 127 (header line 1), model AMD Ryzen 5 5600; exact row: 126,AMD Ryzen 5 5600,AMD,https://innoreviews.com/desktop-cpu/amd-ryzen-5-5600,47.9,48.4,40.6,60.3,2022-04-04,199
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i5-12400f
+category: cpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 47.6
+score_value: 47.6
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i5-12400f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=47.6"; archived innoreviews-desktop-cpu.csv CSV physical line 131 (header line 1), model Intel Core i5-12400F; exact row: 130,Intel Core i5-12400F,Intel,https://innoreviews.com/desktop-cpu/intel-core-i5-12400f,47.6,58.9,40.7,46.5,2022-01-04,167
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i5-12400f
+category: cpu
+metric_label: คอร์เดี่ยว (score_singleCore)
+metric_key: score_singleCore
+raw_value: 58.9
+score_value: 58.9
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_singleCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i5-12400f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_singleCore=58.9"; archived innoreviews-desktop-cpu.csv CSV physical line 131 (header line 1), model Intel Core i5-12400F; exact row: 130,Intel Core i5-12400F,Intel,https://innoreviews.com/desktop-cpu/intel-core-i5-12400f,47.6,58.9,40.7,46.5,2022-01-04,167
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i5-12400f
+category: cpu
+metric_label: หลายคอร์ (score_multiCore)
+metric_key: score_multiCore
+raw_value: 40.7
+score_value: 40.7
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_multiCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i5-12400f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_multiCore=40.7"; archived innoreviews-desktop-cpu.csv CSV physical line 131 (header line 1), model Intel Core i5-12400F; exact row: 130,Intel Core i5-12400F,Intel,https://innoreviews.com/desktop-cpu/intel-core-i5-12400f,47.6,58.9,40.7,46.5,2022-01-04,167
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i5-12400f
+category: cpu
+metric_label: เล่นเกม (score_gaming)
+metric_key: score_gaming
+raw_value: 46.5
+score_value: 46.5
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_gaming
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i5-12400f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_gaming=46.5"; archived innoreviews-desktop-cpu.csv CSV physical line 131 (header line 1), model Intel Core i5-12400F; exact row: 130,Intel Core i5-12400F,Intel,https://innoreviews.com/desktop-cpu/intel-core-i5-12400f,47.6,58.9,40.7,46.5,2022-01-04,167
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i3-12100f
+category: cpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 41.8
+score_value: 41.8
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i3-12100f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=41.8"; archived innoreviews-desktop-cpu.csv CSV physical line 161 (header line 1), model Intel Core i3-12100F; exact row: 160,Intel Core i3-12100F,Intel,https://innoreviews.com/desktop-cpu/intel-core-i3-12100f,41.8,58.4,34,36,2022-01-04,97
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i3-12100f
+category: cpu
+metric_label: คอร์เดี่ยว (score_singleCore)
+metric_key: score_singleCore
+raw_value: 58.4
+score_value: 58.4
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_singleCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i3-12100f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_singleCore=58.4"; archived innoreviews-desktop-cpu.csv CSV physical line 161 (header line 1), model Intel Core i3-12100F; exact row: 160,Intel Core i3-12100F,Intel,https://innoreviews.com/desktop-cpu/intel-core-i3-12100f,41.8,58.4,34,36,2022-01-04,97
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i3-12100f
+category: cpu
+metric_label: หลายคอร์ (score_multiCore)
+metric_key: score_multiCore
+raw_value: 34
+score_value: 34
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_multiCore
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i3-12100f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_multiCore=34"; archived innoreviews-desktop-cpu.csv CSV physical line 161 (header line 1), model Intel Core i3-12100F; exact row: 160,Intel Core i3-12100F,Intel,https://innoreviews.com/desktop-cpu/intel-core-i3-12100f,41.8,58.4,34,36,2022-01-04,97
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: intel-core-i3-12100f
+category: cpu
+metric_label: เล่นเกม (score_gaming)
+metric_key: score_gaming
+raw_value: 36
+score_value: 36
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_gaming
+source_name: InnoReviews
+source_url: https://innoreviews.com/desktop-cpu/intel-core-i3-12100f
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-desktop-cpu.csv
+archive_sha256: 1928791e340e3859b8192272355a89e3048b9a0f2cd69a7a904d073c266eb0b1
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_gaming=36"; archived innoreviews-desktop-cpu.csv CSV physical line 161 (header line 1), model Intel Core i3-12100F; exact row: 160,Intel Core i3-12100F,Intel,https://innoreviews.com/desktop-cpu/intel-core-i3-12100f,41.8,58.4,34,36,2022-01-04,97
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-4070
+category: gpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 53
+score_value: 53
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-4070
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=53"; archived innoreviews-gpu.csv CSV physical line 33 (header line 1), model NVIDIA GeForce RTX 4070; exact row: 32,NVIDIA GeForce RTX 4070,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-4070,53,43.3,38.5,51.9,86.2,62.9,2023-04-13,599
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-4070
+category: gpu
+metric_label: เรนเดอร์ปกติ (score_rasterization)
+metric_key: score_rasterization
+raw_value: 43.3
+score_value: 43.3
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rasterization
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-4070
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rasterization=43.3"; archived innoreviews-gpu.csv CSV physical line 33 (header line 1), model NVIDIA GeForce RTX 4070; exact row: 32,NVIDIA GeForce RTX 4070,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-4070,53,43.3,38.5,51.9,86.2,62.9,2023-04-13,599
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-4070
+category: gpu
+metric_label: เรย์เทรซิ่ง (score_rayTracing)
+metric_key: score_rayTracing
+raw_value: 38.5
+score_value: 38.5
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rayTracing
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-4070
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rayTracing=38.5"; archived innoreviews-gpu.csv CSV physical line 33 (header line 1), model NVIDIA GeForce RTX 4070; exact row: 32,NVIDIA GeForce RTX 4070,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-4070,53,43.3,38.5,51.9,86.2,62.9,2023-04-13,599
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-4070
+category: gpu
+metric_label: หน่วยความจำ (score_memory)
+metric_key: score_memory
+raw_value: 51.9
+score_value: 51.9
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_memory
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-4070
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_memory=51.9"; archived innoreviews-gpu.csv CSV physical line 33 (header line 1), model NVIDIA GeForce RTX 4070; exact row: 32,NVIDIA GeForce RTX 4070,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-4070,53,43.3,38.5,51.9,86.2,62.9,2023-04-13,599
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-4070
+category: gpu
+metric_label: ประสิทธิภาพต่อวัตต์ (score_efficiency)
+metric_key: score_efficiency
+raw_value: 86.2
+score_value: 86.2
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_efficiency
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-4070
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_efficiency=86.2"; archived innoreviews-gpu.csv CSV physical line 33 (header line 1), model NVIDIA GeForce RTX 4070; exact row: 32,NVIDIA GeForce RTX 4070,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-4070,53,43.3,38.5,51.9,86.2,62.9,2023-04-13,599
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-4070
+category: gpu
+metric_label: การประมวลผล (score_compute)
+metric_key: score_compute
+raw_value: 62.9
+score_value: 62.9
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_compute
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-4070
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_compute=62.9"; archived innoreviews-gpu.csv CSV physical line 33 (header line 1), model NVIDIA GeForce RTX 4070; exact row: 32,NVIDIA GeForce RTX 4070,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-4070,53,43.3,38.5,51.9,86.2,62.9,2023-04-13,599
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3080
+category: gpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 51.2
+score_value: 51.2
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3080
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=51.2"; archived innoreviews-gpu.csv CSV physical line 38 (header line 1), model NVIDIA GeForce RTX 3080; exact row: 37,NVIDIA GeForce RTX 3080,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3080,51.2,44.3,39.5,54.6,68,62.3,2020-09-17,699
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3080
+category: gpu
+metric_label: เรนเดอร์ปกติ (score_rasterization)
+metric_key: score_rasterization
+raw_value: 44.3
+score_value: 44.3
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rasterization
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3080
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rasterization=44.3"; archived innoreviews-gpu.csv CSV physical line 38 (header line 1), model NVIDIA GeForce RTX 3080; exact row: 37,NVIDIA GeForce RTX 3080,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3080,51.2,44.3,39.5,54.6,68,62.3,2020-09-17,699
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3080
+category: gpu
+metric_label: เรย์เทรซิ่ง (score_rayTracing)
+metric_key: score_rayTracing
+raw_value: 39.5
+score_value: 39.5
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rayTracing
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3080
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rayTracing=39.5"; archived innoreviews-gpu.csv CSV physical line 38 (header line 1), model NVIDIA GeForce RTX 3080; exact row: 37,NVIDIA GeForce RTX 3080,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3080,51.2,44.3,39.5,54.6,68,62.3,2020-09-17,699
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3080
+category: gpu
+metric_label: หน่วยความจำ (score_memory)
+metric_key: score_memory
+raw_value: 54.6
+score_value: 54.6
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_memory
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3080
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_memory=54.6"; archived innoreviews-gpu.csv CSV physical line 38 (header line 1), model NVIDIA GeForce RTX 3080; exact row: 37,NVIDIA GeForce RTX 3080,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3080,51.2,44.3,39.5,54.6,68,62.3,2020-09-17,699
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3080
+category: gpu
+metric_label: ประสิทธิภาพต่อวัตต์ (score_efficiency)
+metric_key: score_efficiency
+raw_value: 68
+score_value: 68
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_efficiency
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3080
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_efficiency=68"; archived innoreviews-gpu.csv CSV physical line 38 (header line 1), model NVIDIA GeForce RTX 3080; exact row: 37,NVIDIA GeForce RTX 3080,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3080,51.2,44.3,39.5,54.6,68,62.3,2020-09-17,699
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3080
+category: gpu
+metric_label: การประมวลผล (score_compute)
+metric_key: score_compute
+raw_value: 62.3
+score_value: 62.3
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_compute
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3080
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_compute=62.3"; archived innoreviews-gpu.csv CSV physical line 38 (header line 1), model NVIDIA GeForce RTX 3080; exact row: 37,NVIDIA GeForce RTX 3080,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3080,51.2,44.3,39.5,54.6,68,62.3,2020-09-17,699
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3070
+category: gpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 46.9
+score_value: 46.9
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3070
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=46.9"; archived innoreviews-gpu.csv CSV physical line 50 (header line 1), model NVIDIA GeForce RTX 3070; exact row: 49,NVIDIA GeForce RTX 3070,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3070,46.9,37.1,33.2,45.7,80.3,55.7,2020-10-29,499
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3070
+category: gpu
+metric_label: เรนเดอร์ปกติ (score_rasterization)
+metric_key: score_rasterization
+raw_value: 37.1
+score_value: 37.1
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rasterization
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3070
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rasterization=37.1"; archived innoreviews-gpu.csv CSV physical line 50 (header line 1), model NVIDIA GeForce RTX 3070; exact row: 49,NVIDIA GeForce RTX 3070,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3070,46.9,37.1,33.2,45.7,80.3,55.7,2020-10-29,499
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3070
+category: gpu
+metric_label: เรย์เทรซิ่ง (score_rayTracing)
+metric_key: score_rayTracing
+raw_value: 33.2
+score_value: 33.2
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rayTracing
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3070
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rayTracing=33.2"; archived innoreviews-gpu.csv CSV physical line 50 (header line 1), model NVIDIA GeForce RTX 3070; exact row: 49,NVIDIA GeForce RTX 3070,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3070,46.9,37.1,33.2,45.7,80.3,55.7,2020-10-29,499
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3070
+category: gpu
+metric_label: หน่วยความจำ (score_memory)
+metric_key: score_memory
+raw_value: 45.7
+score_value: 45.7
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_memory
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3070
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_memory=45.7"; archived innoreviews-gpu.csv CSV physical line 50 (header line 1), model NVIDIA GeForce RTX 3070; exact row: 49,NVIDIA GeForce RTX 3070,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3070,46.9,37.1,33.2,45.7,80.3,55.7,2020-10-29,499
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3070
+category: gpu
+metric_label: ประสิทธิภาพต่อวัตต์ (score_efficiency)
+metric_key: score_efficiency
+raw_value: 80.3
+score_value: 80.3
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_efficiency
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3070
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_efficiency=80.3"; archived innoreviews-gpu.csv CSV physical line 50 (header line 1), model NVIDIA GeForce RTX 3070; exact row: 49,NVIDIA GeForce RTX 3070,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3070,46.9,37.1,33.2,45.7,80.3,55.7,2020-10-29,499
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3070
+category: gpu
+metric_label: การประมวลผล (score_compute)
+metric_key: score_compute
+raw_value: 55.7
+score_value: 55.7
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_compute
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3070
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_compute=55.7"; archived innoreviews-gpu.csv CSV physical line 50 (header line 1), model NVIDIA GeForce RTX 3070; exact row: 49,NVIDIA GeForce RTX 3070,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3070,46.9,37.1,33.2,45.7,80.3,55.7,2020-10-29,499
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3060-ti
+category: gpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 45.1
+score_value: 45.1
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3060-ti
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=45.1"; archived innoreviews-gpu.csv CSV physical line 57 (header line 1), model NVIDIA GeForce RTX 3060 Ti; exact row: 56,NVIDIA GeForce RTX 3060 Ti,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3060-ti,45.1,34.1,30.6,45.7,82.8,51.8,2020-12-02,399
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3060-ti
+category: gpu
+metric_label: เรนเดอร์ปกติ (score_rasterization)
+metric_key: score_rasterization
+raw_value: 34.1
+score_value: 34.1
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rasterization
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3060-ti
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rasterization=34.1"; archived innoreviews-gpu.csv CSV physical line 57 (header line 1), model NVIDIA GeForce RTX 3060 Ti; exact row: 56,NVIDIA GeForce RTX 3060 Ti,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3060-ti,45.1,34.1,30.6,45.7,82.8,51.8,2020-12-02,399
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3060-ti
+category: gpu
+metric_label: เรย์เทรซิ่ง (score_rayTracing)
+metric_key: score_rayTracing
+raw_value: 30.6
+score_value: 30.6
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rayTracing
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3060-ti
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rayTracing=30.6"; archived innoreviews-gpu.csv CSV physical line 57 (header line 1), model NVIDIA GeForce RTX 3060 Ti; exact row: 56,NVIDIA GeForce RTX 3060 Ti,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3060-ti,45.1,34.1,30.6,45.7,82.8,51.8,2020-12-02,399
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3060-ti
+category: gpu
+metric_label: หน่วยความจำ (score_memory)
+metric_key: score_memory
+raw_value: 45.7
+score_value: 45.7
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_memory
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3060-ti
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_memory=45.7"; archived innoreviews-gpu.csv CSV physical line 57 (header line 1), model NVIDIA GeForce RTX 3060 Ti; exact row: 56,NVIDIA GeForce RTX 3060 Ti,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3060-ti,45.1,34.1,30.6,45.7,82.8,51.8,2020-12-02,399
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3060-ti
+category: gpu
+metric_label: ประสิทธิภาพต่อวัตต์ (score_efficiency)
+metric_key: score_efficiency
+raw_value: 82.8
+score_value: 82.8
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_efficiency
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3060-ti
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_efficiency=82.8"; archived innoreviews-gpu.csv CSV physical line 57 (header line 1), model NVIDIA GeForce RTX 3060 Ti; exact row: 56,NVIDIA GeForce RTX 3060 Ti,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3060-ti,45.1,34.1,30.6,45.7,82.8,51.8,2020-12-02,399
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3060-ti
+category: gpu
+metric_label: การประมวลผล (score_compute)
+metric_key: score_compute
+raw_value: 51.8
+score_value: 51.8
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_compute
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3060-ti
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_compute=51.8"; archived innoreviews-gpu.csv CSV physical line 57 (header line 1), model NVIDIA GeForce RTX 3060 Ti; exact row: 56,NVIDIA GeForce RTX 3060 Ti,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3060-ti,45.1,34.1,30.6,45.7,82.8,51.8,2020-12-02,399
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-radeon-rx-6700-xt
+category: gpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 44.5
+score_value: 44.5
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/amd-radeon-rx-6700-xt
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=44.5"; archived innoreviews-gpu.csv CSV physical line 59 (header line 1), model AMD Radeon RX 6700 XT; exact row: 58,AMD Radeon RX 6700 XT,AMD,https://innoreviews.com/gpu/amd-radeon-rx-6700-xt,44.5,36.3,26.8,48.5,80.2,47.4,2021-03-18,479
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-radeon-rx-6700-xt
+category: gpu
+metric_label: เรนเดอร์ปกติ (score_rasterization)
+metric_key: score_rasterization
+raw_value: 36.3
+score_value: 36.3
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rasterization
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/amd-radeon-rx-6700-xt
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rasterization=36.3"; archived innoreviews-gpu.csv CSV physical line 59 (header line 1), model AMD Radeon RX 6700 XT; exact row: 58,AMD Radeon RX 6700 XT,AMD,https://innoreviews.com/gpu/amd-radeon-rx-6700-xt,44.5,36.3,26.8,48.5,80.2,47.4,2021-03-18,479
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-radeon-rx-6700-xt
+category: gpu
+metric_label: เรย์เทรซิ่ง (score_rayTracing)
+metric_key: score_rayTracing
+raw_value: 26.8
+score_value: 26.8
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rayTracing
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/amd-radeon-rx-6700-xt
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rayTracing=26.8"; archived innoreviews-gpu.csv CSV physical line 59 (header line 1), model AMD Radeon RX 6700 XT; exact row: 58,AMD Radeon RX 6700 XT,AMD,https://innoreviews.com/gpu/amd-radeon-rx-6700-xt,44.5,36.3,26.8,48.5,80.2,47.4,2021-03-18,479
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-radeon-rx-6700-xt
+category: gpu
+metric_label: หน่วยความจำ (score_memory)
+metric_key: score_memory
+raw_value: 48.5
+score_value: 48.5
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_memory
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/amd-radeon-rx-6700-xt
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_memory=48.5"; archived innoreviews-gpu.csv CSV physical line 59 (header line 1), model AMD Radeon RX 6700 XT; exact row: 58,AMD Radeon RX 6700 XT,AMD,https://innoreviews.com/gpu/amd-radeon-rx-6700-xt,44.5,36.3,26.8,48.5,80.2,47.4,2021-03-18,479
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-radeon-rx-6700-xt
+category: gpu
+metric_label: ประสิทธิภาพต่อวัตต์ (score_efficiency)
+metric_key: score_efficiency
+raw_value: 80.2
+score_value: 80.2
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_efficiency
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/amd-radeon-rx-6700-xt
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_efficiency=80.2"; archived innoreviews-gpu.csv CSV physical line 59 (header line 1), model AMD Radeon RX 6700 XT; exact row: 58,AMD Radeon RX 6700 XT,AMD,https://innoreviews.com/gpu/amd-radeon-rx-6700-xt,44.5,36.3,26.8,48.5,80.2,47.4,2021-03-18,479
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-radeon-rx-6700-xt
+category: gpu
+metric_label: การประมวลผล (score_compute)
+metric_key: score_compute
+raw_value: 47.4
+score_value: 47.4
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_compute
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/amd-radeon-rx-6700-xt
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_compute=47.4"; archived innoreviews-gpu.csv CSV physical line 59 (header line 1), model AMD Radeon RX 6700 XT; exact row: 58,AMD Radeon RX 6700 XT,AMD,https://innoreviews.com/gpu/amd-radeon-rx-6700-xt,44.5,36.3,26.8,48.5,80.2,47.4,2021-03-18,479
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-4060
+category: gpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 44.4
+score_value: 44.4
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-4060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=44.4"; archived innoreviews-gpu.csv CSV physical line 61 (header line 1), model NVIDIA GeForce RTX 4060; exact row: 60,NVIDIA GeForce RTX 4060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-4060,44.4,31.5,28.9,39.5,96.7,48.1,2023-06-29,299
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-4060
+category: gpu
+metric_label: เรนเดอร์ปกติ (score_rasterization)
+metric_key: score_rasterization
+raw_value: 31.5
+score_value: 31.5
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rasterization
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-4060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rasterization=31.5"; archived innoreviews-gpu.csv CSV physical line 61 (header line 1), model NVIDIA GeForce RTX 4060; exact row: 60,NVIDIA GeForce RTX 4060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-4060,44.4,31.5,28.9,39.5,96.7,48.1,2023-06-29,299
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-4060
+category: gpu
+metric_label: เรย์เทรซิ่ง (score_rayTracing)
+metric_key: score_rayTracing
+raw_value: 28.9
+score_value: 28.9
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rayTracing
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-4060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rayTracing=28.9"; archived innoreviews-gpu.csv CSV physical line 61 (header line 1), model NVIDIA GeForce RTX 4060; exact row: 60,NVIDIA GeForce RTX 4060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-4060,44.4,31.5,28.9,39.5,96.7,48.1,2023-06-29,299
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-4060
+category: gpu
+metric_label: หน่วยความจำ (score_memory)
+metric_key: score_memory
+raw_value: 39.5
+score_value: 39.5
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_memory
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-4060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_memory=39.5"; archived innoreviews-gpu.csv CSV physical line 61 (header line 1), model NVIDIA GeForce RTX 4060; exact row: 60,NVIDIA GeForce RTX 4060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-4060,44.4,31.5,28.9,39.5,96.7,48.1,2023-06-29,299
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-4060
+category: gpu
+metric_label: ประสิทธิภาพต่อวัตต์ (score_efficiency)
+metric_key: score_efficiency
+raw_value: 96.7
+score_value: 96.7
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_efficiency
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-4060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_efficiency=96.7"; archived innoreviews-gpu.csv CSV physical line 61 (header line 1), model NVIDIA GeForce RTX 4060; exact row: 60,NVIDIA GeForce RTX 4060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-4060,44.4,31.5,28.9,39.5,96.7,48.1,2023-06-29,299
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-4060
+category: gpu
+metric_label: การประมวลผล (score_compute)
+metric_key: score_compute
+raw_value: 48.1
+score_value: 48.1
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_compute
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-4060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_compute=48.1"; archived innoreviews-gpu.csv CSV physical line 61 (header line 1), model NVIDIA GeForce RTX 4060; exact row: 60,NVIDIA GeForce RTX 4060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-4060,44.4,31.5,28.9,39.5,96.7,48.1,2023-06-29,299
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3060
+category: gpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 42.6
+score_value: 42.6
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=42.6"; archived innoreviews-gpu.csv CSV physical line 69 (header line 1), model NVIDIA GeForce RTX 3060; exact row: 68,NVIDIA GeForce RTX 3060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3060,42.6,29.8,26.4,47.7,86.5,45.1,2021-02-25,329
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3060
+category: gpu
+metric_label: เรนเดอร์ปกติ (score_rasterization)
+metric_key: score_rasterization
+raw_value: 29.8
+score_value: 29.8
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rasterization
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rasterization=29.8"; archived innoreviews-gpu.csv CSV physical line 69 (header line 1), model NVIDIA GeForce RTX 3060; exact row: 68,NVIDIA GeForce RTX 3060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3060,42.6,29.8,26.4,47.7,86.5,45.1,2021-02-25,329
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3060
+category: gpu
+metric_label: เรย์เทรซิ่ง (score_rayTracing)
+metric_key: score_rayTracing
+raw_value: 26.4
+score_value: 26.4
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rayTracing
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rayTracing=26.4"; archived innoreviews-gpu.csv CSV physical line 69 (header line 1), model NVIDIA GeForce RTX 3060; exact row: 68,NVIDIA GeForce RTX 3060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3060,42.6,29.8,26.4,47.7,86.5,45.1,2021-02-25,329
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3060
+category: gpu
+metric_label: หน่วยความจำ (score_memory)
+metric_key: score_memory
+raw_value: 47.7
+score_value: 47.7
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_memory
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_memory=47.7"; archived innoreviews-gpu.csv CSV physical line 69 (header line 1), model NVIDIA GeForce RTX 3060; exact row: 68,NVIDIA GeForce RTX 3060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3060,42.6,29.8,26.4,47.7,86.5,45.1,2021-02-25,329
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3060
+category: gpu
+metric_label: ประสิทธิภาพต่อวัตต์ (score_efficiency)
+metric_key: score_efficiency
+raw_value: 86.5
+score_value: 86.5
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_efficiency
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_efficiency=86.5"; archived innoreviews-gpu.csv CSV physical line 69 (header line 1), model NVIDIA GeForce RTX 3060; exact row: 68,NVIDIA GeForce RTX 3060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3060,42.6,29.8,26.4,47.7,86.5,45.1,2021-02-25,329
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-3060
+category: gpu
+metric_label: การประมวลผล (score_compute)
+metric_key: score_compute
+raw_value: 45.1
+score_value: 45.1
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_compute
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-3060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_compute=45.1"; archived innoreviews-gpu.csv CSV physical line 69 (header line 1), model NVIDIA GeForce RTX 3060; exact row: 68,NVIDIA GeForce RTX 3060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-3060,42.6,29.8,26.4,47.7,86.5,45.1,2021-02-25,329
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-radeon-rx-6600
+category: gpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 39.8
+score_value: 39.8
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/amd-radeon-rx-6600
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=39.8"; archived innoreviews-gpu.csv CSV physical line 84 (header line 1), model AMD Radeon RX 6600; exact row: 83,AMD Radeon RX 6600,AMD,https://innoreviews.com/gpu/amd-radeon-rx-6600,39.8,29.2,22.2,37.1,92.3,38.3,2021-10-13,329
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-radeon-rx-6600
+category: gpu
+metric_label: เรนเดอร์ปกติ (score_rasterization)
+metric_key: score_rasterization
+raw_value: 29.2
+score_value: 29.2
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rasterization
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/amd-radeon-rx-6600
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rasterization=29.2"; archived innoreviews-gpu.csv CSV physical line 84 (header line 1), model AMD Radeon RX 6600; exact row: 83,AMD Radeon RX 6600,AMD,https://innoreviews.com/gpu/amd-radeon-rx-6600,39.8,29.2,22.2,37.1,92.3,38.3,2021-10-13,329
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-radeon-rx-6600
+category: gpu
+metric_label: เรย์เทรซิ่ง (score_rayTracing)
+metric_key: score_rayTracing
+raw_value: 22.2
+score_value: 22.2
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rayTracing
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/amd-radeon-rx-6600
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rayTracing=22.2"; archived innoreviews-gpu.csv CSV physical line 84 (header line 1), model AMD Radeon RX 6600; exact row: 83,AMD Radeon RX 6600,AMD,https://innoreviews.com/gpu/amd-radeon-rx-6600,39.8,29.2,22.2,37.1,92.3,38.3,2021-10-13,329
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-radeon-rx-6600
+category: gpu
+metric_label: หน่วยความจำ (score_memory)
+metric_key: score_memory
+raw_value: 37.1
+score_value: 37.1
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_memory
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/amd-radeon-rx-6600
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_memory=37.1"; archived innoreviews-gpu.csv CSV physical line 84 (header line 1), model AMD Radeon RX 6600; exact row: 83,AMD Radeon RX 6600,AMD,https://innoreviews.com/gpu/amd-radeon-rx-6600,39.8,29.2,22.2,37.1,92.3,38.3,2021-10-13,329
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-radeon-rx-6600
+category: gpu
+metric_label: ประสิทธิภาพต่อวัตต์ (score_efficiency)
+metric_key: score_efficiency
+raw_value: 92.3
+score_value: 92.3
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_efficiency
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/amd-radeon-rx-6600
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_efficiency=92.3"; archived innoreviews-gpu.csv CSV physical line 84 (header line 1), model AMD Radeon RX 6600; exact row: 83,AMD Radeon RX 6600,AMD,https://innoreviews.com/gpu/amd-radeon-rx-6600,39.8,29.2,22.2,37.1,92.3,38.3,2021-10-13,329
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: amd-radeon-rx-6600
+category: gpu
+metric_label: การประมวลผล (score_compute)
+metric_key: score_compute
+raw_value: 38.3
+score_value: 38.3
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_compute
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/amd-radeon-rx-6600
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_compute=38.3"; archived innoreviews-gpu.csv CSV physical line 84 (header line 1), model AMD Radeon RX 6600; exact row: 83,AMD Radeon RX 6600,AMD,https://innoreviews.com/gpu/amd-radeon-rx-6600,39.8,29.2,22.2,37.1,92.3,38.3,2021-10-13,329
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-2060
+category: gpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 37.8
+score_value: 37.8
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-2060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=37.8"; archived innoreviews-gpu.csv CSV physical line 90 (header line 1), model NVIDIA GeForce RTX 2060; exact row: 89,NVIDIA GeForce RTX 2060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-2060,37.8,26.6,22.1,39.8,83.3,37.2,2019-01-07,349
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-2060
+category: gpu
+metric_label: เรนเดอร์ปกติ (score_rasterization)
+metric_key: score_rasterization
+raw_value: 26.6
+score_value: 26.6
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rasterization
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-2060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rasterization=26.6"; archived innoreviews-gpu.csv CSV physical line 90 (header line 1), model NVIDIA GeForce RTX 2060; exact row: 89,NVIDIA GeForce RTX 2060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-2060,37.8,26.6,22.1,39.8,83.3,37.2,2019-01-07,349
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-2060
+category: gpu
+metric_label: เรย์เทรซิ่ง (score_rayTracing)
+metric_key: score_rayTracing
+raw_value: 22.1
+score_value: 22.1
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rayTracing
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-2060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rayTracing=22.1"; archived innoreviews-gpu.csv CSV physical line 90 (header line 1), model NVIDIA GeForce RTX 2060; exact row: 89,NVIDIA GeForce RTX 2060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-2060,37.8,26.6,22.1,39.8,83.3,37.2,2019-01-07,349
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-2060
+category: gpu
+metric_label: หน่วยความจำ (score_memory)
+metric_key: score_memory
+raw_value: 39.8
+score_value: 39.8
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_memory
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-2060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_memory=39.8"; archived innoreviews-gpu.csv CSV physical line 90 (header line 1), model NVIDIA GeForce RTX 2060; exact row: 89,NVIDIA GeForce RTX 2060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-2060,37.8,26.6,22.1,39.8,83.3,37.2,2019-01-07,349
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-2060
+category: gpu
+metric_label: ประสิทธิภาพต่อวัตต์ (score_efficiency)
+metric_key: score_efficiency
+raw_value: 83.3
+score_value: 83.3
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_efficiency
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-2060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_efficiency=83.3"; archived innoreviews-gpu.csv CSV physical line 90 (header line 1), model NVIDIA GeForce RTX 2060; exact row: 89,NVIDIA GeForce RTX 2060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-2060,37.8,26.6,22.1,39.8,83.3,37.2,2019-01-07,349
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-rtx-2060
+category: gpu
+metric_label: การประมวลผล (score_compute)
+metric_key: score_compute
+raw_value: 37.2
+score_value: 37.2
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_compute
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-rtx-2060
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_compute=37.2"; archived innoreviews-gpu.csv CSV physical line 90 (header line 1), model NVIDIA GeForce RTX 2060; exact row: 89,NVIDIA GeForce RTX 2060,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-rtx-2060,37.8,26.6,22.1,39.8,83.3,37.2,2019-01-07,349
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-gtx-1660-super
+category: gpu
+metric_label: คะแนนรวม (inno_score)
+metric_key: inno_score
+raw_value: 37.2
+score_value: 37.2
+unit: editorial 0-100
+load_target: innoreviews metric_key=inno_score
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-gtx-1660-super
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "inno_score=37.2"; archived innoreviews-gpu.csv CSV physical line 93 (header line 1), model NVIDIA GeForce GTX 1660 Super; exact row: 92,NVIDIA GeForce GTX 1660 Super,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-gtx-1660-super,37.2,26.1,20,39.8,87.7,33.3,2019-10-29,229
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-gtx-1660-super
+category: gpu
+metric_label: เรนเดอร์ปกติ (score_rasterization)
+metric_key: score_rasterization
+raw_value: 26.1
+score_value: 26.1
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rasterization
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-gtx-1660-super
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rasterization=26.1"; archived innoreviews-gpu.csv CSV physical line 93 (header line 1), model NVIDIA GeForce GTX 1660 Super; exact row: 92,NVIDIA GeForce GTX 1660 Super,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-gtx-1660-super,37.2,26.1,20,39.8,87.7,33.3,2019-10-29,229
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-gtx-1660-super
+category: gpu
+metric_label: เรย์เทรซิ่ง (score_rayTracing)
+metric_key: score_rayTracing
+raw_value: 20
+score_value: 20
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_rayTracing
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-gtx-1660-super
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_rayTracing=20"; archived innoreviews-gpu.csv CSV physical line 93 (header line 1), model NVIDIA GeForce GTX 1660 Super; exact row: 92,NVIDIA GeForce GTX 1660 Super,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-gtx-1660-super,37.2,26.1,20,39.8,87.7,33.3,2019-10-29,229
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-gtx-1660-super
+category: gpu
+metric_label: หน่วยความจำ (score_memory)
+metric_key: score_memory
+raw_value: 39.8
+score_value: 39.8
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_memory
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-gtx-1660-super
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_memory=39.8"; archived innoreviews-gpu.csv CSV physical line 93 (header line 1), model NVIDIA GeForce GTX 1660 Super; exact row: 92,NVIDIA GeForce GTX 1660 Super,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-gtx-1660-super,37.2,26.1,20,39.8,87.7,33.3,2019-10-29,229
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-gtx-1660-super
+category: gpu
+metric_label: ประสิทธิภาพต่อวัตต์ (score_efficiency)
+metric_key: score_efficiency
+raw_value: 87.7
+score_value: 87.7
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_efficiency
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-gtx-1660-super
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_efficiency=87.7"; archived innoreviews-gpu.csv CSV physical line 93 (header line 1), model NVIDIA GeForce GTX 1660 Super; exact row: 92,NVIDIA GeForce GTX 1660 Super,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-gtx-1660-super,37.2,26.1,20,39.8,87.7,33.3,2019-10-29,229
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.
+
+[BENCH]
+product: nvidia-geforce-gtx-1660-super
+category: gpu
+metric_label: การประมวลผล (score_compute)
+metric_key: score_compute
+raw_value: 33.3
+score_value: 33.3
+unit: editorial 0-100
+load_target: innoreviews metric_key=score_compute
+source_name: InnoReviews
+source_url: https://innoreviews.com/gpu/nvidia-geforce-gtx-1660-super
+license_note: CC BY 4.0
+license_url: https://innoreviews.com/methodology
+source_updated_on: 2026-11-20
+tested_on:
+retrieved_on: 2026-12-13
+archive_retrieved_on: 2026-11-22
+archive_file: database/reference/benchmark_research_2026-11-22/innoreviews-gpu.csv
+archive_sha256: 224ed6c37ab566803399cfc51172733bc154dcca4a4bc856399c9433b935d741
+date_basis: 2026-11-20 is the archive README date; historical scores, not current scores
+evidence: "score_compute=33.3"; archived innoreviews-gpu.csv CSV physical line 93 (header line 1), model NVIDIA GeForce GTX 1660 Super; exact row: 92,NVIDIA GeForce GTX 1660 Super,NVIDIA,https://innoreviews.com/gpu/nvidia-geforce-gtx-1660-super,37.2,26.1,20,39.8,87.7,33.3,2019-10-29,229
+notes: Reference only. Computed editorial score, not a raw test or Thai used-market price. Retains historical source date required by existing importer.

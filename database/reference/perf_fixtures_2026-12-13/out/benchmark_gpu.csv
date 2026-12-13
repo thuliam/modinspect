@@ -1,0 +1,11 @@
+﻿name,url,inno_score,score_rasterization,score_rayTracing,score_memory,score_efficiency,score_compute
+"NVIDIA GeForce RTX 4070",https://innoreviews.com/gpu/nvidia-geforce-rtx-4070,53,43.3,38.5,51.9,86.2,62.9
+"NVIDIA GeForce RTX 3080",https://innoreviews.com/gpu/nvidia-geforce-rtx-3080,51.2,44.3,39.5,54.6,68,62.3
+"NVIDIA GeForce RTX 3070",https://innoreviews.com/gpu/nvidia-geforce-rtx-3070,46.9,37.1,33.2,45.7,80.3,55.7
+"NVIDIA GeForce RTX 3060 Ti",https://innoreviews.com/gpu/nvidia-geforce-rtx-3060-ti,45.1,34.1,30.6,45.7,82.8,51.8
+"AMD Radeon RX 6700 XT",https://innoreviews.com/gpu/amd-radeon-rx-6700-xt,44.5,36.3,26.8,48.5,80.2,47.4
+"NVIDIA GeForce RTX 4060",https://innoreviews.com/gpu/nvidia-geforce-rtx-4060,44.4,31.5,28.9,39.5,96.7,48.1
+"NVIDIA GeForce RTX 3060",https://innoreviews.com/gpu/nvidia-geforce-rtx-3060,42.6,29.8,26.4,47.7,86.5,45.1
+"AMD Radeon RX 6600",https://innoreviews.com/gpu/amd-radeon-rx-6600,39.8,29.2,22.2,37.1,92.3,38.3
+"NVIDIA GeForce RTX 2060",https://innoreviews.com/gpu/nvidia-geforce-rtx-2060,37.8,26.6,22.1,39.8,83.3,37.2
+"NVIDIA GeForce GTX 1660 Super",https://innoreviews.com/gpu/nvidia-geforce-gtx-1660-super,37.2,26.1,20,39.8,87.7,33.3

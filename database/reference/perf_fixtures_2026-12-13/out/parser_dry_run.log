@@ -1,0 +1,1 @@
+{"mode":"dry-run","database_writes":0,"counts":{"valid":111,"refused":4,"parked":51},"report":"database/reference/perf_fixtures_2026-12-13/out/report.json"}

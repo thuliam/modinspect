@@ -1,0 +1,31 @@
+# Unreviewed reference only; not price data.
+# Wikipedia contributors; CC BY-SA 4.0; linked article; reformatted factual rows.
+
+[PRODUCT]
+category: gpu
+brand: NVIDIA
+model_name: GeForce RTX 2060
+slug: nvidia-geforce-rtx-2060
+full_name: NVIDIA GeForce RTX 2060
+generation: Turing
+release_year: 2019
+spec_summary: 6GB GDDR6; Turing; reference board power 160 W
+specs: vram_gb=6; vram_type=GDDR6; tdp_watt=160
+aliases: 2060 | rtx2060 | การ์ด 2060
+evidence: Original RTX2060 desktop row:Jan15 2019,6GB,192-bit,160W; excludes 12GB refresh; architecture in source infobox; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url: https://commons.wikimedia.org/wiki/File:Inno3D_GeForce_RTX_2060_Twin_X2_6GB_GDDR6_-_front_view.jpg
+image_license: CC BY-SA 4.0
+image_author: ITEagle Europe - Sebastiaan Broekhoven
+image_license_url: https://creativecommons.org/licenses/by-sa/4.0/
+image_kind: Inno3D GeForce RTX2060 Twin X2 6GB GDDR6 board front
+image_retrieved_on: 2026-12-13
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/GeForce_20_series
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-12-03
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: catalog
+image_status: URL_ONLY_CANDIDATE_REVIEW_REQUIRED

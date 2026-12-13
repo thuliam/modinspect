@@ -1,0 +1,26 @@
+# Verified new model candidate in the already-existing cooling category; never inserted.
+
+[PRODUCT]
+category: cooling
+brand: DeepCool
+model_name: AK620
+slug: deepcool-ak620
+full_name: DeepCool AK620
+generation:
+release_year: 2021
+spec_summary: Dual-tower air CPU cooler, six heat pipes, two 120 mm fans, 160 mm tall
+specs: cooler_type=air; cooler_height_mm=160; heatpipes=6; fans=2; fan_diameter_mm=120
+aliases: ak620 | deepcool ak620 | ซิงค์ ak620
+alias_note: ModInspect-authored fixture candidates; not measured Thai-market frequency
+source_name: DeepCool
+source_url: https://global.deepcool.com/products/Cooling/cpuaircoolers/AK620-High-Performance-CPU-Cooler/2021/13067.shtml
+source_updated_on:
+retrieved_on: 2026-12-13
+release_evidence_url: https://www.deepcool.com/company/pressroom/newsrelease/2021/14540.shtml
+release_evidence_date: 2021-09-14
+license_note: No explicit reuse licence established; PARKED
+load_target: PARKED
+image_url:
+image_license:
+evidence: Official AK620 technical specs give129×138×160mm, six heat pipes,120×120×25mm fans; overview says two fans. Official launch release September14 2021. These are manufacturer specifications, not measured BENCH results.
+park_reason: Reuse rights and licensed exact-model image remain unresolved; generation unknown. Verified new model candidate in existing cooling category, never inserted.

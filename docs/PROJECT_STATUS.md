@@ -1,5 +1,15 @@
 # ModInspect Project Status
 
+## Performance fixture staging + dry-run parser (2026-12-13, studio; local commit, QA/push pending)
+
+Owner's attached three-deliverable brief: human-readable source evidence plus one new CLI (`cli/perf_fixture_parse.php`) and a DB-free fixture test. No existing application logic, pricing, schema, UI or provider was changed. The separately committed raw-measurement schema in `e925f3f` is not used; the original attachment's raw-PARKED rule remains in force. Owner confirmed the orchestrator stopped writing before finalization and authorized this status entry.
+
+- Staging: `database/reference/perf_fixtures_2026-12-13/` contains **166 records**: PRODUCT38 (11 valid / 27 parked), FPS17 (4 refused / 13 parked), BENCH111 (100 valid editorial / 11 parked raw). Overall **111 valid / 4 refused / 51 parked**. CPU/GPU samples are ten each; other existing categories have three each, including a verified new AK620 candidate kept parked. No catalog row/category was created.
+- Provenance: source text, exact values, evidence locations, dates and rights notes survive in text and JSON. One hundred historical InnoReviews scores match twenty selected existing models, with archive dates/hashes disclosed. Eleven exact-model licensed image references are URL-only candidates, not approved local/public assets. All FPS remain excluded: thirteen lack a reuse grant; four open-licensed review rows have unknown paired gaming CPUs. Raw units and versions never become editorial scores or prices.
+- Parser: enforced read-only catalog transaction, existing GameFpsImport validation/matching and ProductImport cleaning, fail-closed rights/identity/duplicate gates, unchanged legacy CSV contracts, complete per-row report. Expected parser exit1 reports the four incomplete FPS rows; it is not hidden as a successful full-data import.
+- Validation: syntax on both new PHP files, DB-free parser fixtures on PHP8.3 and PHP8.4 E_ALL, existing game_fps_test and phase0 mock pipeline PASS. The owner explicitly permitted game_fps_test's isolated modinspect_test writes with rollback; all shared-database work remained read-only. Existing importers ran only in default dry-run: CPU10models/40metrics, GPU10/60, FPS0; catalog11 UPDATE blockers and aliases new15/exists18/conflict0. Commons approved0. Counts/max IDs of seven shared tables match the before snapshot; this does not by itself prove no updates.
+- Delivery: **tooling checks PASS; data coverage INCOMPLETE**. Manifest, detailed validation and exact command logs identify gaps. Path-only local commit, no push; orchestrator291b7d is the next QA gate. Existing unrelated untracked files are excluded. No paid service, migration or shared DB import was enabled.
+
 ## Current state (2026-12-11)
 
 | Item | State |

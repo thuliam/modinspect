@@ -1,0 +1,115 @@
+[
+  {
+    "name": "syntax_cli_php83",
+    "exit_code": 0,
+    "php": "C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe",
+    "arguments": [
+      "-l",
+      "cli/perf_fixture_parse.php"
+    ],
+    "log": "database/reference/perf_fixtures_2026-12-13/out/syntax_cli_php83.log"
+  },
+  {
+    "name": "syntax_test_php83",
+    "exit_code": 0,
+    "php": "C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe",
+    "arguments": [
+      "-l",
+      "tests/perf_fixture_parse_test.php"
+    ],
+    "log": "database/reference/perf_fixtures_2026-12-13/out/syntax_test_php83.log"
+  },
+  {
+    "name": "parser_test_php83",
+    "exit_code": 0,
+    "php": "C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe",
+    "arguments": [
+      "tests/perf_fixture_parse_test.php"
+    ],
+    "log": "database/reference/perf_fixtures_2026-12-13/out/parser_test_php83.log"
+  },
+  {
+    "name": "parser_test_php84",
+    "exit_code": 0,
+    "php": "C:/laragon/bin/php/php-8.4.12-nts-Win32-vs17-x64/php.exe",
+    "arguments": [
+      "-d",
+      "error_reporting=32767",
+      "-d",
+      "display_errors=1",
+      "tests/perf_fixture_parse_test.php"
+    ],
+    "log": "database/reference/perf_fixtures_2026-12-13/out/parser_test_php84.log"
+  },
+  {
+    "name": "game_fps_test",
+    "exit_code": 0,
+    "php": "C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe",
+    "arguments": [
+      "tests/game_fps_test.php"
+    ],
+    "log": "database/reference/perf_fixtures_2026-12-13/out/game_fps_test.log"
+  },
+  {
+    "name": "phase0_pipeline_test",
+    "exit_code": 0,
+    "php": "C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe",
+    "arguments": [
+      "tests/phase0_pipeline_test.php"
+    ],
+    "log": "database/reference/perf_fixtures_2026-12-13/out/phase0_pipeline_test.log"
+  },
+  {
+    "name": "fps_import_dry_run",
+    "exit_code": 0,
+    "php": "C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe",
+    "arguments": [
+      "cli/game_fps_import.php",
+      "--file=database/reference/perf_fixtures_2026-12-13/out/fps.csv"
+    ],
+    "log": "database/reference/perf_fixtures_2026-12-13/out/fps_import_dry_run.log"
+  },
+  {
+    "name": "benchmark_cpu_dry_run",
+    "exit_code": 0,
+    "php": "C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe",
+    "arguments": [
+      "cli/benchmark_import_innoreviews.php",
+      "--category=cpu",
+      "--file=database/reference/perf_fixtures_2026-12-13/out/benchmark_cpu.csv"
+    ],
+    "log": "database/reference/perf_fixtures_2026-12-13/out/benchmark_cpu_dry_run.log"
+  },
+  {
+    "name": "benchmark_gpu_dry_run",
+    "exit_code": 0,
+    "php": "C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe",
+    "arguments": [
+      "cli/benchmark_import_innoreviews.php",
+      "--category=gpu",
+      "--file=database/reference/perf_fixtures_2026-12-13/out/benchmark_gpu.csv"
+    ],
+    "log": "database/reference/perf_fixtures_2026-12-13/out/benchmark_gpu_dry_run.log"
+  },
+  {
+    "name": "catalog_dry_run",
+    "exit_code": 0,
+    "php": "C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe",
+    "arguments": [
+      "cli/catalog_candidates_import.php",
+      "--dir=database/reference/perf_fixtures_2026-12-13/out",
+      "--only=products,aliases"
+    ],
+    "log": "database/reference/perf_fixtures_2026-12-13/out/catalog_dry_run.log"
+  },
+  {
+    "name": "commons_dry_run",
+    "exit_code": 0,
+    "php": "C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe",
+    "arguments": [
+      "cli/commons_image_apply.php",
+      "--csv=database/reference/perf_fixtures_2026-12-13/out/commons_review.csv"
+    ],
+    "log": "database/reference/perf_fixtures_2026-12-13/out/commons_dry_run.log"
+  }
+]

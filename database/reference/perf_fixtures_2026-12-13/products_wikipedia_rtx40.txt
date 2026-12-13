@@ -1,0 +1,62 @@
+# Unreviewed reference only; not price data.
+# Wikipedia contributors; CC BY-SA 4.0; linked article; reformatted factual rows.
+
+[PRODUCT]
+category: gpu
+brand: NVIDIA
+model_name: GeForce RTX 4060
+slug: nvidia-geforce-rtx-4060
+full_name: NVIDIA GeForce RTX 4060
+generation: Ada Lovelace
+release_year: 2023
+spec_summary: 8GB GDDR6; Ada Lovelace; reference board power 115 W
+specs: vram_gb=8; vram_type=GDDR6; tdp_watt=115
+aliases: 4060 | rtx4060 | การ์ด 4060
+evidence: RTX4060 desktop row:Jun29 2023,AD107,8GB,128-bit,115W; architecture in source infobox; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url: https://commons.wikimedia.org/wiki/File:MSI-Nvidia-GeForce-RTX-4060-Ventus-2X-Black.webp
+image_license: CC0 1.0
+image_author: Mamad64
+image_license_url: https://creativecommons.org/publicdomain/zero/1.0/
+image_kind: MSI Ventus 2X Black board
+image_retrieved_on: 2026-12-13
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/GeForce_RTX_40_series
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-10-22
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: catalog
+park_reason:
+image_status: URL_ONLY_CANDIDATE_REVIEW_REQUIRED
+
+[PRODUCT]
+category: gpu
+brand: NVIDIA
+model_name: GeForce RTX 4070
+slug: nvidia-geforce-rtx-4070
+full_name: NVIDIA GeForce RTX 4070
+generation: Ada Lovelace
+release_year: 2023
+spec_summary: 12GB GDDR6X; Ada Lovelace; reference board power 200 W
+specs: vram_gb=12; vram_type=GDDR6X; tdp_watt=200
+aliases: 4070 | rtx4070 | การ์ด 4070
+evidence: Original RTX4070 row:Apr13 2023,AD104,12GB,192-bit,200W; original GDDR6X SKU; architecture in source infobox; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url: https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_(6).jpg
+image_license: CC BY-SA 4.0
+image_author: Jacek Halicki
+image_license_url: https://creativecommons.org/licenses/by-sa/4.0/
+image_kind: Gigabyte Aero OC 12GB board
+image_retrieved_on: 2026-12-13
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/GeForce_RTX_40_series
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-10-22
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: catalog
+park_reason:
+image_status: URL_ONLY_CANDIDATE_REVIEW_REQUIRED

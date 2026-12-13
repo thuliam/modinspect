@@ -1,0 +1,122 @@
+# Unreviewed reference only; not price data.
+# Wikipedia contributors; CC BY-SA 4.0; linked article; reformatted factual rows.
+
+[PRODUCT]
+category: gpu
+brand: NVIDIA
+model_name: GeForce RTX 3060
+slug: nvidia-geforce-rtx-3060
+full_name: NVIDIA GeForce RTX 3060
+generation: Ampere
+release_year: 2021
+spec_summary: 12GB GDDR6; Ampere; reference board power 170 W
+specs: vram_gb=12; vram_type=GDDR6; tdp_watt=170
+aliases: 3060 | rtx3060 | การ์ด 3060
+evidence: Original RTX3060 desktop row:Feb25 2021,12GB,192-bit,170W; excludes 8GB refresh; architecture in source infobox; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url: https://commons.wikimedia.org/wiki/File:Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg
+image_license: CC BY-SA 4.0
+image_author: Qurren
+image_license_url: https://creativecommons.org/licenses/by-sa/4.0/
+image_kind: Zotac 12GB LHR board
+image_retrieved_on: 2026-12-13
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/GeForce_RTX_30_series
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-11-19
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: catalog
+park_reason:
+image_status: URL_ONLY_CANDIDATE_REVIEW_REQUIRED
+
+[PRODUCT]
+category: gpu
+brand: NVIDIA
+model_name: GeForce RTX 3060 Ti
+slug: nvidia-geforce-rtx-3060-ti
+full_name: NVIDIA GeForce RTX 3060 Ti
+generation: Ampere
+release_year: 2020
+spec_summary: 8GB GDDR6; Ampere; reference board power 200 W
+specs: vram_gb=8; vram_type=GDDR6; tdp_watt=200
+aliases: 3060ti | rtx3060ti | การ์ด 3060 ti
+evidence: Original RTX3060Ti row:Dec2 2020,8GB GDDR6,256-bit,200W; excludes GDDR6X refresh; architecture in source infobox; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url:
+image_license:
+image_author:
+image_license_url:
+image_kind:
+image_retrieved_on:
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/GeForce_RTX_30_series
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-11-19
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: PARKED
+park_reason: No verified freely licensed exact-model photograph collected; owner image review required
+image_status: PARKED
+
+[PRODUCT]
+category: gpu
+brand: NVIDIA
+model_name: GeForce RTX 3070
+slug: nvidia-geforce-rtx-3070
+full_name: NVIDIA GeForce RTX 3070
+generation: Ampere
+release_year: 2020
+spec_summary: 8GB GDDR6; Ampere; reference board power 220 W
+specs: vram_gb=8; vram_type=GDDR6; tdp_watt=220
+aliases: 3070 | rtx3070 | การ์ด 3070
+evidence: RTX3070 desktop row:Oct29 2020,8GB GDDR6,256-bit,220W; architecture in source infobox; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url: https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg
+image_license: CC BY 4.0
+image_author: TheStriker
+image_license_url: https://creativecommons.org/licenses/by/4.0/
+image_kind: MSI Ventus 3X OC board
+image_retrieved_on: 2026-12-13
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/GeForce_RTX_30_series
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-11-19
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: catalog
+park_reason:
+image_status: URL_ONLY_CANDIDATE_REVIEW_REQUIRED
+
+[PRODUCT]
+category: gpu
+brand: NVIDIA
+model_name: GeForce RTX 3080
+slug: nvidia-geforce-rtx-3080
+full_name: NVIDIA GeForce RTX 3080
+generation: Ampere
+release_year: 2020
+spec_summary: 10GB GDDR6X; Ampere; reference board power 320 W
+specs: vram_gb=10; vram_type=GDDR6X; tdp_watt=320
+aliases: 3080 | rtx3080 | การ์ด 3080
+evidence: Original RTX3080 row:Sep17 2020,10GB GDDR6X,320-bit,320W; excludes 12GB refresh; architecture in source infobox; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url: https://commons.wikimedia.org/wiki/File:ASUS_ROG_STRIX-RTX3080-O10G-Gundam_20210131.jpg
+image_license: CC BY-SA 4.0
+image_author: Solomon203
+image_license_url: https://creativecommons.org/licenses/by-sa/4.0/
+image_kind: ASUS Gundam 10GB board
+image_retrieved_on: 2026-12-13
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/GeForce_RTX_30_series
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-11-19
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: catalog
+park_reason:
+image_status: URL_ONLY_CANDIDATE_REVIEW_REQUIRED

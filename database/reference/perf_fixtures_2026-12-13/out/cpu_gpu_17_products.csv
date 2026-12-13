@@ -1,0 +1,12 @@
+﻿category,brand,model_name,full_name,slug,generation,release_year,spec_summary,tdp_watt,recommended_psu_watt,socket,chipset,memory_type,form_factor,capacity_gb,memory_speed_mhz,kit_modules,interface_type,media_type,power_watt,efficiency_rating,modular_type,image_path,is_active
+cpu,Intel,"Core i5-12400F","Intel Core i5-12400F",intel-core-i5-12400f,"Alder Lake",2022,"6 cores / 12 threads; LGA1700; 2.5-4.4 GHz; 65 W",65,,LGA1700,,,,,,,,,,,,,
+cpu,Intel,"Core i5-13600K","Intel Core i5-13600K",intel-core-i5-13600k,"Raptor Lake",2022,"14 cores / 20 threads; LGA1700; 3.5-5.1 GHz; 125 W",125,,LGA1700,,,,,,,,,,,,,
+gpu,NVIDIA,"GeForce RTX 2060","NVIDIA GeForce RTX 2060",nvidia-geforce-rtx-2060,Turing,2019,"6GB GDDR6; Turing; reference board power 160 W",160,,,,,,,,,,,,,,,
+gpu,NVIDIA,"GeForce RTX 3060","NVIDIA GeForce RTX 3060",nvidia-geforce-rtx-3060,Ampere,2021,"12GB GDDR6; Ampere; reference board power 170 W",170,,,,,,,,,,,,,,,
+gpu,NVIDIA,"GeForce RTX 3070","NVIDIA GeForce RTX 3070",nvidia-geforce-rtx-3070,Ampere,2020,"8GB GDDR6; Ampere; reference board power 220 W",220,,,,,,,,,,,,,,,
+gpu,NVIDIA,"GeForce RTX 3080","NVIDIA GeForce RTX 3080",nvidia-geforce-rtx-3080,Ampere,2020,"10GB GDDR6X; Ampere; reference board power 320 W",320,,,,,,,,,,,,,,,
+gpu,NVIDIA,"GeForce RTX 4060","NVIDIA GeForce RTX 4060",nvidia-geforce-rtx-4060,"Ada Lovelace",2023,"8GB GDDR6; Ada Lovelace; reference board power 115 W",115,,,,,,,,,,,,,,,
+gpu,NVIDIA,"GeForce RTX 4070","NVIDIA GeForce RTX 4070",nvidia-geforce-rtx-4070,"Ada Lovelace",2023,"12GB GDDR6X; Ada Lovelace; reference board power 200 W",200,,,,,,,,,,,,,,,
+gpu,AMD,"Radeon RX 6700 XT","AMD Radeon RX 6700 XT",amd-radeon-rx-6700-xt,"RDNA 2",2021,"12GB GDDR6; RDNA 2; reference board power 230 W",230,,,,,,,,,,,,,,,
+cpu,AMD,"Ryzen 7 5800X","AMD Ryzen 7 5800X",amd-ryzen-7-5800x,"Zen 3",2020,"8 cores / 16 threads; AM4; 3.8-4.7 GHz; 105 W",105,,AM4,,,,,,,,,,,,,
+cpu,AMD,"Ryzen 7 7800X3D","AMD Ryzen 7 7800X3D",amd-ryzen-7-7800x3d,"Zen 4",2023,"8 cores / 16 threads; AM5; 4.2-5 GHz; 120 W",120,,AM5,,,,,,,,,,,,,

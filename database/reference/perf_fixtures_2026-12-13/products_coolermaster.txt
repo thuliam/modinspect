@@ -1,0 +1,49 @@
+# Unreviewed manufacturer facts. PARKED: source rights and exact image unresolved.
+
+[PRODUCT]
+category: psu
+brand: Cooler Master
+model_name: MWE Gold 650 V2
+slug: cooler-master-mwe-gold-650
+full_name: Cooler Master MWE Gold 650 V2
+generation: MWE Gold V2
+release_year:
+spec_summary: 650W;80 PLUS Gold;fully modular;ATX12V2.41;MPE-6501-AFAAG
+specs: power_watt=650; efficiency_rating=80 PLUS Gold; modular_type=Full; form_factor=ATX
+aliases: mwe gold 650 | คูลเลอร์มาสเตอร์ 650 gold
+image_url:
+image_license:
+source_name: Cooler Master
+source_url: https://www.coolermaster.com/en-us/products/mwe-gold-650-v2-full-modular.html
+license_note: No explicit reuse license; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: Specifications:Model MPE-6501-AFAAG;Fully Modular;80PLUS Gold;ATX12V2.41;title MWE Gold650 V2.
+load_target: PARKED
+park_reason: Reuse rights, exact licensed image and release date unverified.
+identity_note: Not non-modular MWE Bronze;not newer ATX3 variants.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.
+
+[PRODUCT]
+category: cooling
+brand: Cooler Master
+model_name: Hyper 212 Halo
+slug: cooler-master-hyper-212-halo
+full_name: Cooler Master Hyper 212 Halo
+generation: Hyper 212 Halo
+release_year:
+spec_summary: Tower air cooler;4heatpipes;120mm fan;154mm height;AM4/AM5/LGA1700
+specs: cooler_type=Air; cooler_height_mm=154; socket=AM4/AM5/LGA1700; form_factor=Tower
+aliases: hyper212 halo | ซิงก์ 212 halo
+image_url:
+image_license:
+source_name: Cooler Master
+source_url: https://www.coolermaster.com/en-global/products/hyper-212-halo-black.html
+license_note: No explicit reuse license; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: Specifications Hyper212HaloBlack RR-S4KK-20PA-R1:124x73x154mm;4heatpipes;120x120x25mm fan;AM4/AM5/LGA1700.
+load_target: PARKED
+park_reason: Reuse rights, exact licensed image and release date unverified;catalog does not identify color variant.
+identity_note: Black source retained;White variant observed separately and not silently substituted.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.

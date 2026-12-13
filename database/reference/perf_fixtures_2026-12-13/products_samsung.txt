@@ -1,0 +1,49 @@
+# Unreviewed manufacturer specifications, not independent benchmark measurements or prices.
+
+[PRODUCT]
+category: storage
+brand: Samsung
+model_name: 970 EVO Plus 1TB
+slug: samsung-970-evo-plus-1tb
+full_name: Samsung 970 EVO Plus 1TB
+generation: PCIe 3.0
+release_year: 2019
+spec_summary: 1TB; NVMe 1.3; PCIe 3x4; M.2 2280; rated up to 3500/3300 MB/s
+specs: capacity_gb=1000; interface_type=NVMe; media_type=SSD; form_factor=M.2 2280; pcie_gen=3; read_mbps=3500; write_mbps=3300
+aliases: 970 evo plus 1tb | ซัมซุง 970 อีโวพลัส 1tb
+image_url:
+image_license:
+source_name: Samsung
+source_url: https://news.samsung.com/us/samsung-consumer-nvme-ssds-970-evo-plus/
+license_note: No explicit reuse license; PARKED
+source_updated_on: 2019-01-22
+retrieved_on: 2026-12-13
+evidence: Dated announcement Key Specifications: 1TB; PCIe Gen3x4/NVMe1.3; M.2(2280); sequential read/write up to 3500/3300 MB/s.
+load_target: PARKED
+park_reason: Reuse rights and exact freely licensed image unverified.
+identity_note: Manufacturer rated maxima, not reviewed measurements; NAND/controller revisions may differ.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.
+
+[PRODUCT]
+category: storage
+brand: Samsung
+model_name: 990 EVO Plus 1TB
+slug: samsung-990-evo-plus-1tb
+full_name: Samsung 990 EVO Plus 1TB
+generation: PCIe 4.0 / 5.0
+release_year: 2024
+spec_summary: 1TB; PCIe4x4/5x2; NVMe2.0; M.2 2280; rated up to 7150/6300 MB/s
+specs: capacity_gb=1000; interface_type=NVMe; media_type=SSD; form_factor=M.2 2280; read_mbps=7150; write_mbps=6300
+aliases: 990 evo plus 1tb | ซัมซุง 990 อีโวพลัส 1tb
+image_url:
+image_license:
+source_name: Samsung
+source_url: https://news.samsung.com/us/samsung-launches-990-evo-plus-ssd-with-improved-performance-speeds-supported-by-pcie-4-0/
+license_note: No explicit reuse license; PARKED
+source_updated_on: 2024-10-22
+retrieved_on: 2026-12-13
+evidence: Specifications table 1TB column: PCIe Gen4x4/5x2 NVMe2.0; M.2(2280); sequential read/write up to 7150/6300 MB/s; article 10/22/2024.
+load_target: PARKED
+park_reason: Reuse rights and exact freely licensed image unverified.
+identity_note: Do not replace the 1TB 7150 MB/s maximum with the 2TB/4TB 7250 MB/s maximum; these are manufacturer ratings.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.

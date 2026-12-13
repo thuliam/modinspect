@@ -1,0 +1,25 @@
+# Unreviewed manufacturer facts. Revision-specific evidence must not be generalized.
+
+[PRODUCT]
+category: motherboard
+brand: Gigabyte
+model_name: B760M DS3H AX DDR4
+slug: gigabyte-b760m-ds3h-ax-ddr4
+full_name: Gigabyte B760M DS3H AX DDR4
+generation: Intel B760
+release_year:
+spec_summary: LGA1700;B760;4DDR4 DIMMs;128GB;2PCIe4x4 M.2;WiFi6E
+specs: socket=LGA1700; chipset=Intel B760; memory_type=DDR4; ram_slots=4; max_memory_gb=128; m2_slots=2; has_wifi=1
+aliases: b760m ds3h ax ddr4 | บอร์ด b760 ds3h ไวไฟ
+image_url:
+image_license:
+source_name: GIGABYTE
+source_url: https://www.gigabyte.com/Motherboard/B760M-DS3H-AX-DDR4-rev-1x/sp
+license_note: No explicit reuse license; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: Rev1.x key features:4DIMMs,2PCIe4x4 M.2,WiFi6E;Specifications CPU:LGA1700;Chipset:B760;Memory128GB.
+load_target: PARKED
+park_reason: Rights, exact licensed image and release date unverified; catalog does not encode PCB revision.
+identity_note: Rev1.x source retained;rev1.4/1.5 source was observed separately and not merged.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.

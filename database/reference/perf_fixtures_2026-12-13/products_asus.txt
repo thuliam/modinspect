@@ -1,0 +1,24 @@
+# Unreviewed manufacturer facts. Rendered source exposed only identity and socket.
+
+[PRODUCT]
+category: motherboard
+brand: ASUS
+model_name: TUF Gaming B450-PLUS II
+slug: asus-tuf-b450-plus-ii
+full_name: ASUS TUF Gaming B450-PLUS II
+generation: AMD B450
+release_year:
+spec_summary: Socket AM4;TUF GAMING B450-PLUS II motherboard
+specs: socket=AM4; chipset=AMD B450
+aliases: tuf b450 plus ii | บอร์ด tuf b450 plus 2
+image_url:
+image_license:
+source_name: ASUS
+source_url: https://www.asus.com/us/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b450-plus-ii/techspec/
+license_note: No explicit reuse license; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: Tech Specs page Model:TUF GAMING B450-PLUS II;News and Updates:Socket AM4;B450 identified by model heading.
+load_target: PARKED
+park_reason: Rights, exact licensed image, release date and remaining specifications unverified; rendered page incomplete.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.

@@ -1,0 +1,3 @@
+Phase 0 pipeline fixture test passed
+Resolver accuracy: 100.00%
+Lanes: {"green":3,"amber":1,"red":1}

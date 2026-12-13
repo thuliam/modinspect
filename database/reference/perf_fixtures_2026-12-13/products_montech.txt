@@ -1,0 +1,25 @@
+# Unreviewed manufacturer facts. PARKED pending rights and exact licensed image.
+
+[PRODUCT]
+category: case
+brand: Montech
+model_name: AIR 903 MAX
+slug: montech-air-903-max
+full_name: Montech AIR 903 MAX
+generation: AIR 903
+release_year: 2023
+spec_summary: E-ATX/ATX mid tower;GPU400mm;CPU cooler180mm;4x140mm fans
+specs: form_factor=ATX Mid Tower; max_gpu_length_mm=400; max_cooler_height_mm=180
+aliases: air903 max | มอนเทค 903 max
+image_url:
+image_license:
+source_name: MONTECH
+source_url: https://www.montechpc.com/air-903-max
+license_note: No explicit reuse license; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: Specifications AIR903MAX:GPU400mm,CPU180mm;front3x140ARGB PWM,rear1x140PWM;page describes case of2023.
+load_target: PARKED
+park_reason: Reuse rights and exact licensed image unverified;source publication day unknown.
+identity_note: Release_year based on source marketing-year statement;not exact launch date;not AIR903 BASE.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.

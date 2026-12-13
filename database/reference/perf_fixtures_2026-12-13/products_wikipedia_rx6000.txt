@@ -1,0 +1,62 @@
+# Unreviewed reference only; not price data.
+# Wikipedia contributors; CC BY-SA 4.0; linked article; reformatted factual rows.
+
+[PRODUCT]
+category: gpu
+brand: AMD
+model_name: Radeon RX 6600
+slug: amd-radeon-rx-6600
+full_name: AMD Radeon RX 6600
+generation: RDNA 2
+release_year: 2021
+spec_summary: 8GB GDDR6; RDNA 2; reference board power 132 W
+specs: vram_gb=8; vram_type=GDDR6; tdp_watt=132
+aliases: 6600 | rx6600 | การ์ด rx 6600
+evidence: RX6600 desktop row:Oct13 2021,Navi23,8GB GDDR6,128-bit,132W; architecture in source infobox; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url:
+image_license:
+image_author:
+image_license_url:
+image_kind:
+image_retrieved_on:
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/Radeon_RX_6000_series
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-11-07
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: PARKED
+park_reason: No verified freely licensed exact-model photograph collected; owner image review required
+image_status: PARKED
+
+[PRODUCT]
+category: gpu
+brand: AMD
+model_name: Radeon RX 6700 XT
+slug: amd-radeon-rx-6700-xt
+full_name: AMD Radeon RX 6700 XT
+generation: RDNA 2
+release_year: 2021
+spec_summary: 12GB GDDR6; RDNA 2; reference board power 230 W
+specs: vram_gb=12; vram_type=GDDR6; tdp_watt=230
+aliases: 6700xt | rx6700xt | การ์ด 6700 xt
+evidence: RX6700XT desktop row:Mar18 2021,Navi22,12GB GDDR6,192-bit,230W; architecture in source infobox; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url: https://commons.wikimedia.org/wiki/File:AMD@7nm@RDNA_2nd_gen@Navi22@Radeon_RX_6700_XT@215-0932396@_DSCx03@SWIR.jpg
+image_license: CC0 1.0
+image_author: FritzchensFritz
+image_license_url: https://creativecommons.org/publicdomain/zero/1.0/
+image_kind: exact GPU die infrared micrograph, not full board
+image_retrieved_on: 2026-12-13
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/Radeon_RX_6000_series
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-11-07
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: catalog
+park_reason:
+image_status: URL_ONLY_CANDIDATE_REVIEW_REQUIRED

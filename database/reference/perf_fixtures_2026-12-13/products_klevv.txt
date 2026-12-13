@@ -1,0 +1,26 @@
+# Unreviewed manufacturer facts. PARKED: reuse rights, exact SKU and image incomplete.
+
+[PRODUCT]
+category: ram
+brand: Klevv
+model_name: CRAS X RGB DDR4
+slug: klevv-cras-x-rgb-ddr4
+full_name: Klevv CRAS X RGB DDR4
+generation: DDR4
+release_year:
+spec_summary: DDR4 U-DIMM family; 3200/3600/4000 MT/s profiles; multiple capacities
+specs: memory_type=DDR4; form_factor=DIMM; has_rgb=1
+aliases: klevv cras x | แรมเคลฟ cras x rgb
+image_url:
+image_license:
+source_name: KLEVV
+source_url: https://klevv.com/ken/products_details/memory/Klevv_CrasXRGB
+license_note: No explicit reuse license; PARKED
+source_updated_on:
+retrieved_on: 2026-12-13
+evidence: Specifications: DDR4 Unbuffered DIMM; tested speeds 3200/3600/4000 MT/s; capacities 8GBx1,8GBx2,16GBx1,16GBx2.
+load_target: PARKED
+park_reason: Reuse rights, release year and exact licensed image unverified; catalog family does not identify capacity, kit or speed.
+identity_note: No SKU selected from the family table; no capacity/speed filled by guessing.
+alias_note: ModInspect-authored fixture aliases, not measured Thai marketplace frequency.
+source_date_note: Exact publication/update day not established; retrieval date is not source publication.

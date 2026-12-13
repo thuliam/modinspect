@@ -1,0 +1,203 @@
+# Notebookcheck manual factual extracts; every record remains PARKED for licensing.
+# Dates are publisher footer update dates, not measurement dates. Empty tested_on is intentional.
+# GPU board-specific measurements attach to their exact generic chip model only as unreviewed research.
+
+[FPS]
+product: nvidia-geforce-rtx-4070
+game: cyberpunk2077
+resolution: 1080p
+quality: High
+avg_fps: 139.3
+low1_fps:
+paired_part: Intel Core i9-13900K
+source_name: Notebookcheck
+source_url: https://www.notebookcheck.net/Zotac-Gaming-GeForce-RTX-4070-AMP-Airo-Review-RTX-3080-ish-performance-for-US-200-markup-over-RTX-3070.707067.0.html
+license_note: No redistribution grant found; PARKED pending permission
+sponsor_name:
+tested_on:
+source_updated_on: 2026-10-05
+retrieved_on: 2026-12-13
+load_target: PARKED
+park_reason: No explicit reuse license for review measurements.
+evidence: "139.3" in the gaming results table, Cyberpunk 2077 1.6 row, 1920x1080 High column; tested card is Zotac AMP Airo and test CPU is i9-13900K.
+notes: Original review published 2023-04-13; footer update 2026-10-05. Source GPU database identifies this individual run as version 1.62; page groups it under 1.6. Table labels AF/AA without numerical AF/AA values. Do not infer missing RT/upscaling/FG settings. min FPS is not 1%low; no low value imported.
+
+[FPS]
+product: nvidia-geforce-rtx-4070
+game: cyberpunk2077
+resolution: 1080p
+quality: Ultra
+avg_fps: 124.9
+low1_fps:
+paired_part: Intel Core i9-13900K
+source_name: Notebookcheck
+source_url: https://www.notebookcheck.net/Zotac-Gaming-GeForce-RTX-4070-AMP-Airo-Review-RTX-3080-ish-performance-for-US-200-markup-over-RTX-3070.707067.0.html
+license_note: No redistribution grant found; PARKED pending permission
+sponsor_name:
+tested_on:
+source_updated_on: 2026-10-05
+retrieved_on: 2026-12-13
+load_target: PARKED
+park_reason: No explicit reuse license for review measurements.
+evidence: "124.9" in gaming results table, Cyberpunk 2077 1.6 row, 1920x1080 Ultra column; Zotac AMP Airo, i9-13900K test platform.
+notes: Published 2023-04-13; updated 2026-10-05. Individual run version 1.62 is corroborated by the GPU database URL in FPS_RESEARCH.md. AF/AA labels have no numerical setting; no assumptions about RT/upscaling/FG. This is not the separately listed RT Ultra test.
+
+[FPS]
+product: nvidia-geforce-rtx-4070
+game: cyberpunk2077
+resolution: 1440p
+quality: Ultra
+avg_fps: 80.9
+low1_fps:
+paired_part: Intel Core i9-13900K
+source_name: Notebookcheck
+source_url: https://www.notebookcheck.net/Zotac-Gaming-GeForce-RTX-4070-AMP-Airo-Review-RTX-3080-ish-performance-for-US-200-markup-over-RTX-3070.707067.0.html
+license_note: No redistribution grant found; PARKED pending permission
+sponsor_name:
+tested_on:
+source_updated_on: 2026-10-05
+retrieved_on: 2026-12-13
+load_target: PARKED
+park_reason: No explicit reuse license for review measurements.
+evidence: "80.9" in gaming results table, Cyberpunk 2077 1.6 row, 2560x1440 Ultra column; Zotac AMP Airo, i9-13900K test platform.
+notes: Published 2023-04-13; updated 2026-10-05. Individual run version 1.62. Retain this exact run rather than the GPU database's rounded aggregate 81 FPS across different CPUs. AF/AA numeric values and upscaling/FG are unstated.
+
+[FPS]
+product: nvidia-geforce-rtx-4070
+game: cyberpunk2077
+resolution: 2160p
+quality: Ultra
+avg_fps: 36.7
+low1_fps:
+paired_part: Intel Core i9-13900K
+source_name: Notebookcheck
+source_url: https://www.notebookcheck.net/Zotac-Gaming-GeForce-RTX-4070-AMP-Airo-Review-RTX-3080-ish-performance-for-US-200-markup-over-RTX-3070.707067.0.html
+license_note: No redistribution grant found; PARKED pending permission
+sponsor_name:
+tested_on:
+source_updated_on: 2026-10-05
+retrieved_on: 2026-12-13
+load_target: PARKED
+park_reason: No explicit reuse license for review measurements.
+evidence: "36.7" in gaming results table, Cyberpunk 2077 1.6 row, 3840x2160 Ultra column; Zotac AMP Airo, i9-13900K test platform.
+notes: Published 2023-04-13; updated 2026-10-05. Individual run version 1.62. Native table preset is distinct from the article's RT test. AF/AA numeric settings, upscaling and FG are not asserted.
+
+[FPS]
+product: nvidia-geforce-rtx-4070
+game: cod
+resolution: 1080p
+quality: Extreme T2X Filmic SMAA
+avg_fps: 143
+low1_fps:
+paired_part: Intel Core i9-13900K
+source_name: Notebookcheck
+source_url: https://www.notebookcheck.net/Zotac-Gaming-GeForce-RTX-4070-AMP-Airo-Review-RTX-3080-ish-performance-for-US-200-markup-over-RTX-3070.707067.0.html
+license_note: No redistribution grant found; PARKED pending permission
+sponsor_name:
+tested_on:
+source_updated_on: 2026-10-05
+retrieved_on: 2026-12-13
+load_target: PARKED
+park_reason: No reuse license; cod umbrella loses exact title; owner review needed.
+evidence: "143" in gaming results table, Call of Duty Modern Warfare 2 2022 row, 1920x1080 Extreme column; Zotac AMP Airo, i9-13900K test platform.
+notes: Exact game is Modern Warfare II (2022), not another Call of Duty release. Quality also names Filmic SMAA T2X; AF numerical value not supplied. Published 2023-04-13; updated 2026-10-05. Keep parked until exact-title retention is reviewed; no enum added.
+
+[FPS]
+product: nvidia-geforce-rtx-4070
+game: cod
+resolution: 1440p
+quality: Extreme T2X Filmic SMAA
+avg_fps: 103
+low1_fps:
+paired_part: Intel Core i9-13900K
+source_name: Notebookcheck
+source_url: https://www.notebookcheck.net/Zotac-Gaming-GeForce-RTX-4070-AMP-Airo-Review-RTX-3080-ish-performance-for-US-200-markup-over-RTX-3070.707067.0.html
+license_note: No redistribution grant found; PARKED pending permission
+sponsor_name:
+tested_on:
+source_updated_on: 2026-10-05
+retrieved_on: 2026-12-13
+load_target: PARKED
+park_reason: No reuse license; cod umbrella loses exact title; owner review needed.
+evidence: "103" in gaming results table, Call of Duty Modern Warfare 2 2022 row, 2560x1440 Extreme column; Zotac AMP Airo, i9-13900K test platform.
+notes: Exact game Modern Warfare II (2022), Filmic SMAA T2X. Numeric AF, RT, upscaling and FG settings not asserted. Published 2023-04-13; updated 2026-10-05. cod is an existing umbrella key, not evidence of equivalence across franchise games.
+
+[FPS]
+product: nvidia-geforce-rtx-4070
+game: cod
+resolution: 2160p
+quality: Extreme T2X Filmic SMAA
+avg_fps: 62
+low1_fps:
+paired_part: Intel Core i9-13900K
+source_name: Notebookcheck
+source_url: https://www.notebookcheck.net/Zotac-Gaming-GeForce-RTX-4070-AMP-Airo-Review-RTX-3080-ish-performance-for-US-200-markup-over-RTX-3070.707067.0.html
+license_note: No redistribution grant found; PARKED pending permission
+sponsor_name:
+tested_on:
+source_updated_on: 2026-10-05
+retrieved_on: 2026-12-13
+load_target: PARKED
+park_reason: No reuse license; cod umbrella loses exact title; owner review needed.
+evidence: "62" in gaming results table, Call of Duty Modern Warfare 2 2022 row, 3840x2160 Extreme column; Zotac AMP Airo, i9-13900K test platform.
+notes: Exact game Modern Warfare II (2022), Filmic SMAA T2X. Numeric AF, RT, upscaling and FG settings not asserted. Published 2023-04-13; updated 2026-10-05. Preserve full title in plain text pending owner review.
+
+[FPS]
+product: amd-ryzen-7-7800x3d
+game: cyberpunk2077
+resolution: 1080p
+quality: Ultra
+avg_fps: 241
+low1_fps:
+paired_part: Palit GeForce RTX 4090 GameRock OC
+source_name: Notebookcheck
+source_url: https://www.notebookcheck.net/AMD-Ryzen-7-7800X3D-desktop-CPU-review-Faster-than-a-Core-i9-13900K-thanks-to-3D-V-Cache-and-only-8-cores.734483.0.html
+license_note: No redistribution grant found; PARKED pending permission
+sponsor_name:
+tested_on:
+source_updated_on: 2026-10-05
+retrieved_on: 2026-12-13
+load_target: PARKED
+park_reason: No explicit reuse license for review measurements.
+evidence: "241" in gaming table, Cyberpunk 2077 1.6 row, 1920x1080 Ultra column; test-system section identifies Palit RTX 4090 GameRock OC.
+notes: Published 2023-07-15; footer updated 2026-10-05. 32GB DDR5-6000 EXPO CL30, X670E Aorus Master F12a, Windows 11 Pro22H2, GPU driver536.40. Table labels AF/AA without numerical settings. Exact patch within 1.6, RT/upscaling/FG not asserted. Actual test date unknown.
+
+[FPS]
+product: amd-ryzen-7-7800x3d
+game: cyberpunk2077
+resolution: 1440p
+quality: Ultra
+avg_fps: 166.6
+low1_fps:
+paired_part: Palit GeForce RTX 4090 GameRock OC
+source_name: Notebookcheck
+source_url: https://www.notebookcheck.net/AMD-Ryzen-7-7800X3D-desktop-CPU-review-Faster-than-a-Core-i9-13900K-thanks-to-3D-V-Cache-and-only-8-cores.734483.0.html
+license_note: No redistribution grant found; PARKED pending permission
+sponsor_name:
+tested_on:
+source_updated_on: 2026-10-05
+retrieved_on: 2026-12-13
+load_target: PARKED
+park_reason: No explicit reuse license for review measurements.
+evidence: "166.6" in gaming table, Cyberpunk 2077 1.6 row, 2560x1440 Ultra column; test-system section identifies Palit RTX 4090 GameRock OC.
+notes: Published 2023-07-15; footer updated 2026-10-05. Same reviewed CPU+GPU test platform; actual test date not specified. AF/AA numeric settings, exact 1.6 patch, RT/upscaling/FG are not inferred.
+
+[FPS]
+product: amd-ryzen-7-7800x3d
+game: cyberpunk2077
+resolution: 2160p
+quality: Ultra
+avg_fps: 82.3
+low1_fps:
+paired_part: Palit GeForce RTX 4090 GameRock OC
+source_name: Notebookcheck
+source_url: https://www.notebookcheck.net/AMD-Ryzen-7-7800X3D-desktop-CPU-review-Faster-than-a-Core-i9-13900K-thanks-to-3D-V-Cache-and-only-8-cores.734483.0.html
+license_note: No redistribution grant found; PARKED pending permission
+sponsor_name:
+tested_on:
+source_updated_on: 2026-10-05
+retrieved_on: 2026-12-13
+load_target: PARKED
+park_reason: No explicit reuse license for review measurements.
+evidence: "82.3" in gaming table, Cyberpunk 2077 1.6 row, 3840x2160 Ultra column; test-system section identifies Palit RTX 4090 GameRock OC.
+notes: Published 2023-07-15; footer updated 2026-10-05. Same reviewed CPU+GPU test platform; do not equate the adjacent empty 4K DLSS column with this 4K preset measurement. AF/AA numeric settings, exact patch and RT/upscaling/FG not inferred.

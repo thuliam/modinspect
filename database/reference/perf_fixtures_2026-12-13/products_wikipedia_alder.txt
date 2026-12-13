@@ -1,0 +1,62 @@
+# Unreviewed reference only; not price data.
+# Wikipedia contributors; CC BY-SA 4.0; linked article; reformatted factual rows.
+
+[PRODUCT]
+category: cpu
+brand: Intel
+model_name: Core i5-12400F
+slug: intel-core-i5-12400f
+full_name: Intel Core i5-12400F
+generation: Alder Lake
+release_year: 2022
+spec_summary: 6 cores / 12 threads; LGA1700; 2.5-4.4 GHz; 65 W
+specs: cpu_cores=6; cpu_threads=12; socket=LGA1700; tdp_watt=65; base_ghz=2.5; boost_ghz=4.4; has_igpu=0
+aliases: 12400f | i5 12400f | ไอห้า 12400f
+evidence: Desktop Alder Lake-S table 12400F:6P/12T,2.5/4.4 GHz,65W; F=no iGPU; common-features text gives socket/architecture; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url: https://commons.wikimedia.org/wiki/File:Intel@intel7(10nmESF)@AlderLake@ADL-S(6P%2B0E)@i5-12400F@SRL5Z_DSCx01@VIS_(52402436460).jpg
+image_license: CC0 1.0
+image_author: Fritzchens Fritz
+image_license_url: https://creativecommons.org/publicdomain/zero/1.0/
+image_kind: exact processor die, not retail package
+image_retrieved_on: 2026-12-13
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/Alder_Lake
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-11-07
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: catalog
+park_reason:
+image_status: URL_ONLY_CANDIDATE_REVIEW_REQUIRED
+
+[PRODUCT]
+category: cpu
+brand: Intel
+model_name: Core i3-12100F
+slug: intel-core-i3-12100f
+full_name: Intel Core i3-12100F
+generation: Alder Lake
+release_year: 2022
+spec_summary: 4 cores / 8 threads; LGA1700; 3.3-4.3 GHz; 58 W
+specs: cpu_cores=4; cpu_threads=8; socket=LGA1700; tdp_watt=58; base_ghz=3.3; boost_ghz=4.3; has_igpu=0
+aliases: 12100f | i3 12100f | ไอสาม 12100f
+evidence: Desktop Alder Lake-S table 12100F:4P/8T,3.3/4.3 GHz,58W; F=no iGPU; common-features text gives socket/architecture; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url:
+image_license:
+image_author:
+image_license_url:
+image_kind:
+image_retrieved_on:
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/Alder_Lake
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-11-07
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: PARKED
+park_reason: No verified freely licensed exact-model photograph collected; owner image review required
+image_status: PARKED

@@ -1,0 +1,134 @@
+# Open-licensed raw workload results; separate units, dataset and algorithm preserved.
+# Table screenshots were unavailable; text extraction only, visual review remains pending.
+
+[BENCH]
+source_name: SequenceAligner (SQAMIA 2025)
+source_url: https://ceur-ws.org/Vol-4077/paper5.pdf
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+attribution: Jakov Dragičević, Erik Otović and Goran Mauša; SequenceAligner: A High-Performance Tool for Large-Scale All-Versus-All Pairwise Sequence Alignment; ©2025 authors
+publication_year: 2025
+source_updated_on:
+tested_on:
+retrieved_on: 2026-12-13
+load_target: PARKED
+unit: million alignments/s (higher is better)
+park_reason: Raw workload measurement; ต้องมีตาราง raw-measurement แยก — รอเจ้าของอนุมัติ. Not an editorial score or FPS.
+verification_note: PDF text exposes Table5 and setup; screenshot tool failed for pages9/11; visual table verification still pending, no alternative download attempted.
+source_quality_note: Abstract CPU range ends22.9M but tables include33.610M Drosophila NW; preserve table values and flag abstract mismatch. Never derive APS from rounded execution times.
+product: amd-ryzen-7-5700x3d
+metric_label: SequenceAligner Needleman-Wunsch throughput — AVPPred
+raw_value: 22.949
+test_config: 16 CPU threads; GCC x86-64-v3/AVX2; 32GB dual-channel DDR4-3200; dataset=AVPPred; pairwise alignments=542361
+execution_time_as_reported_seconds: 0.024
+evidence: PDFpage11 Table5 AVPPred NW row: CPU(16threads) time(s)=0.024, APS(inmillions)=22.949; setup PDFpages8–9 identifies Ryzen7 5700X3D.
+
+[BENCH]
+source_name: SequenceAligner (SQAMIA 2025)
+source_url: https://ceur-ws.org/Vol-4077/paper5.pdf
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+attribution: Jakov Dragičević, Erik Otović and Goran Mauša; SequenceAligner: A High-Performance Tool for Large-Scale All-Versus-All Pairwise Sequence Alignment; ©2025 authors
+publication_year: 2025
+source_updated_on:
+tested_on:
+retrieved_on: 2026-12-13
+load_target: PARKED
+unit: million alignments/s (higher is better)
+park_reason: Raw workload measurement; ต้องมีตาราง raw-measurement แยก — รอเจ้าของอนุมัติ. Not an editorial score or FPS.
+verification_note: PDF text exposes Table5 and setup; screenshot tool failed for pages9/11; visual table verification still pending, no alternative download attempted.
+source_quality_note: Abstract CPU range ends22.9M but tables include33.610M Drosophila NW; preserve table values and flag abstract mismatch. Never derive APS from rounded execution times.
+product: nvidia-geforce-rtx-4060
+metric_label: SequenceAligner CUDA Needleman-Wunsch throughput — AVPPred
+raw_value: 58.223
+test_config: CUDA implementation,1024 CUDA threads; dataset=AVPPred; pairwise alignments=542361; hostCPU/OS/driver/toolkit not separately established for GPU
+execution_time_as_reported_seconds: 0.009
+evidence: PDFpage11 Table5 AVPPred NW row: CUDA time(s)=0.009, APS(inmillions)=58.223; setup PDFpages8–9 identifies GeForce RTX4060.
+
+[BENCH]
+source_name: SequenceAligner (SQAMIA 2025)
+source_url: https://ceur-ws.org/Vol-4077/paper5.pdf
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+attribution: Jakov Dragičević, Erik Otović and Goran Mauša; SequenceAligner: A High-Performance Tool for Large-Scale All-Versus-All Pairwise Sequence Alignment; ©2025 authors
+publication_year: 2025
+source_updated_on:
+tested_on:
+retrieved_on: 2026-12-13
+load_target: PARKED
+unit: million alignments/s (higher is better)
+park_reason: Raw workload measurement; ต้องมีตาราง raw-measurement แยก — รอเจ้าของอนุมัติ. Not an editorial score or FPS.
+verification_note: PDF text exposes Table5 and setup; screenshot tool failed for pages9/11; visual table verification still pending, no alternative download attempted.
+source_quality_note: Abstract CPU range ends22.9M but tables include33.610M Drosophila NW; preserve table values and flag abstract mismatch. Never derive APS from rounded execution times.
+product: amd-ryzen-7-5700x3d
+metric_label: SequenceAligner Needleman-Wunsch throughput — AMP
+raw_value: 12.616
+test_config: 16 CPU threads; GCC x86-64-v3/AVX2; 32GB dual-channel DDR4-3200; dataset=AMP; pairwise alignments=44259936
+execution_time_as_reported_seconds: 3.508
+evidence: PDFpage11 Table5 AMP NW row: CPU(16threads) time(s)=3.508, APS(inmillions)=12.616; setup PDFpages8–9 identifies Ryzen7 5700X3D.
+
+[BENCH]
+source_name: SequenceAligner (SQAMIA 2025)
+source_url: https://ceur-ws.org/Vol-4077/paper5.pdf
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+attribution: Jakov Dragičević, Erik Otović and Goran Mauša; SequenceAligner: A High-Performance Tool for Large-Scale All-Versus-All Pairwise Sequence Alignment; ©2025 authors
+publication_year: 2025
+source_updated_on:
+tested_on:
+retrieved_on: 2026-12-13
+load_target: PARKED
+unit: million alignments/s (higher is better)
+park_reason: Raw workload measurement; ต้องมีตาราง raw-measurement แยก — รอเจ้าของอนุมัติ. Not an editorial score or FPS.
+verification_note: PDF text exposes Table5 and setup; screenshot tool failed for pages9/11; visual table verification still pending, no alternative download attempted.
+source_quality_note: Abstract CPU range ends22.9M but tables include33.610M Drosophila NW; preserve table values and flag abstract mismatch. Never derive APS from rounded execution times.
+product: nvidia-geforce-rtx-4060
+metric_label: SequenceAligner CUDA Needleman-Wunsch throughput — AMP
+raw_value: 66.049
+test_config: CUDA implementation,1024 CUDA threads; dataset=AMP; pairwise alignments=44259936; hostCPU/OS/driver/toolkit not separately established for GPU
+execution_time_as_reported_seconds: 0.670
+evidence: PDFpage11 Table5 AMP NW row: CUDA time(s)=0.670, APS(inmillions)=66.049; setup PDFpages8–9 identifies GeForce RTX4060.
+
+[BENCH]
+source_name: SequenceAligner (SQAMIA 2025)
+source_url: https://ceur-ws.org/Vol-4077/paper5.pdf
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+attribution: Jakov Dragičević, Erik Otović and Goran Mauša; SequenceAligner: A High-Performance Tool for Large-Scale All-Versus-All Pairwise Sequence Alignment; ©2025 authors
+publication_year: 2025
+source_updated_on:
+tested_on:
+retrieved_on: 2026-12-13
+load_target: PARKED
+unit: million alignments/s (higher is better)
+park_reason: Raw workload measurement; ต้องมีตาราง raw-measurement แยก — รอเจ้าของอนุมัติ. Not an editorial score or FPS.
+verification_note: PDF text exposes Table5 and setup; screenshot tool failed for pages9/11; visual table verification still pending, no alternative download attempted.
+source_quality_note: Abstract CPU range ends22.9M but tables include33.610M Drosophila NW; preserve table values and flag abstract mismatch. Never derive APS from rounded execution times.
+product: amd-ryzen-7-5700x3d
+metric_label: SequenceAligner Needleman-Wunsch throughput — Drosophila
+raw_value: 33.610
+test_config: 16 CPU threads; GCC x86-64-v3/AVX2; 32GB dual-channel DDR4-3200; dataset=Drosophila; pairwise alignments=1725516885
+execution_time_as_reported_seconds: 51.340
+evidence: PDFpage11 Table5 Drosophila NW row: CPU(16threads) time(s)=51.340, APS(inmillions)=33.610; setup PDFpages8–9 identifies Ryzen7 5700X3D.
+
+[BENCH]
+source_name: SequenceAligner (SQAMIA 2025)
+source_url: https://ceur-ws.org/Vol-4077/paper5.pdf
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+attribution: Jakov Dragičević, Erik Otović and Goran Mauša; SequenceAligner: A High-Performance Tool for Large-Scale All-Versus-All Pairwise Sequence Alignment; ©2025 authors
+publication_year: 2025
+source_updated_on:
+tested_on:
+retrieved_on: 2026-12-13
+load_target: PARKED
+unit: million alignments/s (higher is better)
+park_reason: Raw workload measurement; ต้องมีตาราง raw-measurement แยก — รอเจ้าของอนุมัติ. Not an editorial score or FPS.
+verification_note: PDF text exposes Table5 and setup; screenshot tool failed for pages9/11; visual table verification still pending, no alternative download attempted.
+source_quality_note: Abstract CPU range ends22.9M but tables include33.610M Drosophila NW; preserve table values and flag abstract mismatch. Never derive APS from rounded execution times.
+product: nvidia-geforce-rtx-4060
+metric_label: SequenceAligner CUDA Needleman-Wunsch throughput — Drosophila
+raw_value: 80.820
+test_config: CUDA implementation,1024 CUDA threads; dataset=Drosophila; pairwise alignments=1725516885; hostCPU/OS/driver/toolkit not separately established for GPU
+execution_time_as_reported_seconds: 21.350
+evidence: PDFpage11 Table5 Drosophila NW row: CUDA time(s)=21.350, APS(inmillions)=80.820; setup PDFpages8–9 identifies GeForce RTX4060.

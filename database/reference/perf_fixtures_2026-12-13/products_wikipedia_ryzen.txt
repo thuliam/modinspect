@@ -1,0 +1,182 @@
+# Unreviewed reference only; not price data.
+# Wikipedia contributors; CC BY-SA 4.0; linked article; reformatted factual rows.
+
+[PRODUCT]
+category: cpu
+brand: AMD
+model_name: Ryzen 5 5600
+slug: amd-ryzen-5-5600
+full_name: AMD Ryzen 5 5600
+generation: Zen 3
+release_year: 2022
+spec_summary: 6 cores / 12 threads; AM4; 3.5-4.4 GHz; 65 W
+specs: cpu_cores=6; cpu_threads=12; socket=AM4; tdp_watt=65; base_ghz=3.5; boost_ghz=4.4; has_igpu=0
+aliases: 5600 | r5 5600 | ไรเซน 5600
+evidence: Vermeer table 5600: 6(12),3.5/4.4 GHz,65W,Apr4 2022; common-features text gives socket/architecture; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url:
+image_license:
+image_author:
+image_license_url:
+image_kind:
+image_retrieved_on:
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/List_of_AMD_Ryzen_processors
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-12-11
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: PARKED
+park_reason: No verified freely licensed exact-model photograph collected; owner image review required
+image_status: PARKED
+
+[PRODUCT]
+category: cpu
+brand: AMD
+model_name: Ryzen 7 5700X3D
+slug: amd-ryzen-7-5700x3d
+full_name: AMD Ryzen 7 5700X3D
+generation: Zen 3
+release_year: 2024
+spec_summary: 8 cores / 16 threads; AM4; 3-4.1 GHz; 105 W
+specs: cpu_cores=8; cpu_threads=16; socket=AM4; tdp_watt=105; base_ghz=3; boost_ghz=4.1; has_igpu=0
+aliases: 5700x3d | r7 5700x3d | ไรเซน 5700x3d
+evidence: Vermeer table 5700X3D: 8(16),3.0/4.1 GHz,96MB,105W,Jan31 2024; common-features text gives socket/architecture; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url:
+image_license:
+image_author:
+image_license_url:
+image_kind:
+image_retrieved_on:
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/List_of_AMD_Ryzen_processors
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-12-11
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: PARKED
+park_reason: No verified freely licensed exact-model photograph collected; owner image review required
+image_status: PARKED
+
+[PRODUCT]
+category: cpu
+brand: AMD
+model_name: Ryzen 7 5800X
+slug: amd-ryzen-7-5800x
+full_name: AMD Ryzen 7 5800X
+generation: Zen 3
+release_year: 2020
+spec_summary: 8 cores / 16 threads; AM4; 3.8-4.7 GHz; 105 W
+specs: cpu_cores=8; cpu_threads=16; socket=AM4; tdp_watt=105; base_ghz=3.8; boost_ghz=4.7; has_igpu=0
+aliases: 5800x | r7 5800x | ไรเซน 5800x
+evidence: Vermeer table 5800X: 8(16),3.8/4.7 GHz,105W,Nov5 2020; common-features text gives socket/architecture; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url: https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_5800X_19339.jpg
+image_license: CC BY-SA 3.0
+image_author: Michael Wolf, www.la-wolf.de
+image_license_url: https://creativecommons.org/licenses/by-sa/3.0/
+image_kind: CPU top photograph
+image_retrieved_on: 2026-12-13
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/List_of_AMD_Ryzen_processors
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-12-11
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: catalog
+park_reason:
+image_status: URL_ONLY_CANDIDATE_REVIEW_REQUIRED
+
+[PRODUCT]
+category: cpu
+brand: AMD
+model_name: Ryzen 5 7500F
+slug: amd-ryzen-5-7500f
+full_name: AMD Ryzen 5 7500F
+generation: Zen 4
+release_year: 2023
+spec_summary: 6 cores / 12 threads; AM5; 3.7-5 GHz; 65 W
+specs: cpu_cores=6; cpu_threads=12; socket=AM5; tdp_watt=65; base_ghz=3.7; boost_ghz=5; has_igpu=0
+aliases: 7500f | r5 7500f | ไรเซน 7500f
+evidence: Raphael table 7500F: 6(12),3.7/5.0 GHz,65W,Jul22 2023; F suffix=no iGPU; common-features text gives socket/architecture; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url:
+image_license:
+image_author:
+image_license_url:
+image_kind:
+image_retrieved_on:
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/List_of_AMD_Ryzen_processors
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-12-11
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: PARKED
+park_reason: No verified freely licensed exact-model photograph collected; owner image review required
+image_status: PARKED
+
+[PRODUCT]
+category: cpu
+brand: AMD
+model_name: Ryzen 5 7600
+slug: amd-ryzen-5-7600
+full_name: AMD Ryzen 5 7600
+generation: Zen 4
+release_year: 2023
+spec_summary: 6 cores / 12 threads; AM5; 3.8-5.1 GHz; 65 W
+specs: cpu_cores=6; cpu_threads=12; socket=AM5; tdp_watt=65; base_ghz=3.8; boost_ghz=5.1; has_igpu=1
+aliases: 7600 | r5 7600 | ไรเซน 7600
+evidence: Raphael table 7600: 6(12),3.8/5.1 GHz,65W,Jan10 2023; common-features text gives socket/architecture; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url:
+image_license:
+image_author:
+image_license_url:
+image_kind:
+image_retrieved_on:
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/List_of_AMD_Ryzen_processors
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-12-11
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: PARKED
+park_reason: No verified freely licensed exact-model photograph collected; owner image review required
+image_status: PARKED
+
+[PRODUCT]
+category: cpu
+brand: AMD
+model_name: Ryzen 7 7800X3D
+slug: amd-ryzen-7-7800x3d
+full_name: AMD Ryzen 7 7800X3D
+generation: Zen 4
+release_year: 2023
+spec_summary: 8 cores / 16 threads; AM5; 4.2-5 GHz; 120 W
+specs: cpu_cores=8; cpu_threads=16; socket=AM5; tdp_watt=120; base_ghz=4.2; boost_ghz=5; has_igpu=1
+aliases: 7800x3d | r7 7800x3d | ไรเซน 7800x3d
+evidence: Raphael table 7800X3D: 8(16),4.2/5.0 GHz,96MB,120W,Apr6 2023; common-features text gives socket/architecture; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url: https://commons.wikimedia.org/wiki/File:Ryzen_7_7800_X3D,_unlocked.jpg
+image_license: CC BY 2.0
+image_author: Thomas Vogt
+image_license_url: https://creativecommons.org/licenses/by/2.0/
+image_kind: CPU in socket
+image_retrieved_on: 2026-12-13
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/List_of_AMD_Ryzen_processors
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-12-11
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: UNREVIEWED
+load_target: catalog
+park_reason:
+image_status: URL_ONLY_CANDIDATE_REVIEW_REQUIRED

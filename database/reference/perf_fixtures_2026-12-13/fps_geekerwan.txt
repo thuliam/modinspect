@@ -1,0 +1,94 @@
+# Open-licensed review graphs; gaming CPU unknown, so no load-ready FPS.
+# Publication date is known; actual measurement date remains unknown.
+
+[FPS]
+source_name: 极客湾Geekerwan
+source_url: https://www.youtube.com/watch?v=cvtgWc5UGQ8
+source_updated_on: 2024-01-17
+tested_on:
+retrieved_on: 2026-12-13
+license_note: CC BY 3.0
+license_url: https://creativecommons.org/licenses/by/3.0/
+attribution: 极客湾Geekerwan; RTX4070 SUPER review; published 2024-01-17
+license_evidence: Original YouTube expanded description explicitly shows Creative Commons Attribution license (reuse allowed); Commons related frame14/23 confirms pre-Aug2025 CC BY3.0 and licence review2026-06-07. Author 极客湾Geekerwan.
+date_note: source_updated_on is publication date, not the actual test date
+product: nvidia-geforce-rtx-4070
+game: cs2
+resolution: 1440p
+quality: Highest
+avg_fps: 177
+low1_fps: 76
+paired_part:
+load_target: PARKED
+evidence: Video 03:48: CS2, 2560×1440 最高画质, RTX4070 row, 平均帧=177 and 1%低帧=76. Ignore live OSD instantaneous205.
+notes: CSGO-Purple Inferno demo described at03:26-03:36. Gaming CPU not stated in inspected source. Do not substitute14900K mentioned only for encoding at08:56.
+park_reason: Gaming CPU not established. paired_part intentionally empty; validator must exclude this row, never infer the encoding CPU.
+
+[FPS]
+source_name: 极客湾Geekerwan
+source_url: https://www.youtube.com/watch?v=cvtgWc5UGQ8
+source_updated_on: 2024-01-17
+tested_on:
+retrieved_on: 2026-12-13
+license_note: CC BY 3.0
+license_url: https://creativecommons.org/licenses/by/3.0/
+attribution: 极客湾Geekerwan; RTX4070 SUPER review; published 2024-01-17
+license_evidence: Original YouTube expanded description explicitly shows Creative Commons Attribution license (reuse allowed); Commons related frame14/23 confirms pre-Aug2025 CC BY3.0 and licence review2026-06-07. Author 极客湾Geekerwan.
+date_note: source_updated_on is publication date, not the actual test date
+product: nvidia-geforce-rtx-4070
+game: cs2
+resolution: 2160p
+quality: Highest
+avg_fps: 90
+low1_fps: 27
+paired_part:
+load_target: PARKED
+evidence: Video04:07: CS2,3840×2160最高画质, RTX4070 row,平均帧=90 and1%低帧=27. Ignore live OSD91.
+notes: Gaming CPU not established. No inference from encoding platform.
+park_reason: Gaming CPU not established. paired_part intentionally empty; validator must exclude this row, never infer the encoding CPU.
+
+[FPS]
+source_name: 极客湾Geekerwan
+source_url: https://www.youtube.com/watch?v=cvtgWc5UGQ8
+source_updated_on: 2024-01-17
+tested_on:
+retrieved_on: 2026-12-13
+license_note: CC BY 3.0
+license_url: https://creativecommons.org/licenses/by/3.0/
+attribution: 极客湾Geekerwan; RTX4070 SUPER review; published 2024-01-17
+license_evidence: Original YouTube expanded description explicitly shows Creative Commons Attribution license (reuse allowed); Commons related frame14/23 confirms pre-Aug2025 CC BY3.0 and licence review2026-06-07. Author 极客湾Geekerwan.
+date_note: source_updated_on is publication date, not the actual test date
+product: nvidia-geforce-rtx-4070
+game: cyberpunk2077
+resolution: 1440p
+quality: Highest (RT off, DLSS off)
+avg_fps: 75
+low1_fps: 57
+paired_part:
+load_target: PARKED
+evidence: Video05:17: 赛博朋克2077,2560×1440最高画质, RTX4070 default white bar:平均帧=75 and1%低帧=57. Caption05:12 confirms no ray tracing/no DLSS.
+notes: Version2.1 stated05:00. Frame generation not separately established for this row. Gaming CPU unknown.
+park_reason: Gaming CPU not established. paired_part intentionally empty; validator must exclude this row, never infer the encoding CPU.
+
+[FPS]
+source_name: 极客湾Geekerwan
+source_url: https://www.youtube.com/watch?v=cvtgWc5UGQ8
+source_updated_on: 2024-01-17
+tested_on:
+retrieved_on: 2026-12-13
+license_note: CC BY 3.0
+license_url: https://creativecommons.org/licenses/by/3.0/
+attribution: 极客湾Geekerwan; RTX4070 SUPER review; published 2024-01-17
+license_evidence: Original YouTube expanded description explicitly shows Creative Commons Attribution license (reuse allowed); Commons related frame14/23 confirms pre-Aug2025 CC BY3.0 and licence review2026-06-07. Author 极客湾Geekerwan.
+date_note: source_updated_on is publication date, not the actual test date
+product: nvidia-geforce-rtx-4070
+game: cyberpunk2077
+resolution: 2160p
+quality: Highest (RT off, DLSS off)
+avg_fps: 31
+low1_fps: 24
+paired_part:
+load_target: PARKED
+evidence: Video05:24: 赛博朋克2077,3840×2160最高画质, RTX4070 default white bar:平均帧=31 and1%低帧=24. Ignore live OSD27.
+notes: Version2.1. Gaming CPU unknown; tested_on unknown. Not loadable without paired_part evidence.
+park_reason: Gaming CPU not established. paired_part intentionally empty; validator must exclude this row, never infer the encoding CPU.
