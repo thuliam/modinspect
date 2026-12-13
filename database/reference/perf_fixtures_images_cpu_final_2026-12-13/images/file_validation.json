@@ -1,0 +1,26 @@
+{
+    "checked_on": "2026-12-13",
+    "php_version": "8.3.33",
+    "method": "Actual local finfo/getimagesize, 3MiB and 200..6000px bounds, SHA256 and manifest equality; EXIF GPS section keys and textual EXIF/XMP GPS tag-name scan, no coordinate values printed; exact CPU slug/id/category matches fresh preserved package catalog. Parent independent actual-file visual review recorded. DB-free audit.",
+    "images": [
+        {
+            "file": "amd-ryzen-7-5700x.jpg",
+            "mime": "image/jpeg",
+            "width": 1508,
+            "height": 1508,
+            "bytes": 284294,
+            "technical_checks_passed": true,
+            "rights_metadata_complete": true,
+            "fresh_catalog_identity_matches": true,
+            "review_csv_metadata_matches": true,
+            "approved_for_dry_run": true,
+            "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+            "sha256": "65fc1d13cf07d97b83da29f5521290b4cb5c4d17ad327be269798c92713f17b6",
+            "gps_tag_names": [],
+            "worker_visual_review": "Actual staged original JPEG clearly reads AMD Ryzen7 5700X and100-000000926; complete chip, not die or3D variant",
+            "parent_independent_visual_review": "Parent independently viewed the same actual staged JPEG and confirmed both exact markings; ready",
+            "passed": true
+        }
+    ],
+    "passed": true
+}

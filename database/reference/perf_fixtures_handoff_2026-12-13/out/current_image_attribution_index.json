@@ -1,7 +1,7 @@
 {
     "passed": true,
     "errors": [],
-    "purpose": "Unified attribution/actual-file review inventory; use original five approved CSV paths for CLI. No apply/publication approval.",
+    "purpose": "Unified18-image attribution/actual-file review inventory; use original six approved CSV paths for CLI. No apply/publication approval",
     "entries": [
         {
             "product": "corsair-4000d-airflow",
@@ -256,6 +256,21 @@
             "retrieved_on": "2026-12-13",
             "changes": "Unmodified standard published Commons1280px JPEG preview; Commons resized the source. Local descriptive filename only. No local cropping, image editing, metadata stripping or re-encoding.",
             "original_approved_csv": "database/reference/perf_fixtures_images_gpu_extra_2026-12-13/images/review.csv",
+            "approved_for_dry_run": true
+        },
+        {
+            "product": "amd-ryzen-7-5700x",
+            "actual_file": "database/reference/perf_fixtures_images_cpu_final_2026-12-13/images/amd-ryzen-7-5700x.jpg",
+            "sha256": "65fc1d13cf07d97b83da29f5521290b4cb5c4d17ad327be269798c92713f17b6",
+            "author": "Qurren",
+            "licence": "CC BY-SA 4.0",
+            "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_5700X_1.jpg",
+            "source_date": "2023-05-16",
+            "source_updated_on": "2024-06-13",
+            "retrieved_on": "2026-12-13",
+            "changes": "Unmodified current Commons original JPEG, downloaded byte-for-byte. Local descriptive filename only; no local cropping, image editing, metadata stripping or re-encoding.",
+            "original_approved_csv": "database/reference/perf_fixtures_images_cpu_final_2026-12-13/images/review.csv",
             "approved_for_dry_run": true
         }
     ]

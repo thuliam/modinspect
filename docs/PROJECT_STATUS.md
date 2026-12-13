@@ -1,5 +1,13 @@
 # ModInspect Project Status
 
+## Sprint complete at weekly80% (2026-12-13, studio; local handoff only)
+
+Hostusage tool observed weekly **80%**; all new research/assets stopped. Closed the already collected final5700X photo package `perf_fixtures_images_cpu_final_2026-12-13/`: exact non3D model/part marking independently viewed, Qurren's selectableCC BY-SA4.0 grant independently read, actualJPEG/hash/MIME/bounds/GPS/currentcatalogid202 and original metadata verified. Existing Commons defaultdryrun **apply=false, approved1/valid1/refused[]**,271-product read-only catalog and seven-table count/MAX snapshots unchanged. Two boundedqueries total,2700X gap retained; no further source work.
+
+Final delivered scope: **123 ready FPS**, combined actualdryrun123valid/0refused; **21 actual photo files,18ready/16ready models**, three unapproved3600/2060/RX580 and withdrawn4060 excluded. Six original imageCSV plans11+3+1+1+1+1, disjoint model sets, max2photos/model; unified currentimage attribution/index updated without changing frozen123-v1 data. Every ready photo has source/author/licence/deed/dates/hash and actualfile review. Code baseline tests and focused newdata audits pass;110API profiles match nine upstreamYAMLs, with41missing-upscaling Native interpretation flags preserved. Historical parsedcensus300records245valid/4refused/51parked remains separately identified. QA_HANDOFF and usage_goal evidence updated.
+
+Only finalimagepackage, ownedhandoff supplements and PROJECT_STATUS are committed on studio; no git add -A, apply, sharedDB/schema/price/app logic mutation, paid service, public publication, branch/worktree or push. Unrelated tests/run.php and benchmark-measurement/untracked files remain outside the commits. Prepared QA handoff is available; no cross-app delivery is falsely claimed.
+
 ## Final upstream evidence and QA handoff (2026-12-13, studio; bounded readiness PASS)
 
 The additive `perf_fixtures_handoff_2026-12-13/UPSTREAM_RESEARCH.md` and `out/upstream_yaml_audit.json` compare all110 selected OpenGPU profiles against nine exact pinned YAML source files:9HTTP200 bodies,49307bytes,140originalruns,5418field comparisons, zero discrepancies. Parent independently verified nine retained body hashes/lengths,110 run anchors and4042 explicit scalar values; frozen123-row CSV/provenance index hashes remain unchanged. Source-body PII/secret screening passes. **41 source runs omit upscaling**: existingNative labels remain publisher/default interpretations, not new native-render proof; exact IDs/line anchors preserved. Raw frames/physical runs remain unreproduced, and the22.28 timing-precision warning is unchanged.

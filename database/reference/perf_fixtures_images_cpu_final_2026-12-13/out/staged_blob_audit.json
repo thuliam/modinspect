@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "method": "Raw Git index blobs SHA256 compared to parser source hashes and image attribution",
+  "images": [
+    {
+      "sha256": "65fc1d13cf07d97b83da29f5521290b4cb5c4d17ad327be269798c92713f17b6",
+      "file": "amd-ryzen-7-5700x.jpg",
+      "matches": true
+    }
+  ],
+  "sources": []
+}

@@ -6,11 +6,11 @@
 |---|---|
 | [FPS CSV รวม](out/fps.csv) |123แถวพร้อม importer,123 valid/0 refused, apply=false;6รุ่นสินค้า,116GPU/7CPU,120Cyberpunk/3CS2|
 | [ดัชนีหลักฐานรายแถว](out/fps_provenance_index.json) |1476ช่องตรงต้นทางทุกช่อง,123 identities ไม่ซ้ำ,540 hash references ตรง; BOM/header/ข้อมูล CSV เดิมครบ|
-| [รูปที่พร้อมใช้ล่าสุด](out/current_images.json) |17ไฟล์/15รุ่นจาก5 CSV เดิม;20ไฟล์จริงรวม candidate,3600 parked,2060และRX580 pending;4060ที่ถูกถอนสิทธิ์ excluded|
+| [รูปที่พร้อมใช้ล่าสุด](out/current_images.json) |18ไฟล์/16รุ่นจาก6 CSV เดิม;21ไฟล์จริงรวม candidate,3600 parked,2060และRX580 pending;4060ที่ถูกถอนสิทธิ์ excluded|
 | [ตรวจ YAML ต้นทาง](UPSTREAM_RESEARCH.md) |110โปรไฟล์เทียบ9ไฟล์ pinned,5418จุดตรงกัน; parent ตรวจ hash/body9ไฟล์,110บรรทัด run และ4042 scalar เพิ่มเติม|
 | [บัญชี staging ทุกแพ็กเกจ](out/corpus_census.json) |300 parsed records:245 valid/4 refused/51 parked;ทุกบล็อกมี source/license/retrieved/evidence;25บล็อกเก่าที่ไม่ทราบ source/test date คง parked|
 
-รูปโหลดผ่าน CSV เดิม5แพ็กเกจ:11+3+1+1+1=17แถว ไม่มีรุ่นซ้ำข้ามแพ็กเกจและสูงสุด2รูปต่อรุ่น ไฟล์รวม `image_review_index.csv` เป็นดัชนีตรวจทานเท่านั้น: CLI เดิมลบส่วนเส้นทาง `..` จึงปฏิเสธ combined input16แถว แม้ exit0 ผลครั้งนั้นถูกเก็บไว้ ไม่มีการแก้โค้ดหรือ symlink เพื่อข้ามข้อจำกัด Snapshot123-v1 เดิมเก็บ16รูป; `current_images.json` เพิ่ม RX6600XT ภายหลังโดยคง snapshot เดิม
+รูปโหลดผ่าน CSV เดิม6แพ็กเกจ:11+3+1+1+1+1=18แถว ไม่มีรุ่นซ้ำข้ามแพ็กเกจและสูงสุด2รูปต่อรุ่น ไฟล์รวม `image_review_index.csv` เป็นดัชนีตรวจทานเท่านั้น: CLI เดิมลบส่วนเส้นทาง `..` จึงปฏิเสธ combined input16แถว แม้ exit0 ผลครั้งนั้นถูกเก็บไว้ ไม่มีการแก้โค้ดหรือ symlink เพื่อข้ามข้อจำกัด Snapshot123-v1 เดิมเก็บ16รูป; `current_images.json` เพิ่ม RX6600XT และ5700X ภายหลังโดยคง snapshot เดิม
 
 สิ่งที่ต้องอ่านประกอบก่อนเจ้าของสั่ง import:
 

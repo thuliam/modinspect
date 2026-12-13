@@ -1,0 +1,54 @@
+{
+  "retrieved_on": "2026-12-13",
+  "scope": "Private/admin final CPU-breadth image package; one approved candidate for existing importer default dry-run only, not apply/publication.",
+  "catalog_reference": "../catalog_snapshot.json",
+  "method": "Exactly two focused public Commons queries for existing2700X and5700X. Stopped after the first strong new actual photo. Current primary own-work licence read; exact observed linked original downloaded once as owner-authorized business product asset and visually inspected locally. No source block, alternate host, retries, paid service/API/login or local image editing.",
+  "date_basis": "Photography date, observed Commons footer update and retrieval date remain separate.",
+  "images": [
+    {
+      "slug": "amd-ryzen-7-5700x",
+      "catalog_product_id": 202,
+      "file": "amd-ryzen-7-5700x.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_5700X_1.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/AMD_Ryzen_7_5700X_1.jpg",
+      "author": "Qurren",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licence_evidence": "Current primary Commons Summary declares Own work and credits photo:Qurren. The copyright holder explicitly offers GFDL and CC BY-SA versions4.0/3.0/2.5/2.0/1.0 with choice of licence. This package selects CC BY-SA4.0 without relabelling the grant.",
+      "source_date": "2023-05-16",
+      "source_updated_on": "2024-06-13",
+      "retrieved_on": "2026-12-13",
+      "depicts": "One complete AMD Ryzen7 5700X processor, top view with heat spreader and substrate; non-3D model, not a die or box-only render.",
+      "model_evidence": "Actual staged original JPEG clearly reads AMD Ryzen7 5700X and part100-000000926. The primary description independently identifies AMD Ryzen7 5700X. No5700X3D/5700G/5800X or unspecified Ryzen7 substitution. Existing catalog target is exact CPU id202.",
+      "visual_review": "PASS; worker and parent independently viewed the actual original JPEG and confirmed AMD Ryzen7 5700X and100-000000926, non3D exact model",
+      "source_transformations": "Selected current original JPEG, not a resized preview; no source-side transformation is claimed beyond the source's published original.",
+      "changes": "Unmodified current Commons original JPEG, downloaded byte-for-byte. Local descriptive filename only; no local cropping, image editing, metadata stripping or re-encoding.",
+      "mime": "image/jpeg",
+      "width": 1508,
+      "height": 1508,
+      "bytes": 284294,
+      "sha256": "65fc1d13cf07d97b83da29f5521290b4cb5c4d17ad327be269798c92713f17b6",
+      "gps_tag_names": [],
+      "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT"
+    }
+  ],
+  "research_exclusions": [
+    {
+      "slug": "amd-ryzen-7-2700x",
+      "catalog_product_id": 205,
+      "source_url": "",
+      "status": "PARKED_NO_FIRM_EXACT_MODEL_PHOTO",
+      "checked_on": "2026-12-13",
+      "evidence": "One focused exact2700X public Commons query returned no firm primary whole-CPU/top/box candidate with clear reuse rights and visible exact numeric model. No die,2700non-X or other generation substituted; no2700X file downloaded. Research stopped after the first ready5700X photo, without further queries."
+    }
+  ],
+  "counts": {
+    "focused_queries": 2,
+    "targets": 2,
+    "physical_files": 1,
+    "existing_depicted_models": 1,
+    "ready_image_rows": 1,
+    "parked_image_rows": 0,
+    "parked_research_targets": 1
+  }
+}

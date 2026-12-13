@@ -1,10 +1,10 @@
 {
     "passed": true,
     "errors": [],
-    "scope": "Current17 ready images, supplement to immutable123-v1 sixteen-image snapshot; original five per-package CSVs are load-ready, parent-relative combined index is review only",
-    "physical_assets": 20,
-    "ready_images": 17,
-    "ready_models": 15,
+    "scope": "Current18 ready images, supplement to immutable123-v1 sixteen-image snapshot; use original six per-package CSVs, combined index is review only",
+    "physical_assets": 21,
+    "ready_images": 18,
+    "ready_models": 16,
     "max_ready_images_per_model": 2,
     "unapproved": [
         {
@@ -126,6 +126,25 @@
             },
             "approved_models": [
                 "amd-radeon-rx-6600-xt"
+            ],
+            "ready": 1
+        },
+        {
+            "package": "perf_fixtures_images_cpu_final_2026-12-13",
+            "review_csv": {
+                "path": "database/reference/perf_fixtures_images_cpu_final_2026-12-13/images/review.csv",
+                "sha256": "4b4c84fa32d8dab550c1675f08f2c5e8e8ecbe9c3bf25bb1cd740e59f01abcc0"
+            },
+            "attribution": {
+                "path": "database/reference/perf_fixtures_images_cpu_final_2026-12-13/images/attribution.json",
+                "sha256": "ad3e83f2be7fffa2f3f293467908f216fad6848d27ab37070a2a52071c159c27"
+            },
+            "importer_log": {
+                "path": "database/reference/perf_fixtures_images_cpu_final_2026-12-13/out/image_import_dry_run.log",
+                "sha256": "0f1969445c3a6b502fc2c2413098bad97899505f749442abbae6755f7bd3208f"
+            },
+            "approved_models": [
+                "amd-ryzen-7-5700x"
             ],
             "ready": 1
         }
