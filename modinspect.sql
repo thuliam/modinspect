@@ -2321,6 +2321,32 @@ CREATE TABLE game_fps_results (
   CONSTRAINT fk_game_fps_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
+-- LS-103: raw benchmark measurements (migration 047). RAW values, scales kept separate; reference only.
+CREATE TABLE product_benchmark_measurements (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  product_id BIGINT UNSIGNED NOT NULL,
+  source_key VARCHAR(40) NOT NULL,
+  suite_key VARCHAR(40) NOT NULL,
+  metric_key VARCHAR(40) NOT NULL,
+  raw_value DECIMAL(12,2) NOT NULL,
+  unit VARCHAR(40) NOT NULL,
+  higher_is_better TINYINT(1) NOT NULL DEFAULT 1,
+  test_config VARCHAR(160) NOT NULL DEFAULT '',
+  scale_note VARCHAR(120) NOT NULL,
+  source_name VARCHAR(80) NOT NULL,
+  source_url VARCHAR(500) NOT NULL,
+  license_note VARCHAR(80) NOT NULL,
+  sponsor_name VARCHAR(80) NULL,
+  tested_on DATE NULL,
+  source_updated_on DATE NULL,
+  retrieved_on DATE NOT NULL,
+  imported_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_bench_meas (product_id, source_key, suite_key, metric_key, test_config),
+  INDEX idx_bench_meas_product (product_id),
+  INDEX idx_bench_meas_suite (suite_key, metric_key),
+  CONSTRAINT fk_bench_meas_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 CREATE TABLE product_images (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   product_id BIGINT UNSIGNED NOT NULL,
