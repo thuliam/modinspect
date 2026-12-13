@@ -1,0 +1,58 @@
+{
+    "passed": true,
+    "errors": [],
+    "sources": [
+        {
+            "source_index": 0,
+            "body_sha256": "0407af6ae1c678da3e837d65bcd29c823a6831c7ca2c92bd490454b611e8f5b3",
+            "hash_bytes_status_match": true
+        },
+        {
+            "source_index": 1,
+            "body_sha256": "f749faff0dd010414fb112954b26649b58844afb2680fba96eb08d3c344de23d",
+            "hash_bytes_status_match": true
+        },
+        {
+            "source_index": 2,
+            "body_sha256": "cc3b9c8148d310372549caed2a9797dd481c07d3c911f69219533aea48c4dc6c",
+            "hash_bytes_status_match": true
+        },
+        {
+            "source_index": 3,
+            "body_sha256": "1fb3ac57828bb1166bc941c759010302fd866e0ea88d9b1b735bde58629b4ce0",
+            "hash_bytes_status_match": true
+        },
+        {
+            "source_index": 4,
+            "body_sha256": "0635f652f1adcc9457531dedbd86d192d56fc8c92db18a4571f9a83b2d1f1e42",
+            "hash_bytes_status_match": true
+        },
+        {
+            "source_index": 5,
+            "body_sha256": "0d844dbcc6972eed3ecbb3b4cf6db33957c6e617649f4b583c65640a91d1f947",
+            "hash_bytes_status_match": true
+        },
+        {
+            "source_index": 6,
+            "body_sha256": "de376ed3109d1fc2334032d52d8cc1aea5746b0364407524ee21f2a6a3b5a448",
+            "hash_bytes_status_match": true
+        },
+        {
+            "source_index": 7,
+            "body_sha256": "f92fd338cc6d622f6de9bf539c708175a60da7ec062757077624758cd6e4c0b2",
+            "hash_bytes_status_match": true
+        },
+        {
+            "source_index": 8,
+            "body_sha256": "b8f40323b711b79e79b41e340f10895f71cce7b72d7b34463a0ee530f6446e8a",
+            "hash_bytes_status_match": true
+        }
+    ],
+    "body_bytes": 49307,
+    "run_line_anchors": 110,
+    "explicit_source_scalars_independently_parsed": 4042,
+    "reported_field_match_flags_checked": 5418,
+    "frozen_input_unchanged": true,
+    "source_upscaling_absent_warnings": 41,
+    "scope": "Parent independent scalar/line/hash review of additive audit, not a physical or raw-frame benchmark reproduction"
+}

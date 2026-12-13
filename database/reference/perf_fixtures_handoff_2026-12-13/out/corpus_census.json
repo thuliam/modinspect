@@ -1,0 +1,423 @@
+{
+    "mode": "Read-only census of immutable parser reports, no parser rerun or DB connection",
+    "parsed_records": 300,
+    "counts": {
+        "valid": 245,
+        "refused": 4,
+        "parked": 51
+    },
+    "by_type": {
+        "BENCH": {
+            "parked": 11,
+            "valid": 100
+        },
+        "FPS": {
+            "refused": 4,
+            "parked": 13,
+            "valid": 123
+        },
+        "PRODUCT": {
+            "parked": 27,
+            "valid": 22
+        }
+    },
+    "records_missing_required_evidence_fields": [],
+    "packages": [
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "report_sha256": "f9ad4b9ca76948a3e554c085250d1ac371edaea6d98f25e08103835de4ac1186",
+            "counts": {
+                "valid": 111,
+                "refused": 4,
+                "parked": 51
+            }
+        },
+        {
+            "package": "perf_fixtures_open_2026-12-13",
+            "report_sha256": "3f91bbe51978945735dbe6203c829362bb9e6af8b73fdd1fc7c84c00636a1fa5",
+            "counts": {
+                "valid": 20,
+                "refused": 0,
+                "parked": 0
+            }
+        },
+        {
+            "package": "perf_fixtures_cpu_open_2026-12-13",
+            "report_sha256": "9b430a5575ba1fdd3f20b75c541c3a912434c02a44d2b3986f4da8120ba830cc",
+            "counts": {
+                "valid": 5,
+                "refused": 0,
+                "parked": 0
+            }
+        },
+        {
+            "package": "perf_fixtures_gpu_profiles_2026-12-13",
+            "report_sha256": "8144b7095101e84e772e207a1672cda72c9330737330d84bab309ac27c85e7b4",
+            "counts": {
+                "valid": 26,
+                "refused": 0,
+                "parked": 0
+            }
+        },
+        {
+            "package": "perf_fixtures_gpu_remaining_2026-12-13",
+            "report_sha256": "f35fd62ee4b3c9fdebf55e22e7bb7ac8b803cb83e848adf043d55add0a9523a9",
+            "counts": {
+                "valid": 77,
+                "refused": 0,
+                "parked": 0
+            }
+        },
+        {
+            "package": "perf_fixtures_cpu_geekerwan_2023_2026-12-13",
+            "report_sha256": "52c5a07937f6139d2ddadc96ba5df843f199203c227f1b3686f425e2eebac945",
+            "counts": {
+                "valid": 6,
+                "refused": 0,
+                "parked": 0
+            }
+        }
+    ],
+    "interpretation": "Historical valid/refused/parked records remain historical. Current load-ready FPS is123; original17 FPS are excluded. Photo candidates and research-only documents are separate non-parser evidence; withdrawn4060 image not reapproved by this census.",
+    "records_missing_source_or_test_date": [
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "BENCH",
+            "status": "parked",
+            "file": "bench_sequencealigner.txt",
+            "line": 4,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "Raw workload measurement; \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e15\u0e32\u0e23\u0e32\u0e07 raw-measurement \u0e41\u0e22\u0e01 \u2014 \u0e23\u0e2d\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34. Not an editorial score or FPS.",
+                "raw measurement or unsupported load target; \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e15\u0e32\u0e23\u0e32\u0e07 raw-measurement \u0e41\u0e22\u0e01 \u2014 \u0e23\u0e2d\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "BENCH",
+            "status": "parked",
+            "file": "bench_sequencealigner.txt",
+            "line": 26,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "Raw workload measurement; \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e15\u0e32\u0e23\u0e32\u0e07 raw-measurement \u0e41\u0e22\u0e01 \u2014 \u0e23\u0e2d\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34. Not an editorial score or FPS.",
+                "raw measurement or unsupported load target; \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e15\u0e32\u0e23\u0e32\u0e07 raw-measurement \u0e41\u0e22\u0e01 \u2014 \u0e23\u0e2d\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "BENCH",
+            "status": "parked",
+            "file": "bench_sequencealigner.txt",
+            "line": 48,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "Raw workload measurement; \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e15\u0e32\u0e23\u0e32\u0e07 raw-measurement \u0e41\u0e22\u0e01 \u2014 \u0e23\u0e2d\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34. Not an editorial score or FPS.",
+                "raw measurement or unsupported load target; \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e15\u0e32\u0e23\u0e32\u0e07 raw-measurement \u0e41\u0e22\u0e01 \u2014 \u0e23\u0e2d\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "BENCH",
+            "status": "parked",
+            "file": "bench_sequencealigner.txt",
+            "line": 70,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "Raw workload measurement; \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e15\u0e32\u0e23\u0e32\u0e07 raw-measurement \u0e41\u0e22\u0e01 \u2014 \u0e23\u0e2d\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34. Not an editorial score or FPS.",
+                "raw measurement or unsupported load target; \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e15\u0e32\u0e23\u0e32\u0e07 raw-measurement \u0e41\u0e22\u0e01 \u2014 \u0e23\u0e2d\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "BENCH",
+            "status": "parked",
+            "file": "bench_sequencealigner.txt",
+            "line": 92,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "Raw workload measurement; \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e15\u0e32\u0e23\u0e32\u0e07 raw-measurement \u0e41\u0e22\u0e01 \u2014 \u0e23\u0e2d\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34. Not an editorial score or FPS.",
+                "raw measurement or unsupported load target; \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e15\u0e32\u0e23\u0e32\u0e07 raw-measurement \u0e41\u0e22\u0e01 \u2014 \u0e23\u0e2d\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "BENCH",
+            "status": "parked",
+            "file": "bench_sequencealigner.txt",
+            "line": 114,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "Raw workload measurement; \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e15\u0e32\u0e23\u0e32\u0e07 raw-measurement \u0e41\u0e22\u0e01 \u2014 \u0e23\u0e2d\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34. Not an editorial score or FPS.",
+                "raw measurement or unsupported load target; \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e15\u0e32\u0e23\u0e32\u0e07 raw-measurement \u0e41\u0e22\u0e01 \u2014 \u0e23\u0e2d\u0e40\u0e08\u0e49\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "FPS",
+            "status": "parked",
+            "file": "fps_gpureport.txt",
+            "line": 5,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Copyright InfoTrade; no explicit reuse license; measurement/update date unstated."
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "FPS",
+            "status": "parked",
+            "file": "fps_gpureport.txt",
+            "line": 25,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Copyright InfoTrade; no explicit reuse license; measurement/update date unstated."
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "FPS",
+            "status": "parked",
+            "file": "fps_gpureport.txt",
+            "line": 45,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Copyright InfoTrade; no explicit reuse license; measurement/update date unstated."
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_asus.txt",
+            "line": 3,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Rights, exact licensed image, release date and remaining specifications unverified; rendered page incomplete.",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires release_year"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_coolermaster.txt",
+            "line": 3,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Reuse rights, exact licensed image and release date unverified.",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires release_year"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_coolermaster.txt",
+            "line": 27,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Reuse rights, exact licensed image and release date unverified;catalog does not identify color variant.",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires release_year"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_corsair.txt",
+            "line": 3,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Rights, exact licensed image and release year unverified; exact SKU/rank not identified by catalog family.",
+                "RAM/storage sample models preserved; spec-class CandidateImport requires genuine unmatched_rows_served provenance; no invented post counts",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires release_year"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_corsair.txt",
+            "line": 26,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Rights, exact licensed image and release year unverified; catalog does not identify RM750x revision/region.",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires release_year"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_corsair.txt",
+            "line": 49,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Rights, exact licensed image and source/release dates unverified from undated manual.",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires release_year"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_deepcool.txt",
+            "line": 3,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Rights, exact licensed image and release/source dates unverified.",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires release_year"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_deepcool.txt",
+            "line": 27,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Rights, exact licensed image and release/source dates unverified.",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires release_year"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_deepcool_ak620.txt",
+            "line": 3,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Reuse rights and licensed exact-model image remain unresolved; generation unknown. Verified new model candidate in existing cooling category, never inserted.",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires generation"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_gigabyte.txt",
+            "line": 3,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Rights, exact licensed image and release date unverified; catalog does not encode PCB revision.",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires release_year"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_kingston.txt",
+            "line": 3,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Reuse rights and exact licensed image unverified; release year unknown; catalog name does not identify this exact SKU/rank.",
+                "RAM/storage sample models preserved; spec-class CandidateImport requires genuine unmatched_rows_served provenance; no invented post counts",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires release_year"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_klevv.txt",
+            "line": 3,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Reuse rights, release year and exact licensed image unverified; catalog family does not identify capacity, kit or speed.",
+                "RAM/storage sample models preserved; spec-class CandidateImport requires genuine unmatched_rows_served provenance; no invented post counts",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires release_year"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_montech.txt",
+            "line": 3,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Reuse rights and exact licensed image unverified;source publication day unknown.",
+                "one image with an explicit reuse licence and http(s) source page is still required"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_msi.txt",
+            "line": 3,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Rights, exact licensed image and release date unverified.",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires release_year"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_msi.txt",
+            "line": 27,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Rights, exact licensed image and release date unverified; catalog unit revision unknown.",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires release_year"
+            ]
+        },
+        {
+            "package": "perf_fixtures_2026-12-13",
+            "type": "PRODUCT",
+            "status": "parked",
+            "file": "products_western_digital.txt",
+            "line": 3,
+            "retrieved_on": "2026-12-13",
+            "reasons": [
+                "licence is unclear or does not explicitly permit reuse; plain text only",
+                "Rights, exact licensed image and release year unverified; source date only precise to month.",
+                "RAM/storage sample models preserved; spec-class CandidateImport requires genuine unmatched_rows_served provenance; no invented post counts",
+                "one image with an explicit reuse licence and http(s) source page is still required",
+                "PRODUCT requires release_year"
+            ]
+        }
+    ],
+    "missing_source_date_status_counts": {
+        "parked": 25
+    },
+    "date_boundary_note": "25 historical parked blocks have known retrieval dates but unknown source/test dates. They remain non-loadable; new five-package ready FPS has source date evidence for every row. Unknown dates are not invented."
+}

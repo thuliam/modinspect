@@ -1,0 +1,134 @@
+{
+    "passed": true,
+    "errors": [],
+    "scope": "Current17 ready images, supplement to immutable123-v1 sixteen-image snapshot; original five per-package CSVs are load-ready, parent-relative combined index is review only",
+    "physical_assets": 20,
+    "ready_images": 17,
+    "ready_models": 15,
+    "max_ready_images_per_model": 2,
+    "unapproved": [
+        {
+            "package": "perf_fixtures_cpu_open_2026-12-13",
+            "slug": "amd-ryzen-5-3600",
+            "file": "amd-ryzen-5-3600.jpg"
+        },
+        {
+            "package": "perf_fixtures_images_extra_2026-12-13",
+            "slug": "nvidia-geforce-rtx-2060",
+            "file": "nvidia-geforce-rtx-2060.jpg"
+        },
+        {
+            "package": "perf_fixtures_images_gpu_extra_2026-12-13",
+            "slug": "amd-radeon-rx-580",
+            "file": "amd-radeon-rx-580.jpg"
+        }
+    ],
+    "source_inputs": [
+        {
+            "package": "perf_fixtures_open_2026-12-13",
+            "review_csv": {
+                "path": "database/reference/perf_fixtures_open_2026-12-13/images/review.csv",
+                "sha256": "9c95bb9bc366ba59522ca37e288433c025030d4c1737defee19c89c0edcfa8bd"
+            },
+            "attribution": {
+                "path": "database/reference/perf_fixtures_open_2026-12-13/images/attribution.json",
+                "sha256": "20234105df31b8fe98797019145bed21b850c3ea3acff952b7e3a3f2e020e5a4"
+            },
+            "importer_log": {
+                "path": "database/reference/perf_fixtures_open_2026-12-13/out/image_import_dry_run.log",
+                "sha256": "132511c891c2e67368920e80d6577ec042c5f9c55acd2dfaf5cffcfb4bb75c84"
+            },
+            "approved_models": [
+                "corsair-4000d-airflow",
+                "msi-mag-b550-tomahawk",
+                "intel-core-i5-13600k",
+                "amd-ryzen-7-5800x",
+                "nvidia-geforce-rtx-4090",
+                "nvidia-geforce-rtx-2080-ti",
+                "nvidia-geforce-rtx-5080",
+                "nvidia-geforce-rtx-3060",
+                "nvidia-geforce-rtx-3070",
+                "nvidia-geforce-rtx-4070"
+            ],
+            "ready": 11
+        },
+        {
+            "package": "perf_fixtures_cpu_open_2026-12-13",
+            "review_csv": {
+                "path": "database/reference/perf_fixtures_cpu_open_2026-12-13/images/review.csv",
+                "sha256": "8ff3474da6beb7c4bc71737957bdc63368f81e938669013e95bf3b2c75675e61"
+            },
+            "attribution": {
+                "path": "database/reference/perf_fixtures_cpu_open_2026-12-13/images/attribution.json",
+                "sha256": "f08b341f96d49bca5fa5eb49309cd7d24135af4025d3ef8ec91e83c0b67ed3ba"
+            },
+            "importer_log": {
+                "path": "database/reference/perf_fixtures_cpu_open_2026-12-13/out/image_import_dry_run.log",
+                "sha256": "f2f9275fd61e3b1b584cef7c2f30bcdc5bcd5173a786badc8d4dfd96e948bd7a"
+            },
+            "approved_models": [
+                "amd-ryzen-7-7800x3d",
+                "amd-ryzen-5-5600x"
+            ],
+            "ready": 3
+        },
+        {
+            "package": "perf_fixtures_images_extra_2026-12-13",
+            "review_csv": {
+                "path": "database/reference/perf_fixtures_images_extra_2026-12-13/images/review.csv",
+                "sha256": "af01361fa385f9523810e6948dfc265f6bcb2e2b5b49047fab5ac8136084342e"
+            },
+            "attribution": {
+                "path": "database/reference/perf_fixtures_images_extra_2026-12-13/images/attribution.json",
+                "sha256": "f7539043fc938f8e33274d6d4031ed4b026210af654edcaec8007605475b0f1a"
+            },
+            "importer_log": {
+                "path": "database/reference/perf_fixtures_images_extra_2026-12-13/out/image_import_dry_run.log",
+                "sha256": "0f1969445c3a6b502fc2c2413098bad97899505f749442abbae6755f7bd3208f"
+            },
+            "approved_models": [
+                "nvidia-geforce-rtx-3080"
+            ],
+            "ready": 1
+        },
+        {
+            "package": "perf_fixtures_images_cpu_extra_2026-12-13",
+            "review_csv": {
+                "path": "database/reference/perf_fixtures_images_cpu_extra_2026-12-13/images/review.csv",
+                "sha256": "3c539356eab457e1bfe3acf1c4cd046c9a1339090cb6b7b3b549766b33fbbca4"
+            },
+            "attribution": {
+                "path": "database/reference/perf_fixtures_images_cpu_extra_2026-12-13/images/attribution.json",
+                "sha256": "89050cdec9b898164329944fbe692aaf900e949a738bb57100e4d055c3b70c12"
+            },
+            "importer_log": {
+                "path": "database/reference/perf_fixtures_images_cpu_extra_2026-12-13/out/image_import_dry_run.log",
+                "sha256": "0f1969445c3a6b502fc2c2413098bad97899505f749442abbae6755f7bd3208f"
+            },
+            "approved_models": [
+                "amd-ryzen-5-2600"
+            ],
+            "ready": 1
+        },
+        {
+            "package": "perf_fixtures_images_gpu_extra_2026-12-13",
+            "review_csv": {
+                "path": "database/reference/perf_fixtures_images_gpu_extra_2026-12-13/images/review.csv",
+                "sha256": "950187710a7fdc10ac3170f713aad5dd57bf711b0abf572604e6be205f536d1d"
+            },
+            "attribution": {
+                "path": "database/reference/perf_fixtures_images_gpu_extra_2026-12-13/images/attribution.json",
+                "sha256": "2464bf250689a2b4c14ca46ea1cd622fe24e60d883848274992799b315c4a31a"
+            },
+            "importer_log": {
+                "path": "database/reference/perf_fixtures_images_gpu_extra_2026-12-13/out/image_import_dry_run.log",
+                "sha256": "0f1969445c3a6b502fc2c2413098bad97899505f749442abbae6755f7bd3208f"
+            },
+            "approved_models": [
+                "amd-radeon-rx-6600-xt"
+            ],
+            "ready": 1
+        }
+    ],
+    "withdrawn_rtx4060_excluded": true
+}

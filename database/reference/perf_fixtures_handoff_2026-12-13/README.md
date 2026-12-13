@@ -25,10 +25,11 @@ The existing Commons CLI strips parent path components at `cli/commons_image_app
 Run these from the project root with the configured PHP executable, without `--apply`:
 
 ```powershell
-php cli/commons_image_apply.php --csv=database/reference/perf_fixtures_open_2026-12-13/images/review.csv
-php cli/commons_image_apply.php --csv=database/reference/perf_fixtures_cpu_open_2026-12-13/images/review.csv
-php cli/commons_image_apply.php --csv=database/reference/perf_fixtures_images_extra_2026-12-13/images/review.csv
-php cli/commons_image_apply.php --csv=database/reference/perf_fixtures_images_cpu_extra_2026-12-13/images/review.csv
+$fixturePhp = 'C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe'
+& $fixturePhp cli/commons_image_apply.php --csv=database/reference/perf_fixtures_open_2026-12-13/images/review.csv
+& $fixturePhp cli/commons_image_apply.php --csv=database/reference/perf_fixtures_cpu_open_2026-12-13/images/review.csv
+& $fixturePhp cli/commons_image_apply.php --csv=database/reference/perf_fixtures_images_extra_2026-12-13/images/review.csv
+& $fixturePhp cli/commons_image_apply.php --csv=database/reference/perf_fixtures_images_cpu_extra_2026-12-13/images/review.csv
 ```
 
 The original historical **100 editorial score cells** are referenced only through CPU/GPU exports. They are neither raw benchmark measurements nor converted into FPS. Original historical refused/parked FPS are excluded. The handoff does not replace source evidence or validation reports.
@@ -36,3 +37,7 @@ The original historical **100 editorial score cells** are referenced only throug
 Validation performed here is offline comparison: all 1,476 CSV fields match their original input strings and exact valid parser exports; raw record bytes, source block hashes/lines and identities agree. Existing package importer dry-runs remain the baseline. No new test suite or database import was run by this document/rollup task. Chart pixels were checked by collectors and the parent integrator as documented in source packages; this rollup does not claim an additional independent video viewing.
 
 Parent integration: the existing FPS importer was subsequently executed on the combined CSV and reports apply=false, rows123/valid123/refused[]. Parent independent raw-byte/1476-field/540-reference audit passes. The attempted combined image input was refused for parent-relative paths and is now review-index only, as documented above; original per-package approved inputs remain ready. See [VALIDATION.md](VALIDATION.md) and [exact executed commands](out/validation_commands.json).
+
+Current image supplement: [the RX6600XT package](../perf_fixtures_images_gpu_extra_2026-12-13/README.md) adds one approved photo beyond the immutable sixteen-image snapshot. [out/current_images.json](out/current_images.json) records all five original CSVs and their successful17 total dry-runs,20 physical assets,15 ready model identities and three unapproved candidates. Its fifth load-ready input is `database/reference/perf_fixtures_images_gpu_extra_2026-12-13/images/review.csv`; invoke the same PHP binary and Commons CLI without apply.
+
+The additive [upstream YAML audit](UPSTREAM_RESEARCH.md) compares all110 API profiles with nine pinned original files,5418 fields without numeric discrepancies. Parent independently verified source body hashes,110 run anchors and4042 explicit scalar values. It exposes41 runs whose YAML lacks an upscaling key: existing Native labels remain publisher/default interpretations, without new independent render-switch proof. Frozen CSV/index bytes are unchanged. See [QA_HANDOFF.md](QA_HANDOFF.md) for the complete review summary and historical corpus/date gaps.
