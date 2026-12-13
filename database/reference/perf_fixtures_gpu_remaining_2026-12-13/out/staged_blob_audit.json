@@ -1,0 +1,42 @@
+{
+  "images": [],
+  "method": "Raw Git index blobs SHA256 compared to parser source hashes and image attribution",
+  "passed": true,
+  "sources": [
+    {
+      "sha256": "bc5da9d3b65f0fc69010883989f71fa313c7329d07e985568a0331ff139b7e86",
+      "matches": true,
+      "file": "GPU_REMAINING_RESEARCH.md"
+    },
+    {
+      "sha256": "1cbdd7b623f4c75d7470ee1289ebf1bbb71682b4fea689fcf67efef1cdf652f9",
+      "matches": true,
+      "file": "MANIFEST.md"
+    },
+    {
+      "sha256": "322536edb65809400b62afe0d12a90aaeb586bf8f81208326ec706f8d657706b",
+      "matches": true,
+      "file": "README.md"
+    },
+    {
+      "sha256": "b0995bfd9db1785dafffd439ee03d1444792f9adfaad920ca18f27612493dbfc",
+      "matches": true,
+      "file": "VALIDATION.md"
+    },
+    {
+      "sha256": "2589cca810f7225d9fc5e32b00cac05a33535c7685a471da7320ce91abe957c4",
+      "matches": true,
+      "file": "fps_opengpu_remaining.txt"
+    },
+    {
+      "sha256": "041b4858f798980fb90461123a62dcf433ebb8741b04d0e573a11489e814cf90",
+      "matches": true,
+      "file": "products_wikipedia_rtx20.txt"
+    },
+    {
+      "sha256": "bc65a5dc8b95e0526aedb2facc2034a7f11da1dc87e4054db28c9c0caa45b9e2",
+      "matches": true,
+      "file": "products_wikipedia_rtx50.txt"
+    }
+  ]
+}

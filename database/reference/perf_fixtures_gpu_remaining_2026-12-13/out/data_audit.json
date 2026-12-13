@@ -1,0 +1,1075 @@
+{
+    "retrieved_on": "2026-12-13",
+    "mode": "DB-free original object/configuration/identity/image checks",
+    "passed": true,
+    "errors": [],
+    "source_response_sha256": "659d6ef203d87a92ed293fc059ce8eee77da58118b0922f74ec3da0ef0851e92",
+    "source_response_bytes": 1199404,
+    "source_metadata_verbatim": true,
+    "fps_checks": [
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261118_cyberpunk_2077_benchmark-10",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 101.400996,
+            "duration_rounded_ratio_interval": [
+                101.39310452175268,
+                101.40888923484081
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261118_cyberpunk_2077_benchmark-11",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 72.898506,
+            "duration_rounded_ratio_interval": [
+                72.89283212701379,
+                72.90417996419397
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261118_cyberpunk_2077_benchmark-12",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 63.470817,
+            "duration_rounded_ratio_interval": [
+                63.46587814177885,
+                63.47575686823877
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261118_cyberpunk_2077_benchmark-13",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 33.540953,
+            "duration_rounded_ratio_interval": [
+                33.5383417672246,
+                33.54356458771315
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261118_cyberpunk_2077_benchmark-5",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 200.015562,
+            "duration_rounded_ratio_interval": [
+                200,
+                200.03112598241378
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261118_cyberpunk_2077_benchmark-6",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 174.852163,
+            "duration_rounded_ratio_interval": [
+                174.83855909126274,
+                174.86576920084036
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261118_cyberpunk_2077_benchmark-7",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 150.295674,
+            "duration_rounded_ratio_interval": [
+                150.2839803936824,
+                150.30736907633644
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261118_cyberpunk_2077_benchmark-8",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 122.287938,
+            "duration_rounded_ratio_interval": [
+                122.27842191269163,
+                122.29745505486808
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261117_cyberpunk_2077_benchmark-0",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 66.510976,
+            "duration_rounded_ratio_interval": [
+                66.50579901922627,
+                66.51615414558194
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261117_cyberpunk_2077_benchmark-3",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 59.308842,
+            "duration_rounded_ratio_interval": [
+                59.30422600980622,
+                59.31345839495602
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261117_cyberpunk_2077_benchmark-6",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 27.070361,
+            "duration_rounded_ratio_interval": [
+                27.06825433885906,
+                27.07246828053242
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261117_cyberpunk_2077_benchmark-7",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 10.063154,
+            "duration_rounded_ratio_interval": [
+                10.062632641441068,
+                10.063674483615467
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-0",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 93.774319,
+            "duration_rounded_ratio_interval": [
+                93.76702202163257,
+                93.78161724647832
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-1",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 81.634241,
+            "duration_rounded_ratio_interval": [
+                81.62788888024279,
+                81.64059459880146
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-14",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 39.065421,
+            "duration_rounded_ratio_interval": [
+                39.06237831944553,
+                39.06846327595607
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-15",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 23.371767,
+            "duration_rounded_ratio_interval": [
+                23.369946249123625,
+                23.373587845734317
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-16",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 17.255814,
+            "duration_rounded_ratio_interval": [
+                17.254476397178514,
+                17.257151717187377
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-17",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 119.315175,
+            "duration_rounded_ratio_interval": [
+                119.30589059217182,
+                119.32446104755233
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-18",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 107.252918,
+            "duration_rounded_ratio_interval": [
+                107.2445724068166,
+                107.2612654681298
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-19",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 91.734122,
+            "duration_rounded_ratio_interval": [
+                91.72698264456379,
+                91.74126255156845
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-2",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 63.978829,
+            "duration_rounded_ratio_interval": [
+                63.97385010506655,
+                63.98380944967697
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-20",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 75.937743,
+            "duration_rounded_ratio_interval": [
+                75.93183409851375,
+                75.94365320258386
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-22",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 65.17746,
+            "duration_rounded_ratio_interval": [
+                65.17238695618337,
+                65.18253288705534
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-23",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 48.302709,
+            "duration_rounded_ratio_interval": [
+                48.298949007395876,
+                48.306470450829245
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-24",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 41.824977,
+            "duration_rounded_ratio_interval": [
+                41.82172051381861,
+                41.82823327882893
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-25",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 17.734678,
+            "duration_rounded_ratio_interval": [
+                17.733302303932977,
+                17.736053999534484
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-26",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 101.276066,
+            "duration_rounded_ratio_interval": [
+                101.26818641562281,
+                101.28394677457005
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-27",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 84.931507,
+            "duration_rounded_ratio_interval": [
+                84.92489687913458,
+                84.93811784852495
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-3",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 50.038923,
+            "duration_rounded_ratio_interval": [
+                50.035027632910406,
+                50.04281821720513
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-5",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 48.800997,
+            "duration_rounded_ratio_interval": [
+                48.797197353055665,
+                48.80479638713696
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-6",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 35.087993,
+            "duration_rounded_ratio_interval": [
+                35.085260453165155,
+                35.09072502141578
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-7",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 29.23676,
+            "duration_rounded_ratio_interval": [
+                29.234483295693483,
+                29.23903730820157
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-8",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 11.788176,
+            "duration_rounded_ratio_interval": [
+                11.787462975276554,
+                11.788888217157366
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261114_cyberpunk_2077_benchmark-0",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 50.42043,
+            "duration_rounded_ratio_interval": [
+                50.41650447644999,
+                50.42435568013704
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261114_cyberpunk_2077_benchmark-1",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 86.365759,
+            "duration_rounded_ratio_interval": [
+                86.35903820714341,
+                86.37248034866526
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261114_cyberpunk_2077_benchmark-10",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 22.28972,
+            "duration_rounded_ratio_interval": [
+                22.28798380188459,
+                22.291455720850532
+            ],
+            "within_assumed_two_decimal_rounding": false,
+            "ratio_warning": "Published duration precision is not established; fixed-two-decimal interval does not overlap published average. Preserve source value; raw captures unavailable.",
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261114_cyberpunk_2077_benchmark-11",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 32.918094,
+            "duration_rounded_ratio_interval": [
+                32.915531335149865,
+                32.92065716732851
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261114_cyberpunk_2077_benchmark-12",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 4.821335,
+            "duration_rounded_ratio_interval": [
+                4.821220964718723,
+                4.821449756792028
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261114_cyberpunk_2077_benchmark-13",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 13.252064,
+            "duration_rounded_ratio_interval": [
+                13.251196015466283,
+                13.25293307989775
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261114_cyberpunk_2077_benchmark-2",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 37.023198,
+            "duration_rounded_ratio_interval": [
+                37.020316027088036,
+                37.026080186843124
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261114_cyberpunk_2077_benchmark-3",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 73.240971,
+            "duration_rounded_ratio_interval": [
+                73.23527122733287,
+                73.24667237487351
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261114_cyberpunk_2077_benchmark-4",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 32.310807,
+            "duration_rounded_ratio_interval": [
+                32.308291163876994,
+                32.313322432453475
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261114_cyberpunk_2077_benchmark-5",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 48.606136,
+            "duration_rounded_ratio_interval": [
+                48.60235147551196,
+                48.60992134568959
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261114_cyberpunk_2077_benchmark-6",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 25.358255,
+            "duration_rounded_ratio_interval": [
+                25.356280663499728,
+                25.36023054755043
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261114_cyberpunk_2077_benchmark-7",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 32.772586,
+            "duration_rounded_ratio_interval": [
+                32.77003348648859,
+                32.77513825064257
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-1",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 90.194553,
+            "duration_rounded_ratio_interval": [
+                90.18753404404328,
+                90.20157210677873
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-19",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 25.705378,
+            "duration_rounded_ratio_interval": [
+                25.70337463954485,
+                25.707381713305786
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-2",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 53.986297,
+            "duration_rounded_ratio_interval": [
+                53.98209420007785,
+                53.99050066183913
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-20",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 15.498938,
+            "duration_rounded_ratio_interval": [
+                15.497763287588143,
+                15.500113748388564
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-21",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 11.192999,
+            "duration_rounded_ratio_interval": [
+                11.192354194254131,
+                11.193643116254965
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-3",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 40.541803,
+            "duration_rounded_ratio_interval": [
+                40.53864715497782,
+                40.544959128065386
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-4",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 20.943631,
+            "duration_rounded_ratio_interval": [
+                20.94200077851304,
+                20.945262010433698
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-6",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 57.661165,
+            "duration_rounded_ratio_interval": [
+                57.65667574931881,
+                57.66565444210854
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-7",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 33.426748,
+            "duration_rounded_ratio_interval": [
+                33.42414571495291,
+                33.42934994161152
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-8",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 25.988789,
+            "duration_rounded_ratio_interval": [
+                25.986765278318416,
+                25.990812115549325
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-9",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 12.490372,
+            "duration_rounded_ratio_interval": [
+                12.489570630896605,
+                12.491174016303997
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261102_cyberpunk_2077_benchmark-0",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 107.827575,
+            "duration_rounded_ratio_interval": [
+                107.81918618221427,
+                107.83596607267916
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261102_cyberpunk_2077_benchmark-1",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 90.320573,
+            "duration_rounded_ratio_interval": [
+                90.31354547576441,
+                90.32760096490544
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261102_cyberpunk_2077_benchmark-2",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 56.849315,
+            "duration_rounded_ratio_interval": [
+                56.84489065296911,
+                56.853740172802986
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261102_cyberpunk_2077_benchmark-3",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 38.735793,
+            "duration_rounded_ratio_interval": [
+                38.732778080485716,
+                38.738808875048655
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261102_cyberpunk_2077_benchmark-5",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 39.766355,
+            "duration_rounded_ratio_interval": [
+                39.76325831321548,
+                39.769452449567716
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261102_cyberpunk_2077_benchmark-6",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 30.046729,
+            "duration_rounded_ratio_interval": [
+                30.0443890662721,
+                30.04906924215281
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261102_cyberpunk_2077_benchmark-7",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 27.545936,
+            "duration_rounded_ratio_interval": [
+                27.543791358505256,
+                27.548080666510938
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261102_cyberpunk_2077_benchmark-8",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 15.979064,
+            "duration_rounded_ratio_interval": [
+                15.977834218425308,
+                15.980294049726734
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-11",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 62.141968,
+            "duration_rounded_ratio_interval": [
+                62.13713129426415,
+                62.14680470148673
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-12",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 210.535325,
+            "duration_rounded_ratio_interval": [
+                210.51894499338675,
+                210.55170803828491
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-13",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 203.392468,
+            "duration_rounded_ratio_interval": [
+                203.37664358515522,
+                203.40829507431326
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-14",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 192.125739,
+            "duration_rounded_ratio_interval": [
+                192.11079125495993,
+                192.14068944051044
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-15",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 167.70428,
+            "duration_rounded_ratio_interval": [
+                167.69123025445492,
+                167.71733208810022
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-21",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 208.994709,
+            "duration_rounded_ratio_interval": [
+                208.97844861121916,
+                209.01097190880083
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-22",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 205.851229,
+            "duration_rounded_ratio_interval": [
+                205.8352135688166,
+                205.86724768500503
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-23",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 193.043884,
+            "duration_rounded_ratio_interval": [
+                193.02886485645374,
+                193.05890592171812
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-24",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 184.033613,
+            "duration_rounded_ratio_interval": [
+                184.01929510620087,
+                184.04793401291727
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-8",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 113.089494,
+            "duration_rounded_ratio_interval": [
+                113.08069410940783,
+                113.09829558720523
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        },
+        {
+            "id": "official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-9",
+            "exact_source_object": true,
+            "context_matches": true,
+            "numeric_matches": true,
+            "frames_over_duration": 88.515406,
+            "duration_rounded_ratio_interval": [
+                88.50851941181047,
+                88.52229398490388
+            ],
+            "within_assumed_two_decimal_rounding": true,
+            "ratio_warning": null,
+            "pinned_url_matches": true
+        }
+    ],
+    "product_image_checks": [
+        {
+            "slug": "nvidia-geforce-rtx-2080-ti",
+            "committed_sibling_matches": true
+        },
+        {
+            "slug": "nvidia-geforce-rtx-5080",
+            "committed_sibling_matches": true
+        }
+    ],
+    "combined_fps_rows": 119,
+    "unique_import_keys": 119,
+    "ratio_warning_count": 1,
+    "scope_note": "110 distinct eligible OpenGPU profiles plus nine Geekerwan chart results, not pooled averages"
+}

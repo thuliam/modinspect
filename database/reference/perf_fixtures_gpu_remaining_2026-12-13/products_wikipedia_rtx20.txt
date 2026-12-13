@@ -1,0 +1,32 @@
+# Wikipedia contributors; CC BY-SA 4.0; factual row reformatted, candidate aliases authored by ModInspect.
+
+[PRODUCT]
+category: gpu
+brand: NVIDIA
+model_name: GeForce RTX 2080 Ti
+slug: nvidia-geforce-rtx-2080-ti
+full_name: NVIDIA GeForce RTX 2080 Ti
+generation: Turing
+release_year: 2018
+spec_summary: 11GB GDDR6; TU102; desktop RTX 2080 Ti
+specs: vram_gb=11; vram_type=GDDR6
+aliases: 2080ti | rtx2080ti | การ์ด 2080 ti
+image_url: https://commons.wikimedia.org/wiki/File:RTX-2080Ti.jpg
+image_license: CC BY-SA 4.0
+image_author: Iosef Stalin
+image_license_url: https://creativecommons.org/licenses/by-sa/4.0/
+image_file: ../perf_fixtures_open_2026-12-13/images/nvidia-geforce-rtx-2080-ti.jpg
+image_sha256: 56ae9a79a18820c429294bcd184fa3aab3f0924c0015f57cdc5eeb9d5d14cdae
+image_kind: NVIDIA RTX 2080 Ti Founders Edition full board.
+image_review: AGENT_VISUAL_REVIEW_FOR_DRY_RUN_ONLY
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/GeForce_20_series
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-12-03
+retrieved_on: 2026-12-13
+evidence: Products/Desktop, GeForce RTX 2080 Ti row: Sep 27 2018, TU102-300, 11GB, 352-bit; Products introduction identifies GDDR6 for the series, architecture Turing. Footer last edited 2026-12-03 and CC BY-SA 4.0.
+attribution: Wikipedia contributors, linked article; reformatted factual row under CC BY-SA 4.0. Preserve attribution and ShareAlike terms.
+alias_note: ModInspect-authored fixture candidates, not measured Thai search frequencies.
+load_target: catalog
+review_status: UNREVIEWED_MASTER_UPDATE_NOT_AUTHORIZED
