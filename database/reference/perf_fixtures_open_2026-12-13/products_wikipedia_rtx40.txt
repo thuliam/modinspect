@@ -1,0 +1,32 @@
+# Wikipedia contributors; CC BY-SA 4.0; factual row reformatted, candidate aliases authored by ModInspect.
+
+[PRODUCT]
+category: gpu
+brand: NVIDIA
+model_name: GeForce RTX 4090
+slug: nvidia-geforce-rtx-4090
+full_name: NVIDIA GeForce RTX 4090
+generation: Ada Lovelace
+release_year: 2022
+spec_summary: 24GB GDDR6X; AD102; reference board power 450W
+specs: vram_gb=24; vram_type=GDDR6X; tdp_watt=450
+aliases: 4090 | rtx4090 | การ์ด 4090
+image_url: https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090.jpg
+image_license: CC BY-SA 4.0
+image_author: Benlisquare
+image_license_url: https://creativecommons.org/licenses/by-sa/4.0/
+image_file: images/nvidia-geforce-rtx-4090.jpg
+image_sha256: 1732d5d811966364d77df90654deebc255d94957100a8ee7b6ede0f8a815b543
+image_kind: ASUS ROG Strix AIB RTX 4090 full board, fan side; not Founders Edition.
+image_review: AGENT_VISUAL_REVIEW_FOR_DRY_RUN_ONLY
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/GeForce_RTX_40_series
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-10-22
+retrieved_on: 2026-12-13
+evidence: Products/Desktop, original GeForce RTX 4090 row: Oct 12 2022, AD102-300, 24GB inherited from the immediately preceding row, 450W; Desktop notes identify GDDR6X for this SKU. Architecture Ada Lovelace. Footer last edited 2026-10-22 and CC BY-SA 4.0.
+attribution: Wikipedia contributors, linked article; reformatted factual row under CC BY-SA 4.0. Preserve attribution and ShareAlike terms.
+alias_note: ModInspect-authored fixture candidates, not measured Thai search frequencies.
+load_target: catalog
+review_status: UNREVIEWED_MASTER_UPDATE_NOT_AUTHORIZED

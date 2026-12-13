@@ -1,0 +1,125 @@
+{
+  "mode": "Read-only staged Git blob verification",
+  "passed": true,
+  "source_files_checked": 12,
+  "image_files_checked": 11,
+  "sources": [
+    {
+      "file": "FPS_CPU_RESEARCH.md",
+      "sha256": "64e35b34074dd077d03e376d29c0513b4017f9c3ced02db0c37a3fadb73bbd7a",
+      "matches_report": true
+    },
+    {
+      "file": "FPS_OPEN_RESEARCH.md",
+      "sha256": "86a984e47e0b21e9184d12286d55c14f928257eac16f61283f19a3752999101e",
+      "matches_report": true
+    },
+    {
+      "file": "FPS_VIDEO_RESEARCH.md",
+      "sha256": "f5182bd279ff0ee438ec5a1a3b38ef10b529873a903ae4bf4b8c3092be57e62c",
+      "matches_report": true
+    },
+    {
+      "file": "IMAGES_RESEARCH.md",
+      "sha256": "4eb1c0d6b766bd27fffd0cc0dc8145744f08fedfab74d21dc0cec69e1b8dde70",
+      "matches_report": true
+    },
+    {
+      "file": "MANIFEST.md",
+      "sha256": "e35f6b1508621785b0f6ccc27e707b3dd724c5442430c470e85f7b5f803d0162",
+      "matches_report": true
+    },
+    {
+      "file": "README.md",
+      "sha256": "6b007c87ca624da7c4b6bd647974f7d33abb5f7e15c85a81e52b5abd7e548a7f",
+      "matches_report": true
+    },
+    {
+      "file": "VALIDATION.md",
+      "sha256": "7cc9bfd9835b322c9b832d7ea52b2fa2dd175da305a397e4c99cbf704abc53b0",
+      "matches_report": true
+    },
+    {
+      "file": "fps_geekerwan_4090.txt",
+      "sha256": "33dd61c682bc4fca5577713a789234dee598ed4dbd0413bbac6bfe24201354b7",
+      "matches_report": true
+    },
+    {
+      "file": "fps_opengpubenchmarks.txt",
+      "sha256": "211523022cf634096bbb4608177e2360379aa067938c1fcc6f6154f70803db9b",
+      "matches_report": true
+    },
+    {
+      "file": "products_wikipedia_rtx20.txt",
+      "sha256": "dd06fc395f0b26f58f00d3a0302843ea80547f7c84ad6b2ac82ee065032513c8",
+      "matches_report": true
+    },
+    {
+      "file": "products_wikipedia_rtx40.txt",
+      "sha256": "d42c8e62e7bc82bc49827eaf92359c1eacf068dbbfe7360700be854becd73278",
+      "matches_report": true
+    },
+    {
+      "file": "products_wikipedia_rtx50.txt",
+      "sha256": "2dc718ee392aee988bf923fcba643d81f9800c191225c958fb9fffb0336ab749",
+      "matches_report": true
+    }
+  ],
+  "images": [
+    {
+      "file": "corsair-4000d-airflow.jpg",
+      "sha256": "b8d645a1f9308619b59814038b3a362322eda9aeb888a03771c50c2031113b6a",
+      "matches_attribution": true
+    },
+    {
+      "file": "msi-mag-b550-tomahawk_board.jpg",
+      "sha256": "ca81d913965f313d9972634bf0b305fcf13ce71218e20f572215a0a2d24a5179",
+      "matches_attribution": true
+    },
+    {
+      "file": "msi-mag-b550-tomahawk_rear.jpg",
+      "sha256": "2bf62e0ecb4e0dfcf8b20ae7779e52739f764bccacfd679cf89c6da40221d666",
+      "matches_attribution": true
+    },
+    {
+      "file": "intel-core-i5-13600k.jpg",
+      "sha256": "5109b5e3e57d9013bb42143dbf8339e72fced8fef19540352469527a9810cef2",
+      "matches_attribution": true
+    },
+    {
+      "file": "amd-ryzen-7-5800x.jpg",
+      "sha256": "36e658070d4e458a7c79bea6b7a8b728bc5ed3ba05840636e5451d8e40471264",
+      "matches_attribution": true
+    },
+    {
+      "file": "nvidia-geforce-rtx-4090.jpg",
+      "sha256": "1732d5d811966364d77df90654deebc255d94957100a8ee7b6ede0f8a815b543",
+      "matches_attribution": true
+    },
+    {
+      "file": "nvidia-geforce-rtx-2080-ti.jpg",
+      "sha256": "56ae9a79a18820c429294bcd184fa3aab3f0924c0015f57cdc5eeb9d5d14cdae",
+      "matches_attribution": true
+    },
+    {
+      "file": "nvidia-geforce-rtx-5080.png",
+      "sha256": "e5e03057b75e383341508982ef8ef18f78385523a40a7d105bf9d446d397ff7c",
+      "matches_attribution": true
+    },
+    {
+      "file": "nvidia-geforce-rtx-3060.jpg",
+      "sha256": "bf09124ed2f2b1c9eccf8eb59baaf8f3e2543287166224ca4c96d4a7953d69c0",
+      "matches_attribution": true
+    },
+    {
+      "file": "nvidia-geforce-rtx-3070.jpg",
+      "sha256": "6601b59db275d76a5f7f9ab3b72c50fac54fcf3f4afcd16e1ba3a073f3b71668",
+      "matches_attribution": true
+    },
+    {
+      "file": "nvidia-geforce-rtx-4070.jpg",
+      "sha256": "c576072fd3ae36a03b9748e40890eb78dc92f04b3a7424b6fc46414edc1b60da",
+      "matches_attribution": true
+    }
+  ]
+}

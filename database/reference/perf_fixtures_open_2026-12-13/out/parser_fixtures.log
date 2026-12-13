@@ -1,0 +1,1 @@
+perf_fixture_parse_test: PASS (DB-free fixtures; validation, provenance, matching, parking, exports, source preservation)
