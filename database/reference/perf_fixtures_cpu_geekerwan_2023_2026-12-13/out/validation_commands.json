@@ -1,0 +1,23 @@
+[
+  {
+    "name": "fps_import_dry_run",
+    "php": "C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe",
+    "arguments": [
+      "cli/game_fps_import.php",
+      "--file=database/reference/perf_fixtures_cpu_geekerwan_2023_2026-12-13/out/fps.csv"
+    ],
+    "exit_code": 0,
+    "log": "database/reference/perf_fixtures_cpu_geekerwan_2023_2026-12-13/out/fps_import_dry_run.log"
+  },
+  {
+    "name": "catalog_dry_run",
+    "php": "C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe",
+    "arguments": [
+      "cli/catalog_candidates_import.php",
+      "--dir=database/reference/perf_fixtures_cpu_geekerwan_2023_2026-12-13/out",
+      "--only=products,aliases"
+    ],
+    "exit_code": 0,
+    "log": "database/reference/perf_fixtures_cpu_geekerwan_2023_2026-12-13/out/catalog_dry_run.log"
+  }
+]

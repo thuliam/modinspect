@@ -1,0 +1,105 @@
+# Four exact existing CPU comparator results from the original2023 Geekerwan review.
+# Parent directly verified original chart rows/header/legend; instantaneous OSD excluded.
+# Actual test date, OS, driver and unspecified switches remain unknown; no PBO-on assumption.
+
+[FPS]
+product: intel-core-i5-13600k
+game: cs2
+resolution: 1080p
+quality: Highest
+avg_fps: 452
+low1_fps: 215
+paired_part: NVIDIA GeForce RTX 4090
+source_name: 极客湾Geekerwan
+source_url: https://www.youtube.com/watch?v=9_4UukeTe3g
+license_note: CC BY 3.0
+license_url: https://creativecommons.org/licenses/by/3.0/
+license_evidence: Parent integrator inspected the original expanded description on2026-12-13 and verified Creative Commons Attribution license (reuse allowed). Commons source screenshot03 independently records reviewerTheImaCow confirmation2026-06-07; the child read that original Commons page. Original publication2023-10-18 predates the licence-version change.
+license_corroboration_url: https://commons.wikimedia.org/wiki/File:Intel_Core_14_Generation_First_Review_–_i7_Slightly_Upgraded_(极客湾Geekerwan)_03.png
+attribution: 极客湾Geekerwan, 酷睿14代首发测评：i7略微升级,2023-10-18; chart numbers and English field labels transcribed by ModInspect,2026-12-13; no publisher endorsement.
+sponsor_name:
+tested_on:
+source_updated_on: 2023-10-18
+retrieved_on: 2026-12-13
+date_note: source_updated_on records original publication date. Actual measurement date is unknown; tested_on remains empty. Publication and retrieval dates do not substitute for testing date.
+evidence: Original video approximately08:05: 《CS2》 chart header搭配RTX4090 1920×1080 最高画质(fps); legend1%低帧/平均帧. Exact i5-13600K row shows平均帧452 and1%低帧215. Parent integrator directly read chart pixels, exact CPU row, header and legend. Instantaneous live OSD397 is not the mean.
+platform_evidence: Intel platform: ROG Maximus Z790 Dark Hero for regular tests01:55-01:57; actual Intel memory7200CL34 at03:23-03:28. Original transcript04:10-04:14 explicitly selects RTX4090 to minimize gaming GPU bottleneck; AIB/FoundersEdition is not established.07:16 states1080p highest image quality for the gaming section.03:48 names VK V360 water cooling;04:00 says fan full speed.02:45 Apex Encore and13:13+ manual OC belong to separate overclocking tests.
+method: Original transcript07:19 identifies CS2;07:36-07:49 explicitly replaces the old CS:GO community benchmark with an actual-match demo of CT defence on Inferno Banana, including smoke/flashes/grenades/fire/gunfight. This is not the prior CS:GO benchmark or the later2024 workshop test.
+notes: Source highest graphics preset is retained. Detailed graphics switches and render/upscaling settings beyond the labelled highest preset are not established. CPU power limits/PBO/OC settings, OS and GPU driver are unknown.12:10 discusses AMD PBO mechanisms but does not explicitly establish PBO-on for this gaming profile. The retail Kingston kit6000CL32 rating and earlier8000CL36 capability are not the actual test settings. Do not borrow separate Apex/manual OC settings. Source graph explicitly labels1%low; no raw frame capture or independent percentile recomputation is claimed. These2023 results are not pooled with2024 reviews or used to rank different methods.
+
+[FPS]
+product: amd-ryzen-7-7800x3d
+game: cs2
+resolution: 1080p
+quality: Highest
+avg_fps: 578
+low1_fps: 242
+paired_part: NVIDIA GeForce RTX 4090
+source_name: 极客湾Geekerwan
+source_url: https://www.youtube.com/watch?v=9_4UukeTe3g
+license_note: CC BY 3.0
+license_url: https://creativecommons.org/licenses/by/3.0/
+license_evidence: Parent integrator inspected the original expanded description on2026-12-13 and verified Creative Commons Attribution license (reuse allowed). Commons source screenshot03 independently records reviewerTheImaCow confirmation2026-06-07; the child read that original Commons page. Original publication2023-10-18 predates the licence-version change.
+license_corroboration_url: https://commons.wikimedia.org/wiki/File:Intel_Core_14_Generation_First_Review_–_i7_Slightly_Upgraded_(极客湾Geekerwan)_03.png
+attribution: 极客湾Geekerwan, 酷睿14代首发测评：i7略微升级,2023-10-18; chart numbers and English field labels transcribed by ModInspect,2026-12-13; no publisher endorsement.
+sponsor_name:
+tested_on:
+source_updated_on: 2023-10-18
+retrieved_on: 2026-12-13
+date_note: source_updated_on records original publication date. Actual measurement date is unknown; tested_on remains empty. Publication and retrieval dates do not substitute for testing date.
+evidence: Original video approximately08:05: 《CS2》 chart header搭配RTX4090 1920×1080 最高画质(fps); legend1%低帧/平均帧. Exact R7 7800X3D row shows平均帧578 and1%低帧242. Parent integrator directly read chart pixels, exact CPU row, header and legend. Instantaneous live OSD481 is not the mean.
+platform_evidence: AMD platform: actual memory6000CL28 at03:37-03:40. The Intel Dark Hero motherboard is not assigned to this AMD CPU. Exact AMD motherboard is unknown. Original transcript04:10-04:14 explicitly selects RTX4090 to minimize gaming GPU bottleneck; AIB/FoundersEdition is not established.07:16 states1080p highest image quality for the gaming section.03:48 names VK V360 water cooling;04:00 says fan full speed.02:45 Apex Encore and13:13+ manual OC belong to separate overclocking tests.
+method: Original transcript07:19 identifies CS2;07:36-07:49 explicitly replaces the old CS:GO community benchmark with an actual-match demo of CT defence on Inferno Banana, including smoke/flashes/grenades/fire/gunfight. This is not the prior CS:GO benchmark or the later2024 workshop test.
+notes: Source highest graphics preset is retained. Detailed graphics switches and render/upscaling settings beyond the labelled highest preset are not established. CPU power limits/PBO/OC settings, OS and GPU driver are unknown.12:10 discusses AMD PBO mechanisms but does not explicitly establish PBO-on for this gaming profile. The retail Kingston kit6000CL32 rating and earlier8000CL36 capability are not the actual test settings. Do not borrow separate Apex/manual OC settings. Source graph explicitly labels1%low; no raw frame capture or independent percentile recomputation is claimed. These2023 results are not pooled with2024 reviews or used to rank different methods.
+
+[FPS]
+product: intel-core-i5-13600k
+game: cyberpunk2077
+resolution: 1080p
+quality: Highest RT?
+avg_fps: 117
+low1_fps: 70
+paired_part: NVIDIA GeForce RTX 4090
+source_name: 极客湾Geekerwan
+source_url: https://www.youtube.com/watch?v=9_4UukeTe3g
+license_note: CC BY 3.0
+license_url: https://creativecommons.org/licenses/by/3.0/
+license_evidence: Parent integrator inspected the original expanded description on2026-12-13 and verified Creative Commons Attribution license (reuse allowed). Commons source screenshot03 independently records reviewerTheImaCow confirmation2026-06-07; the child read that original Commons page. Original publication2023-10-18 predates the licence-version change.
+license_corroboration_url: https://commons.wikimedia.org/wiki/File:Intel_Core_14_Generation_First_Review_–_i7_Slightly_Upgraded_(极客湾Geekerwan)_03.png
+attribution: 极客湾Geekerwan, 酷睿14代首发测评：i7略微升级,2023-10-18; chart numbers and English field labels transcribed by ModInspect,2026-12-13; no publisher endorsement.
+sponsor_name:
+tested_on:
+source_updated_on: 2023-10-18
+retrieved_on: 2026-12-13
+date_note: source_updated_on records original publication date. Actual measurement date is unknown; tested_on remains empty. Publication and retrieval dates do not substitute for testing date.
+evidence: Original video approximately09:13: 《赛博朋克2077》 chart header搭配RTX4090 1920×1080 最高画质(fps); legend1%低帧/平均帧. Exact i5-13600K row shows平均帧117 and1%低帧70. Parent integrator directly read chart pixels, exact CPU row, header and legend. Instantaneous live OSD116 is not the mean.
+platform_evidence: Intel platform: ROG Maximus Z790 Dark Hero for regular tests01:55-01:57; actual Intel memory7200CL34 at03:23-03:28. Original transcript04:10-04:14 explicitly selects RTX4090 to minimize gaming GPU bottleneck; AIB/FoundersEdition is not established.07:16 states1080p highest image quality for the gaming section.03:48 names VK V360 water cooling;04:00 says fan full speed.02:45 Apex Encore and13:13+ manual OC belong to separate overclocking tests.
+method: Original transcript08:47 identifies Cyberpunk2077 version2.0 and PhantomLiberty;08:53-09:03 describes a fixed driving route through CPU-heavy Dogtown streets. This is not the built-in benchmark.
+game_version: 2.0 / Phantom Liberty; exact build unknown
+notes: Source highest graphics preset is retained. RT, DLSS and frame-generation states are not independently established; RT? means UNKNOWN, not enabled or disabled. No native-render or RT-off assertion is made. CPU power limits/PBO/OC settings, OS and GPU driver are unknown.12:10 discusses AMD PBO mechanisms but does not explicitly establish PBO-on for this gaming profile. The retail Kingston kit6000CL32 rating and earlier8000CL36 capability are not the actual test settings. Do not borrow separate Apex/manual OC settings. Source graph explicitly labels1%low; no raw frame capture or independent percentile recomputation is claimed. These2023 results are not pooled with2024 reviews or used to rank different methods.
+
+[FPS]
+product: amd-ryzen-7-7800x3d
+game: cyberpunk2077
+resolution: 1080p
+quality: Highest RT?
+avg_fps: 122
+low1_fps: 69
+paired_part: NVIDIA GeForce RTX 4090
+source_name: 极客湾Geekerwan
+source_url: https://www.youtube.com/watch?v=9_4UukeTe3g
+license_note: CC BY 3.0
+license_url: https://creativecommons.org/licenses/by/3.0/
+license_evidence: Parent integrator inspected the original expanded description on2026-12-13 and verified Creative Commons Attribution license (reuse allowed). Commons source screenshot03 independently records reviewerTheImaCow confirmation2026-06-07; the child read that original Commons page. Original publication2023-10-18 predates the licence-version change.
+license_corroboration_url: https://commons.wikimedia.org/wiki/File:Intel_Core_14_Generation_First_Review_–_i7_Slightly_Upgraded_(极客湾Geekerwan)_03.png
+attribution: 极客湾Geekerwan, 酷睿14代首发测评：i7略微升级,2023-10-18; chart numbers and English field labels transcribed by ModInspect,2026-12-13; no publisher endorsement.
+sponsor_name:
+tested_on:
+source_updated_on: 2023-10-18
+retrieved_on: 2026-12-13
+date_note: source_updated_on records original publication date. Actual measurement date is unknown; tested_on remains empty. Publication and retrieval dates do not substitute for testing date.
+evidence: Original video approximately09:13: 《赛博朋克2077》 chart header搭配RTX4090 1920×1080 最高画质(fps); legend1%低帧/平均帧. Exact R7 7800X3D row shows平均帧122 and1%低帧69. Parent integrator directly read chart pixels, exact CPU row, header and legend. Instantaneous live OSD130 is not the mean.
+platform_evidence: AMD platform: actual memory6000CL28 at03:37-03:40. The Intel Dark Hero motherboard is not assigned to this AMD CPU. Exact AMD motherboard is unknown. Original transcript04:10-04:14 explicitly selects RTX4090 to minimize gaming GPU bottleneck; AIB/FoundersEdition is not established.07:16 states1080p highest image quality for the gaming section.03:48 names VK V360 water cooling;04:00 says fan full speed.02:45 Apex Encore and13:13+ manual OC belong to separate overclocking tests.
+method: Original transcript08:47 identifies Cyberpunk2077 version2.0 and PhantomLiberty;08:53-09:03 describes a fixed driving route through CPU-heavy Dogtown streets. This is not the built-in benchmark.
+game_version: 2.0 / Phantom Liberty; exact build unknown
+notes: Source highest graphics preset is retained. RT, DLSS and frame-generation states are not independently established; RT? means UNKNOWN, not enabled or disabled. No native-render or RT-off assertion is made. CPU power limits/PBO/OC settings, OS and GPU driver are unknown.12:10 discusses AMD PBO mechanisms but does not explicitly establish PBO-on for this gaming profile. The retail Kingston kit6000CL32 rating and earlier8000CL36 capability are not the actual test settings. Do not borrow separate Apex/manual OC settings. Source graph explicitly labels1%low; no raw frame capture or independent percentile recomputation is claimed. These2023 results are not pooled with2024 reviews or used to rank different methods.

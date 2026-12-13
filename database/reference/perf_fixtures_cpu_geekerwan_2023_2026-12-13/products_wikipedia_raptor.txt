@@ -1,0 +1,32 @@
+# Licensed source facts and previously reviewed actual image; reference only, not prices.
+
+[PRODUCT]
+category: cpu
+brand: Intel
+model_name: Core i5-13600K
+slug: intel-core-i5-13600k
+full_name: Intel Core i5-13600K
+generation: Raptor Lake
+release_year: 2022
+spec_summary: 14 cores / 20 threads; LGA1700; 3.5-5.1 GHz; 125 W
+specs: cpu_cores=14; cpu_threads=20; socket=LGA1700; tdp_watt=125; base_ghz=3.5; boost_ghz=5.1; has_igpu=1
+aliases: 13600k | i5 13600k | ไอห้า 13600k
+evidence: Desktop Raptor Lake-S table 13600K:6P+8E=14C/20T,P-core3.5/5.1GHz,125W,Oct20 2022; common-features text gives socket/architecture; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url: https://commons.wikimedia.org/wiki/File:Intel_Core_i5_13600K.jpg
+image_license: CC BY 4.0
+image_author: 4300streetcar
+image_license_url: https://creativecommons.org/licenses/by/4.0/
+image_kind: exact CPU top photograph
+image_retrieved_on: 2026-12-13
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/Raptor_Lake
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-11-08
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: REFERENCE_ONLY_OWNER_APPLY_REQUIRED
+load_target: catalog
+image_status: ACTUAL_STAGED_FILE_REVIEWED_FOR_DRY_RUN_ONLY
+image_file: ../perf_fixtures_open_2026-12-13/images/intel-core-i5-13600k.jpg
+image_sha256: 5109b5e3e57d9013bb42143dbf8339e72fced8fef19540352469527a9810cef2

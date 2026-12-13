@@ -1,0 +1,36 @@
+{
+    "passed": true,
+    "errors": [],
+    "mode": "Four parent-read chart pairs, exact identity/date/settings/rights, sibling photos, global keys; SELECT-only boundary snapshot",
+    "fps_checks": [
+        {
+            "identity": "intel-core-i5-13600k|cs2",
+            "matches_parent_chart_and_source": true
+        },
+        {
+            "identity": "amd-ryzen-7-7800x3d|cs2",
+            "matches_parent_chart_and_source": true
+        },
+        {
+            "identity": "intel-core-i5-13600k|cyberpunk2077",
+            "matches_parent_chart_and_source": true
+        },
+        {
+            "identity": "amd-ryzen-7-7800x3d|cyberpunk2077",
+            "matches_parent_chart_and_source": true
+        }
+    ],
+    "product_image_checks": [
+        {
+            "slug": "intel-core-i5-13600k",
+            "committed_sibling_photo_matches": true
+        },
+        {
+            "slug": "amd-ryzen-7-7800x3d",
+            "committed_sibling_photo_matches": true
+        }
+    ],
+    "combined_fps_rows": 123,
+    "unique_import_keys": 123,
+    "database_count_max_unchanged": true
+}

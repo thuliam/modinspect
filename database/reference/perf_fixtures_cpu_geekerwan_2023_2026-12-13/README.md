@@ -1,0 +1,9 @@
+# Licensed2023 CPU gaming comparisons — 2026-12-13
+
+**Four ready measured CPU FPS rows** from the original2023 Geekerwan review:13600K and7800X3D in CS2 and Cyberpunk2077, with explicit RTX4090 pairing,1080p highest settings, labelled means and1%lows. Two exact existing PRODUCT anchors reuse committed licensed photos. Parser **6 valid /0 refused /0 parked**; existing FPS importer **apply=false, rows4/valid4/refused[]**. Cumulative five-package FPS coverage is123 ready rows with no duplicate importer identities;13600K adds an actual CPU model to FPS coverage.
+
+The parent directly verified the original whole-video Creative Commons grant and all four labelled chart pairs. Commons independently records a reviewed CC BY3.0 grant. Original publication2023-10-18 is separate from unknown actual testing date; tested_on is blank. Full evidence, numeric graph-vs-OSD distinction, original method and qualified transcript anchors remain in fps_geekerwan_14gen.txt and RESEARCH.md.
+
+CS2 uses an Inferno Banana match replay, replacing the obsolete CS:GO benchmark. Cyberpunk2.0/Phantom Liberty uses a fixed Dogtown driving route, not the built-in benchmark. These are separate historical configurations, never pooled with2024/2026 data into rankings. Intel memory7200CL34 and AMD6000CL28 are source settings; retail kit labels, later manual OC/Apex tests and PBO discussion do not become gaming-profile claims. AIB/FE, OS, driver and unstated RT/DLSS/FG remain unknown. Original frame captures were not obtained or independently reproduced.
+
+Two existing catalog UPDATE collisions remain blocked by default. No apply, new product/category/game/metric/schema/application PHP, DB mutation, price-engine input, paid service, public publication or push. Existing executed code-test baseline is0652d0c; new data passes actual parser/importer dry-runs and targeted evidence/identity/photo checks. See MANIFEST.md, VALIDATION.md and out/ before owner review/import.

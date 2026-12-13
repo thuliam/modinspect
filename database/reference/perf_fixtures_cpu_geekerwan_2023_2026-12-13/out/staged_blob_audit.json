@@ -1,0 +1,42 @@
+{
+  "sources": [
+    {
+      "matches": true,
+      "sha256": "19326018e1612676bd61303c5b31854e1888ce08b7ae7676aac7e10e2efb3278",
+      "file": "MANIFEST.md"
+    },
+    {
+      "matches": true,
+      "sha256": "be6d0046f92c6c8cba15103085f4dd9de60de8403d3fc91272df5ddb64851195",
+      "file": "README.md"
+    },
+    {
+      "matches": true,
+      "sha256": "de9787e61658d536489b025fa10b2e6aa6ccde3d2bd1b434aaa6f3371aa36a78",
+      "file": "RESEARCH.md"
+    },
+    {
+      "matches": true,
+      "sha256": "0965e1ed285ebd1bd313279b651c9b8abc1d67f40c256aa3e36f4615a1646584",
+      "file": "VALIDATION.md"
+    },
+    {
+      "matches": true,
+      "sha256": "dfe132ab14f51db3808f0ad6f7d319c37452bccf76616b10c716055c8f3817fc",
+      "file": "fps_geekerwan_14gen.txt"
+    },
+    {
+      "matches": true,
+      "sha256": "f0d8b21cdd482be42c8f9b5c8803c1f8ef5045627c2c219dc7093721451f5e3b",
+      "file": "products_wikipedia_raptor.txt"
+    },
+    {
+      "matches": true,
+      "sha256": "cab96e994d5ce6a0887e7b3f5d8f21924fb8b534340ea488b217c65ea715baac",
+      "file": "products_wikipedia_ryzen.txt"
+    }
+  ],
+  "passed": true,
+  "images": [],
+  "method": "Raw Git index blobs SHA256 compared to parser source hashes and image attribution"
+}
