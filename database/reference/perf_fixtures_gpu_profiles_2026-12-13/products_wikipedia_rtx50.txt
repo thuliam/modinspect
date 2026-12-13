@@ -1,0 +1,32 @@
+# Wikipedia contributors; CC BY-SA 4.0; factual row reformatted, candidate aliases authored by ModInspect.
+
+[PRODUCT]
+category: gpu
+brand: NVIDIA
+model_name: GeForce RTX 5080
+slug: nvidia-geforce-rtx-5080
+full_name: NVIDIA GeForce RTX 5080
+generation: Blackwell
+release_year: 2025
+spec_summary: 16GB GDDR7; GB203; reference board power 360W
+specs: vram_gb=16; vram_type=GDDR7; tdp_watt=360
+aliases: 5080 | rtx5080 | การ์ด 5080
+image_url: https://commons.wikimedia.org/wiki/File:RTX_5080.png
+image_license: CC BY 4.0
+image_author: XD7006
+image_license_url: https://creativecommons.org/licenses/by/4.0/
+image_file: ../perf_fixtures_open_2026-12-13/images/nvidia-geforce-rtx-5080.png
+image_sha256: e5e03057b75e383341508982ef8ef18f78385523a40a7d105bf9d446d397ff7c
+image_kind: NVIDIA Founders Edition RTX 5080 full board.
+image_review: AGENT_VISUAL_REVIEW_FOR_DRY_RUN_ONLY
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/GeForce_RTX_50_series
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-12-04
+retrieved_on: 2026-12-13
+evidence: List of GPUs/Desktop, RTX 5080 column: Jan 30 2025, GB203-400, 16GB, GDDR7, 360W. Series architecture Blackwell. Footer last edited 2026-12-04 and CC BY-SA 4.0.
+attribution: Wikipedia contributors, linked article; reformatted factual row under CC BY-SA 4.0. Preserve attribution and ShareAlike terms.
+alias_note: ModInspect-authored fixture candidates, not measured Thai search frequencies.
+load_target: catalog
+review_status: UNREVIEWED_MASTER_UPDATE_NOT_AUTHORIZED

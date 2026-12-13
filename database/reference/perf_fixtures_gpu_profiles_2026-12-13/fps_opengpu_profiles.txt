@@ -1,0 +1,1155 @@
+# Additional Open GPU Benchmarks official single-run Cyberpunk2077 profiles.
+# Exact API objects and full settings are retained in open_gpu_profiles_provenance.json.
+# Raw source FPS decimals remain unchanged; legacy importer later rounds to one decimal.
+
+[FPS]
+product: nvidia-geforce-rtx-2080-ti
+game: cyberpunk2077
+resolution: 1440p
+quality: RT-Low DLSS-A Win FG0
+avg_fps: 78.54
+low1_fps: 67.57
+paired_part: AMD Ryzen 7 9800X3D 8-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261104_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-11-04
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-10
+benchmark_run: benchmark_2026-11-04_10-42-21
+run_count: 1
+original_gpu: ZOTAC GAMING GeForce RTX 2080 Ti Blower
+original_resolution: 1440p
+original_preset: Ray Tracing: Low
+game_version: 2.5
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 621.01
+upscaling: DLSS Auto
+frame_generation: false
+ray_tracing: Explicit source preset Ray Tracing: Low; no independent per-effect switches supplied.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261104_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-11-04_10-42-21; resolution=1440p; graphics_preset=Ray Tracing: Low; upscaling=DLSS Auto; OS=windows; avg_fps=78.54; p1_low=67.57; CPU=AMD Ryzen 7 9800X3D 8-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-2080-ti
+game: cyberpunk2077
+resolution: 1440p
+quality: RT-Med DLSS-A Win FG0
+avg_fps: 56.87
+low1_fps: 49.41
+paired_part: AMD Ryzen 7 9800X3D 8-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261104_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-11-04
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-11
+benchmark_run: benchmark_2026-11-04_10-44-20
+run_count: 1
+original_gpu: ZOTAC GAMING GeForce RTX 2080 Ti Blower
+original_resolution: 1440p
+original_preset: Ray Tracing: Medium
+game_version: 2.5
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 621.01
+upscaling: DLSS Auto
+frame_generation: false
+ray_tracing: Explicit source preset Ray Tracing: Medium; no independent per-effect switches supplied.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261104_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-11-04_10-44-20; resolution=1440p; graphics_preset=Ray Tracing: Medium; upscaling=DLSS Auto; OS=windows; avg_fps=56.87; p1_low=49.41; CPU=AMD Ryzen 7 9800X3D 8-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-2080-ti
+game: cyberpunk2077
+resolution: 1440p
+quality: RT-Ultra DLSS-A Win FG0
+avg_fps: 50.38
+low1_fps: 43.25
+paired_part: AMD Ryzen 7 9800X3D 8-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261104_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-11-04
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-12
+benchmark_run: benchmark_2026-11-04_10-55-00
+run_count: 1
+original_gpu: ZOTAC GAMING GeForce RTX 2080 Ti Blower
+original_resolution: 1440p
+original_preset: Ray Tracing: Ultra
+game_version: 2.5
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 621.01
+upscaling: DLSS Auto
+frame_generation: false
+ray_tracing: Explicit source preset Ray Tracing: Ultra; no independent per-effect switches supplied.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261104_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-11-04_10-55-00; resolution=1440p; graphics_preset=Ray Tracing: Ultra; upscaling=DLSS Auto; OS=windows; avg_fps=50.38; p1_low=43.25; CPU=AMD Ryzen 7 9800X3D 8-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-2080-ti
+game: cyberpunk2077
+resolution: 1440p
+quality: RT-Overdrive DLSS-A Win FG0
+avg_fps: 25.71
+low1_fps: 21.55
+paired_part: AMD Ryzen 7 9800X3D 8-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261104_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-11-04
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261104_cyberpunk_2077_benchmark-13
+benchmark_run: benchmark_2026-11-04_10-57-10
+run_count: 1
+original_gpu: ZOTAC GAMING GeForce RTX 2080 Ti Blower
+original_resolution: 1440p
+original_preset: Ray Tracing: Overdrive
+game_version: 2.5
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 621.01
+upscaling: DLSS Auto
+frame_generation: false
+ray_tracing: Explicit source preset Ray Tracing: Overdrive; no independent per-effect switches supplied.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261104_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-11-04_10-57-10; resolution=1440p; graphics_preset=Ray Tracing: Overdrive; upscaling=DLSS Auto; OS=windows; avg_fps=25.71; p1_low=21.55; CPU=AMD Ryzen 7 9800X3D 8-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-2080-ti
+game: cyberpunk2077
+resolution: 1440p
+quality: Low Native Linux FG0 RT?
+avg_fps: 66.46
+low1_fps: 54.38
+paired_part: AMD Ryzen 7 9800X3D 8-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261116_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-11-16
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-9
+benchmark_run: benchmark_2026-11-16_15-07-54
+run_count: 1
+original_gpu: ZOTAC GAMING GeForce RTX 2080 Ti Blower
+original_resolution: 1440p
+original_preset: Low
+game_version: 2.5
+os: linux
+os_detail: Nobara Linux 44 (KDE Plasma Desktop Edition)
+os_build:
+driver: 620.70
+upscaling: Native (publisher table mapping of blank source upscaling)
+frame_generation: false
+ray_tracing: No independent ray-tracing boolean; RT? means unknown, never inferred off/on.
+memory: 64 GB DDR5-6000, 2 channels
+distro: Nobara Linux
+distro_version: 44
+kernel: 7.3.4-201.nobara.fc44.x86_64
+runtime: proton
+proton: 11.0-100
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261116_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-11-16_15-07-54; resolution=1440p; graphics_preset=Low; upscaling=; OS=linux; avg_fps=66.46; p1_low=54.38; CPU=AMD Ryzen 7 9800X3D 8-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-2080-ti
+game: cyberpunk2077
+resolution: 1440p
+quality: Medium Native Linux FG0 RT?
+avg_fps: 52.2
+low1_fps: 43.26
+paired_part: AMD Ryzen 7 9800X3D 8-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261116_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-11-16
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-10
+benchmark_run: benchmark_2026-11-16_15-09-43
+run_count: 1
+original_gpu: ZOTAC GAMING GeForce RTX 2080 Ti Blower
+original_resolution: 1440p
+original_preset: Medium
+game_version: 2.5
+os: linux
+os_detail: Nobara Linux 44 (KDE Plasma Desktop Edition)
+os_build:
+driver: 620.70
+upscaling: Native (publisher table mapping of blank source upscaling)
+frame_generation: false
+ray_tracing: No independent ray-tracing boolean; RT? means unknown, never inferred off/on.
+memory: 64 GB DDR5-6000, 2 channels
+distro: Nobara Linux
+distro_version: 44
+kernel: 7.3.4-201.nobara.fc44.x86_64
+runtime: proton
+proton: 11.0-100
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261116_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-11-16_15-09-43; resolution=1440p; graphics_preset=Medium; upscaling=; OS=linux; avg_fps=52.2; p1_low=43.26; CPU=AMD Ryzen 7 9800X3D 8-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-2080-ti
+game: cyberpunk2077
+resolution: 1440p
+quality: High Native Linux FG0 RT?
+avg_fps: 46.91
+low1_fps: 38.93
+paired_part: AMD Ryzen 7 9800X3D 8-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261116_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-11-16
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-11
+benchmark_run: benchmark_2026-11-16_15-16-36
+run_count: 1
+original_gpu: ZOTAC GAMING GeForce RTX 2080 Ti Blower
+original_resolution: 1440p
+original_preset: High
+game_version: 2.5
+os: linux
+os_detail: Nobara Linux 44 (KDE Plasma Desktop Edition)
+os_build:
+driver: 620.70
+upscaling: Native (publisher table mapping of blank source upscaling)
+frame_generation: false
+ray_tracing: No independent ray-tracing boolean; RT? means unknown, never inferred off/on.
+memory: 64 GB DDR5-6000, 2 channels
+distro: Nobara Linux
+distro_version: 44
+kernel: 7.3.4-201.nobara.fc44.x86_64
+runtime: proton
+proton: 11.0-100
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261116_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-11-16_15-16-36; resolution=1440p; graphics_preset=High; upscaling=; OS=linux; avg_fps=46.91; p1_low=38.93; CPU=AMD Ryzen 7 9800X3D 8-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-2080-ti
+game: cyberpunk2077
+resolution: 1440p
+quality: Ultra Native Linux FG0 RT?
+avg_fps: 38.82
+low1_fps: 31.48
+paired_part: AMD Ryzen 7 9800X3D 8-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261116_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-11-16
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261116_cyberpunk_2077_benchmark-12
+benchmark_run: benchmark_2026-11-16_15-18-22
+run_count: 1
+original_gpu: ZOTAC GAMING GeForce RTX 2080 Ti Blower
+original_resolution: 1440p
+original_preset: Ultra
+game_version: 2.5
+os: linux
+os_detail: Nobara Linux 44 (KDE Plasma Desktop Edition)
+os_build:
+driver: 620.70
+upscaling: Native (publisher table mapping of blank source upscaling)
+frame_generation: false
+ray_tracing: No independent ray-tracing boolean; RT? means unknown, never inferred off/on.
+memory: 64 GB DDR5-6000, 2 channels
+distro: Nobara Linux
+distro_version: 44
+kernel: 7.3.4-201.nobara.fc44.x86_64
+runtime: proton
+proton: 11.0-100
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261116_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-11-16_15-18-22; resolution=1440p; graphics_preset=Ultra; upscaling=; OS=linux; avg_fps=38.82; p1_low=31.48; CPU=AMD Ryzen 7 9800X3D 8-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-2080-ti
+game: cyberpunk2077
+resolution: 1440p
+quality: Low FSR21-A Win FG0 RT?
+avg_fps: 162.03
+low1_fps: 131.23
+paired_part: AMD Ryzen 7 9800X3D 8-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261118_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-11-18
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261118_cyberpunk_2077_benchmark-0
+benchmark_run: benchmark_2026-11-18_08-41-35
+run_count: 1
+original_gpu: ZOTAC GAMING GeForce RTX 2080 Ti Blower
+original_resolution: 1440p
+original_preset: Low
+game_version: 2.5
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 621.01
+upscaling: FSR 2.1 Auto
+frame_generation: false
+ray_tracing: No independent ray-tracing boolean; RT? means unknown, never inferred off/on.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261118_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-11-18_08-41-35; resolution=1440p; graphics_preset=Low; upscaling=FSR 2.1 Auto; OS=windows; avg_fps=162.03; p1_low=131.23; CPU=AMD Ryzen 7 9800X3D 8-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-2080-ti
+game: cyberpunk2077
+resolution: 1440p
+quality: Medium FSR21-A Win FG0 RT?
+avg_fps: 139.43
+low1_fps: 116.41
+paired_part: AMD Ryzen 7 9800X3D 8-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261118_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-11-18
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261118_cyberpunk_2077_benchmark-1
+benchmark_run: benchmark_2026-11-18_08-44-33
+run_count: 1
+original_gpu: ZOTAC GAMING GeForce RTX 2080 Ti Blower
+original_resolution: 1440p
+original_preset: Medium
+game_version: 2.5
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 621.01
+upscaling: FSR 2.1 Auto
+frame_generation: false
+ray_tracing: No independent ray-tracing boolean; RT? means unknown, never inferred off/on.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261118_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-11-18_08-44-33; resolution=1440p; graphics_preset=Medium; upscaling=FSR 2.1 Auto; OS=windows; avg_fps=139.43; p1_low=116.41; CPU=AMD Ryzen 7 9800X3D 8-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-2080-ti
+game: cyberpunk2077
+resolution: 1440p
+quality: High FSR21-Q Win FG0 RT?
+avg_fps: 104.95
+low1_fps: 85.62
+paired_part: AMD Ryzen 7 9800X3D 8-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261118_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-11-18
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261118_cyberpunk_2077_benchmark-2
+benchmark_run: benchmark_2026-11-18_08-46-16
+run_count: 1
+original_gpu: ZOTAC GAMING GeForce RTX 2080 Ti Blower
+original_resolution: 1440p
+original_preset: High
+game_version: 2.5
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 621.01
+upscaling: FSR 2.1 Quality
+frame_generation: false
+ray_tracing: No independent ray-tracing boolean; RT? means unknown, never inferred off/on.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261118_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-11-18_08-46-16; resolution=1440p; graphics_preset=High; upscaling=FSR 2.1 Quality; OS=windows; avg_fps=104.95; p1_low=85.62; CPU=AMD Ryzen 7 9800X3D 8-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-2080-ti
+game: cyberpunk2077
+resolution: 1440p
+quality: Ultra FSR21-Q Win FG0 RT?
+avg_fps: 79.88
+low1_fps: 66.53
+paired_part: AMD Ryzen 7 9800X3D 8-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261118_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-11-18
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261118_cyberpunk_2077_benchmark-3
+benchmark_run: benchmark_2026-11-18_08-47-51
+run_count: 1
+original_gpu: ZOTAC GAMING GeForce RTX 2080 Ti Blower
+original_resolution: 1440p
+original_preset: Ultra
+game_version: 2.5
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 621.01
+upscaling: FSR 2.1 Quality
+frame_generation: false
+ray_tracing: No independent ray-tracing boolean; RT? means unknown, never inferred off/on.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261118_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-11-18_08-47-51; resolution=1440p; graphics_preset=Ultra; upscaling=FSR 2.1 Quality; OS=windows; avg_fps=79.88; p1_low=66.53; CPU=AMD Ryzen 7 9800X3D 8-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-5080
+game: cyberpunk2077
+resolution: 2160p
+quality: Low FSR21-A Win FG0 RT?
+avg_fps: 197.71
+low1_fps: 139.67
+paired_part: AMD Ryzen 9 9950X3D 16-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-10-13
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-3
+benchmark_run: benchmark_2026-10-13_18-53-24
+run_count: 1
+original_gpu: GeForce RTX 5080 Founders Edition
+original_resolution: 4K
+original_preset: Low
+game_version: 2.31
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 617.14
+upscaling: FSR 2.1 Auto
+frame_generation: false
+ray_tracing: No independent ray-tracing boolean; RT? means unknown, never inferred off/on.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-10-13_18-53-24; resolution=4K; graphics_preset=Low; upscaling=FSR 2.1 Auto; OS=windows; avg_fps=197.71; p1_low=139.67; CPU=AMD Ryzen 9 9950X3D 16-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-5080
+game: cyberpunk2077
+resolution: 2160p
+quality: Medium FSR21-A Win FG0 RT?
+avg_fps: 190.01
+low1_fps: 135.14
+paired_part: AMD Ryzen 9 9950X3D 16-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-10-13
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-4
+benchmark_run: benchmark_2026-10-13_18-55-44
+run_count: 1
+original_gpu: GeForce RTX 5080 Founders Edition
+original_resolution: 4K
+original_preset: Medium
+game_version: 2.31
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 617.14
+upscaling: FSR 2.1 Auto
+frame_generation: false
+ray_tracing: No independent ray-tracing boolean; RT? means unknown, never inferred off/on.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-10-13_18-55-44; resolution=4K; graphics_preset=Medium; upscaling=FSR 2.1 Auto; OS=windows; avg_fps=190.01; p1_low=135.14; CPU=AMD Ryzen 9 9950X3D 16-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-5080
+game: cyberpunk2077
+resolution: 2160p
+quality: High FSR21-Q Win FG0 RT?
+avg_fps: 131.71
+low1_fps: 112.99
+paired_part: AMD Ryzen 9 9950X3D 16-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-10-13
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-5
+benchmark_run: benchmark_2026-10-13_18-59-31
+run_count: 1
+original_gpu: GeForce RTX 5080 Founders Edition
+original_resolution: 4K
+original_preset: High
+game_version: 2.31
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 617.14
+upscaling: FSR 2.1 Quality
+frame_generation: false
+ray_tracing: No independent ray-tracing boolean; RT? means unknown, never inferred off/on.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-10-13_18-59-31; resolution=4K; graphics_preset=High; upscaling=FSR 2.1 Quality; OS=windows; avg_fps=131.71; p1_low=112.99; CPU=AMD Ryzen 9 9950X3D 16-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-5080
+game: cyberpunk2077
+resolution: 2160p
+quality: Ultra FSR21-Q Win FG0 RT?
+avg_fps: 88
+low1_fps: 75.82
+paired_part: AMD Ryzen 9 9950X3D 16-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-10-13
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-6
+benchmark_run: benchmark_2026-10-13_19-01-34
+run_count: 1
+original_gpu: GeForce RTX 5080 Founders Edition
+original_resolution: 4K
+original_preset: Ultra
+game_version: 2.31
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 617.14
+upscaling: FSR 2.1 Quality
+frame_generation: false
+ray_tracing: No independent ray-tracing boolean; RT? means unknown, never inferred off/on.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-10-13_19-01-34; resolution=4K; graphics_preset=Ultra; upscaling=FSR 2.1 Quality; OS=windows; avg_fps=88; p1_low=75.82; CPU=AMD Ryzen 9 9950X3D 16-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-5080
+game: cyberpunk2077
+resolution: 1440p
+quality: RT-Low DLSS-A Win FG0
+avg_fps: 173.61
+low1_fps: 125.94
+paired_part: AMD Ryzen 9 9950X3D 16-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-10-13
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-17
+benchmark_run: benchmark_2026-10-13_19-32-50
+run_count: 1
+original_gpu: GeForce RTX 5080 Founders Edition
+original_resolution: 1440p
+original_preset: Ray Tracing: Low
+game_version: 2.31
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 617.14
+upscaling: DLSS Auto
+frame_generation: false
+ray_tracing: Explicit source preset Ray Tracing: Low; no independent per-effect switches supplied.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-10-13_19-32-50; resolution=1440p; graphics_preset=Ray Tracing: Low; upscaling=DLSS Auto; OS=windows; avg_fps=173.61; p1_low=125.94; CPU=AMD Ryzen 9 9950X3D 16-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-5080
+game: cyberpunk2077
+resolution: 1440p
+quality: RT-Med DLSS-A Win FG0
+avg_fps: 136.56
+low1_fps: 101.7
+paired_part: AMD Ryzen 9 9950X3D 16-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-10-13
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-18
+benchmark_run: benchmark_2026-10-13_19-37-46
+run_count: 1
+original_gpu: GeForce RTX 5080 Founders Edition
+original_resolution: 1440p
+original_preset: Ray Tracing: Medium
+game_version: 2.31
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 617.14
+upscaling: DLSS Auto
+frame_generation: false
+ray_tracing: Explicit source preset Ray Tracing: Medium; no independent per-effect switches supplied.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-10-13_19-37-46; resolution=1440p; graphics_preset=Ray Tracing: Medium; upscaling=DLSS Auto; OS=windows; avg_fps=136.56; p1_low=101.7; CPU=AMD Ryzen 9 9950X3D 16-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-5080
+game: cyberpunk2077
+resolution: 1440p
+quality: RT-Ultra DLSS-A Win FG0
+avg_fps: 124.14
+low1_fps: 91.66
+paired_part: AMD Ryzen 9 9950X3D 16-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-10-13
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-19
+benchmark_run: benchmark_2026-10-13_19-46-54
+run_count: 1
+original_gpu: GeForce RTX 5080 Founders Edition
+original_resolution: 1440p
+original_preset: Ray Tracing: Ultra
+game_version: 2.31
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 617.14
+upscaling: DLSS Auto
+frame_generation: false
+ray_tracing: Explicit source preset Ray Tracing: Ultra; no independent per-effect switches supplied.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-10-13_19-46-54; resolution=1440p; graphics_preset=Ray Tracing: Ultra; upscaling=DLSS Auto; OS=windows; avg_fps=124.14; p1_low=91.66; CPU=AMD Ryzen 9 9950X3D 16-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-5080
+game: cyberpunk2077
+resolution: 1440p
+quality: RT-Overdrive DLSS-A Win FG0
+avg_fps: 92.49
+low1_fps: 79.68
+paired_part: AMD Ryzen 9 9950X3D 16-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-10-13
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-20
+benchmark_run: benchmark_2026-10-13_19-48-53
+run_count: 1
+original_gpu: GeForce RTX 5080 Founders Edition
+original_resolution: 1440p
+original_preset: Ray Tracing: Overdrive
+game_version: 2.31
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 617.14
+upscaling: DLSS Auto
+frame_generation: false
+ray_tracing: Explicit source preset Ray Tracing: Overdrive; no independent per-effect switches supplied.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-10-13_19-48-53; resolution=1440p; graphics_preset=Ray Tracing: Overdrive; upscaling=DLSS Auto; OS=windows; avg_fps=92.49; p1_low=79.68; CPU=AMD Ryzen 9 9950X3D 16-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-5080
+game: cyberpunk2077
+resolution: 1080p
+quality: RT-Low DLSS-A Win FG0
+avg_fps: 182.82
+low1_fps: 126.74
+paired_part: AMD Ryzen 9 9950X3D 16-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-10-13
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-26
+benchmark_run: benchmark_2026-10-13_20-03-16
+run_count: 1
+original_gpu: GeForce RTX 5080 Founders Edition
+original_resolution: 1080p
+original_preset: Ray Tracing: Low
+game_version: 2.31
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 617.14
+upscaling: DLSS Auto
+frame_generation: false
+ray_tracing: Explicit source preset Ray Tracing: Low; no independent per-effect switches supplied.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-10-13_20-03-16; resolution=1080p; graphics_preset=Ray Tracing: Low; upscaling=DLSS Auto; OS=windows; avg_fps=182.82; p1_low=126.74; CPU=AMD Ryzen 9 9950X3D 16-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-5080
+game: cyberpunk2077
+resolution: 1080p
+quality: RT-Med DLSS-A Win FG0
+avg_fps: 141.44
+low1_fps: 102.55
+paired_part: AMD Ryzen 9 9950X3D 16-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-10-13
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-27
+benchmark_run: benchmark_2026-10-13_20-05-02
+run_count: 1
+original_gpu: GeForce RTX 5080 Founders Edition
+original_resolution: 1080p
+original_preset: Ray Tracing: Medium
+game_version: 2.31
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 617.14
+upscaling: DLSS Auto
+frame_generation: false
+ray_tracing: Explicit source preset Ray Tracing: Medium; no independent per-effect switches supplied.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-10-13_20-05-02; resolution=1080p; graphics_preset=Ray Tracing: Medium; upscaling=DLSS Auto; OS=windows; avg_fps=141.44; p1_low=102.55; CPU=AMD Ryzen 9 9950X3D 16-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-5080
+game: cyberpunk2077
+resolution: 1080p
+quality: RT-Ultra DLSS-A Win FG0
+avg_fps: 128.4
+low1_fps: 92.68
+paired_part: AMD Ryzen 9 9950X3D 16-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-10-13
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-28
+benchmark_run: benchmark_2026-10-13_20-06-50
+run_count: 1
+original_gpu: GeForce RTX 5080 Founders Edition
+original_resolution: 1080p
+original_preset: Ray Tracing: Ultra
+game_version: 2.31
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 617.14
+upscaling: DLSS Auto
+frame_generation: false
+ray_tracing: Explicit source preset Ray Tracing: Ultra; no independent per-effect switches supplied.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-10-13_20-06-50; resolution=1080p; graphics_preset=Ray Tracing: Ultra; upscaling=DLSS Auto; OS=windows; avg_fps=128.4; p1_low=92.68; CPU=AMD Ryzen 9 9950X3D 16-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
+
+[FPS]
+product: nvidia-geforce-rtx-5080
+game: cyberpunk2077
+resolution: 1080p
+quality: RT-Overdrive DLSS-A Win FG0
+avg_fps: 111.34
+low1_fps: 90.5
+paired_part: AMD Ryzen 9 9950X3D 16-Core Processor
+source_name: Open GPU Benchmarks
+source_url: https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml
+license_note: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://opengpubenchmarks.com/license/
+license_evidence: Publisher grants CC BY4.0 for benchmark results, summaries, API responses, charts and data tables; API licence metadata agrees. Blog/review prose excluded.
+attribution: Data from Open GPU Benchmarks, https://opengpubenchmarks.com; selected numeric data and English compact quality labels staged by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on: 2026-10-13
+source_updated_on: 2026-11-22
+retrieved_on: 2026-12-13
+date_note: tested_on is the original run date. source_updated_on is UTC API generation date, not a new run; exact generation ISO timestamp retained in JSON.
+source_commit: e054676c28abc0278423a2e3b5951e49e48d097c
+source_record_id: official-summary-official-rtx_5080_16gb_fe-result_20261013_cyberpunk_2077_benchmark-29
+benchmark_run: benchmark_2026-10-13_20-08-57
+run_count: 1
+original_gpu: GeForce RTX 5080 Founders Edition
+original_resolution: 1080p
+original_preset: Ray Tracing: Overdrive
+game_version: 2.31
+os: windows
+os_detail: Windows 11 Pro
+os_build: 10.0.26300
+driver: 617.14
+upscaling: DLSS Auto
+frame_generation: false
+ray_tracing: Explicit source preset Ray Tracing: Overdrive; no independent per-effect switches supplied.
+memory: 64 GB DDR5-6000, 2 channels
+distro:
+distro_version:
+kernel:
+runtime:
+proton:
+dxvk:
+vkd3d_proton:
+capture_method: in_game_benchmark
+proof_level: maintainer-verified
+evidence: Original YAML data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml; benchmark_run=benchmark_2026-10-13_20-08-57; resolution=1080p; graphics_preset=Ray Tracing: Overdrive; upscaling=DLSS Auto; OS=windows; avg_fps=111.34; p1_low=90.5; CPU=AMD Ryzen 9 9950X3D 16-Core Processor; frame_generation=false; source=official; synthetic=false; run_count=1. Exact selected API object preserved in open_gpu_profiles_provenance.json.
+notes: Publisher-reported measured built-in run, not independently reproduced. avg_fps uses frames/total time; p1_low is the first percentile of per-frame FPS, not min_fps. Original frame CSV was not retrieved/recomputed and proof_reference is empty. Raw source precision retained; later legacy importer clean rounds to one decimal. Auto upscaling is a source-reported dynamic profile, not a fixed render-resolution claim. No native/RT-off claim is made for upscaled profiles.
