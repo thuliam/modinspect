@@ -1,0 +1,44 @@
+{
+    "checked_on": "2026-12-13",
+    "mode": "DB-free actual-file/hash/MIME/GPS/rights-metadata/catalog-snapshot/CSV audit; importer log and read-only snapshot comparison",
+    "scope": "Image-only package; no PRODUCT/FPS/BENCH records and no parser execution claimed",
+    "images": [
+        {
+            "file": "nvidia-geforce-rtx-3080.jpg",
+            "technical_checks_passed": true,
+            "rights_metadata_complete": true,
+            "fresh_catalog_identity_matches": true,
+            "review_csv_metadata_matches": true,
+            "approved_for_dry_run": true,
+            "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+            "sha256": "42eb8af9abea20e0da860c620cb7a05bc68e177ddc194bcc1afec52728001a6b",
+            "gps_tag_names": [],
+            "parent_independent_visual_status": "Parent independently viewed actual staged file and agreed ready; exact RTX3080 Gundam signage visible",
+            "passed": true
+        },
+        {
+            "file": "nvidia-geforce-rtx-2060.jpg",
+            "technical_checks_passed": true,
+            "rights_metadata_complete": true,
+            "fresh_catalog_identity_matches": true,
+            "review_csv_metadata_matches": true,
+            "approved_for_dry_run": false,
+            "status": "PENDING_VISUAL_MODEL_REVIEW",
+            "sha256": "9528b7e9c348944492d86de23088a0ea4debcf2fbd93521bcd5db288c194a04f",
+            "gps_tag_names": [],
+            "parent_independent_visual_status": "Parent independently viewed actual staged file and agreed to keep approval blank; no exact numeric model marking visible",
+            "passed": true
+        }
+    ],
+    "counts": {
+        "physical_files": 2,
+        "existing_models": 2,
+        "ready": 1,
+        "pending_visual": 1
+    },
+    "rights_withdrawal_exclusion_preserved": true,
+    "seven_table_counts_and_max_ids_unchanged": true,
+    "real_importer_default_dry_run_passed": true,
+    "errors": [],
+    "passed": true
+}

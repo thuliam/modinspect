@@ -1,0 +1,21 @@
+{
+    "passed": true,
+    "errors": [],
+    "actual_file_checks": [
+        {
+            "file": "nvidia-geforce-rtx-3080.jpg",
+            "hash_format_dimensions_privacy_existing_product_match": true,
+            "parent_visual_status": "READY visible exact model signage, source O10G SKU"
+        },
+        {
+            "file": "nvidia-geforce-rtx-2060.jpg",
+            "hash_format_dimensions_privacy_existing_product_match": true,
+            "parent_visual_status": "PENDING no visible exact numeric model; keep blank approval"
+        }
+    ],
+    "counts": {
+        "physical": 2,
+        "ready": 1,
+        "pending": 1
+    }
+}

@@ -1,0 +1,34 @@
+{
+    "retrieved_on": "2026-12-13",
+    "mode": "SELECTs in READ ONLY transaction",
+    "tables": {
+        "products": {
+            "count": 271,
+            "max_id": 401
+        },
+        "product_aliases": {
+            "count": 275,
+            "max_id": 306
+        },
+        "product_images": {
+            "count": 1,
+            "max_id": 1
+        },
+        "product_benchmark_scores": {
+            "count": 266,
+            "max_id": 266
+        },
+        "game_fps_results": {
+            "count": 0,
+            "max_id": null
+        },
+        "price_indices": {
+            "count": 248,
+            "max_id": 462
+        },
+        "price_observations": {
+            "count": 2381,
+            "max_id": 4439
+        }
+    }
+}

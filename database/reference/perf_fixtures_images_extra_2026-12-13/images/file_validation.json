@@ -1,0 +1,28 @@
+{
+    "checked_on": "2026-12-13",
+    "php_version": "8.3.33",
+    "method": "Actual local finfo/getimagesize, 3MiB and 200..6000px bounds, SHA256 and manifest equality; EXIF GPS section keys and textual EXIF/XMP GPS tag-name scan. No coordinate values printed. Technical validity does not prove exact-model pixels or importer approval.",
+    "images": [
+        {
+            "file": "nvidia-geforce-rtx-3080.jpg",
+            "mime": "image/jpeg",
+            "width": 2800,
+            "height": 1575,
+            "bytes": 925533,
+            "sha256": "42eb8af9abea20e0da860c620cb7a05bc68e177ddc194bcc1afec52728001a6b",
+            "gps_tag_names": [],
+            "bounds_type_and_manifest_match": true
+        },
+        {
+            "file": "nvidia-geforce-rtx-2060.jpg",
+            "mime": "image/jpeg",
+            "width": 1280,
+            "height": 1280,
+            "bytes": 260122,
+            "sha256": "9528b7e9c348944492d86de23088a0ea4debcf2fbd93521bcd5db288c194a04f",
+            "gps_tag_names": [],
+            "bounds_type_and_manifest_match": true
+        }
+    ],
+    "passed": true
+}

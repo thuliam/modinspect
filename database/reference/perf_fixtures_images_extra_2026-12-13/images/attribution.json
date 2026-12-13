@@ -1,0 +1,70 @@
+{
+  "retrieved_on": "2026-12-13",
+  "scope": "Private/admin staging of two actual licensed GPU photographs; approval is for the existing importer dry-run only, never apply or publication.",
+  "method": "Bounded manual description-page research. Each exact observed Commons-linked original/standard preview was downloaded once as an owner-authorized business asset, with a three-second pause between requests, and inspected locally. No source block or stop request occurred. No local image editing, metadata stripping or re-encoding was performed.",
+  "date_basis": "source_date is the stated photography date; source_updated_on is the observed Commons page footer date. Neither is substituted with retrieved_on.",
+  "catalog_reference": "../catalog_snapshot.json",
+  "images": [
+    {
+      "slug": "nvidia-geforce-rtx-3080",
+      "catalog_product_id": 72,
+      "file": "nvidia-geforce-rtx-3080.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ASUS_ROG_STRIX-RTX3080-O10G-Gundam_20210131.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/ASUS_ROG_STRIX-RTX3080-O10G-Gundam_20210131.jpg",
+      "author": "Solomon203",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licence_evidence": "Current Commons Licensing section includes the copyright holder's own-work declaration and explicit CC BY-SA 4.0 grant. The file is not the separately deleted RTX3080 PCB image.",
+      "source_date": "2021-01-31",
+      "source_updated_on": "2025-02-08",
+      "retrieved_on": "2026-12-13",
+      "depicts": "ASUS ROG Strix GeForce RTX 3080 OC Gundam Edition O10G add-in board installed in an exhibition computer at Taipei Game Show; not a die photo or Founders Edition.",
+      "model_evidence": "The actual downloaded pixels visibly say ROG Strix RTX3080 OC GUNDAM on the exhibition sign and show the Gundam-branded shroud. The own-work description independently identifies the exact ROG STRIX-RTX3080-O10G-Gundam SKU. O10G identifies this specific 10GB board variant; no 12GB or reference-board claim is made.",
+      "visual_review": "PASS; exact RTX3080/Gundam model signage visible; source identifies the O10G variant",
+      "changes": "Unmodified Commons original JPEG, downloaded byte-for-byte; local descriptive filename only. No image editing, metadata stripping or re-encoding.",
+      "mime": "image/jpeg",
+      "width": 2800,
+      "height": 1575,
+      "bytes": 925533,
+      "sha256": "42eb8af9abea20e0da860c620cb7a05bc68e177ddc194bcc1afec52728001a6b",
+      "gps_tag_names": [],
+      "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT"
+    },
+    {
+      "slug": "nvidia-geforce-rtx-2060",
+      "catalog_product_id": 70,
+      "file": "nvidia-geforce-rtx-2060.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Inno3D_GeForce_RTX_2060_Twin_X2_6GB_GDDR6_-_front_view.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Inno3D_GeForce_RTX_2060_Twin_X2_6GB_GDDR6_-_front_view.jpg/1280px-Inno3D_GeForce_RTX_2060_Twin_X2_6GB_GDDR6_-_front_view.jpg",
+      "author": "ITEagle Europe - Sebastiaan Broekhoven",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licence_evidence": "Current primary Commons page declares Own work, credits ITEagle Europe - Sebastiaan Broekhoven and explicitly grants CC BY-SA 4.0. No manufacturer press-photo permission was assumed.",
+      "source_date": "2026-04-11",
+      "source_updated_on": "2026-09-28",
+      "retrieved_on": "2026-12-13",
+      "depicts": "Physical Inno3D GeForce RTX dual-fan add-in board on a fabric background; the photographer's caption identifies it as RTX2060 Twin X2 6GB GDDR6.",
+      "model_evidence": "The primary own-work caption and description explicitly identify Inno3D GeForce RTX2060 Twin X2 6GB GDDR6. The downloaded pixels show Inno3D GeForce RTX and two fans, but no legible 2060 or 6GB label; that exact model/capacity is source-caption evidence, not direct pixel proof.",
+      "visual_review": "PENDING; physical board/brand family is visible, but exact numeric model and capacity cannot independently be read from these pixels",
+      "review_reason": "The parent task requires blank approval when exact visual model confirmation is unavailable. The licensed business asset remains a reviewed file candidate; parent independent model review is pending. Do not silently approve from shroud appearance alone.",
+      "changes": "Unmodified published Commons 1280px JPEG preview; Commons resized the original. Local descriptive filename only. No local image editing, metadata stripping or re-encoding.",
+      "mime": "image/jpeg",
+      "width": 1280,
+      "height": 1280,
+      "bytes": 260122,
+      "sha256": "9528b7e9c348944492d86de23088a0ea4debcf2fbd93521bcd5db288c194a04f",
+      "gps_tag_names": [],
+      "status": "PENDING_VISUAL_MODEL_REVIEW"
+    }
+  ],
+  "exclusions": [
+    {
+      "slug": "nvidia-geforce-rtx-4060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:MSI-Nvidia-GeForce-RTX-4060-Ventus-2X-Black.webp",
+      "status": "EXCLUDED_RIGHTS_WITHDRAWAL",
+      "checked_on": "2026-12-13",
+      "evidence": "Prior live description-page audit established deletion by Krd on 2026-11-25 04:59 for No permission since 17 November 2026. The historical candidate URL is not an approved current grant. No deleted file was requested, recovered, reuploaded or sourced from an alternate host. This package does not change the prior historical snapshot."
+    }
+  ],
+  "counts": { "physical_files": 2, "existing_catalog_models": 2, "ready_rows": 1, "pending_visual_rows": 1 }
+}
