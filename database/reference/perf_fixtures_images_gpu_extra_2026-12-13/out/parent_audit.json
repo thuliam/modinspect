@@ -1,0 +1,35 @@
+{
+    "passed": true,
+    "errors": [],
+    "actual_file_checks": [
+        {
+            "file": "amd-radeon-rx-6600-xt.jpg",
+            "hash_format_bounds_privacy_existing_model_match": true,
+            "parent_visual": "READY: physical board with exact RX6600XT and8GB packaging"
+        },
+        {
+            "file": "amd-radeon-rx-580.jpg",
+            "hash_format_bounds_privacy_existing_model_match": true,
+            "parent_visual": "PENDING: SapphireNitro backplate, no exact numeric model/capacity"
+        }
+    ],
+    "actual_importer_result": {
+        "apply": false,
+        "approved": 1,
+        "valid": 1,
+        "refused": []
+    },
+    "seven_table_count_max_unchanged": true,
+    "package_counts": {
+        "physical": 2,
+        "ready": 1,
+        "pending": 1
+    },
+    "cumulative_image_counts": {
+        "physical": 20,
+        "ready": 17,
+        "ready_models": 15,
+        "parked": 1,
+        "pending": 2
+    }
+}

@@ -1,0 +1,36 @@
+{
+  "checked_on": "2026-12-13",
+  "php_version": "8.3.33",
+  "method": "Actual local finfo/getimagesize, 3MiB and200..6000px bounds, SHA256 and manifest equality; EXIF GPS section keys and textual EXIF/XMP GPS tag-name scan, no coordinate values printed; exact GPU slug/id/category matched to own fresh preserved package catalog. No DB access or importer run. Technical file validity is separate from exact numeric visual identity and approval.",
+  "images": [
+    {
+      "file": "amd-radeon-rx-6600-xt.jpg",
+      "mime": "image/jpeg",
+      "width": 1280,
+      "height": 853,
+      "bytes": 158670,
+      "sha256": "52ce74d24f438f970f3f86b20d7f113fe6804ee1e5e506e95ebf7607a9ee4ef0",
+      "gps_tag_names": [],
+      "catalog_identity_matches": true,
+      "technical_checks_passed": true,
+      "worker_visual_review": "PASS; worker and parent independently viewed actual board with box; exact RX6600XT and8GB box markings are clear",
+      "approval_status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+      "parent_independent_visual_review": "Parent independently viewed actual board and box; RX6600XT and8GB markings clear; ready"
+    },
+    {
+      "file": "amd-radeon-rx-580.jpg",
+      "mime": "image/jpeg",
+      "width": 1280,
+      "height": 728,
+      "bytes": 270010,
+      "sha256": "80b93bd19b46bdcc3fe033684af3c6cf79d97a7f3af3edee940ade2679c6bc8e",
+      "gps_tag_names": [],
+      "catalog_identity_matches": true,
+      "technical_checks_passed": true,
+      "worker_visual_review": "PENDING; worker and parent independently viewed actual SapphireNitro backplate and agreed no exact RX580 numeric/capacity marking is visible; approval blank",
+      "approval_status": "PENDING_VISUAL_MODEL_REVIEW",
+      "parent_independent_visual_review": "Parent independently viewed actual backplate; exact numeric model/capacity missing; keep pending blank"
+    }
+  ],
+  "passed": true
+}

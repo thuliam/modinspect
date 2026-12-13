@@ -1,0 +1,17 @@
+{
+  "sources": [],
+  "passed": true,
+  "images": [
+    {
+      "sha256": "52ce74d24f438f970f3f86b20d7f113fe6804ee1e5e506e95ebf7607a9ee4ef0",
+      "matches": true,
+      "file": "amd-radeon-rx-6600-xt.jpg"
+    },
+    {
+      "sha256": "80b93bd19b46bdcc3fe033684af3c6cf79d97a7f3af3edee940ade2679c6bc8e",
+      "matches": true,
+      "file": "amd-radeon-rx-580.jpg"
+    }
+  ],
+  "method": "Raw Git index blobs SHA256 compared to parser source hashes and image attribution"
+}

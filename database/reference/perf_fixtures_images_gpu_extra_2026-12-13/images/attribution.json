@@ -1,0 +1,89 @@
+{
+  "retrieved_on": "2026-12-13",
+  "scope": "Private/admin business staging of two actual licensed GPU photographs; existing importer dry-run approval only, never apply/publication.",
+  "catalog_reference": "../catalog_snapshot.json",
+  "method": "Exactly four focused public Commons queries for four authorized existing GPU models. Current primary descriptions and rights were read. Two exact observed standard publisher JPEG previews were downloaded once each as owner-authorized business assets, separated by three seconds, and visually inspected locally. No local editing/re-encoding, paid service, API, source block bypass or repeated search loop.",
+  "date_basis": "source_date is photography, source_updated_on is the observed Commons footer, retrieved_on is separate.",
+  "images": [
+    {
+      "slug": "amd-radeon-rx-6600-xt",
+      "catalog_product_id": 76,
+      "file": "amd-radeon-rx-6600-xt.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Asus_AMD_RX_6600_XT_graphics_card,_with_box_(52000061935).jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Asus_AMD_RX_6600_XT_graphics_card%2C_with_box_%2852000061935%29.jpg/1280px-Asus_AMD_RX_6600_XT_graphics_card%2C_with_box_%2852000061935%29.jpg",
+      "original_source_url": "https://flickr.com/photos/186773210@N06/52000061935",
+      "author": "Chi Ho Chan",
+      "credit_evidence": "The primary Commons Summary credits Chi Ho Chan from Hong Kong. Structured author data says Eric Chan and the reviewed Flickr account is eric2b01.ec; the actual Summary author credit is retained without guessing a different identity.",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "licence_evidence": "Current Commons Licensing section explicitly grants CC BY 2.0 Generic; FlickreviewR 2 confirmed the original Flickr cc-by-2.0 grant on 2022-05-24.",
+      "source_date": "2022-04-12",
+      "source_updated_on": "2024-06-25",
+      "retrieved_on": "2026-12-13",
+      "depicts": "Physical ASUS Dual Radeon RX6600XT dual-fan add-in board in front of its clearly labelled retail box; not RX6600 non-XT, a render, or a die shot.",
+      "model_evidence": "The actual staged pixels clearly show AMD Radeon RX6600XT, ASUS Dual and 8GB MEMORY on the retail box directly behind the physical matching ASUS Dual card. The primary photographer title/description independently identifies Asus AMD RX6600XT graphics card, with box. Exact XT suffix and capacity are visibly supported by the pictured box, not inferred from a similar shroud.",
+      "visual_review": "PASS; worker and parent independently viewed actual board with box; exact RX6600XT and8GB box markings are clear",
+      "changes": "Unmodified standard published Commons1280px JPEG preview; Commons resized the source. Local descriptive filename only. No local cropping, image editing, metadata stripping or re-encoding.",
+      "mime": "image/jpeg",
+      "width": 1280,
+      "height": 853,
+      "bytes": 158670,
+      "sha256": "52ce74d24f438f970f3f86b20d7f113fe6804ee1e5e506e95ebf7607a9ee4ef0",
+      "gps_tag_names": [],
+      "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT"
+    },
+    {
+      "slug": "amd-radeon-rx-580",
+      "catalog_product_id": 238,
+      "file": "amd-radeon-rx-580.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sapphire_RX_580_Nitro%2B.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Sapphire_RX_580_Nitro%2B.jpg/1280px-Sapphire_RX_580_Nitro%2B.jpg",
+      "author": "Verte95",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licence_evidence": "Current Commons Summary declares Own work and credits Verte95; Licensing includes the copyright-holder declaration and an explicit CC BY-SA4.0 grant.",
+      "source_date": "2019-06-08",
+      "source_updated_on": "2026-10-16",
+      "retrieved_on": "2026-12-13",
+      "depicts": "Physical Sapphire Nitro graphics-card backplate photographed on protective foam; the photographer identifies the card as Sapphire RX580 Nitro+.",
+      "model_evidence": "Actual staged pixels show Sapphire Nitro branding and a physical graphics-card rear. No exact RX580 numeric model or capacity marking is legible. The primary own-work description identifies Sapphire RX580 Nitro+; this is caption evidence, not direct pixel proof of the exact GPU variant. No 4GB/8GB capacity is asserted for this file.",
+      "visual_review": "PENDING; worker and parent independently viewed actual SapphireNitro backplate and agreed no exact RX580 numeric/capacity marking is visible; approval blank",
+      "review_reason": "Approval stays blank because a Nitro-family backplate alone does not sufficiently confirm exact RX580 identity. Keep licensed file evidence separate from exact model import approval; no RX570/590 or capacity substitution.",
+      "changes": "Unmodified standard published Commons1280px JPEG preview; Commons resized the source. Local descriptive filename only. No local cropping, image editing, metadata stripping or re-encoding.",
+      "mime": "image/jpeg",
+      "width": 1280,
+      "height": 728,
+      "bytes": 270010,
+      "sha256": "80b93bd19b46bdcc3fe033684af3c6cf79d97a7f3af3edee940ade2679c6bc8e",
+      "gps_tag_names": [],
+      "status": "PENDING_VISUAL_MODEL_REVIEW"
+    }
+  ],
+  "research_exclusions": [
+    {
+      "slug": "nvidia-geforce-gtx-1650",
+      "catalog_product_id": 186,
+      "source_url": "https://commons.wikimedia.org/wiki/Category:Nvidia_GeForce_16_series_video_cards",
+      "status": "PARKED_NO_EXACT_DESKTOP_BOARD_PHOTO",
+      "checked_on": "2026-12-13",
+      "evidence": "The bounded exact-model query returned GTX1650 Mobile and series-category material without a firm exact desktop GTX1650 board/box image with visible numeric model and clear reuse grant. Mobile/Super/Ti was not substituted. No download."
+    },
+    {
+      "slug": "nvidia-geforce-gtx-1660-super",
+      "catalog_product_id": 69,
+      "source_url": "https://commons.wikimedia.org/wiki/Category:Nvidia_GeForce_16_series_video_cards",
+      "status": "PARKED_NO_EXACT_SUPER_BOARD_PHOTO",
+      "checked_on": "2026-12-13",
+      "evidence": "The bounded exact Super query returned base GTX1660 and GTX1660Ti board/die/category material. No firm visible exact1660Super physical board/box photo was established. No base/Ti substitution or download."
+    }
+  ],
+  "counts": {
+    "focused_queries": 4,
+    "targets": 4,
+    "physical_files": 2,
+    "existing_depicted_models": 2,
+    "ready_image_rows": 1,
+    "pending_image_rows": 1,
+    "parked_research_targets": 2
+  }
+}

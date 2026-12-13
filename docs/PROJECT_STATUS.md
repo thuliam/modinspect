@@ -1,5 +1,9 @@
 # ModInspect Project Status
 
+## Radeon photo breadth addition (2026-12-13, studio; dry-run ready)
+
+`database/reference/perf_fixtures_images_gpu_extra_2026-12-13/` adds two licensed actualJPEGs: **RX6600XT ready**, physicalASUS board with exactRX6600XT/8GB box markings, ChiHoChanCC BY2.0 with Flickrreview; **RX580 pending/approvalblank**, sourceownworkVerte95CC BY-SA4 but SapphireNitro backplate has no exact numeric model/capacity. Worker and parent independently viewed both actualfiles, hash/MIME/dimensions/bounds/GPS/currentcatalog/CSV/rights audits pass. Existing Commons importer actualdefaultdryrun **apply=false, approved1/valid1/refused[]**; fresh271productcatalog and seven-table enforcedread-only count/MAX snapshots match. Four focusedqueries only;1650/1660Super gaps retained, no nearbyvariant substitutions. Cumulative five imagepackages **20physical/17ready/15ready models**, parked3600one, pending2060+RX580two; withdrawn4060 excluded. This adds one separate ready-image input beyond the frozen123-v1 handoff's16-image snapshot. No zero-record parser claim, appcode/schema/DB/price mutation, apply, spend, publication or push. Only imagepackage/status entry committed.
+
 ## Combined FPS handoff and image-input boundary (2026-12-13, studio;123 FPS ready)
 
 `database/reference/perf_fixtures_handoff_2026-12-13/` provides one actual load-ready **123-row FPS CSV** and a per-row provenance index. Existing FPS CLI combineddryrun: **apply=false, rows123/valid123/refused[]**. Parent independently confirms all1476 fields, raw input-record bytes/BOM/header,123 unique import identities and540 reference hashes across39 distinct files. Census: six FPS models,116GPU/7CPU rows,120Cyberpunk/3CS2;110 dated API runs and13 video rows with unknown actual test dates. Source diversity, configuration variation and date/precision limits remain explicit; no hardware/raw-frame reproduction or pooled ranking claim.

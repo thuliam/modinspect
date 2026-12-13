@@ -1,0 +1,46 @@
+{
+    "checked_on": "2026-12-13",
+    "mode": "DB-free actual-file/hash/MIME/GPS/rights-metadata/catalog-snapshot/CSV audit; importer log and read-only snapshot comparison",
+    "scope": "Image-only package; no PRODUCT/FPS/BENCH records and no parser execution claimed",
+    "images": [
+        {
+            "file": "amd-radeon-rx-6600-xt.jpg",
+            "technical_checks_passed": true,
+            "rights_metadata_complete": true,
+            "fresh_catalog_identity_matches": true,
+            "review_csv_metadata_matches": true,
+            "approved_for_dry_run": true,
+            "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+            "sha256": "52ce74d24f438f970f3f86b20d7f113fe6804ee1e5e506e95ebf7607a9ee4ef0",
+            "gps_tag_names": [],
+            "parent_independent_visual_status": "Parent independently viewed actual staged board and box; exact RX6600XT and8GB box markings clear; ready",
+            "passed": true
+        },
+        {
+            "file": "amd-radeon-rx-580.jpg",
+            "technical_checks_passed": true,
+            "rights_metadata_complete": true,
+            "fresh_catalog_identity_matches": true,
+            "review_csv_metadata_matches": true,
+            "approved_for_dry_run": false,
+            "status": "PENDING_VISUAL_MODEL_REVIEW",
+            "sha256": "80b93bd19b46bdcc3fe033684af3c6cf79d97a7f3af3edee940ade2679c6bc8e",
+            "gps_tag_names": [],
+            "parent_independent_visual_status": "Parent independently viewed actual SapphireNitro backplate; no exact RX580 numeric model/capacity marking; keep pending blank",
+            "passed": true
+        }
+    ],
+    "counts": {
+        "physical_files": 2,
+        "existing_models": 2,
+        "ready": 1,
+        "pending_visual": 1,
+        "parked_research_targets": 2,
+        "focused_queries": 4
+    },
+    "two_parked_research_targets_preserved_with_exact_catalog_identity": true,
+    "seven_table_counts_and_max_ids_unchanged": true,
+    "real_importer_default_dry_run_passed": true,
+    "errors": [],
+    "passed": true
+}
