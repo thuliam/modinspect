@@ -1,0 +1,23 @@
+{
+    "apply": false,
+    "approved": 16,
+    "valid": 0,
+    "refused": [
+        "corsair-4000d-airflow.jpg → corsair-4000d-airflow #1: the file is empty or unreadable",
+        "msi-mag-b550-tomahawk_board.jpg → msi-mag-b550-tomahawk #1: the file is empty or unreadable",
+        "msi-mag-b550-tomahawk_rear.jpg → msi-mag-b550-tomahawk #2: the file is empty or unreadable",
+        "intel-core-i5-13600k.jpg → intel-core-i5-13600k #1: the file is empty or unreadable",
+        "amd-ryzen-7-5800x.jpg → amd-ryzen-7-5800x #1: the file is empty or unreadable",
+        "nvidia-geforce-rtx-4090.jpg → nvidia-geforce-rtx-4090 #1: the file is empty or unreadable",
+        "nvidia-geforce-rtx-2080-ti.jpg → nvidia-geforce-rtx-2080-ti #1: the file is empty or unreadable",
+        "nvidia-geforce-rtx-5080.png → nvidia-geforce-rtx-5080 #1: the file is empty or unreadable",
+        "nvidia-geforce-rtx-3060.jpg → nvidia-geforce-rtx-3060 #1: the file is empty or unreadable",
+        "nvidia-geforce-rtx-3070.jpg → nvidia-geforce-rtx-3070 #1: the file is empty or unreadable",
+        "nvidia-geforce-rtx-4070.jpg → nvidia-geforce-rtx-4070 #1: the file is empty or unreadable",
+        "amd-ryzen-7-7800x3d.jpg → amd-ryzen-7-7800x3d #1: the file is empty or unreadable",
+        "amd-ryzen-7-7800x3d_fritz.jpg → amd-ryzen-7-7800x3d #2: the file is empty or unreadable",
+        "amd-ryzen-5-5600x.jpg → amd-ryzen-5-5600x #1: the file is empty or unreadable",
+        "nvidia-geforce-rtx-3080.jpg → nvidia-geforce-rtx-3080 #1: the file is empty or unreadable",
+        "amd-ryzen-5-2600.jpg → amd-ryzen-5-2600 #1: the file is empty or unreadable"
+    ]
+}

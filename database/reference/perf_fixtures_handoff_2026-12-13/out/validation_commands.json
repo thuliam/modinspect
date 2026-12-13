@@ -1,0 +1,26 @@
+[
+  {
+    "name": "combined_fps_dry_run",
+    "php": "C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe",
+    "arguments": [
+      "cli/game_fps_import.php",
+      "--file=database/reference/perf_fixtures_handoff_2026-12-13/out/fps.csv"
+    ],
+    "exit_code": 0,
+    "log": "database/reference/perf_fixtures_handoff_2026-12-13/out/combined_fps_dry_run.log",
+    "semantic_pass": true,
+    "observed": "apply=false, rows123, valid123, refused[]"
+  },
+  {
+    "name": "unsupported_parent_relative_image_paths",
+    "php": "C:/laragon/bin/php/php-8.3.33-Win32-vs16-x64/php.exe",
+    "arguments": [
+      "cli/commons_image_apply.php",
+      "--csv=database/reference/perf_fixtures_handoff_2026-12-13/out/image_review.csv"
+    ],
+    "exit_code": 0,
+    "log": "database/reference/perf_fixtures_handoff_2026-12-13/out/combined_image_unsupported_paths.log",
+    "semantic_pass": false,
+    "observed": "apply=false, approved16, valid0, refused16; index only, use four original input CSVs"
+  }
+]

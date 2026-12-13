@@ -1,0 +1,12 @@
+{
+    "mode": "Parent DB-free raw CSV, all fields, source line/report pointer/hash and identity verification",
+    "passed": true,
+    "errors": [],
+    "rows": 123,
+    "fields_checked": 1476,
+    "unique_keys": 123,
+    "reference_hash_checks": 540,
+    "unique_referenced_files": 39,
+    "raw_csv_concatenation_equal": true,
+    "image_index_not_cli_loadable": true
+}

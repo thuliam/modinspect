@@ -1,0 +1,825 @@
+{
+    "schema_version": 1,
+    "snapshot": "licensed-fps-123-v1",
+    "snapshot_on": "2026-12-13",
+    "mode": "Offline input comparison and additive handoff outputs; no new importer/DB/API execution",
+    "database_writes": false,
+    "apply": false,
+    "push": false,
+    "fps": {
+        "rows": 123,
+        "unique_import_identities": 123,
+        "duplicate_import_identities": 0,
+        "publisher_api_record_ids": 110,
+        "video_rows": 13,
+        "unique_products": 6,
+        "counts": {
+            "product": {
+                "amd-ryzen-7-5800x": 1,
+                "amd-ryzen-7-7800x3d": 4,
+                "intel-core-i5-13600k": 2,
+                "nvidia-geforce-rtx-2080-ti": 85,
+                "nvidia-geforce-rtx-4090": 6,
+                "nvidia-geforce-rtx-5080": 25
+            },
+            "category": {
+                "cpu": 7,
+                "gpu": 116
+            },
+            "game": {
+                "cs2": 3,
+                "cyberpunk2077": 120
+            },
+            "resolution": {
+                "1080p": 46,
+                "1440p": 41,
+                "2160p": 36
+            },
+            "source_name": {
+                "Open GPU Benchmarks": 110,
+                "极客湾Geekerwan": 13
+            },
+            "license": {
+                "CC BY 3.0": 13,
+                "CC BY 4.0": 110
+            },
+            "source_url": {
+                "https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261102_cyberpunk_2077_benchmark.yaml": 8,
+                "https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261103_cyberpunk_2077_benchmark.yaml": 8,
+                "https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261104_cyberpunk_2077_benchmark.yaml": 16,
+                "https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261114_cyberpunk_2077_benchmark.yaml": 12,
+                "https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261116_cyberpunk_2077_benchmark.yaml": 25,
+                "https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261117_cyberpunk_2077_benchmark.yaml": 4,
+                "https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_2080_ti_11gb_zotac_gaming_blower/result_20261118_cyberpunk_2077_benchmark.yaml": 12,
+                "https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_5080_16gb_fe/result_20261013_cyberpunk_2077_benchmark.yaml": 24,
+                "https://github.com/MattyStacks/open-gpu-benchmarks/blob/e054676c28abc0278423a2e3b5951e49e48d097c/data/official/rtx_5080_16gb_fe/result_20261015_cyberpunk_2077_benchmark.yaml": 1,
+                "https://www.youtube.com/watch?v=9_4UukeTe3g": 4,
+                "https://www.youtube.com/watch?v=mpaEiU-a2R0": 2,
+                "https://www.youtube.com/watch?v=p8puVPvR4PA": 6,
+                "https://www.youtube.com/watch?v=r6zYJftXIx8": 1
+            },
+            "quality": {
+                "High FSR21-Q Linux FG0 RT?": 3,
+                "High FSR21-Q Win FG0 RT?": 6,
+                "High Native Linux FG0 RT?": 2,
+                "High Native Win FG0 RT?": 4,
+                "Highest": 2,
+                "Highest RT-off DLSS-off": 2,
+                "Highest RT-on DLSS-Q FG-off": 1,
+                "Highest RT-on DLSS-Q FG-on": 1,
+                "Highest RT-on DLSS-off": 2,
+                "Highest RT?": 3,
+                "Low FSR21-A Linux FG0 RT?": 3,
+                "Low FSR21-A Win FG0 RT?": 6,
+                "Low Native Linux FG0 RT?": 3,
+                "Low Native Win FG0 RT?": 2,
+                "Low PBO-on": 1,
+                "Medium FSR21-A Linux FG0 RT?": 3,
+                "Medium FSR21-A Win FG0 RT?": 6,
+                "Medium Native Linux FG0 RT?": 3,
+                "Medium Native Win FG0 RT?": 2,
+                "RT-Low DLSS-A Linux FG0": 3,
+                "RT-Low DLSS-A Win FG0": 6,
+                "RT-Low Native Linux FG0": 3,
+                "RT-Low Native Win FG0": 3,
+                "RT-Med DLSS-A Linux FG0": 3,
+                "RT-Med DLSS-A Win FG0": 6,
+                "RT-Med Native Linux FG0": 2,
+                "RT-Med Native Win FG0": 3,
+                "RT-Overdrive DLSS-A Linux FG0": 2,
+                "RT-Overdrive DLSS-A Win FG0": 6,
+                "RT-Overdrive Native Linux FG0": 1,
+                "RT-Overdrive Native Win FG0": 2,
+                "RT-Ultra DLSS-A Linux FG0": 2,
+                "RT-Ultra DLSS-A Win FG0": 5,
+                "RT-Ultra Native Linux FG0": 2,
+                "RT-Ultra Native Win FG0": 3,
+                "Ultra FSR21-Q Linux FG0 RT?": 3,
+                "Ultra FSR21-Q Win FG0 RT?": 6,
+                "Ultra Native Linux FG0 RT?": 3,
+                "Ultra Native Win FG0 RT?": 3,
+                "Ultra PBO-on RT?": 1
+            },
+            "paired_part": {
+                "AMD Ryzen 7 9800X3D 8-Core Processor": 85,
+                "AMD Ryzen 9 9950X3D 16-Core Processor": 25,
+                "Intel Core i9-12900K (OC)": 6,
+                "NVIDIA GeForce RTX 3090 Ti (ROG LC)": 1,
+                "NVIDIA GeForce RTX 4090": 4,
+                "NVIDIA GeForce RTX 4090 FE": 2
+            },
+            "os_source_field": {
+                "(not stated in field)": 13,
+                "Windows 11 Pro": 11,
+                "linux": 41,
+                "windows": 58
+            },
+            "frame_generation_source_field": {
+                "(not stated in field; see notes)": 13,
+                "false": 110
+            },
+            "source_updated_on": {
+                "2022-09-27": 1,
+                "2022-10-12": 6,
+                "2023-10-18": 4,
+                "2024-11-06": 2,
+                "2026-11-22": 110
+            }
+        },
+        "avg_fps_range": {
+            "min": 4.82,
+            "max": 578.0
+        },
+        "low1_fps_range": {
+            "min": 1.49,
+            "max": 242.0
+        },
+        "quality_max_bytes": 29,
+        "legacy_quality_limit": 30,
+        "tested_on": {
+            "known": 110,
+            "blank_unknown": 13,
+            "known_min": "2026-10-13",
+            "known_max": "2026-11-18",
+            "semantics": "OpenGPU tested_on is run date. Video actual measurement dates unknown/blank; source_updated_on is publication. API source_updated_on is UTC generation, not new testing."
+        },
+        "explicit_label_flags": {
+            "fg_on_named": 1,
+            "rt_unknown_named": 62,
+            "pbo_named": 2
+        },
+        "comparability_note": "No averaging, ranking, renaming or normalization across publishers, versions, routes, OS, upscalers, FG, PBO/OC or years. RT? means unknown. API low1 is publisher first percentile, not minimum; source video chart1%low not independently recomputed.",
+        "review_limits": "Publisher-reported measurements. Original video chart observations supplied/verified by collectors and parent integrator. Handoff checks exported/source-report fields, not a fresh independent video viewing, physical test or raw frame recomputation.",
+        "precision_note": "Source numeric strings remain verbatim. Existing legacy importer may later round one decimal; no apply run here.",
+        "gaps": [
+            "Only6 selected models have FPS; profile volume is not model breadth.",
+            "Cyberpunk and CS2 only; no load-ready RE6 or Call of Duty rows.",
+            "13video rows lack actual test dates; unknown RT/DLSS/FG, OS, driver/build details remain unknown.",
+            "RTX2080Ti/5080 dominate; profiles do not cover other products.",
+            "No category, game, metric, alias, variant or duplicate identity was invented."
+        ]
+    },
+    "source_ratio_advisories": [
+        {
+            "code": "SOURCE_RATIO_PRECISION_WARNING",
+            "blocking": false,
+            "source_record_id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261114_cyberpunk_2077_benchmark-10",
+            "audit": {
+                "file": {
+                    "path": "database/reference/perf_fixtures_gpu_remaining_2026-12-13/out/data_audit.json",
+                    "sha256": "71339d2c6d56cfb4548e106eb5f64d10a708b87ca606e7d4f40894648fccd259",
+                    "bytes": 43915
+                },
+                "json_pointer": "/fps_checks/35"
+            },
+            "details": {
+                "id": "official-summary-official-rtx_2080_ti_11gb_zotac_gaming_blower-result_20261114_cyberpunk_2077_benchmark-10",
+                "exact_source_object": true,
+                "context_matches": true,
+                "numeric_matches": true,
+                "frames_over_duration": 22.28972,
+                "duration_rounded_ratio_interval": [
+                    22.28798380188459,
+                    22.291455720850532
+                ],
+                "within_assumed_two_decimal_rounding": false,
+                "ratio_warning": "Published duration precision is not established; fixed-two-decimal interval does not overlap published average. Preserve source value; raw captures unavailable.",
+                "pinned_url_matches": true
+            }
+        }
+    ],
+    "verification": {
+        "csv_fields_compared": 1476,
+        "csv_rows_strictly_equal_to_input": true,
+        "csv_rows_strictly_equal_to_valid_report_export": true,
+        "raw_records_preserved": true,
+        "single_original_bom_and_header": true,
+        "source_block_hash_and_line_checked": true,
+        "api_id_and_fps_date_numeric_agreement_checked": true,
+        "existing_package_dry_runs_only": true,
+        "new_database_tests_run": false
+    },
+    "images": {
+        "counts": {
+            "physical_assets": 18,
+            "ready_for_dry_run": 16,
+            "parked": 1,
+            "pending": 1,
+            "ready_unique_models": 14
+        },
+        "ready_license_counts": {
+            "CC BY 2.0": 1,
+            "CC BY 4.0": 3,
+            "CC BY-SA 3.0": 3,
+            "CC BY-SA 4.0": 7,
+            "CC0 1.0": 2
+        },
+        "ledger_pointers": [
+            {
+                "package": "perf_fixtures_open_2026-12-13",
+                "review_csv": {
+                    "path": "database/reference/perf_fixtures_open_2026-12-13/images/review.csv",
+                    "sha256": "9c95bb9bc366ba59522ca37e288433c025030d4c1737defee19c89c0edcfa8bd",
+                    "bytes": 2418
+                },
+                "attribution": {
+                    "path": "database/reference/perf_fixtures_open_2026-12-13/images/attribution.json",
+                    "sha256": "20234105df31b8fe98797019145bed21b850c3ea3acff952b7e3a3f2e020e5a4",
+                    "bytes": 21279
+                },
+                "existing_validation_files": [
+                    {
+                        "path": "database/reference/perf_fixtures_open_2026-12-13/images/privacy_report.json",
+                        "sha256": "1d78f86dc1647c401b5ada798182f9ea4511f02ac3395577263f9fe5a7d4e7c1",
+                        "bytes": 1770
+                    }
+                ]
+            },
+            {
+                "package": "perf_fixtures_cpu_open_2026-12-13",
+                "review_csv": {
+                    "path": "database/reference/perf_fixtures_cpu_open_2026-12-13/images/review.csv",
+                    "sha256": "8ff3474da6beb7c4bc71737957bdc63368f81e938669013e95bf3b2c75675e61",
+                    "bytes": 1011
+                },
+                "attribution": {
+                    "path": "database/reference/perf_fixtures_cpu_open_2026-12-13/images/attribution.json",
+                    "sha256": "f08b341f96d49bca5fa5eb49309cd7d24135af4025d3ef8ec91e83c0b67ed3ba",
+                    "bytes": 12097
+                },
+                "existing_validation_files": [
+                    {
+                        "path": "database/reference/perf_fixtures_cpu_open_2026-12-13/images/file_validation.json",
+                        "sha256": "2b34e0c0010a1aa89bbc1278835296cdff66417758b6ab8dd55f5b3253214f7b",
+                        "bytes": 1229
+                    }
+                ]
+            },
+            {
+                "package": "perf_fixtures_images_extra_2026-12-13",
+                "review_csv": {
+                    "path": "database/reference/perf_fixtures_images_extra_2026-12-13/images/review.csv",
+                    "sha256": "af01361fa385f9523810e6948dfc265f6bcb2e2b5b49047fab5ac8136084342e",
+                    "bytes": 564
+                },
+                "attribution": {
+                    "path": "database/reference/perf_fixtures_images_extra_2026-12-13/images/attribution.json",
+                    "sha256": "f7539043fc938f8e33274d6d4031ed4b026210af654edcaec8007605475b0f1a",
+                    "bytes": 5697
+                },
+                "existing_validation_files": [
+                    {
+                        "path": "database/reference/perf_fixtures_images_extra_2026-12-13/images/file_validation.json",
+                        "sha256": "b2668f7ef8d00ca6624f5407a1b8f8841da50959afc4a272e3b57427027b6e1f",
+                        "bytes": 1110
+                    }
+                ]
+            },
+            {
+                "package": "perf_fixtures_images_cpu_extra_2026-12-13",
+                "review_csv": {
+                    "path": "database/reference/perf_fixtures_images_cpu_extra_2026-12-13/images/review.csv",
+                    "sha256": "3c539356eab457e1bfe3acf1c4cd046c9a1339090cb6b7b3b549766b33fbbca4",
+                    "bytes": 275
+                },
+                "attribution": {
+                    "path": "database/reference/perf_fixtures_images_cpu_extra_2026-12-13/images/attribution.json",
+                    "sha256": "89050cdec9b898164329944fbe692aaf900e949a738bb57100e4d055c3b70c12",
+                    "bytes": 6348
+                },
+                "existing_validation_files": [
+                    {
+                        "path": "database/reference/perf_fixtures_images_cpu_extra_2026-12-13/images/file_validation.json",
+                        "sha256": "205aed29c8e29dcb6a005973d54b4737238ac11c428751b02924d96c560ff1db",
+                        "bytes": 1363
+                    }
+                ]
+            }
+        ],
+        "rows": [
+            {
+                "package": "perf_fixtures_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "corsair-4000d-airflow",
+                    "file": "corsair-4000d-airflow.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:Corsair_4000D_Airflow_mid-tower_ATX_case.tif",
+                    "author": "PJ",
+                    "licence": "CC BY-SA 4.0",
+                    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "c8cca832b8f980064c2f3a9cc9e971cbc54859d1fef38f36c0d47f5e15b19880",
+                "review_csv_record": 2,
+                "attribution_pointer": "/images/0",
+                "slug": "corsair-4000d-airflow",
+                "file": "database/reference/perf_fixtures_open_2026-12-13/images/corsair-4000d-airflow.jpg",
+                "publisher_image_sha256_recorded": "b8d645a1f9308619b59814038b3a362322eda9aeb888a03771c50c2031113b6a",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC BY-SA 4.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:Corsair_4000D_Airflow_mid-tower_ATX_case.tif"
+            },
+            {
+                "package": "perf_fixtures_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "msi-mag-b550-tomahawk",
+                    "file": "msi-mag-b550-tomahawk_board.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:MSI_B550_Tomahawk_19354.jpg",
+                    "author": "Michael Wolf, Penig",
+                    "licence": "CC BY-SA 3.0",
+                    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "79219bf337bf3c87546c4ba3fbab5eae2953a7a7b603132e408c5bc8f5b3a4d0",
+                "review_csv_record": 3,
+                "attribution_pointer": "/images/1",
+                "slug": "msi-mag-b550-tomahawk",
+                "file": "database/reference/perf_fixtures_open_2026-12-13/images/msi-mag-b550-tomahawk_board.jpg",
+                "publisher_image_sha256_recorded": "ca81d913965f313d9972634bf0b305fcf13ce71218e20f572215a0a2d24a5179",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC BY-SA 3.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:MSI_B550_Tomahawk_19354.jpg"
+            },
+            {
+                "package": "perf_fixtures_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "msi-mag-b550-tomahawk",
+                    "file": "msi-mag-b550-tomahawk_rear.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:MSI_B550_Tomahawk_Slotblende_19358.jpg",
+                    "author": "Michael Wolf, Penig",
+                    "licence": "CC BY-SA 3.0",
+                    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "c2346910b01a139933e11f37a77b391d13c6493875901ec2e44818db9b836278",
+                "review_csv_record": 4,
+                "attribution_pointer": "/images/2",
+                "slug": "msi-mag-b550-tomahawk",
+                "file": "database/reference/perf_fixtures_open_2026-12-13/images/msi-mag-b550-tomahawk_rear.jpg",
+                "publisher_image_sha256_recorded": "2bf62e0ecb4e0dfcf8b20ae7779e52739f764bccacfd679cf89c6da40221d666",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC BY-SA 3.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:MSI_B550_Tomahawk_Slotblende_19358.jpg"
+            },
+            {
+                "package": "perf_fixtures_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "intel-core-i5-13600k",
+                    "file": "intel-core-i5-13600k.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5_13600K.jpg",
+                    "author": "4300streetcar",
+                    "licence": "CC BY 4.0",
+                    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "81ad629ace937fb20768dbe60c55b1ed8a55b85e3ca21e21a72175c7704a6d18",
+                "review_csv_record": 5,
+                "attribution_pointer": "/images/3",
+                "slug": "intel-core-i5-13600k",
+                "file": "database/reference/perf_fixtures_open_2026-12-13/images/intel-core-i5-13600k.jpg",
+                "publisher_image_sha256_recorded": "5109b5e3e57d9013bb42143dbf8339e72fced8fef19540352469527a9810cef2",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC BY 4.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5_13600K.jpg"
+            },
+            {
+                "package": "perf_fixtures_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "amd-ryzen-7-5800x",
+                    "file": "amd-ryzen-7-5800x.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_5800X_19339.jpg",
+                    "author": "Michael Wolf, Penig",
+                    "licence": "CC BY-SA 3.0",
+                    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "3ee8824c5d5d1f8696eb5b4d94a8e5ee8a7b22d977e1c6f93cfe618ce90c989b",
+                "review_csv_record": 6,
+                "attribution_pointer": "/images/4",
+                "slug": "amd-ryzen-7-5800x",
+                "file": "database/reference/perf_fixtures_open_2026-12-13/images/amd-ryzen-7-5800x.jpg",
+                "publisher_image_sha256_recorded": "36e658070d4e458a7c79bea6b7a8b728bc5ed3ba05840636e5451d8e40471264",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC BY-SA 3.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_5800X_19339.jpg"
+            },
+            {
+                "package": "perf_fixtures_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "nvidia-geforce-rtx-4090",
+                    "file": "nvidia-geforce-rtx-4090.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090.jpg",
+                    "author": "Benlisquare",
+                    "licence": "CC BY-SA 4.0",
+                    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "553d26236b072811c68b4305464b7a6f4e82344660bb3b8736649823fbbbdd36",
+                "review_csv_record": 7,
+                "attribution_pointer": "/images/5",
+                "slug": "nvidia-geforce-rtx-4090",
+                "file": "database/reference/perf_fixtures_open_2026-12-13/images/nvidia-geforce-rtx-4090.jpg",
+                "publisher_image_sha256_recorded": "1732d5d811966364d77df90654deebc255d94957100a8ee7b6ede0f8a815b543",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC BY-SA 4.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090.jpg"
+            },
+            {
+                "package": "perf_fixtures_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "nvidia-geforce-rtx-2080-ti",
+                    "file": "nvidia-geforce-rtx-2080-ti.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:RTX-2080Ti.jpg",
+                    "author": "Iosef Stalin",
+                    "licence": "CC BY-SA 4.0",
+                    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "9eb59f5b76309e892c7174475fdd442016dd34e8272e04b3bb53106e108e4a65",
+                "review_csv_record": 8,
+                "attribution_pointer": "/images/6",
+                "slug": "nvidia-geforce-rtx-2080-ti",
+                "file": "database/reference/perf_fixtures_open_2026-12-13/images/nvidia-geforce-rtx-2080-ti.jpg",
+                "publisher_image_sha256_recorded": "56ae9a79a18820c429294bcd184fa3aab3f0924c0015f57cdc5eeb9d5d14cdae",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC BY-SA 4.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:RTX-2080Ti.jpg"
+            },
+            {
+                "package": "perf_fixtures_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "nvidia-geforce-rtx-5080",
+                    "file": "nvidia-geforce-rtx-5080.png",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:RTX_5080.png",
+                    "author": "XD7006",
+                    "licence": "CC BY 4.0",
+                    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "9900ca871916cf90bd95b05c5bb5df52ad051e082e5203f1168e0d0ecd494ff5",
+                "review_csv_record": 9,
+                "attribution_pointer": "/images/7",
+                "slug": "nvidia-geforce-rtx-5080",
+                "file": "database/reference/perf_fixtures_open_2026-12-13/images/nvidia-geforce-rtx-5080.png",
+                "publisher_image_sha256_recorded": "e5e03057b75e383341508982ef8ef18f78385523a40a7d105bf9d446d397ff7c",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC BY 4.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:RTX_5080.png"
+            },
+            {
+                "package": "perf_fixtures_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "nvidia-geforce-rtx-3060",
+                    "file": "nvidia-geforce-rtx-3060.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg",
+                    "author": "Qurren",
+                    "licence": "CC BY-SA 4.0",
+                    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "9f4854eea77a1bb984e09fa476d1287886fbbebadef433e2aa1c92ea1db1e6fe",
+                "review_csv_record": 10,
+                "attribution_pointer": "/images/8",
+                "slug": "nvidia-geforce-rtx-3060",
+                "file": "database/reference/perf_fixtures_open_2026-12-13/images/nvidia-geforce-rtx-3060.jpg",
+                "publisher_image_sha256_recorded": "bf09124ed2f2b1c9eccf8eb59baaf8f3e2543287166224ca4c96d4a7953d69c0",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC BY-SA 4.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg"
+            },
+            {
+                "package": "perf_fixtures_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "nvidia-geforce-rtx-3070",
+                    "file": "nvidia-geforce-rtx-3070.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg",
+                    "author": "TheStriker",
+                    "licence": "CC BY 4.0",
+                    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "ae02628d330e58fabe2d1d3ec6cd7d083a4ade2365b8b54dfadc2dd6640a6921",
+                "review_csv_record": 11,
+                "attribution_pointer": "/images/9",
+                "slug": "nvidia-geforce-rtx-3070",
+                "file": "database/reference/perf_fixtures_open_2026-12-13/images/nvidia-geforce-rtx-3070.jpg",
+                "publisher_image_sha256_recorded": "6601b59db275d76a5f7f9ab3b72c50fac54fcf3f4afcd16e1ba3a073f3b71668",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC BY 4.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg"
+            },
+            {
+                "package": "perf_fixtures_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "nvidia-geforce-rtx-4070",
+                    "file": "nvidia-geforce-rtx-4070.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_(6).jpg",
+                    "author": "Jacek Halicki",
+                    "licence": "CC BY-SA 4.0",
+                    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "483d409b0408f99fef955f257cec82d196c16f400dbe1c9378a6b66790e29a55",
+                "review_csv_record": 12,
+                "attribution_pointer": "/images/10",
+                "slug": "nvidia-geforce-rtx-4070",
+                "file": "database/reference/perf_fixtures_open_2026-12-13/images/nvidia-geforce-rtx-4070.jpg",
+                "publisher_image_sha256_recorded": "c576072fd3ae36a03b9748e40890eb78dc92f04b3a7424b6fc46414edc1b60da",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC BY-SA 4.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_(6).jpg"
+            },
+            {
+                "package": "perf_fixtures_cpu_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "amd-ryzen-7-7800x3d",
+                    "file": "amd-ryzen-7-7800x3d.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:Ryzen_7_7800_X3D,_unlocked.jpg",
+                    "author": "Thomas Vogt",
+                    "licence": "CC BY 2.0",
+                    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "0f03263cd02f2a9a55dd976b3a5cd2ca2c32caf9988b667a9733003908ed0d8f",
+                "review_csv_record": 2,
+                "attribution_pointer": "/images/0",
+                "slug": "amd-ryzen-7-7800x3d",
+                "file": "database/reference/perf_fixtures_cpu_open_2026-12-13/images/amd-ryzen-7-7800x3d.jpg",
+                "publisher_image_sha256_recorded": "6ec87b5b51ea57afcb2f12dfd2eca1cac1f2c2ae07e13964138548866b98860c",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC BY 2.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:Ryzen_7_7800_X3D,_unlocked.jpg"
+            },
+            {
+                "package": "perf_fixtures_cpu_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "amd-ryzen-5-3600",
+                    "file": "amd-ryzen-5-3600.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:AMD@7nm(12nmIO)@Zen2@Matisse@Ryzen_5_3600@100-000000031_BF_1923SUT_9HM6935R90062_DSCx1.jpg",
+                    "author": "Fritzchens Fritz",
+                    "licence": "CC0 1.0",
+                    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+                    "approve": ""
+                },
+                "original_review_record_sha256": "2d8212e746f70eda7558d5daa84c910c7426aab702f602080a5ade6dcf8a5fee",
+                "review_csv_record": 3,
+                "attribution_pointer": "/images/1",
+                "slug": "amd-ryzen-5-3600",
+                "file": "database/reference/perf_fixtures_cpu_open_2026-12-13/images/amd-ryzen-5-3600.jpg",
+                "publisher_image_sha256_recorded": "2dc2738818d66241aaa3df8bd995430a7794cd07a27321d06e605bded23b9b5e",
+                "approve": "",
+                "status": "PARKED_NO_EXISTING_PRODUCT",
+                "licence": "CC0 1.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:AMD@7nm(12nmIO)@Zen2@Matisse@Ryzen_5_3600@100-000000031_BF_1923SUT_9HM6935R90062_DSCx1.jpg"
+            },
+            {
+                "package": "perf_fixtures_cpu_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "amd-ryzen-7-7800x3d",
+                    "file": "amd-ryzen-7-7800x3d_fritz.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen_5_7600@100-000001015_BQ_2246SUY_9LS4795W20142_DSC01886-DSC02002.jpg",
+                    "author": "FritzchensFritz",
+                    "licence": "CC0 1.0",
+                    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "193fd06ea4b3e5c9a3614001ed747f17fd99f30c59dc24ad8ef54babd04d4a2e",
+                "review_csv_record": 4,
+                "attribution_pointer": "/images/2",
+                "slug": "amd-ryzen-7-7800x3d",
+                "file": "database/reference/perf_fixtures_cpu_open_2026-12-13/images/amd-ryzen-7-7800x3d_fritz.jpg",
+                "publisher_image_sha256_recorded": "01f4469b808215467b04e452638b853eeaef86d89552b62e51af2f0c3a40159c",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC0 1.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen_5_7600@100-000001015_BQ_2246SUY_9LS4795W20142_DSC01886-DSC02002.jpg"
+            },
+            {
+                "package": "perf_fixtures_cpu_open_2026-12-13",
+                "original_review_values": {
+                    "slug": "amd-ryzen-5-5600x",
+                    "file": "amd-ryzen-5-5600x.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:Ryzen_5_5600X_in_socket.jpg",
+                    "author": "Phiarc",
+                    "licence": "CC BY-SA 4.0",
+                    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "09e727540d3277b00c0fdcfb3343ae6c828f94b91b07c898914ef1ab20b1c660",
+                "review_csv_record": 5,
+                "attribution_pointer": "/images/3",
+                "slug": "amd-ryzen-5-5600x",
+                "file": "database/reference/perf_fixtures_cpu_open_2026-12-13/images/amd-ryzen-5-5600x.jpg",
+                "publisher_image_sha256_recorded": "2b1c869cdb204c12b8142724df854ba3a1f34d6cac908ea84a741a4cf862eaea",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC BY-SA 4.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:Ryzen_5_5600X_in_socket.jpg"
+            },
+            {
+                "package": "perf_fixtures_images_extra_2026-12-13",
+                "original_review_values": {
+                    "slug": "nvidia-geforce-rtx-3080",
+                    "file": "nvidia-geforce-rtx-3080.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:ASUS_ROG_STRIX-RTX3080-O10G-Gundam_20210131.jpg",
+                    "author": "Solomon203",
+                    "licence": "CC BY-SA 4.0",
+                    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "2b2e41f8ba1fe23f08f9b529f843c54782475bf671682b1f48f3c842535e1e42",
+                "review_csv_record": 2,
+                "attribution_pointer": "/images/0",
+                "slug": "nvidia-geforce-rtx-3080",
+                "file": "database/reference/perf_fixtures_images_extra_2026-12-13/images/nvidia-geforce-rtx-3080.jpg",
+                "publisher_image_sha256_recorded": "42eb8af9abea20e0da860c620cb7a05bc68e177ddc194bcc1afec52728001a6b",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC BY-SA 4.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:ASUS_ROG_STRIX-RTX3080-O10G-Gundam_20210131.jpg"
+            },
+            {
+                "package": "perf_fixtures_images_extra_2026-12-13",
+                "original_review_values": {
+                    "slug": "nvidia-geforce-rtx-2060",
+                    "file": "nvidia-geforce-rtx-2060.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:Inno3D_GeForce_RTX_2060_Twin_X2_6GB_GDDR6_-_front_view.jpg",
+                    "author": "ITEagle Europe - Sebastiaan Broekhoven",
+                    "licence": "CC BY-SA 4.0",
+                    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                    "approve": ""
+                },
+                "original_review_record_sha256": "9d04daabb22012a1276ee915590debc1d19df313dc43443d2c4e1721aaad455c",
+                "review_csv_record": 3,
+                "attribution_pointer": "/images/1",
+                "slug": "nvidia-geforce-rtx-2060",
+                "file": "database/reference/perf_fixtures_images_extra_2026-12-13/images/nvidia-geforce-rtx-2060.jpg",
+                "publisher_image_sha256_recorded": "9528b7e9c348944492d86de23088a0ea4debcf2fbd93521bcd5db288c194a04f",
+                "approve": "",
+                "status": "PENDING_VISUAL_MODEL_REVIEW",
+                "licence": "CC BY-SA 4.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:Inno3D_GeForce_RTX_2060_Twin_X2_6GB_GDDR6_-_front_view.jpg"
+            },
+            {
+                "package": "perf_fixtures_images_cpu_extra_2026-12-13",
+                "original_review_values": {
+                    "slug": "amd-ryzen-5-2600",
+                    "file": "amd-ryzen-5-2600.jpg",
+                    "page_url": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_5_2600_(39851733273).jpg",
+                    "author": "Fritzchens Fritz",
+                    "licence": "CC0 1.0",
+                    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+                    "approve": "yes"
+                },
+                "original_review_record_sha256": "66ff1d576dab0b0c1c529768b044872b007b882f47d2a76d4ed4238b988f90bb",
+                "review_csv_record": 2,
+                "attribution_pointer": "/images/0",
+                "slug": "amd-ryzen-5-2600",
+                "file": "database/reference/perf_fixtures_images_cpu_extra_2026-12-13/images/amd-ryzen-5-2600.jpg",
+                "publisher_image_sha256_recorded": "d353004dc84da90efdc3422d0f70c43bae73efab08211e3f8e857d0b3357d6b2",
+                "approve": "yes",
+                "status": "READY_FOR_DRY_RUN_EXISTING_PRODUCT",
+                "licence": "CC0 1.0",
+                "source_url": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_5_2600_(39851733273).jpg"
+            }
+        ],
+        "scope": "Metadata pointers/census only; no binaries copied/downloaded/edited/stripped/retested by handoff. Existing package visual/privacy/import evidence applies. approve=yes permits fixture dry-run, not apply/publication. Combined image index is not a load-ready CLI input; only the original four source review CSVs are load-ready.",
+        "reused_asset": "5800X PRODUCT reuses firstpackageGPS-free image, not a new asset.",
+        "withdrawn": "RTX4060 missing-permission candidate withdrawn/excluded. Parked3600 is not3600X; pending2060 not ready.",
+        "combined_review_index": {
+            "path": "database/reference/perf_fixtures_handoff_2026-12-13/out/image_review_index.csv",
+            "sha256": "aeb2006f055741856c938d3f8ee31f761bdcd7b3114392ad87782f8995cca7fa",
+            "approved_rows": 16,
+            "file_path_basis": "Relative to handoff/out; ../../original-package/images/original-filename. Metadata strings unchanged; file paths rebased.",
+            "cli_loadable": false,
+            "purpose": "Review index only; parent-relative asset paths are readable from handoff/out but are not accepted by current Commons CLI.",
+            "cli_boundary": "cli/commons_image_apply.php:27 strips parent path components; attempted combined dry-run valid0/refused16 although process exit0.",
+            "attempt_log": "database/reference/perf_fixtures_handoff_2026-12-13/out/combined_image_unsupported_paths.log",
+            "load_ready_inputs": [
+                {
+                    "path": "database/reference/perf_fixtures_open_2026-12-13/images/review.csv",
+                    "sha256": "9c95bb9bc366ba59522ca37e288433c025030d4c1737defee19c89c0edcfa8bd",
+                    "bytes": 2418
+                },
+                {
+                    "path": "database/reference/perf_fixtures_cpu_open_2026-12-13/images/review.csv",
+                    "sha256": "8ff3474da6beb7c4bc71737957bdc63368f81e938669013e95bf3b2c75675e61",
+                    "bytes": 1011
+                },
+                {
+                    "path": "database/reference/perf_fixtures_images_extra_2026-12-13/images/review.csv",
+                    "sha256": "af01361fa385f9523810e6948dfc265f6bcb2e2b5b49047fab5ac8136084342e",
+                    "bytes": 564
+                },
+                {
+                    "path": "database/reference/perf_fixtures_images_cpu_extra_2026-12-13/images/review.csv",
+                    "sha256": "3c539356eab457e1bfe3acf1c4cd046c9a1339090cb6b7b3b549766b33fbbca4",
+                    "bytes": 275
+                }
+            ],
+            "successful_per_package_ready_counts": [
+                11,
+                3,
+                1,
+                1
+            ],
+            "workaround": "Use original four package CSVs without --apply. No code change, symlink or duplicate image binaries."
+        },
+        "cross_package_slot_review": {
+            "approved_models_by_package": {
+                "perf_fixtures_open_2026-12-13": 10,
+                "perf_fixtures_cpu_open_2026-12-13": 2,
+                "perf_fixtures_images_extra_2026-12-13": 1,
+                "perf_fixtures_images_cpu_extra_2026-12-13": 1
+            },
+            "approved_models_unique": 14,
+            "models_appearing_in_multiple_packages": 0,
+            "max_ready_images_per_model": 2,
+            "ready_images_by_model": {
+                "corsair-4000d-airflow": 1,
+                "msi-mag-b550-tomahawk": 2,
+                "intel-core-i5-13600k": 1,
+                "amd-ryzen-7-5800x": 1,
+                "nvidia-geforce-rtx-4090": 1,
+                "nvidia-geforce-rtx-2080-ti": 1,
+                "nvidia-geforce-rtx-5080": 1,
+                "nvidia-geforce-rtx-3060": 1,
+                "nvidia-geforce-rtx-3070": 1,
+                "nvidia-geforce-rtx-4070": 1,
+                "amd-ryzen-7-7800x3d": 2,
+                "amd-ryzen-5-5600x": 1,
+                "nvidia-geforce-rtx-3080": 1,
+                "amd-ryzen-5-2600": 1
+            },
+            "basis": "Offline approved source ledger comparison. Existing DB MAX(slot) snapshots remain source package dry-run evidence; no new DB read by composer."
+        }
+    },
+    "legacy_editorial_benchmarks": {
+        "exports": {
+            "benchmark_cpu.csv": {
+                "file": {
+                    "path": "database/reference/perf_fixtures_2026-12-13/out/benchmark_cpu.csv",
+                    "sha256": "ae4f8a9286dedd77fe5dcd991569c048974f02b13a75745b48b84593bb4c5a21",
+                    "bytes": 1029
+                },
+                "rows": 10,
+                "metric_columns": 4,
+                "numeric_metric_cells": 40
+            },
+            "benchmark_gpu.csv": {
+                "file": {
+                    "path": "database/reference/perf_fixtures_2026-12-13/out/benchmark_gpu.csv",
+                    "sha256": "7c934e8e926f53a4236ff0e6a645c39d906f9f275c14fd19af7cd4e478770505",
+                    "bytes": 1182
+                },
+                "rows": 10,
+                "metric_columns": 6,
+                "numeric_metric_cells": 60
+            }
+        },
+        "numeric_metric_cells": 100,
+        "report": {
+            "path": "database/reference/perf_fixtures_2026-12-13/out/report.json",
+            "sha256": "f9ad4b9ca76948a3e554c085250d1ac371edaea6d98f25e08103835de4ac1186",
+            "bytes": 580221
+        },
+        "reported_bench_status": {
+            "valid": 100,
+            "refused": 0,
+            "parked": 11
+        },
+        "scope": "Historical editorial scores pointer only; not fresh hardware or raw benchmark measurements. No scale conversion or merge into FPS.",
+        "excluded_original_fps_status": {
+            "valid": 0,
+            "refused": 4,
+            "parked": 13
+        }
+    },
+    "outputs": {
+        "fps_csv": {
+            "path": "database/reference/perf_fixtures_handoff_2026-12-13/out/fps.csv",
+            "sha256": "4f3dbc9d5ce214a1157caadc4a3614ab95a73a81b44cac65f9ee6ab17481acf0"
+        },
+        "provenance_index": {
+            "path": "database/reference/perf_fixtures_handoff_2026-12-13/out/fps_provenance_index.json",
+            "sha256": "83770dd7e5a4609ba880ac95d5f30a63715d7148d8b1b984fd8d31010128ae71"
+        }
+    },
+    "review_flags": [
+        "Private/admin staging only; owner apply/publication separate.",
+        "Original100editorialmetrics and historical refused/parkedFPS excluded from combinedCSV.",
+        "Timing warning nonblocking; publishedFPS preserved and duration precision unknown.",
+        "Frozen five-package snapshot; later evidence belongs to separate version."
+    ]
+}
