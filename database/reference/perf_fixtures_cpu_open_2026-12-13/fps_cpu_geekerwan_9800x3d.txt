@@ -1,0 +1,51 @@
+# Two measured CPU results, transcribed from the original open-licensed video.
+# The source reviews9800X3D; only the exact existing7800X3D comparator is staged.
+# PBO-on and unknown settings are retained, never silently converted to stock/native.
+
+[FPS]
+product: amd-ryzen-7-7800x3d
+game: cs2
+resolution: 1080p
+quality: Low PBO-on
+avg_fps: 496
+low1_fps: 183
+paired_part: NVIDIA GeForce RTX 4090 FE
+source_name: 极客湾Geekerwan
+source_url: https://www.youtube.com/watch?v=mpaEiU-a2R0
+license_note: CC BY 3.0
+license_url: https://creativecommons.org/licenses/by/3.0/
+license_evidence: Parent integrator inspected the original video's expanded description on2026-12-13: Creative Commons Attribution license (reuse allowed) is explicitly displayed. Related Commons screenshot15 states pre-Aug2025 CC BY3.0; no independent licence-reviewer box is claimed for that page.
+license_corroboration_url: https://commons.wikimedia.org/wiki/File:Video_zum_AMD_Ryzen_7_9800X3D_(极客湾Geekerwan)_15.png
+attribution: 极客湾Geekerwan, 史上最强游戏CPU！9800X3D首发评测,2024-11-06; numeric chart transcription and English field labels by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on:
+source_updated_on: 2024-11-06
+retrieved_on: 2026-12-13
+date_note: source_updated_on records the original publication date. Actual measurement date is unknown; publication/retrieval dates do not substitute for tested_on.
+evidence: Original video approximately09:12:《CS2》chart header搭配RTX4090 1920×1080 低画质(fps); R7 7800X3D orange row shows平均帧496 and1%低帧183. Parent integrator read pixels, header, row name and legend directly. Instantaneous live OSD416 is not the mean.
+platform_evidence: Transcript04:50-04:53 names ROG Crosshair X870E Hero;05:42 explicitly RTX4090 FE gaming GPU;05:57 AMD DDR5-6000 CL28 latency-optimized;06:09 all AMD platforms PBO enabled;06:40-06:42 all tests1080p. Later18:46 manual9800X3D overclocking is a separate experiment.
+notes: Low preset with PBO enabled, not a stock/PBO-off result. CPU voltage/clock targets, exact game build, OS, GPU driver and detailed graphics switches are unknown. FPS is read from the labelled aggregate chart, not a momentary OSD counter or derived from narrated percent improvements. No9800X3D score is mapped onto7800X3D.
+
+[FPS]
+product: amd-ryzen-7-7800x3d
+game: cyberpunk2077
+resolution: 1080p
+quality: Ultra PBO-on RT?
+avg_fps: 163
+low1_fps: 88
+paired_part: NVIDIA GeForce RTX 4090 FE
+source_name: 极客湾Geekerwan
+source_url: https://www.youtube.com/watch?v=mpaEiU-a2R0
+license_note: CC BY 3.0
+license_url: https://creativecommons.org/licenses/by/3.0/
+license_evidence: Parent integrator inspected the original video's expanded description on2026-12-13: Creative Commons Attribution license (reuse allowed) is explicitly displayed. Related Commons screenshot15 states pre-Aug2025 CC BY3.0; no independent licence-reviewer box is claimed for that page.
+license_corroboration_url: https://commons.wikimedia.org/wiki/File:Video_zum_AMD_Ryzen_7_9800X3D_(极客湾Geekerwan)_15.png
+attribution: 极客湾Geekerwan, 史上最强游戏CPU！9800X3D首发评测,2024-11-06; numeric chart transcription and English field labels by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on:
+source_updated_on: 2024-11-06
+retrieved_on: 2026-12-13
+date_note: source_updated_on records the original publication date. Actual measurement date is unknown; publication/retrieval dates do not substitute for tested_on.
+evidence: Original video approximately14:29:《赛博朋克2077》chart header搭配RTX4090 1920×1080 特效超级高(fps); R7 7800X3D orange row shows平均帧163 and1%低帧88. Parent integrator read pixels, header, row name and legend directly. Transcript14:13-14:33 describes the Dogtown driving route.
+platform_evidence: Transcript04:50-04:53 names ROG Crosshair X870E Hero;05:42 explicitly RTX4090 FE gaming GPU;05:57 AMD DDR5-6000 CL28 latency-optimized;06:09 all AMD platforms PBO enabled;06:40-06:42 all tests1080p. Later18:46 manual9800X3D overclocking is a separate experiment.
+notes: 特效超级高 is retained as Ultra effects. PBO enabled. RT and DLSS states are not explicitly established by the chart header or inspected transcript; RT? in quality means UNKNOWN, not ray tracing enabled or disabled. Frame-generation state likewise unknown. No native-render or RT-off claim is made. This is a Dogtown driving-route aggregate, not the game's built-in benchmark. Exact game build, OS, GPU driver and CPU voltage/clock targets are unknown. Do not derive an exact mean from the narrator's rounded12% comparison or substitute the9800X3D result.

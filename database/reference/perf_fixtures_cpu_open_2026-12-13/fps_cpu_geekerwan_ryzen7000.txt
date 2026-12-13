@@ -1,0 +1,26 @@
+# Original Cyberpunk1.6 comparison, exact existing5800X row only.
+# Never substitute5800X3D/5950X/other absent CPU models or live OSD counters.
+
+[FPS]
+product: amd-ryzen-7-5800x
+game: cyberpunk2077
+resolution: 1080p
+quality: Highest RT?
+avg_fps: 70
+low1_fps: 51
+paired_part: NVIDIA GeForce RTX 3090 Ti (ROG LC)
+source_name: 极客湾Geekerwan
+source_url: https://www.youtube.com/watch?v=r6zYJftXIx8
+license_note: CC BY 3.0
+license_url: https://creativecommons.org/licenses/by/3.0/
+license_evidence: Parent integrator inspected the whole original video's expanded description on2026-12-13 and verified Creative Commons Attribution license (reuse allowed). The original2022 upload predates the August2025 YouTube licence-version change; no claim of an independent Commons licence-reviewer box is made.
+attribution: 极客湾Geekerwan, original Ryzen7000 review,2022-09-27; chart numbers and English field labels transcribed by ModInspect; no publisher endorsement.
+sponsor_name:
+tested_on:
+source_updated_on: 2022-09-27
+retrieved_on: 2026-12-13
+date_note: source_updated_on records original publication date. Actual measurement date is not given and tested_on stays empty; neither publication nor retrieval substitutes for testing date.
+evidence: Original video approximately16:57:《赛博朋克2077》chart header1920×1080 最高画质 搭配RTX3090Ti(fps), legends1%低帧/平均帧. Exact R7 5800X row has平均帧70 and1%低帧51; its memory annotation isDDR4 3600 C16. Parent integrator read chart pixels, header, exact row and legend directly. The live OSD64 is not the mean.
+platform_evidence: Original transcript07:17-07:32 explicitly selects a ROG liquid-cooledRTX3090Ti to reduce thermal boost-frequency drift during CPU testing. The5800X chart row specifically statesDDR4-3600 CL16. The X670E Hero/DDR5-6000CL30 platform at06:17/06:49 belongs to Zen4 and is NOT assigned to this AM4 comparator.
+game_version: Source narration16:44 explicitly discussesCyberpunk2077 version1.6; exact build identifier is not supplied.
+notes: Highest graphics preset as labelled. RT, DLSS and frame-generation states are not separately established; RT? explicitly means UNKNOWN, not enabled or disabled. Do not describe this as native-render or RT-off performance. AM4 motherboard, CPU PBO/OC/voltage settings, OS and GPU driver are unknown, so no stock or PBO-on claim is made. Later manualOC discussion at23:26 is a separate experiment. Other chart models7950X/7700X/5800X3D/5950X/12900KS/12700KF are not substituted into existing catalog products. LC in paired_part means source-described liquid cooling; exact ROG board SKU is unknown.

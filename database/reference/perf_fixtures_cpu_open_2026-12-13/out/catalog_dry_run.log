@@ -1,0 +1,15 @@
+ModInspect catalog candidate import
+  dir       : database/reference/perf_fixtures_cpu_open_2026-12-13/out
+  mode      : dry-run
+  min-rows  : 2  (RAM/SSD provenance threshold)
+  kinds     : products, aliases
+
+PRODUCTS: 2 row(s) -> create 0, update 2, refused 0
+    UPDATE collision: amd-ryzen-7-5800x (AMD Ryzen 7 5800X)
+    UPDATE collision: amd-ryzen-7-7800x3d (AMD Ryzen 7 7800X3D)
+ALIASES: new 2, exists 4, conflict 0, unknown_product 0, invalid 0, duplicate 0
+
+BLOCKERS:
+  - products: 2 row(s) would UPDATE an existing slug (not additive — pass allowUpdates to permit)
+
+dry-run has blockers; resolve them before apply

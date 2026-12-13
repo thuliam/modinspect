@@ -1,0 +1,80 @@
+{
+    "mode": "DB-free source/identity/image/eligibility checks",
+    "passed": true,
+    "errors": [],
+    "parser_counts": {
+        "valid": 5,
+        "refused": 0,
+        "parked": 0
+    },
+    "fps_checks": [
+        {
+            "identity": "amd-ryzen-7-7800x3d|cs2",
+            "matches_parent_visual_chart": true
+        },
+        {
+            "identity": "amd-ryzen-7-7800x3d|cyberpunk2077",
+            "matches_parent_visual_chart": true
+        },
+        {
+            "identity": "amd-ryzen-7-5800x|cyberpunk2077",
+            "matches_parent_visual_chart": true
+        }
+    ],
+    "product_image_references": [
+        {
+            "slug": "amd-ryzen-7-5800x",
+            "image_reference_matches": true
+        },
+        {
+            "slug": "amd-ryzen-7-7800x3d",
+            "image_reference_matches": true
+        }
+    ],
+    "image_counts": {
+        "valid": 3,
+        "refused": 0,
+        "parked": 1
+    },
+    "image_checks": [
+        {
+            "file": "amd-ryzen-7-7800x3d.jpg",
+            "slug": "amd-ryzen-7-7800x3d",
+            "integrity_matches": true,
+            "catalog_product_exists": true,
+            "approved_for_dry_run": true,
+            "action": "valid",
+            "gps_tag_names": []
+        },
+        {
+            "file": "amd-ryzen-5-3600.jpg",
+            "slug": "amd-ryzen-5-3600",
+            "integrity_matches": true,
+            "catalog_product_exists": false,
+            "approved_for_dry_run": false,
+            "action": "parked",
+            "gps_tag_names": []
+        },
+        {
+            "file": "amd-ryzen-7-7800x3d_fritz.jpg",
+            "slug": "amd-ryzen-7-7800x3d",
+            "integrity_matches": true,
+            "catalog_product_exists": true,
+            "approved_for_dry_run": true,
+            "action": "valid",
+            "gps_tag_names": []
+        },
+        {
+            "file": "amd-ryzen-5-5600x.jpg",
+            "slug": "amd-ryzen-5-5600x",
+            "integrity_matches": true,
+            "catalog_product_exists": true,
+            "approved_for_dry_run": true,
+            "action": "valid",
+            "gps_tag_names": []
+        }
+    ],
+    "union_fps_rows": 20,
+    "cross_package_duplicate_import_keys": [],
+    "limitation": "Source chart pixels and grant inspected by parent; original physical tests not reproduced. Image file validity is separate from existing-catalog eligibility."
+}

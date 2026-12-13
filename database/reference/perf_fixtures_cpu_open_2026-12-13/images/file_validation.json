@@ -1,0 +1,32 @@
+{
+    "checked_on": "2026-12-13",
+    "php_version": "8.3.33",
+    "method": "getimagesize, finfo, byte limits, SHA256, EXIF GPS section keys and textual EXIF/XMP GPS tag-name scan; no coordinate values printed; does not prove catalog eligibility",
+    "images": [
+        {
+            "file": "amd-ryzen-7-7800x3d.jpg",
+            "gps_tag_names": [],
+            "bounds_and_type_passed": true,
+            "sha256": "6ec87b5b51ea57afcb2f12dfd2eca1cac1f2c2ae07e13964138548866b98860c"
+        },
+        {
+            "file": "amd-ryzen-5-3600.jpg",
+            "gps_tag_names": [],
+            "bounds_and_type_passed": true,
+            "sha256": "2dc2738818d66241aaa3df8bd995430a7794cd07a27321d06e605bded23b9b5e"
+        },
+        {
+            "file": "amd-ryzen-7-7800x3d_fritz.jpg",
+            "gps_tag_names": [],
+            "bounds_and_type_passed": true,
+            "sha256": "01f4469b808215467b04e452638b853eeaef86d89552b62e51af2f0c3a40159c"
+        },
+        {
+            "file": "amd-ryzen-5-5600x.jpg",
+            "gps_tag_names": [],
+            "bounds_and_type_passed": true,
+            "sha256": "2b1c869cdb204c12b8142724df854ba3a1f34d6cac908ea84a741a4cf862eaea"
+        }
+    ],
+    "passed": true
+}

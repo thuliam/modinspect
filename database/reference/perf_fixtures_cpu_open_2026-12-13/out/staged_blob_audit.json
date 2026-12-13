@@ -1,0 +1,73 @@
+{
+  "method": "Raw git index blobs compared to parser source hashes and image attribution SHA256",
+  "sources": [
+    {
+      "path": "FPS_CPU_2022_RESEARCH.md",
+      "sha256": "17902f25ca4acf84050c403cfa8d628403b57f12d2467adac0bbca6e1619a069",
+      "matches": true
+    },
+    {
+      "path": "FPS_CPU_NEW_RESEARCH.md",
+      "sha256": "fca62b02994db7790a0e0b13e2eea068a3dc90ca94235b2fec8bbbdf97773d53",
+      "matches": true
+    },
+    {
+      "path": "IMAGES_RESEARCH.md",
+      "sha256": "6ae2e140d08864065e414971fc9e74c3e8de1276c3a444278ee062be195072d5",
+      "matches": true
+    },
+    {
+      "path": "MANIFEST.md",
+      "sha256": "088f8ad7faf7115dfde82384568f76273c0d037a292850ad19f2fd0295e508a5",
+      "matches": true
+    },
+    {
+      "path": "README.md",
+      "sha256": "29d495c5c705e0200db9103d45ed44018c5c04abde70e363ff5cdbe4ae5ac5dd",
+      "matches": true
+    },
+    {
+      "path": "VALIDATION.md",
+      "sha256": "c01b8b65be73e84d5aa42d1a83e4566ef318868ef3e7ef4c4d4f45e0bcdac035",
+      "matches": true
+    },
+    {
+      "path": "fps_cpu_geekerwan_9800x3d.txt",
+      "sha256": "54da4a38eae44a176a9d12f5719ca22ce66a19e7a4801bb6c862dd4f265d221e",
+      "matches": true
+    },
+    {
+      "path": "fps_cpu_geekerwan_ryzen7000.txt",
+      "sha256": "a49f609bad4a263ebf8cf2832f11367c673f0dab3e2bc1f6f465f50b19889926",
+      "matches": true
+    },
+    {
+      "path": "products_wikipedia_ryzen.txt",
+      "sha256": "67180323a9a7985a2f4eefdd51c27fe0972a9ec77b876239e6271d7ab3b1658f",
+      "matches": true
+    }
+  ],
+  "images": [
+    {
+      "file": "amd-ryzen-7-7800x3d.jpg",
+      "sha256": "6ec87b5b51ea57afcb2f12dfd2eca1cac1f2c2ae07e13964138548866b98860c",
+      "matches": true
+    },
+    {
+      "file": "amd-ryzen-5-3600.jpg",
+      "sha256": "2dc2738818d66241aaa3df8bd995430a7794cd07a27321d06e605bded23b9b5e",
+      "matches": true
+    },
+    {
+      "file": "amd-ryzen-7-7800x3d_fritz.jpg",
+      "sha256": "01f4469b808215467b04e452638b853eeaef86d89552b62e51af2f0c3a40159c",
+      "matches": true
+    },
+    {
+      "file": "amd-ryzen-5-5600x.jpg",
+      "sha256": "2b1c869cdb204c12b8142724df854ba3a1f34d6cac908ea84a741a4cf862eaea",
+      "matches": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,65 @@
+# Wikipedia contributors; CC BY-SA4.0 factual record transformations; image rights remain independent.
+
+[PRODUCT]
+category: cpu
+brand: AMD
+model_name: Ryzen 7 5800X
+slug: amd-ryzen-7-5800x
+full_name: AMD Ryzen 7 5800X
+generation: Zen 3
+release_year: 2020
+spec_summary: 8 cores / 16 threads; AM4; 3.8-4.7 GHz; 105 W
+specs: cpu_cores=8; cpu_threads=16; socket=AM4; tdp_watt=105; base_ghz=3.8; boost_ghz=4.7; has_igpu=0
+aliases: 5800x | r7 5800x | ไรเซน 5800x
+evidence: Vermeer table 5800X: 8(16),3.8/4.7 GHz,105W,Nov5 2020; common-features text gives socket/architecture; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url: https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_5800X_19339.jpg
+image_license: CC BY-SA 3.0
+image_author: Michael Wolf, Penig
+image_license_url: https://creativecommons.org/licenses/by-sa/3.0/
+image_kind: AMD Ryzen 7 5800X processor top.
+image_retrieved_on: 2026-12-13
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/List_of_AMD_Ryzen_processors
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-12-11
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: REFERENCE_ONLY_OWNER_APPLY_REQUIRED
+load_target: catalog
+image_status: ACTUAL_STAGED_FILE_REVIEWED_FOR_DRY_RUN_ONLY
+image_file: ../perf_fixtures_open_2026-12-13/images/amd-ryzen-7-5800x.jpg
+image_sha256: 36e658070d4e458a7c79bea6b7a8b728bc5ed3ba05840636e5451d8e40471264
+collection_changes: Wikipedia factual record from original commit4283f2f, CC BY-SA4.0; exact-model image metadata verified in this sprint. 5800X reuses the GPS-free asset committed in0652d0c without duplicating its binary. No product-master update authorized.
+
+[PRODUCT]
+category: cpu
+brand: AMD
+model_name: Ryzen 7 7800X3D
+slug: amd-ryzen-7-7800x3d
+full_name: AMD Ryzen 7 7800X3D
+generation: Zen 4
+release_year: 2023
+spec_summary: 8 cores / 16 threads; AM5; 4.2-5 GHz; 120 W
+specs: cpu_cores=8; cpu_threads=16; socket=AM5; tdp_watt=120; base_ghz=4.2; boost_ghz=5; has_igpu=1
+aliases: 7800x3d | r7 7800x3d | ไรเซน 7800x3d
+evidence: Raphael table 7800X3D: 8(16),4.2/5.0 GHz,96MB,120W,Apr6 2023; common-features text gives socket/architecture; image attribution/license verified at image_url Summary/Licensing where supplied
+image_url: https://commons.wikimedia.org/wiki/File:Ryzen_7_7800_X3D,_unlocked.jpg
+image_license: CC BY 2.0
+image_author: Thomas Vogt
+image_license_url: https://creativecommons.org/licenses/by/2.0/
+image_kind: AMD Ryzen 7 7800X3D installed in an open AM5 socket on a motherboard, with no CPU cooler fitted.
+image_retrieved_on: 2026-12-13
+source_name: Wikipedia contributors
+source_url: https://en.wikipedia.org/wiki/List_of_AMD_Ryzen_processors
+license_note: CC BY-SA 4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+source_updated_on: 2026-12-11
+retrieved_on: 2026-12-13
+alias_note: ModInspect-authored fixture aliases; not measured Thai-market frequency
+review_status: REFERENCE_ONLY_OWNER_APPLY_REQUIRED
+load_target: catalog
+image_status: ACTUAL_STAGED_FILE_REVIEWED_FOR_DRY_RUN_ONLY
+image_file: images/amd-ryzen-7-7800x3d.jpg
+image_sha256: 6ec87b5b51ea57afcb2f12dfd2eca1cac1f2c2ae07e13964138548866b98860c
+collection_changes: Wikipedia factual record from original commit4283f2f, CC BY-SA4.0; exact-model image metadata verified in this sprint. 5800X reuses the GPS-free asset committed in0652d0c without duplicating its binary. No product-master update authorized.

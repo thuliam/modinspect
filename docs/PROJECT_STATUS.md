@@ -1,5 +1,11 @@
 # ModInspect Project Status
 
+## Licensed CPU FPS and CPU photographs, package 2 (2026-12-13, studio; dry-run ready)
+
+The separate `database/reference/perf_fixtures_cpu_open_2026-12-13/` package adds three chart-transcribed CPU FPS rows: Ryzen7 7800X3D CS2 496/183 and Cyberpunk163/88 with RTX4090FE; Ryzen7 5800X Cyberpunk70/51 with RTX3090Ti. Parent inspected original CC BY3.0 grants and labelled aggregate charts; platform transcripts preserve PBO/memory facts and unknown RT/DLSS/FG states. Publication dates are not invented test dates. Two existing PRODUCT samples give exact catalog anchors. Parser: **5 valid /0 refused /0 parked**; FPS importer: **apply=false, valid3/refused0**. Combined with0652d0c: **20 ready FPS, no duplicate import identities**. Historical configurations are not pooled into a CPU ranking.
+
+Four licensed CPU photos passed visual identity, hash, format, dimensions and GPS checks: **three ready /zero refused /one PARKED**. The CC0 Ryzen3600 photo has no exact existing product; no substitute/new product was made. A Fritz source filename says7600 but pixels depict7800X3D; staging uses the actual identity. Existing Commons importer: **approved3/valid3, apply=false**. Both PRODUCT updates remain blocked by catalog-import defaults (aliases new2/exists4/conflict0). Data-specific DB-free audit and all three new importer commands pass; executed code tests remain0652d0c's baseline because our PHP is unchanged, not fresh full-suite execution. Before/after SELECT-only counts/MAX IDs of seven shared tables match, subject to the documented count-equality limitation. No apply, shared DB mutation, publication, paid service or push. Only this staging directory and this status entry belong to this milestone; unrelated benchmark-measurement work and tests/run.php are excluded.
+
 ## Open-licensed FPS and actual product images, package 1 (2026-12-13, studio; dry-run ready, no apply/push)
 
 Owner authorized the next sprint after accepting the original fixture handoff: find real FPS with explicit reuse rights and complete CPU/GPU pairing, stage licensed product images, run dry-runs/tests and commit only sprint paths. The package is separate at `database/reference/perf_fixtures_open_2026-12-13/`; existing PHP/application logic is unchanged.

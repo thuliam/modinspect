@@ -1,0 +1,3 @@
+﻿category,brand,model_name,full_name,slug,generation,release_year,spec_summary,tdp_watt,recommended_psu_watt,socket,chipset,memory_type,form_factor,capacity_gb,memory_speed_mhz,kit_modules,interface_type,media_type,power_watt,efficiency_rating,modular_type,image_path,is_active
+cpu,AMD,"Ryzen 7 5800X","AMD Ryzen 7 5800X",amd-ryzen-7-5800x,"Zen 3",2020,"8 cores / 16 threads; AM4; 3.8-4.7 GHz; 105 W",105,,AM4,,,,,,,,,,,,,
+cpu,AMD,"Ryzen 7 7800X3D","AMD Ryzen 7 7800X3D",amd-ryzen-7-7800x3d,"Zen 4",2023,"8 cores / 16 threads; AM5; 4.2-5 GHz; 120 W",120,,AM5,,,,,,,,,,,,,
