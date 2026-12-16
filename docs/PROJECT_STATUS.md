@@ -1667,3 +1667,13 @@ Reference FPS data now needs human approval before it shows publicly, closing th
 - **Admin** `/admin/game-fps`: status badge + Approve/Reject actions (`gameFpsStatus`, CSRF + `products.manage` + audited `game_fps_status`); pending rows sort to the top. Reused existing lang keys (`v.status/approve/approved/pending/reject`) — no lang-file change; no inline CSS/JS.
 - **Tests:** `game_fps_test.php` extended (pending hidden from the public panel, approve shows it, re-import reverts to pending). Full fresh-DB regression suite PASS. Agent approved no rows — the owner reviews and approves at `/admin/game-fps`.
 - **Not deployed.** Code change ships from `main`; the migration/data gate already took effect on the shared DB. A code deploy to live is a separate step.
+
+## 2026-12-16: perf-fixtures import — benchmarks applied; FPS/images were already done
+
+Owner ordered "verify and import" the Codex Dec-13 collection sprint. Verified state first:
+- **FPS (123 rows):** already in the shared DB as `pending` from the Dec-13/14 import + LS-105 gate. Re-import measured **0 net-new** (same identities) — no-op.
+- **Benchmark measurements (7 rows, LS-103):** table `product_benchmark_measurements` was empty → **applied** (0→7) via `cli/benchmark_measurement_import.php --apply` on `measurements_loadable.csv` (1 Geekerwan CC BY 3.0 + 6 SequenceAligner CC BY 4.0; 2-dp rounding per the owner's Dec-13 decision). Reference-only, never priced. Both importer test suites PASS. Ran through the `MODINSPECT_ENV_FILE` override so the local sign-up `.env` was never touched.
+- **Product images (18):** were **already imported and deployed on 2026-12-14** (`fa181e5`, slots -1/-2, live). I did not check this before re-running `commons_image_apply` on the same 6 packages, which created **18 byte-identical duplicates** (slots -2/-3/-4), 18 duplicate `product_images` rows (19→37), committed `3ba3b04` and FTPS-deployed them → product pages briefly showed each photo twice on live.
+  - **Fixed:** deleted the 18 duplicate rows (table back to **19**, verified), reverted the commit (`243a48a`), confirmed live pages reference only the original single image again. The 18 duplicate **files** remain on the live host as unreferenced orphans (FTPS deploy does not delete remote files) — harmless, optional cleanup via FTPS.
+
+State: `studio = main = origin/main = 243a48a` (= LS-105 `9dd3e28` + add-dups + revert-dups; net-zero tree change for images). The LS-103 benchmark importer code (`BenchmarkMeasurementImport.php` + CLI + test) remains uncommitted/untracked (held); the 7 benchmark rows are now DATA in the shared DB. Agent approved/withdrew nothing.
