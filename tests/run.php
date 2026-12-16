@@ -148,6 +148,7 @@ $commands = [
     ['label' => 'tests/blog_test.php', 'args' => ['tests/blog_test.php']],
     ['label' => 'tests/blog_category_test.php', 'args' => ['tests/blog_category_test.php']],
     ['label' => 'tests/game_fps_test.php', 'args' => ['tests/game_fps_test.php']],
+    ['label' => 'tests/benchmark_measurement_import_test.php', 'args' => ['tests/benchmark_measurement_import_test.php']],
     ['label' => 'tests/admin_ui_pattern_test.php', 'args' => ['tests/admin_ui_pattern_test.php']],
     ['label' => 'tests/product_import_test.php', 'args' => ['tests/product_import_test.php']],
     ['label' => 'tests/spec_image_import_test.php', 'args' => ['tests/spec_image_import_test.php']],
