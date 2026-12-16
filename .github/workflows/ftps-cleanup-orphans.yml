@@ -1,0 +1,167 @@
+name: ModInspect FTPS Cleanup Orphans (one-off)
+
+# One-off removal of 18 duplicate product-image files left on the live host by the
+# Dec-16 re-import mistake (commit 3ba3b04, reverted by 243a48a). Every path is
+# hardcoded below; the job deletes ONLY those, nothing else, no wildcards. It touches
+# no database, no .env, no storage, and no other file. It needs confirm = DELETE and
+# runs only from main. After it has run and been verified, this workflow is removed.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type DELETE to allow the removal"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modinspect-ftps-deploy
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Delete the 18 orphaned duplicate images
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Refuse without confirmation
+        if: inputs.confirm != 'DELETE'
+        run: |
+          echo "this workflow needs confirm = DELETE" >&2
+          exit 1
+
+      - name: Delete the orphaned duplicates over explicit FTPS
+        shell: bash
+        env:
+          FTPS_USERNAME: ${{ secrets.MODINSPECT_FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.MODINSPECT_FTPS_PASSWORD }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, ssl, sys, time
+          from ftplib import FTP_TLS, error_perm, error_proto, error_reply, error_temp
+
+          host = "thuliamdev.com"
+          user = os.environ.get("FTPS_USERNAME", "")
+          password = os.environ.get("FTPS_PASSWORD", "")
+          if not user or not password:
+              sys.exit("FTPS credentials missing (repository secrets MODINSPECT_FTPS_USERNAME and MODINSPECT_FTPS_PASSWORD).")
+          if user != "modinspect@thuliamdev.com":
+              sys.exit("Unexpected FTPS account. Refusing to connect.")
+
+          # The exact 18 duplicate files added by 3ba3b04 and removed from tracking by 243a48a.
+          # None is referenced by product_images; the legitimate originals (slot -1, plus
+          # 7800x3d-2 and b550-tomahawk-2) are deliberately NOT in this list.
+          ORPHANS = [
+              "public/assets/products/amd-radeon-rx-6600-xt-2.jpg",
+              "public/assets/products/amd-ryzen-5-2600-2.jpg",
+              "public/assets/products/amd-ryzen-5-5600x-2.jpg",
+              "public/assets/products/amd-ryzen-7-5700x-2.jpg",
+              "public/assets/products/amd-ryzen-7-5800x-2.jpg",
+              "public/assets/products/amd-ryzen-7-7800x3d-3.jpg",
+              "public/assets/products/amd-ryzen-7-7800x3d-4.jpg",
+              "public/assets/products/corsair-4000d-airflow-2.jpg",
+              "public/assets/products/intel-core-i5-13600k-2.jpg",
+              "public/assets/products/msi-mag-b550-tomahawk-3.jpg",
+              "public/assets/products/msi-mag-b550-tomahawk-4.jpg",
+              "public/assets/products/nvidia-geforce-rtx-2080-ti-2.jpg",
+              "public/assets/products/nvidia-geforce-rtx-3060-2.jpg",
+              "public/assets/products/nvidia-geforce-rtx-3070-2.jpg",
+              "public/assets/products/nvidia-geforce-rtx-3080-2.jpg",
+              "public/assets/products/nvidia-geforce-rtx-4070-2.jpg",
+              "public/assets/products/nvidia-geforce-rtx-4090-2.jpg",
+              "public/assets/products/nvidia-geforce-rtx-5080-2.png",
+          ]
+
+          # Never touch anything outside the product-image folder, and never a path with "..".
+          for p in ORPHANS:
+              if not p.startswith("public/assets/products/") or ".." in p.split("/") or not p.endswith((".jpg", ".png")):
+                  sys.exit("Refusing: path is not a product image under the expected folder: %s" % p)
+
+          ATTEMPTS = 5
+          pause = 5.0
+          session = None
+
+          def connect():
+              s = FTP_TLS(context=ssl.create_default_context())   # certificate and hostname are verified
+              s.connect(host=host, port=21, timeout=60)
+              s.login(user=user, passwd=password)
+              s.prot_p()
+              s.cwd("/")
+              s.voidcmd("TYPE I")
+              return s
+
+          def drop():
+              global session
+              if session is not None:
+                  try: session.close()
+                  except Exception: pass
+                  session = None
+
+          def with_session(what, action):
+              global session
+              for attempt in range(1, ATTEMPTS + 1):
+                  try:
+                      if session is None:
+                          session = connect()
+                      return action(session)
+                  except error_perm:
+                      raise
+                  except (OSError, EOFError, error_temp, error_reply, error_proto) as e:
+                      print("attempt %d of %d failed for %s: %s" % (attempt, ATTEMPTS, what, type(e).__name__), flush=True)
+                      drop()
+                      if attempt == ATTEMPTS:
+                          raise
+                      time.sleep(pause * attempt)
+
+          def size_of(path):
+              def ask(s):
+                  s.voidcmd("TYPE I")
+                  try: return s.size("/" + path)
+                  except error_perm: return None
+              return with_session(path, ask)
+
+          def remove(path):
+              def dele(s):
+                  try:
+                      s.delete("/" + path)
+                      return "deleted"
+                  except error_perm:
+                      return "missing"   # 550: no such file (already gone) or no permission
+              return with_session(path, dele)
+
+          try:
+              deleted, already_gone, failed = [], [], []
+              for path in ORPHANS:
+                  before = size_of(path)
+                  result = remove(path)
+                  after = size_of(path)
+                  if after is None and before is not None and result == "deleted":
+                      deleted.append(path)
+                      print("deleted  %s (%d bytes)" % (path, before), flush=True)
+                  elif before is None:
+                      already_gone.append(path)
+                      print("absent   %s (nothing to delete)" % path, flush=True)
+                  elif after is None:
+                      deleted.append(path)
+                      print("deleted  %s" % path, flush=True)
+                  else:
+                      failed.append(path)
+                      print("FAILED   %s (still present after delete)" % path, flush=True)
+
+              line = "deleted %d, already absent %d, failed %d (of %d; no other file, database, .env or storage touched)" % (
+                  len(deleted), len(already_gone), len(failed), len(ORPHANS))
+              print(line)
+              summary = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary:
+                  with open(summary, "a", encoding="utf-8") as f:
+                      f.write("## ModInspect FTPS orphan cleanup\n- %s\n" % line)
+              if failed:
+                  sys.exit("Some files could not be deleted; see the log above.")
+          finally:
+              drop()
+          PY
