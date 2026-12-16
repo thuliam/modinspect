@@ -207,6 +207,7 @@ $router->get('/admin/ui-kit',[AdminController::class,'uiKitPage']);
 $router->get('/admin/game-fps',[AdminCatalogController::class,'gameFpsPage']);
 $router->post('/admin/game-fps/save',[AdminCatalogController::class,'gameFpsSave']);
 $router->post('/admin/game-fps/delete',[AdminCatalogController::class,'gameFpsDelete']);
+$router->post('/admin/game-fps/status',[AdminCatalogController::class,'gameFpsStatus']);
 $router->get('/admin/audit-logs',[AdminController::class,'audits']);
 $router->get('/admin/catalog-lists',[AdminMasterDataController::class,'lists']);
 $router->post('/admin/catalog-lists/action',[AdminMasterDataController::class,'listAction']);

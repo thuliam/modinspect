@@ -1005,8 +1005,10 @@ CREATE TABLE game_fps_results (
   tested_on DATE NULL,
   retrieved_on DATE NOT NULL,
   imported_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  status VARCHAR(20) NOT NULL DEFAULT 'pending',
   UNIQUE KEY uq_game_fps (product_id, game_key, resolution, quality, paired_part),
   INDEX idx_game_fps_product (product_id),
+  INDEX idx_game_fps_status (status),
   CONSTRAINT fk_game_fps_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 

@@ -231,7 +231,7 @@ final class AdminCatalogController extends AdminBaseController {
         if(!$this->requirePermission('products.view')) return;
         global $config; $db=Database::connection($config['db']);
         $has=\App\Services\Catalog\GameFpsImport::tableExists($db);
-        $rows=$has ? $db->query("SELECT r.id,r.game_key,r.resolution,r.quality,r.avg_fps,r.low1_fps,r.paired_part,r.source_name,r.source_url,r.sponsor_name,p.full_name,p.slug product_slug,p.image_path,c.slug category_slug FROM game_fps_results r JOIN products p ON p.id=r.product_id JOIN product_categories c ON c.id=p.category_id ORDER BY r.id DESC LIMIT 200")->fetchAll() : [];
+        $rows=$has ? $db->query("SELECT r.id,r.game_key,r.resolution,r.quality,r.avg_fps,r.low1_fps,r.paired_part,r.source_name,r.source_url,r.sponsor_name,r.status,p.full_name,p.slug product_slug,p.image_path,c.slug category_slug FROM game_fps_results r JOIN products p ON p.id=r.product_id JOIN product_categories c ON c.id=p.category_id ORDER BY (r.status='pending') DESC, r.id DESC LIMIT 200")->fetchAll() : [];
         $this->render('game-fps','Game FPS',['has_table'=>$has,'rows'=>$rows,'products'=>$has ? \App\Services\Catalog\GameFpsImport::products($db) : [],'can_manage'=>$this->canManage()]);
     }
     public function gameFpsSave(): void {
@@ -245,7 +245,7 @@ final class AdminCatalogController extends AdminBaseController {
         if(!in_array($pid,$known,true)) { $this->flash('danger','Choose a CPU or GPU model.'); }
         elseif($c['data']===null) { $this->flash('danger',t('msg.not_saved',['e'=>$c['error']])); }
         else {
-            \App\Services\Catalog\GameFpsImport::store($db,$pid,$c['data']);
+            \App\Services\Catalog\GameFpsImport::store($db,$pid,$c['data'],'approved');
             $this->audit('game_fps_saved','product',$pid,['game'=>$c['data']['game_key'],'resolution'=>$c['data']['resolution'],'sponsor'=>$c['data']['sponsor_name']]);
             $this->flash('success','Result saved.');
         }
@@ -261,6 +261,20 @@ final class AdminCatalogController extends AdminBaseController {
             $this->audit('game_fps_deleted','game_fps_result',(int)$id,[]);
             $this->flash('success','Result deleted.');
         }
+        $this->redirect('/admin/game-fps');
+    }
+    /** LS-105: approve or reject a game FPS row; only approved rows show on public product pages. */
+    public function gameFpsStatus(): void {
+        if(!$this->requirePermission('products.manage')) return;
+        if(!Csrf::verify($_POST['_token']??null)) { $this->flash('danger','Session expired. Please retry.'); $this->redirect('/admin/game-fps'); }
+        $id=filter_input(INPUT_POST,'result_id',FILTER_VALIDATE_INT);
+        $status=(string)($_POST['status']??'');
+        if($id && in_array($status,['approved','rejected','pending'],true)){
+            global $config;
+            Database::connection($config['db'])->prepare("UPDATE game_fps_results SET status=:s WHERE id=:id")->execute(['s'=>$status,'id'=>$id]);
+            $this->audit('game_fps_status','game_fps_result',(int)$id,['status'=>$status]);
+            $this->flash('success','Review status updated.');
+        } else { $this->flash('danger','Could not update review status.'); }
         $this->redirect('/admin/game-fps');
     }
     private function slug(string $value): string {

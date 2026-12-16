@@ -31,7 +31,7 @@ $pid = (int) $db->query("SELECT p.id FROM products p JOIN product_categories c O
 ok_gf($pid > 0, 'the test database has a GPU');
 $db->beginTransaction();
 try {
-    $ins = $db->prepare("INSERT INTO game_fps_results (product_id, game_key, resolution, quality, avg_fps, low1_fps, paired_part, source_name, source_url, license_note, sponsor_name, retrieved_on) VALUES (:p, :g, :r, 'High', :a, :l, 'Ryzen 5 5600', 'Test Lab', 'https://example.test/fps', 'CC BY', :s, CURDATE())");
+    $ins = $db->prepare("INSERT INTO game_fps_results (product_id, game_key, resolution, quality, avg_fps, low1_fps, paired_part, source_name, source_url, license_note, sponsor_name, retrieved_on, status) VALUES (:p, :g, :r, 'High', :a, :l, 'Ryzen 5 5600', 'Test Lab', 'https://example.test/fps', 'CC BY', :s, CURDATE(), 'approved')");
     $ins->execute(['p' => $pid, 'g' => 'cs2', 'r' => '1080p', 'a' => 240.5, 'l' => 180, 's' => 'ACME Games']);
     $ins->execute(['p' => $pid, 'g' => 'cod', 'r' => '1440p', 'a' => 100, 'l' => null, 's' => null]);
     $got = (new Product())->gameFps($pid);
@@ -54,6 +54,14 @@ try {
     $tmp = tempnam(sys_get_temp_dir(), 'fps') . '.csv'; file_put_contents($tmp, "\xEF\xBB\xBFproduct,game,resolution\n$gpuSlug,cod,4k\n");
     $csv = I::readFile($tmp); unlink($tmp);
     ok_gf(count($csv) === 1 && $csv[0]['game'] === 'cod' && $csv[0]['product'] === $gpuSlug, 'a CSV with a BOM is read by header name');
+    // LS-105: imported FPS rows start 'pending' and stay off the public panel until a human approves them
+    $gfStatus = static fn(): string => (string) $db->query("SELECT status FROM game_fps_results WHERE product_id=$pid AND game_key='cs2' AND paired_part='RTX 4070'")->fetchColumn();
+    $publicHas4070 = static fn(): int => count(array_filter((new Product())->gameFps($pid), static fn($r) => ($r['paired_part'] ?? '') === 'RTX 4070'));
+    ok_gf($gfStatus() === 'pending' && $publicHas4070() === 0, 'an imported row is pending by default and hidden from the public panel');
+    I::store($db, $pid, $c['data'], 'approved');
+    ok_gf($gfStatus() === 'approved' && $publicHas4070() === 1, 'approving a row shows it on the public panel');
+    I::store($db, $pid, ['avg_fps' => 95.0] + $c['data']);
+    ok_gf($gfStatus() === 'pending' && $publicHas4070() === 0, 'a re-import of changed data drops the row back to pending');
 } finally {
     $db->rollBack();
 }

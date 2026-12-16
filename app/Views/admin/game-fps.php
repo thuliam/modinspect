@@ -34,7 +34,7 @@
     <div class="card-header"><h2><?= htmlspecialchars(t('v.latest_results')) ?><?= count($rows) ?>)</h2></div>
     <div class="table-responsive">
         <table class="table table-hover mi-admin-table mb-0">
-            <thead><tr><th><?= htmlspecialchars(t('v.model')) ?></th><th><?= htmlspecialchars(t('v.game')) ?></th><th><?= htmlspecialchars(t('v.resolution')) ?></th><th><?= htmlspecialchars(t('v.avg_1_low')) ?></th><th><?= htmlspecialchars(t('v.paired_with')) ?></th><th><?= htmlspecialchars(t('v.source')) ?></th><th><?= htmlspecialchars(t('v.action')) ?></th></tr></thead>
+            <thead><tr><th><?= htmlspecialchars(t('v.model')) ?></th><th><?= htmlspecialchars(t('v.game')) ?></th><th><?= htmlspecialchars(t('v.resolution')) ?></th><th><?= htmlspecialchars(t('v.avg_1_low')) ?></th><th><?= htmlspecialchars(t('v.paired_with')) ?></th><th><?= htmlspecialchars(t('v.source')) ?></th><th><?= htmlspecialchars(t('v.status')) ?></th><th><?= htmlspecialchars(t('v.action')) ?></th></tr></thead>
             <tbody>
             <?php foreach ($rows as $r): ?>
                 <tr>
@@ -44,10 +44,11 @@
                     <td><?= rtrim(rtrim(number_format((float) $r['avg_fps'], 1), '0'), '.') ?><?= $r['low1_fps'] !== null ? ' / ' . rtrim(rtrim(number_format((float) $r['low1_fps'], 1), '0'), '.') : '' ?></td>
                     <td><?= htmlspecialchars((string) $r['paired_part']) ?></td>
                     <td><a href="<?= htmlspecialchars((string) $r['source_url']) ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars((string) $r['source_name']) ?></a><?= $r['sponsor_name'] ? ' · ' . htmlspecialchars((string) $r['sponsor_name']) : '' ?></td>
-                    <td><?php if ($can_manage): ?><form method="post" action="<?= $base ?>/admin/game-fps/delete"><input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>"><input type="hidden" name="result_id" value="<?= (int) $r['id'] ?>"><button class="btn btn-sm btn-outline-danger" type="submit"><?= htmlspecialchars(t('v.delete')) ?></button></form><?php endif; ?></td>
+                    <td class="align-middle"><?php $st = (string) ($r['status'] ?? 'pending'); $bc = $st === 'approved' ? 'success' : ($st === 'rejected' ? 'secondary' : 'warning'); $bl = $st === 'approved' ? t('v.approved') : ($st === 'rejected' ? t('v.reject') : t('v.pending')); ?><span class="badge badge-<?= $bc ?>"><?= htmlspecialchars($bl) ?></span></td>
+                    <td class="align-middle"><?php if ($can_manage): ?><?php if ($st !== 'approved'): ?><form method="post" action="<?= $base ?>/admin/game-fps/status" class="d-inline mr-1"><input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>"><input type="hidden" name="result_id" value="<?= (int) $r['id'] ?>"><input type="hidden" name="status" value="approved"><button class="btn btn-sm btn-outline-success" type="submit"><?= htmlspecialchars(t('v.approve')) ?></button></form><?php endif; ?><?php if ($st !== 'rejected'): ?><form method="post" action="<?= $base ?>/admin/game-fps/status" class="d-inline mr-1"><input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>"><input type="hidden" name="result_id" value="<?= (int) $r['id'] ?>"><input type="hidden" name="status" value="rejected"><button class="btn btn-sm btn-outline-secondary" type="submit"><?= htmlspecialchars(t('v.reject')) ?></button></form><?php endif; ?><form method="post" action="<?= $base ?>/admin/game-fps/delete" class="d-inline"><input type="hidden" name="_token" value="<?= htmlspecialchars(\App\Core\Csrf::token()) ?>"><input type="hidden" name="result_id" value="<?= (int) $r['id'] ?>"><button class="btn btn-sm btn-outline-danger" type="submit"><?= htmlspecialchars(t('v.delete')) ?></button></form><?php endif; ?></td>
                 </tr>
             <?php endforeach; ?>
-            <?php if (!$rows): ?><tr><td colspan="7" class="text-muted"><?= htmlspecialchars(t('v.no_results_yet')) ?></td></tr><?php endif; ?>
+            <?php if (!$rows): ?><tr><td colspan="8" class="text-muted"><?= htmlspecialchars(t('v.no_results_yet')) ?></td></tr><?php endif; ?>
             </tbody>
         </table>
     </div>

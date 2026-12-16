@@ -97,13 +97,18 @@ final class GameFpsImport
         try { $db->query('SELECT 1 FROM game_fps_results LIMIT 1'); return true; } catch (\PDOException) { return false; }
     }
 
-    /** inserts, or updates the row with the same product/game/resolution/quality/pairing */
-    public static function store(PDO $db, int $productId, array $d): void
+    /**
+     * inserts, or updates the row with the same product/game/resolution/quality/pairing.
+     * LS-105: $status is the review state the row takes. Bulk/CLI imports pass the default 'pending' so nothing
+     * shows publicly until a human approves it at /admin/game-fps; a moderator's manual add passes 'approved'.
+     * A re-import of an existing row carries its new status in too, so changed bulk data drops back to 'pending'.
+     */
+    public static function store(PDO $db, int $productId, array $d, string $status = 'pending'): void
     {
-        $db->prepare("INSERT INTO game_fps_results (product_id, game_key, resolution, quality, avg_fps, low1_fps, paired_part, source_name, source_url, license_note, sponsor_name, tested_on, retrieved_on)
-            VALUES (:p, :g, :r, :q, :a, :l, :pp, :sn, :su, :ln, :sp, :t, CURDATE())
-            ON DUPLICATE KEY UPDATE avg_fps = VALUES(avg_fps), low1_fps = VALUES(low1_fps), source_name = VALUES(source_name), source_url = VALUES(source_url), license_note = VALUES(license_note), sponsor_name = VALUES(sponsor_name), tested_on = VALUES(tested_on), retrieved_on = CURDATE()")
-            ->execute(['p' => $productId, 'g' => $d['game_key'], 'r' => $d['resolution'], 'q' => $d['quality'], 'a' => $d['avg_fps'], 'l' => $d['low1_fps'], 'pp' => $d['paired_part'], 'sn' => $d['source_name'], 'su' => $d['source_url'], 'ln' => $d['license_note'], 'sp' => $d['sponsor_name'], 't' => $d['tested_on']]);
+        $db->prepare("INSERT INTO game_fps_results (product_id, game_key, resolution, quality, avg_fps, low1_fps, paired_part, source_name, source_url, license_note, sponsor_name, tested_on, retrieved_on, status)
+            VALUES (:p, :g, :r, :q, :a, :l, :pp, :sn, :su, :ln, :sp, :t, CURDATE(), :st)
+            ON DUPLICATE KEY UPDATE avg_fps = VALUES(avg_fps), low1_fps = VALUES(low1_fps), source_name = VALUES(source_name), source_url = VALUES(source_url), license_note = VALUES(license_note), sponsor_name = VALUES(sponsor_name), tested_on = VALUES(tested_on), retrieved_on = CURDATE(), status = VALUES(status)")
+            ->execute(['p' => $productId, 'g' => $d['game_key'], 'r' => $d['resolution'], 'q' => $d['quality'], 'a' => $d['avg_fps'], 'l' => $d['low1_fps'], 'pp' => $d['paired_part'], 'sn' => $d['source_name'], 'su' => $d['source_url'], 'ln' => $d['license_note'], 'sp' => $d['sponsor_name'], 't' => $d['tested_on'], 'st' => $status]);
     }
     /**
      * LS-67: classify every row (product match + validation) without writing; used by the admin import centre.
